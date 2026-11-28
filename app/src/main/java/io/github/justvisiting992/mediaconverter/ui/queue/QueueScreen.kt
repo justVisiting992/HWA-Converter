@@ -371,6 +371,7 @@ private fun JobCard(
     // Sharing a log that is not saved yet saves it first, then shares
     // when the saved URI lands on the job.
     var pendingLogShare by remember(job.id) { mutableStateOf(false) }
+    var commandExpanded by remember(job.id) { mutableStateOf(false) }
     val savedLogUri = job.logUri
     LaunchedEffect(savedLogUri) {
         if (pendingLogShare && savedLogUri != null) {
@@ -479,9 +480,11 @@ private fun JobCard(
                 }
             }
             if (info != null) {
-                // Source and destination as two bubbles with a flash
-                // between them: what the file is, and what it becomes.
-                val source = listOfNotNull(
+                // Source and destination as two stacks of tall chips
+                // with a flash between them: every fact on its own
+                // line, so nothing is cut short. What the file is on
+                // the left, what it becomes on the right.
+                val sourceFacts = listOfNotNull(
                     info.videoCodec?.uppercase(),
                     if (info.width != null && info.height != null) {
                         "${info.width}×${info.height}"
@@ -491,37 +494,47 @@ private fun JobCard(
                     info.durationMs?.let { formatDurationMs(it) },
                     info.sizeBytes?.let { formatSizeBytes(it) },
                     info.audioCodec?.uppercase(),
-                ).joinToString(" · ")
+                )
                 val outExt = job.outputName
                     .substringAfterLast('.', "")
                     .uppercase()
                 val target = targetCodecShort(job.preset, info)
-                val destination = listOfNotNull(
+                val destFacts = listOfNotNull(
                     target?.takeUnless {
                         it.equals(outExt, ignoreCase = true)
                     },
                     outExt.ifEmpty { null },
-                ).joinToString(" · ")
-                if (source.isNotEmpty() && destination.isNotEmpty()) {
+                )
+                if (sourceFacts.isNotEmpty() && destFacts.isNotEmpty()) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        FactBubble(source, Modifier.weight(1f))
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            sourceFacts.forEach { FactChip(it) }
+                        }
                         Icon(
                             Icons.Filled.Bolt,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp),
                         )
-                        FactBubble(destination, Modifier.weight(1f))
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            destFacts.forEach { FactChip(it) }
+                        }
                     }
                 }
             }
             if (job.command.isNotEmpty()) {
-                // The command on one line, in a rectangle like the
-                // old log box: a summary at a glance. The full
-                // command stays in the debug log.
+                // The command in a rectangle like the old log box:
+                // one line at a glance, and a tap expands it to the
+                // full command. Another tap folds it back.
                 Box(
                     Modifier
                         .fillMaxWidth()
@@ -529,6 +542,7 @@ private fun JobCard(
                         .background(
                             MaterialTheme.colorScheme.surfaceContainerHigh,
                         )
+                        .clickable { commandExpanded = !commandExpanded }
                         .padding(horizontal = 10.dp, vertical = 8.dp),
                 ) {
                     Text(
@@ -537,7 +551,11 @@ private fun JobCard(
                         style = MaterialTheme.typography.bodySmall,
                         fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
+                        maxLines = if (commandExpanded) {
+                            Int.MAX_VALUE
+                        } else {
+                            1
+                        },
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -592,7 +610,10 @@ private fun JobCard(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary,
                             )
-                            Column(Modifier.weight(1f)) {
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
                                 LinearProgressIndicator(
                                     progress = { animatedFraction },
                                     modifier = Modifier.fillMaxWidth(),
@@ -690,11 +711,12 @@ private fun JobCard(
                             .getMimeTypeFromExtension(
                                 job.outputName.substringAfterLast('.').lowercase(),
                             ) ?: "video/*"
-                        FlowRow(
+                        Row(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            FilledTonalButton(onClick = {
+                            FilledTonalButton(
+                                modifier = Modifier.weight(1f),
+                                onClick = {
                                 runCatching {
                                     context.startActivity(
                                         Intent(Intent.ACTION_VIEW).apply {
@@ -715,7 +737,9 @@ private fun JobCard(
                                     style = MaterialTheme.typography.labelLarge,
                                 )
                             }
-                            FilledTonalButton(onClick = {
+                            FilledTonalButton(
+                                modifier = Modifier.weight(1f),
+                                onClick = {
                                 runCatching {
                                     val send = Intent(Intent.ACTION_SEND).apply {
                                         type = outMime
@@ -739,7 +763,10 @@ private fun JobCard(
                                 )
                             }
                             if (job.debugLog != null) {
-                                ShareLogButton(onClick = shareLog)
+                                ShareLogButton(
+                                    onClick = shareLog,
+                                    modifier = Modifier.weight(1f),
+                                )
                             }
                         }
                     }
@@ -791,28 +818,36 @@ private fun JobCard(
                 )
             }
             // Failed and cancelled cards have no Open or Share, so
-            // Share log stands here on its own. On done cards it sits
-            // in the button row above, right after Share.
+            // Share log stands here on its own, filling the line. On
+            // done cards it sits in the button row above, right
+            // after Share.
             if (job.debugLog != null && job.status !is JobStatus.Done) {
-                ShareLogButton(onClick = shareLog)
+                Row(Modifier.fillMaxWidth()) {
+                    ShareLogButton(
+                        onClick = shareLog,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
         }
     }
 }
 
-/** One of the two bubbles in the source and destination row. */
+/** One tall chip holding a single fact, in the source and
+ * destination stacks. */
 @Composable
-private fun FactBubble(text: String, modifier: Modifier = Modifier) {
+private fun FactChip(text: String) {
     Box(
-        modifier
+        Modifier
+            .fillMaxWidth()
             .clip(RoundedCornerShape(percent = 50))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -823,8 +858,11 @@ private fun FactBubble(text: String, modifier: Modifier = Modifier) {
 
 /** The Share log action as a real themed button. */
 @Composable
-private fun ShareLogButton(onClick: () -> Unit) {
-    FilledTonalButton(onClick = onClick) {
+private fun ShareLogButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FilledTonalButton(onClick = onClick, modifier = modifier) {
         Text(
             stringResource(R.string.job_share_log),
             style = MaterialTheme.typography.labelLarge,

@@ -59,8 +59,8 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -319,29 +319,37 @@ internal fun FeatureTour(
     var index by remember { mutableStateOf(0) }
     val step = TOUR_STEPS[index]
     val isLast = index == TOUR_STEPS.lastIndex
-    val context = LocalContext.current
+    // The activity is found through the view: the composition's own
+    // context is a localized configuration context since the language
+    // work, and its wrapper chain never reaches the activity, while
+    // the view always hangs off it.
+    val view = LocalView.current
 
     LaunchedEffect(index) {
         val target = step.tab
         if (target != null && target != currentTab) onSelectTab(target)
     }
 
-    // The blurred backdrop for this step: captured fresh on every
-    // step, because the tab (and so the screen behind) can change.
+    // The blurred backdrop: one snapshot per screen, not per step.
+    // Steps that stay on the same tab reuse it, so only tab changes
+    // pay for a capture, and the spotlight glides from target to
+    // target in between.
     var backdrop by remember { mutableStateOf<Bitmap?>(null) }
+    var backdropScreen by remember { mutableStateOf<Tab?>(null) }
     var captureFailed by remember { mutableStateOf(false) }
     var capturing by remember { mutableStateOf(false) }
+    var holeFrom by remember { mutableStateOf<Rect?>(null) }
 
     LaunchedEffect(index) {
-        val old = backdrop
-        backdrop = null
-        captureFailed = false
-        old?.recycle()
+        val screenKey = step.tab ?: currentTab
+        if (backdrop != null && backdropScreen == screenKey) {
+            return@LaunchedEffect
+        }
         // Let a tab switch land and the target report its bounds
         // before taking the snapshot.
         if (step.targetKey != null) {
             var waited = 0
-            while (TourBounds.map[step.targetKey] == null && waited < 50) {
+            while (TourBounds.map[step.targetKey] == null && waited < 16) {
                 delay(16)
                 waited++
             }
@@ -351,7 +359,7 @@ internal fun FeatureTour(
         capturing = true
         withFrameNanos { }
         withFrameNanos { }
-        val activity = context.findActivity()
+        val activity = view.context.findActivity()
         val bmp = if (activity != null) {
             captureBlurredBackdrop(activity)
         } else {
@@ -359,10 +367,17 @@ internal fun FeatureTour(
         }
         capturing = false
         if (bmp != null) {
+            val old = backdrop
+            holeFrom = null
             backdrop = bmp
-        } else {
+            backdropScreen = screenKey
+            captureFailed = false
+            old?.recycle()
+        } else if (backdrop == null) {
             captureFailed = true
         }
+        // A failed capture with an older backdrop on screen simply
+        // keeps the older backdrop.
     }
 
     val hole: Rect? = step.targetKey?.let { TourBounds.map[it] }
@@ -385,10 +400,12 @@ internal fun FeatureTour(
         val holeRadiusPx = with(density) { 18.dp.toPx() }
         val cardRisePx = with(density) { 12.dp.toPx() }
 
-        // The spotlight window: starts as the whole screen and
-        // closes in to the padded target rect on every step. The
-        // window rect is the target interpolated from the full
-        // screen by the animation's progress.
+        // The spotlight window: on a fresh screen it starts as the
+        // whole screen and closes in to the padded target rect; on
+        // steps that stay on the same screen it glides from the
+        // previous target to the new one. The window rect is the
+        // animation's start rect interpolated to the target by the
+        // animation's progress.
         val paddedHole = hole?.let {
             Rect(
                 it.left - padPx, it.top - padPx,
@@ -398,28 +415,34 @@ internal fun FeatureTour(
         val holeProgress = remember { Animatable(0f) }
         val backdropIn = remember { Animatable(0f) }
         val cardIn = remember { Animatable(0f) }
+        var lastBackdrop by remember { mutableStateOf<Bitmap?>(null) }
         LaunchedEffect(backdrop, paddedHole) {
             if (backdrop != null) {
-                backdropIn.snapTo(0f)
-                backdropIn.animateTo(1f, tween(180))
+                if (backdrop !== lastBackdrop) {
+                    lastBackdrop = backdrop
+                    backdropIn.snapTo(0f)
+                    backdropIn.animateTo(1f, tween(180))
+                }
                 if (paddedHole != null) {
                     holeProgress.snapTo(0f)
                     holeProgress.animateTo(
                         1f,
                         tween(550, easing = FastOutSlowInEasing),
                     )
+                    holeFrom = paddedHole
                 }
                 cardIn.snapTo(0f)
                 cardIn.animateTo(1f, tween(320))
             }
         }
         val animatedHole = paddedHole?.let { target ->
+            val start = holeFrom ?: Rect(0f, 0f, screenW, screenH)
             val t = holeProgress.value
             Rect(
-                target.left * t,
-                target.top * t,
-                screenW + (target.right - screenW) * t,
-                screenH + (target.bottom - screenH) * t,
+                start.left + (target.left - start.left) * t,
+                start.top + (target.top - start.top) * t,
+                start.right + (target.right - start.right) * t,
+                start.bottom + (target.bottom - start.bottom) * t,
             )
         }
         LaunchedEffect(captureFailed) {
