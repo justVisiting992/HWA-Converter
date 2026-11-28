@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">刪除</string>
     <string name="job_original_deleted">原始檔案已刪除</string>
     <string name="job_original_delete_failed">無法刪除原始檔案</string>
+    <string name="job_size_smaller">比原始檔案小 %1$s (%2$s)</string>
+    <string name="job_size_larger">比原始檔案大 %1$s (%2$s)</string>
+    <string name="job_size_same">與原始檔案大小相同</string>
     <string name="queue_empty_title">尚無轉換</string>
     <string name="queue_empty_body">在轉換分頁中加入檔案並點按開始，它們會在這裡逐個執行。</string>
     <string name="job_waiting">等待開始</string>

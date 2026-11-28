@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Odstrániť</string>
     <string name="job_original_deleted">Originál odstránený</string>
     <string name="job_original_delete_failed">Originál sa nepodarilo odstrániť</string>
+    <string name="job_size_smaller">%1$s menší ako originál (%2$s)</string>
+    <string name="job_size_larger">%1$s väčší ako originál (%2$s)</string>
+    <string name="job_size_same">Rovnaká veľkosť ako originál</string>
     <string name="queue_empty_title">Zatiaľ žiadne konverzie</string>
     <string name="queue_empty_body">Pridajte súbory z karty Konvertovať, ťuknite na Štart a pobežia tu, jedna po druhej.</string>
     <string name="job_waiting">Čaká na Štart</string>

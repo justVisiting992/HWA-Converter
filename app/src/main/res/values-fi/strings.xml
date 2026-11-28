@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Poista</string>
     <string name="job_original_deleted">Alkuperäinen poistettu</string>
     <string name="job_original_delete_failed">Alkuperäistä ei voitu poistaa</string>
+    <string name="job_size_smaller">%1$s pienempi kuin alkuperäinen (%2$s)</string>
+    <string name="job_size_larger">%1$s suurempi kuin alkuperäinen (%2$s)</string>
+    <string name="job_size_same">Samankokoinen kuin alkuperäinen</string>
     <string name="queue_empty_title">Ei muunnoksia vielä</string>
     <string name="queue_empty_body">Lisää tiedostoja Muunna-välilehdeltä, napauta Aloita, ja ne ajetaan täällä yksi kerrallaan.</string>
     <string name="job_waiting">Odottaa aloitusta</string>

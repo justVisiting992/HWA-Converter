@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Kustuta</string>
     <string name="job_original_deleted">Originaal kustutatud</string>
     <string name="job_original_delete_failed">Originaali ei saanud kustutada</string>
+    <string name="job_size_smaller">%1$s väiksem kui originaal (%2$s)</string>
+    <string name="job_size_larger">%1$s suurem kui originaal (%2$s)</string>
+    <string name="job_size_same">Sama suur kui originaal</string>
     <string name="queue_empty_title">Teisendusi veel pole</string>
     <string name="queue_empty_body">Lisa failid vahekaardilt Teisenda, puuduta nuppu Start ja need töötavad siin ükshaaval.</string>
     <string name="job_waiting">Ootab nuppu Start</string>

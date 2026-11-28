@@ -36,6 +36,13 @@ object AppLocale {
     const val SYSTEM = ""
 
     val LANGUAGES: List<Language> = listOf(
+        // Persian sits first, right under the System language row:
+        // it is the app's home language, and its row carries the lion
+        // and sun flag as an image (no emoji exists for it).
+        Language(
+            "fa", "پارسی", "",
+            flagRes = io.github.justvisiting992.mediaconverter.R.drawable.flag_fa,
+        ),
         Language("en", "English", "🇬🇧"),
         Language("de", "Deutsch", "🇩🇪"),
         Language("fr", "Français", "🇫🇷"),
@@ -71,10 +78,6 @@ object AppLocale {
         Language("ko", "한국어", "🇰🇷"),
         Language("zh-CN", "简体中文", "🇨🇳"),
         Language("zh-TW", "繁體中文", "🇹🇼"),
-        Language(
-            "fa", "پارسی", "",
-            flagRes = io.github.justvisiting992.mediaconverter.R.drawable.flag_fa,
-        ),
     )
 
     private const val PREFS = "locale"

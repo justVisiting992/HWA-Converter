@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Dzēst</string>
     <string name="job_original_deleted">Oriģināls dzēsts</string>
     <string name="job_original_delete_failed">Oriģinālu nevarēja izdzēst</string>
+    <string name="job_size_smaller">%1$s mazāks par oriģinālu (%2$s)</string>
+    <string name="job_size_larger">%1$s lielāks par oriģinālu (%2$s)</string>
+    <string name="job_size_same">Tāds pats lielums kā oriģināls</string>
     <string name="queue_empty_title">Vēl nav konvertēšanu</string>
     <string name="queue_empty_body">Pievienojiet failus cilnē „Konvertēt“, pieskarieties „Sākt“, un tie tiks izpildīti šeit, pa vienam.</string>
     <string name="job_waiting">Gaida sākšanu</string>

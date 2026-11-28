@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Törlés</string>
     <string name="job_original_deleted">Eredeti törölve</string>
     <string name="job_original_delete_failed">Az eredetit nem sikerült törölni</string>
+    <string name="job_size_smaller">%1$s-kal kisebb az eredetinél (%2$s)</string>
+    <string name="job_size_larger">%1$s-kal nagyobb az eredetinél (%2$s)</string>
+    <string name="job_size_same">Mérete megegyezik az eredetivel</string>
     <string name="queue_empty_title">Még nincsenek konvertálások</string>
     <string name="queue_empty_body">Adj hozzá fájlokat a Konvertálás fülről, koppints az Indításra, és itt fognak futni, egyenként.</string>
     <string name="job_waiting">Indításra vár</string>

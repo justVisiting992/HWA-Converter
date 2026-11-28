@@ -592,6 +592,43 @@ private fun JobCard(
                             .copy(shadow = OnGradientTextShadow),
                         color = MaterialTheme.colorScheme.primary,
                     )
+                    job.outputSizeBytes?.let { outSize ->
+                        Text(
+                            formatSizeBytes(outSize),
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        val inSize = job.inputInfo?.sizeBytes
+                        if (inSize != null && inSize > 0) {
+                            val pct = Math.round(
+                                Math.abs(
+                                    (outSize - inSize).toDouble() /
+                                        inSize * 100,
+                                ),
+                            ).toInt()
+                            Text(
+                                when {
+                                    pct == 0 -> stringResource(
+                                        R.string.job_size_same,
+                                    )
+                                    outSize < inSize -> stringResource(
+                                        R.string.job_size_smaller,
+                                        "$pct%",
+                                        formatSizeBytes(inSize),
+                                    )
+                                    else -> stringResource(
+                                        R.string.job_size_larger,
+                                        "$pct%",
+                                        formatSizeBytes(inSize),
+                                    )
+                                },
+                                style = MaterialTheme.typography.bodyMedium,
+                                color =
+                                    MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
                     val outUri = job.outputUri
                     if (outUri != null) {
                         val outMime = MimeTypeMap.getSingleton()

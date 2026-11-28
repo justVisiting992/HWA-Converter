@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Изтрий</string>
     <string name="job_original_deleted">Оригиналът е изтрит</string>
     <string name="job_original_delete_failed">Оригиналът не можа да бъде изтрит</string>
+    <string name="job_size_smaller">%1$s по-малък от оригинала (%2$s)</string>
+    <string name="job_size_larger">%1$s по-голям от оригинала (%2$s)</string>
+    <string name="job_size_same">Същият размер като оригинала</string>
     <string name="queue_empty_title">Все още няма конвертирания</string>
     <string name="queue_empty_body">Добавете файлове от раздела „Конвертиране“, докоснете „Старт“ и те ще се изпълняват тук, едно по едно.</string>
     <string name="job_waiting">Изчакване на старт</string>

@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Slett</string>
     <string name="job_original_deleted">Originalen slettet</string>
     <string name="job_original_delete_failed">Kunne ikke slette originalen</string>
+    <string name="job_size_smaller">%1$s mindre enn originalen (%2$s)</string>
+    <string name="job_size_larger">%1$s større enn originalen (%2$s)</string>
+    <string name="job_size_same">Samme størrelse som originalen</string>
     <string name="queue_empty_title">Ingen konverteringer ennå</string>
     <string name="queue_empty_body">Legg til filer fra Konverter-fanen, trykk på Start, så kjører de her, én om gangen.</string>
     <string name="job_waiting">Venter på Start</string>

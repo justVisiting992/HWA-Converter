@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Supprimer</string>
     <string name="job_original_deleted">Original supprimé</string>
     <string name="job_original_delete_failed">L\'original n\'a pas pu être supprimé</string>
+    <string name="job_size_smaller">%1$s plus petit que l\'original (%2$s)</string>
+    <string name="job_size_larger">%1$s plus grand que l\'original (%2$s)</string>
+    <string name="job_size_same">Même taille que l\'original</string>
     <string name="queue_empty_title">Aucune conversion pour le moment</string>
     <string name="queue_empty_body">Ajoutez des fichiers depuis l\'onglet Convertir, touchez Démarrer, et ils s\'exécuteront ici, un par un.</string>
     <string name="job_waiting">En attente de démarrage</string>

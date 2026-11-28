@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Eyða</string>
     <string name="job_original_deleted">Frumriti eytt</string>
     <string name="job_original_delete_failed">Ekki var hægt að eyða frumritinu</string>
+    <string name="job_size_smaller">%1$s minna en frumritið (%2$s)</string>
+    <string name="job_size_larger">%1$s stærra en frumritið (%2$s)</string>
+    <string name="job_size_same">Sama stærð og frumritið</string>
     <string name="queue_empty_title">Engar umbreytingar enn</string>
     <string name="queue_empty_body">Bættu við skrám úr Umbreyta flipanum, ýttu á Byrja, og þær keyra hér, ein í einu.</string>
     <string name="job_waiting">Bíður eftir Byrja</string>

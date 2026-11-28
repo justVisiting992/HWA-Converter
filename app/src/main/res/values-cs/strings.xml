@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Smazat</string>
     <string name="job_original_deleted">Originál smazán</string>
     <string name="job_original_delete_failed">Originál se nepodařilo smazat</string>
+    <string name="job_size_smaller">O %1$s menší než originál (%2$s)</string>
+    <string name="job_size_larger">O %1$s větší než originál (%2$s)</string>
+    <string name="job_size_same">Stejná velikost jako originál</string>
     <string name="queue_empty_title">Zatím žádné převody</string>
     <string name="queue_empty_body">Přidejte soubory z karty Převést, klepněte na Start a poběží tady, jeden po druhém.</string>
     <string name="job_waiting">Čeká na Start</string>

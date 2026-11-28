@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Ta bort</string>
     <string name="job_original_deleted">Originalet borttaget</string>
     <string name="job_original_delete_failed">Originalet kunde inte tas bort</string>
+    <string name="job_size_smaller">%1$s mindre än originalet (%2$s)</string>
+    <string name="job_size_larger">%1$s större än originalet (%2$s)</string>
+    <string name="job_size_same">Samma storlek som originalet</string>
     <string name="queue_empty_title">Inga konverteringar ännu</string>
     <string name="queue_empty_body">Lägg till filer från fliken Konvertera, tryck på Start, så körs de här, en i taget.</string>
     <string name="job_waiting">Väntar på Start</string>

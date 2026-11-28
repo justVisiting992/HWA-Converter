@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Обриши</string>
     <string name="job_original_deleted">Оригинал је обрисан</string>
     <string name="job_original_delete_failed">Оригинал није могао да се обрише</string>
+    <string name="job_size_smaller">%1$s мањи од оригинала (%2$s)</string>
+    <string name="job_size_larger">%1$s већи од оригинала (%2$s)</string>
+    <string name="job_size_same">Иста величина као оригинал</string>
     <string name="queue_empty_title">Још нема конверзија</string>
     <string name="queue_empty_body">Додајте датотеке на картици „Конвертовање“, додирните „Старт“ и оне ће се овде изводити, једна по једна.</string>
     <string name="job_waiting">Чека се старт</string>

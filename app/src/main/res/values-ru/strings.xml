@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Удалить</string>
     <string name="job_original_deleted">Оригинал удалён</string>
     <string name="job_original_delete_failed">Не удалось удалить оригинал</string>
+    <string name="job_size_smaller">%1$s меньше оригинала (%2$s)</string>
+    <string name="job_size_larger">%1$s больше оригинала (%2$s)</string>
+    <string name="job_size_same">Такой же размер, как у оригинала</string>
     <string name="queue_empty_title">Конвертаций пока нет</string>
     <string name="queue_empty_body">Добавьте файлы на вкладке «Конвертировать», нажмите «Запуск», и они будут выполняться здесь, по одной.</string>
     <string name="job_waiting">Ожидание запуска</string>

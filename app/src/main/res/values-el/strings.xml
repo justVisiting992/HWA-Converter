@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Διαγραφή</string>
     <string name="job_original_deleted">Το πρωτότυπο διαγράφηκε</string>
     <string name="job_original_delete_failed">Δεν ήταν δυνατή η διαγραφή του πρωτότυπου</string>
+    <string name="job_size_smaller">%1$s μικρότερο από το πρωτότυπο (%2$s)</string>
+    <string name="job_size_larger">%1$s μεγαλύτερο από το πρωτότυπο (%2$s)</string>
+    <string name="job_size_same">Ίδιο μέγεθος με το πρωτότυπο</string>
     <string name="queue_empty_title">Καμία μετατροπή ακόμα</string>
     <string name="queue_empty_body">Προσθέστε αρχεία από την καρτέλα Μετατροπή, πατήστε Έναρξη και θα εκτελεστούν εδώ, μία κάθε φορά.</string>
     <string name="job_waiting">Αναμονή για Έναρξη</string>

@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">삭제</string>
     <string name="job_original_deleted">원본이 삭제됨</string>
     <string name="job_original_delete_failed">원본을 삭제할 수 없었습니다</string>
+    <string name="job_size_smaller">원본보다 %1$s 작음 (%2$s)</string>
+    <string name="job_size_larger">원본보다 %1$s 큼 (%2$s)</string>
+    <string name="job_size_same">원본과 같은 크기</string>
     <string name="queue_empty_title">아직 변환이 없습니다</string>
     <string name="queue_empty_body">변환 탭에서 파일을 추가하고 시작을 누르면 여기에서 하나씩 실행됩니다.</string>
     <string name="job_waiting">시작 대기 중</string>

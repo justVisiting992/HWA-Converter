@@ -142,6 +142,9 @@
     <string name="delete_originals_confirm">Scrios</string>
     <string name="job_original_deleted">Comhad bunaidh scriosta</string>
     <string name="job_original_delete_failed">Níorbh fhéidir an comhad bunaidh a scriosadh</string>
+    <string name="job_size_smaller">%1$s níos lú ná an comhad bunaidh (%2$s)</string>
+    <string name="job_size_larger">%1$s níos mó ná an comhad bunaidh (%2$s)</string>
+    <string name="job_size_same">An méid céanna leis an gcomhad bunaidh</string>
     <string name="queue_empty_title">Gan tiontuithe fós</string>
     <string name="queue_empty_body">Cuir comhaid leis ón táb Tiontaigh, tapáil Tosaigh, agus rithfidh siad anseo, ceann ar cheann.</string>
     <string name="job_waiting">Ag fanacht le Tosaigh</string>

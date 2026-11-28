@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Verwijderen</string>
     <string name="job_original_deleted">Origineel verwijderd</string>
     <string name="job_original_delete_failed">Het origineel kon niet worden verwijderd</string>
+    <string name="job_size_smaller">%1$s kleiner dan het origineel (%2$s)</string>
+    <string name="job_size_larger">%1$s groter dan het origineel (%2$s)</string>
+    <string name="job_size_same">Zelfde grootte als het origineel</string>
     <string name="queue_empty_title">Nog geen conversies</string>
     <string name="queue_empty_body">Voeg bestanden toe op het tabblad Converteren, tik op Start en ze draaien hier, één voor één.</string>
     <string name="job_waiting">Wachten op Start</string>

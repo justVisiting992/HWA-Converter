@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Fshi</string>
     <string name="job_original_deleted">Origjinali u fshi</string>
     <string name="job_original_delete_failed">Origjinali nuk mund të fshihej</string>
+    <string name="job_size_smaller">%1$s më i vogël se origjinali (%2$s)</string>
+    <string name="job_size_larger">%1$s më i madh se origjinali (%2$s)</string>
+    <string name="job_size_same">E njëjta madhësi si origjinali</string>
     <string name="queue_empty_title">Ende asnjë konvertim</string>
     <string name="queue_empty_body">Shto skedarë nga skeda Konverto, prek Fillo, dhe ato do të ekzekutohen këtu, një nga një.</string>
     <string name="job_waiting">Po pret Fillo</string>

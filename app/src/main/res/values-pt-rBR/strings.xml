@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Excluir</string>
     <string name="job_original_deleted">Original excluído</string>
     <string name="job_original_delete_failed">Não foi possível excluir o original</string>
+    <string name="job_size_smaller">%1$s menor que o original (%2$s)</string>
+    <string name="job_size_larger">%1$s maior que o original (%2$s)</string>
+    <string name="job_size_same">Mesmo tamanho do original</string>
     <string name="queue_empty_title">Nenhuma conversão ainda</string>
     <string name="queue_empty_body">Adicione arquivos na guia Converter, toque em Iniciar e eles rodarão aqui, um de cada vez.</string>
     <string name="job_waiting">Aguardando início</string>

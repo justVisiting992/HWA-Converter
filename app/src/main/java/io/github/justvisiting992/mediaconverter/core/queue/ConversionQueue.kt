@@ -98,6 +98,8 @@ data class ConversionJob(
     val originalDeleted: Boolean = false,
     /** True when a delete attempt was refused by the system. */
     val originalDeleteFailed: Boolean = false,
+    /** The finished output's size in bytes, captured at completion. */
+    val outputSizeBytes: Long? = null,
 )
 
 /**
@@ -490,6 +492,22 @@ class ConversionQueue(private val appContext: Context) {
             when (result) {
                 EngineResult.Success -> {
                     finishedJob.outputUri?.let { MediaStoreOutput.publish(context, it) }
+                    // Capture the output's real size for the card's
+                    // size verdict, while the entry is fresh.
+                    val outSize = finishedJob.outputUri?.let {
+                        originalSizeBytes(it)
+                    }
+                    if (outSize != null) {
+                        _jobs.update { jobs ->
+                            jobs.map {
+                                if (it.id == job.id) {
+                                    it.copy(outputSizeBytes = outSize)
+                                } else {
+                                    it
+                                }
+                            }
+                        }
+                    }
                     finishWithLog(finishedJob, inputInfo, collector, "Done", elapsedSec)
                     setStatus(job.id, JobStatus.Done)
                 }

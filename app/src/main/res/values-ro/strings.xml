@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Șterge</string>
     <string name="job_original_deleted">Original șters</string>
     <string name="job_original_delete_failed">Originalul nu a putut fi șters</string>
+    <string name="job_size_smaller">Cu %1$s mai mic decât originalul (%2$s)</string>
+    <string name="job_size_larger">Cu %1$s mai mare decât originalul (%2$s)</string>
+    <string name="job_size_same">Aceeași dimensiune ca originalul</string>
     <string name="queue_empty_title">Nicio conversie încă</string>
     <string name="queue_empty_body">Adaugă fișiere din fila Conversie, apasă Start și vor rula aici, unul câte unul.</string>
     <string name="job_waiting">Se așteaptă Start</string>

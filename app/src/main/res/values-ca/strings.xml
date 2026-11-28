@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Suprimeix</string>
     <string name="job_original_deleted">Original suprimit</string>
     <string name="job_original_delete_failed">No s\'ha pogut suprimir l\'original</string>
+    <string name="job_size_smaller">%1$s més petit que l\'original (%2$s)</string>
+    <string name="job_size_larger">%1$s més gran que l\'original (%2$s)</string>
+    <string name="job_size_same">La mateixa mida que l\'original</string>
     <string name="queue_empty_title">Encara no hi ha conversions</string>
     <string name="queue_empty_body">Afegeix fitxers des de la pestanya Converteix, toca Inicia i s\'executaran aquí, d\'una en una.</string>
     <string name="job_waiting">Esperant l\'inici</string>

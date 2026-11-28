@@ -2,6 +2,7 @@ package io.github.justvisiting992.mediaconverter.ui.settings
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -16,7 +17,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
+import kotlin.math.roundToInt
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -33,7 +39,10 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -52,6 +61,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -404,7 +414,10 @@ private fun LanguageCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { expanded = !expanded }
-                    .padding(14.dp),
+                    // A taller closed card: the extra vertical room
+                    // is what the user asked for, the menu reads
+                    // chunkier and cuter before it is ever opened.
+                    .padding(horizontal = 14.dp, vertical = 20.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -427,27 +440,93 @@ private fun LanguageCard(
                 enter = expandVertically() + fadeIn(),
                 exit = shrinkVertically() + fadeOut(),
             ) {
-                Column(
+                val scrollState = rememberScrollState()
+                var viewportHeight by remember { mutableStateOf(0) }
+                var contentHeight by remember { mutableStateOf(0) }
+                val barAlpha by animateFloatAsState(
+                    targetValue = if (scrollState.isScrollInProgress) {
+                        0.55f
+                    } else {
+                        0f
+                    },
+                    animationSpec = tween(250),
+                    label = "languageScrollbar",
+                )
+                Box(
                     Modifier
                         .heightIn(max = 400.dp)
-                        .verticalScroll(rememberScrollState())
-                        .padding(bottom = 8.dp),
+                        .onSizeChanged { viewportHeight = it.height },
                 ) {
-                    LanguageRow(
-                        flag = "🌐",
-                        flagRes = 0,
-                        name = stringResource(R.string.language_system),
-                        selected = selectedTag == AppLocale.SYSTEM,
-                        onClick = { onSelect(AppLocale.SYSTEM) },
-                    )
-                    AppLocale.LANGUAGES.forEach { language ->
+                    Column(
+                        Modifier
+                            .verticalScroll(scrollState)
+                            .padding(bottom = 8.dp)
+                            .onSizeChanged { contentHeight = it.height },
+                    ) {
                         LanguageRow(
-                            flag = language.flag,
-                            flagRes = language.flagRes,
-                            name = language.nativeName,
-                            selected = selectedTag == language.tag,
-                            onClick = { onSelect(language.tag) },
+                            flag = "🌐",
+                            flagRes = 0,
+                            name = stringResource(R.string.language_system),
+                            selected = selectedTag == AppLocale.SYSTEM,
+                            onClick = { onSelect(AppLocale.SYSTEM) },
                         )
+                        AppLocale.LANGUAGES.forEach { language ->
+                            LanguageRow(
+                                flag = language.flag,
+                                flagRes = language.flagRes,
+                                name = language.nativeName,
+                                selected = selectedTag == language.tag,
+                                onClick = { onSelect(language.tag) },
+                            )
+                        }
+                    }
+                    // A slim scrollbar on the physical right, in every
+                    // language: the names read left-aligned, so the bar
+                    // is pinned outside the mirrored layout and never
+                    // moves to the left in right-to-left languages.
+                    if (contentHeight > viewportHeight &&
+                        viewportHeight > 0 && barAlpha > 0f
+                    ) {
+                        val thumbFraction =
+                            (viewportHeight.toFloat() / contentHeight)
+                                .coerceIn(0.08f, 1f)
+                        val travel = viewportHeight * (1f - thumbFraction)
+                        val progress = if (scrollState.maxValue > 0) {
+                            scrollState.value.toFloat() /
+                                scrollState.maxValue
+                        } else {
+                            0f
+                        }
+                        CompositionLocalProvider(
+                            LocalLayoutDirection provides LayoutDirection.Ltr,
+                        ) {
+                            Box(
+                                Modifier
+                                    .align(Alignment.CenterEnd)
+                                    .fillMaxHeight()
+                                    .width(10.dp),
+                            ) {
+                                Box(
+                                    Modifier
+                                        .align(Alignment.TopEnd)
+                                        .offset {
+                                            IntOffset(
+                                                0,
+                                                (progress * travel)
+                                                    .roundToInt(),
+                                            )
+                                        }
+                                        .width(4.dp)
+                                        .fillMaxHeight(thumbFraction)
+                                        .clip(RoundedCornerShape(2.dp))
+                                        .background(
+                                            MaterialTheme.colorScheme
+                                                .primary
+                                                .copy(alpha = barAlpha),
+                                        ),
+                                )
+                            }
+                        }
                     }
                 }
             }

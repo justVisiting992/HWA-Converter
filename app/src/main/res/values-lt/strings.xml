@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Ištrinti</string>
     <string name="job_original_deleted">Originalas ištrintas</string>
     <string name="job_original_delete_failed">Originalo ištrinti nepavyko</string>
+    <string name="job_size_smaller">%1$s mažesnis už originalą (%2$s)</string>
+    <string name="job_size_larger">%1$s didesnis už originalą (%2$s)</string>
+    <string name="job_size_same">Toks pat dydis kaip originalo</string>
     <string name="queue_empty_title">Kol kas konvertavimų nėra</string>
     <string name="queue_empty_body">Pridėkite failų skirtuke „Konvertuoti“, palieskite „Pradėti“ ir jie bus vykdomi čia, po vieną.</string>
     <string name="job_waiting">Laukiama pradžios</string>

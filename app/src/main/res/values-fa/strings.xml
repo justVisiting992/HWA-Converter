@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">حذف</string>
     <string name="job_original_deleted">فایل اصلی حذف شد</string>
     <string name="job_original_delete_failed">حذف فایل اصلی ممکن نشد</string>
+    <string name="job_size_smaller">%1$s کوچک‌تر از فایل اصلی (%2$s)</string>
+    <string name="job_size_larger">%1$s بزرگ‌تر از فایل اصلی (%2$s)</string>
+    <string name="job_size_same">هم‌اندازه با فایل اصلی</string>
     <string name="queue_empty_title">هنوز تبدیلی نیست</string>
     <string name="queue_empty_body">از زبانه تبدیل فایل اضافه کنید و شروع را بزنید تا اینجا یکی‌یکی اجرا شوند.</string>
     <string name="job_waiting">در انتظار شروع</string>

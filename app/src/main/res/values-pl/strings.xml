@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Usuń</string>
     <string name="job_original_deleted">Oryginał usunięty</string>
     <string name="job_original_delete_failed">Nie udało się usunąć oryginału</string>
+    <string name="job_size_smaller">%1$s mniejszy od oryginału (%2$s)</string>
+    <string name="job_size_larger">%1$s większy od oryginału (%2$s)</string>
+    <string name="job_size_same">Taki sam rozmiar jak oryginał</string>
     <string name="queue_empty_title">Brak konwersji</string>
     <string name="queue_empty_body">Dodaj pliki na karcie Konwertuj, dotknij Start, a będą działać tutaj, po jednej naraz.</string>
     <string name="job_waiting">Oczekiwanie na Start</string>

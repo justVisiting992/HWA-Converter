@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Elimina</string>
     <string name="job_original_deleted">Originale eliminato</string>
     <string name="job_original_delete_failed">Impossibile eliminare l\'originale</string>
+    <string name="job_size_smaller">%1$s più piccolo dell\'originale (%2$s)</string>
+    <string name="job_size_larger">%1$s più grande dell\'originale (%2$s)</string>
+    <string name="job_size_same">Stesse dimensioni dell\'originale</string>
     <string name="queue_empty_title">Ancora nessuna conversione</string>
     <string name="queue_empty_body">Aggiungi file dalla scheda Converti, tocca Avvia, e verranno eseguiti qui, uno alla volta.</string>
     <string name="job_waiting">In attesa di avvio</string>

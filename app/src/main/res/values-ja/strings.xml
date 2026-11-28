@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">削除</string>
     <string name="job_original_deleted">元ファイルを削除しました</string>
     <string name="job_original_delete_failed">元ファイルを削除できませんでした</string>
+    <string name="job_size_smaller">元ファイルより%1$s小さい（%2$s）</string>
+    <string name="job_size_larger">元ファイルより%1$s大きい（%2$s）</string>
+    <string name="job_size_same">元ファイルと同じサイズ</string>
     <string name="queue_empty_title">まだ変換はありません</string>
     <string name="queue_empty_body">変換タブからファイルを追加して開始をタップすると、ここで 1 件ずつ実行されます。</string>
     <string name="job_waiting">開始待ち</string>

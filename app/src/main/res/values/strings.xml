@@ -151,6 +151,9 @@
     <string name="delete_originals_confirm">Delete</string>
     <string name="job_original_deleted">Original deleted</string>
     <string name="job_original_delete_failed">The original could not be deleted</string>
+    <string name="job_size_smaller">%1$s smaller than the original (%2$s)</string>
+    <string name="job_size_larger">%1$s larger than the original (%2$s)</string>
+    <string name="job_size_same">Same size as the original</string>
     <string name="queue_empty_title">No conversions yet</string>
     <string name="queue_empty_body">Add files from the Convert tab, tap Start, and they will run here, one at a time.</string>
     <string name="job_waiting">Waiting for Start</string>

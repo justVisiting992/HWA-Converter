@@ -144,6 +144,9 @@
     <string name="delete_originals_confirm">Izbriši</string>
     <string name="job_original_deleted">Izvornik izbrisan</string>
     <string name="job_original_delete_failed">Izvornik se nije mogao izbrisati</string>
+    <string name="job_size_smaller">%1$s manji od izvornika (%2$s)</string>
+    <string name="job_size_larger">%1$s veći od izvornika (%2$s)</string>
+    <string name="job_size_same">Ista veličina kao izvornik</string>
     <string name="queue_empty_title">Još nema pretvorbi</string>
     <string name="queue_empty_body">Dodajte datoteke s kartice Pretvori, dodirnite Pokreni i izvodit će se ovdje, jedna po jedna.</string>
     <string name="job_waiting">Čeka pokretanje</string>
