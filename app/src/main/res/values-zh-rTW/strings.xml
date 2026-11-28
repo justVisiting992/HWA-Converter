@@ -229,7 +229,7 @@
     <string name="tour_add_title">加入檔案</string>
     <string name="tour_add_body">點按此按鈕並選擇您的檔案。還不會開始。它們會等待您點按開始。</string>
     <string name="tour_pick_title">選擇轉換</string>
-    <string name="tour_pick_body">硬體預設快速且省電。軟體預設較慢，但品質最佳。自訂可讓您自己設定一切。</string>
+    <string name="tour_pick_body">硬體預設快速且省電。軟體預設較慢，但品質最佳。自訂可讓您自己設定一切。請先選擇：您新增的每個檔案都會使用您選擇的轉換。</string>
     <string name="tour_start_title">準備好後開始</string>
     <string name="tour_start_body">加入檔案後，加入檔案按鈕下方會出現開始按鈕。點按它即可開始。在此之前，不會執行任何工作。</string>
     <string name="tour_queue_title">佇列分頁</string>

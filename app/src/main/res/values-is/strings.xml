@@ -229,7 +229,7 @@
     <string name="tour_add_title">Bæta við skrám</string>
     <string name="tour_add_body">Ýttu á þennan hnapp og veldu skrárnar þínar. Ekkert byrjar enn. Þær bíða þar til þú ýtir á Byrja.</string>
     <string name="tour_pick_title">Veldu umbreytingu</string>
-    <string name="tour_pick_body">Vélbúnaðarforstillingar eru fljótar og léttar á rafhlöðunni. Hugbúnaðarforstillingar eru hægari en gefa bestu gæðin. Sérsniðið veitir fulla stjórn á stillingum.</string>
+    <string name="tour_pick_body">Vélbúnaðarforstillingar eru fljótar og léttar á rafhlöðunni. Hugbúnaðarforstillingar eru hægari en gefa bestu gæðin. Sérsniðið veitir fulla stjórn á stillingum. Veldu fyrst: sérhver skrá sem þú bætir við notar umbreytinguna sem þú valdir.</string>
     <string name="tour_start_title">Byrjaðu þegar þú vilt</string>
     <string name="tour_start_body">Eftir að þú bætir við skrám birtist Byrja hnappur fyrir neðan Bæta við skrám. Ýttu á hann til að byrja. Þangað til keyrir ekkert.</string>
     <string name="tour_queue_title">Biðröð flipinn</string>

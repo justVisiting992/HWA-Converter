@@ -227,7 +227,7 @@
     <string name="tour_add_title">Cuir comhaid leis</string>
     <string name="tour_add_body">Tapáil an cnaipe seo agus roghnaigh do chomhaid. Ní thosaíonn aon rud fós. Fanann siad go dtí go dtapálann tú Tosaigh.</string>
     <string name="tour_pick_title">Roghnaigh tiontú</string>
-    <string name="tour_pick_body">Tá réamhshocruithe crua-earraí tapa agus éadrom ar an gceallra. Tá réamhshocruithe bogearraí níos moille ach tugann siad an cháilíocht is fearr. Ligeann Saincheaptha duit gach rud a shocrú tú féin.</string>
+    <string name="tour_pick_body">Tá réamhshocruithe crua-earraí tapa agus éadrom ar an gceallra. Tá réamhshocruithe bogearraí níos moille ach tugann siad an cháilíocht is fearr. Ligeann Saincheaptha duit gach rud a shocrú tú féin. Roghnaigh ar dtús: úsáideann gach comhad a chuireann tú leis an tiontú a roghnaigh tú.</string>
     <string name="tour_start_title">Tosaigh nuair atá tú réidh</string>
     <string name="tour_start_body">Tar éis duit comhaid a chur leis, feictear cnaipe Tosaigh faoi Cuir comhaid leis. Tapáil é chun tosú. Go dtí sin, ní ritheann aon rud.</string>
     <string name="tour_queue_title">An táb Ciú</string>

@@ -229,7 +229,7 @@
     <string name="tour_add_title">Dodaj datoteke</string>
     <string name="tour_add_body">Tapnite ta gumb in izberite datoteke. Nič se še ne začne. Počakajo, dokler ne tapnete »Začni«.</string>
     <string name="tour_pick_title">Izberite pretvorbo</string>
-    <string name="tour_pick_body">Strojne prednastavitve so hitre in varčne z baterijo. Programske prednastavitve so počasnejše, a dajo najboljšo kakovost. »Po meri« vam omogoča, da vse nastavite sami.</string>
+    <string name="tour_pick_body">Strojne prednastavitve so hitre in varčne z baterijo. Programske prednastavitve so počasnejše, a dajo najboljšo kakovost. »Po meri« vam omogoča, da vse nastavite sami. Najprej izberite: vsaka datoteka, ki jo dodate, uporabi pretvorbo, ki ste jo izbrali.</string>
     <string name="tour_start_title">Začnite, ko boste pripravljeni</string>
     <string name="tour_start_body">Ko dodate datoteke, se pod »Dodaj datoteke« prikaže gumb »Začni«. Tapnite ga za začetek. Do takrat se nič ne izvaja.</string>
     <string name="tour_queue_title">Zavihek »Čakalna vrsta«</string>

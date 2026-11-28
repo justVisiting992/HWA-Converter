@@ -229,7 +229,7 @@
     <string name="tour_add_title">Shto skedarë</string>
     <string name="tour_add_body">Prek këtë buton dhe zgjidh skedarët e tu. Asgjë nuk fillon ende. Ata presin derisa të prekësh Fillo.</string>
     <string name="tour_pick_title">Zgjidh një konvertim</string>
-    <string name="tour_pick_body">Paracaktimet e harduerit janë të shpejta dhe kursejnë baterinë. Paracaktimet e softuerit janë më të ngadalta por japin cilësinë më të mirë. I personalizuari të lë t\'i caktosh vetë të gjitha.</string>
+    <string name="tour_pick_body">Paracaktimet e harduerit janë të shpejta dhe kursejnë baterinë. Paracaktimet e softuerit janë më të ngadalta por japin cilësinë më të mirë. I personalizuari të lë t\'i caktosh vetë të gjitha. Zgjidh i pari: çdo skedar që shton përdor konvertimin që zgjodhe.</string>
     <string name="tour_start_title">Fillo kur të jesh gati</string>
     <string name="tour_start_body">Pasi të shtosh skedarë, një buton Fillo shfaqet poshtë Shto skedarë. Preke për të filluar. Deri atëherë, asgjë nuk ekzekutohet.</string>
     <string name="tour_queue_title">Skeda Radha</string>

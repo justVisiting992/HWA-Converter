@@ -229,7 +229,7 @@
     <string name="tour_add_title">ファイルを追加</string>
     <string name="tour_add_body">このボタンをタップしてファイルを選んでください。まだ何も始まりません。開始をタップするまで待機します。</string>
     <string name="tour_pick_title">変換を選ぶ</string>
-    <string name="tour_pick_body">ハードウェアプリセットは高速でバッテリーにも優しいです。ソフトウェアプリセットは低速ですが最高の画質が得られます。カスタムではすべてを自分で設定できます。</string>
+    <string name="tour_pick_body">ハードウェアプリセットは高速でバッテリーにも優しいです。ソフトウェアプリセットは低速ですが最高の画質が得られます。カスタムではすべてを自分で設定できます。先に選んでください。追加するファイルはすべて、選択した変換で処理されます。</string>
     <string name="tour_start_title">準備ができたら開始</string>
     <string name="tour_start_body">ファイルを追加すると、ファイルを追加ボタンの下に開始ボタンが表示されます。タップすると始まります。それまでは何も実行されません。</string>
     <string name="tour_queue_title">キュータブ</string>

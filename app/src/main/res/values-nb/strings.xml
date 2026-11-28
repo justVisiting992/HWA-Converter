@@ -229,7 +229,7 @@
     <string name="tour_add_title">Legg til filer</string>
     <string name="tour_add_body">Trykk på denne knappen og velg filene dine. Ingenting starter ennå. De venter til du trykker på Start.</string>
     <string name="tour_pick_title">Velg en konvertering</string>
-    <string name="tour_pick_body">Maskinvareforhåndsinnstillinger er raske og snille mot batteriet. Programvareforhåndsinnstillinger er tregere, men gir best kvalitet. Tilpasset lar deg stille inn alt selv.</string>
+    <string name="tour_pick_body">Maskinvareforhåndsinnstillinger er raske og snille mot batteriet. Programvareforhåndsinnstillinger er tregere, men gir best kvalitet. Tilpasset lar deg stille inn alt selv. Velg først: hver fil du legger til, bruker konverteringen du valgte.</string>
     <string name="tour_start_title">Start når du er klar</string>
     <string name="tour_start_body">Etter at du har lagt til filer, vises en Start-knapp under Legg til filer. Trykk på den for å begynne. Før det kjører ingenting.</string>
     <string name="tour_queue_title">Kø-fanen</string>

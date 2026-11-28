@@ -34,6 +34,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ClearAll
 import androidx.compose.material.icons.filled.Delete
@@ -50,6 +51,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -70,10 +72,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.justvisiting992.mediaconverter.R
+import io.github.justvisiting992.mediaconverter.core.engine.ConversionPreset
+import io.github.justvisiting992.mediaconverter.core.engine.InputInfo
 import io.github.justvisiting992.mediaconverter.core.engine.PresetCommands
 import io.github.justvisiting992.mediaconverter.core.queue.ConversionJob
 import io.github.justvisiting992.mediaconverter.core.queue.ConversionQueue
@@ -378,6 +383,27 @@ private fun JobCard(
             context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_debug_log_title)))
         }
     }
+    // Share the debug log: share the saved file when there is one,
+    // otherwise save first and share when the save lands (the effect
+    // above watches for it).
+    val shareLog: () -> Unit = {
+        if (job.logUri != null) {
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_STREAM, job.logUri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(
+                Intent.createChooser(
+                    intent,
+                    context.getString(R.string.share_debug_log_title),
+                ),
+            )
+        } else {
+            pendingLogShare = true
+            onSaveLog()
+        }
+    }
     val info = job.inputInfo
     var thumb by remember(job.id) { mutableStateOf(Thumbnails.cached(job.inputUri)) }
     if (info?.videoCodec != null && thumb == null) {
@@ -450,42 +476,71 @@ private fun JobCard(
                             .copy(shadow = OnGradientTextShadow),
                         color = MaterialTheme.colorScheme.primary,
                     )
-                    if (info != null) {
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            info.videoCodec?.let { InfoChip(it.uppercase()) }
-                            if (info.width != null && info.height != null) {
-                                InfoChip("${info.width}×${info.height}")
-                            }
-                            info.durationMs?.let { InfoChip(formatDurationMs(it)) }
-                            info.sizeBytes?.let { InfoChip(formatSizeBytes(it)) }
-                            info.audioCodec?.let { InfoChip(it.uppercase()) }
-                        }
+                }
+            }
+            if (info != null) {
+                // Source and destination as two bubbles with a flash
+                // between them: what the file is, and what it becomes.
+                val source = listOfNotNull(
+                    info.videoCodec?.uppercase(),
+                    if (info.width != null && info.height != null) {
+                        "${info.width}×${info.height}"
+                    } else {
+                        null
+                    },
+                    info.durationMs?.let { formatDurationMs(it) },
+                    info.sizeBytes?.let { formatSizeBytes(it) },
+                    info.audioCodec?.uppercase(),
+                ).joinToString(" · ")
+                val outExt = job.outputName
+                    .substringAfterLast('.', "")
+                    .uppercase()
+                val target = targetCodecShort(job.preset, info)
+                val destination = listOfNotNull(
+                    target?.takeUnless {
+                        it.equals(outExt, ignoreCase = true)
+                    },
+                    outExt.ifEmpty { null },
+                ).joinToString(" · ")
+                if (source.isNotEmpty() && destination.isNotEmpty()) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        FactBubble(source, Modifier.weight(1f))
+                        Icon(
+                            Icons.Filled.Bolt,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        FactBubble(destination, Modifier.weight(1f))
                     }
                 }
             }
-            if (job.note.isNotEmpty()) {
-                Text(
-                    job.note,
-                    style = MaterialTheme.typography.bodySmall
-                        .copy(shadow = OnGradientTextShadow),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
             if (job.command.isNotEmpty()) {
-                var commandExpanded by remember { mutableStateOf(false) }
-                Text(
-                    stringResource(R.string.job_command_prefix) +
-                        PresetCommands.displayCommand(job.command),
-                    style = MaterialTheme.typography.bodySmall,
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = if (commandExpanded) Int.MAX_VALUE else 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.clickable { commandExpanded = !commandExpanded },
-                )
+                // The command on one line, in a rectangle like the
+                // old log box: a summary at a glance. The full
+                // command stays in the debug log.
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(
+                            MaterialTheme.colorScheme.surfaceContainerHigh,
+                        )
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                ) {
+                    Text(
+                        stringResource(R.string.job_command_prefix) +
+                            PresetCommands.displayCommand(job.command),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontFamily = FontFamily.Monospace,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
             when (val status = job.status) {
                 is JobStatus.Queued -> Row(
@@ -635,8 +690,11 @@ private fun JobCard(
                             .getMimeTypeFromExtension(
                                 job.outputName.substringAfterLast('.').lowercase(),
                             ) ?: "video/*"
-                        Row {
-                            TextButton(onClick = {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            FilledTonalButton(onClick = {
                                 runCatching {
                                     context.startActivity(
                                         Intent(Intent.ACTION_VIEW).apply {
@@ -657,7 +715,7 @@ private fun JobCard(
                                     style = MaterialTheme.typography.labelLarge,
                                 )
                             }
-                            TextButton(onClick = {
+                            FilledTonalButton(onClick = {
                                 runCatching {
                                     val send = Intent(Intent.ACTION_SEND).apply {
                                         type = outMime
@@ -679,6 +737,9 @@ private fun JobCard(
                                     stringResource(R.string.job_share),
                                     style = MaterialTheme.typography.labelLarge,
                                 )
+                            }
+                            if (job.debugLog != null) {
+                                ShareLogButton(onClick = shareLog)
                             }
                         }
                     }
@@ -729,57 +790,75 @@ private fun JobCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (job.debugLog != null) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        if (job.logUri == null) {
-                            stringResource(R.string.job_debug_log_save)
-                        } else {
-                            stringResource(R.string.job_debug_log_saved)
-                        },
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(
-                                MaterialTheme.colorScheme.surfaceContainerHigh,
-                            )
-                            .clickable(enabled = job.logUri == null) { onSaveLog() }
-                            .heightIn(max = 168.dp)
-                            .verticalScroll(rememberScrollState())
-                            .padding(10.dp),
-                    ) {
-                        Text(
-                            job.debugLog,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                fontFamily = FontFamily.Monospace,
-                            ),
-                        )
-                    }
-                    TextButton(
-                        onClick = {
-                            if (job.logUri != null) {
-                                val intent = Intent(Intent.ACTION_SEND).apply {
-                                    type = "text/plain"
-                                    putExtra(Intent.EXTRA_STREAM, job.logUri)
-                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                }
-                                context.startActivity(
-                                    Intent.createChooser(intent, context.getString(R.string.share_debug_log_title)),
-                                )
-                            } else {
-                                pendingLogShare = true
-                                onSaveLog()
-                            }
-                        },
-                    ) {
-                        Text(stringResource(R.string.job_share_log))
-                    }
-                }
+            // Failed and cancelled cards have no Open or Share, so
+            // Share log stands here on its own. On done cards it sits
+            // in the button row above, right after Share.
+            if (job.debugLog != null && job.status !is JobStatus.Done) {
+                ShareLogButton(onClick = shareLog)
             }
         }
     }
+}
+
+/** One of the two bubbles in the source and destination row. */
+@Composable
+private fun FactBubble(text: String, modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .clip(RoundedCornerShape(percent = 50))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** The Share log action as a real themed button. */
+@Composable
+private fun ShareLogButton(onClick: () -> Unit) {
+    FilledTonalButton(onClick = onClick) {
+        Text(
+            stringResource(R.string.job_share_log),
+            style = MaterialTheme.typography.labelLarge,
+        )
+    }
+}
+
+/**
+ * The short name of what a preset produces, for the destination
+ * bubble. Copy presets (remux, trim) keep the source codec, so they
+ * read it from the input. Custom varies too much to name, so it
+ * shows the container alone.
+ */
+private fun targetCodecShort(
+    preset: ConversionPreset,
+    info: InputInfo?,
+): String? = when (preset) {
+    ConversionPreset.H264_HARDWARE,
+    ConversionPreset.H264_SOFTWARE -> "H.264"
+    ConversionPreset.HEVC_HARDWARE,
+    ConversionPreset.HEVC_SOFTWARE -> "HEVC"
+    ConversionPreset.VP9_HARDWARE,
+    ConversionPreset.VP9_SOFTWARE -> "VP9"
+    ConversionPreset.AV1_HARDWARE,
+    ConversionPreset.AV1_SOFTWARE -> "AV1"
+    ConversionPreset.AUDIO_AAC -> "AAC"
+    ConversionPreset.AUDIO_MP3 -> "MP3"
+    ConversionPreset.AUDIO_OPUS -> "Opus"
+    ConversionPreset.AUDIO_FLAC -> "FLAC"
+    ConversionPreset.AUDIO_WAV -> "WAV"
+    ConversionPreset.REMUX_MP4,
+    ConversionPreset.REMUX_MKV,
+    ConversionPreset.TRIM_COPY ->
+        info?.videoCodec?.uppercase() ?: info?.audioCodec?.uppercase()
+    ConversionPreset.GIF -> "GIF"
+    ConversionPreset.CUSTOM -> null
 }

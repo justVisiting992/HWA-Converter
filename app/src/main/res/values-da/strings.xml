@@ -229,7 +229,7 @@
     <string name="tour_add_title">Tilføj filer</string>
     <string name="tour_add_body">Tryk på denne knap, og vælg dine filer. Intet starter endnu. De venter, indtil du trykker på Start.</string>
     <string name="tour_pick_title">Vælg en konvertering</string>
-    <string name="tour_pick_body">Hardwareforudindstillinger er hurtige og skånsomme mod batteriet. Softwareforudindstillinger er langsommere, men giver den bedste kvalitet. Brugerdefineret lader dig indstille alt selv.</string>
+    <string name="tour_pick_body">Hardwareforudindstillinger er hurtige og skånsomme mod batteriet. Softwareforudindstillinger er langsommere, men giver den bedste kvalitet. Brugerdefineret lader dig indstille alt selv. Vælg først: hver fil, du tilføjer, bruger den konvertering, du har valgt.</string>
     <string name="tour_start_title">Start, når du er klar</string>
     <string name="tour_start_body">Når du har tilføjet filer, vises en Start-knap under Tilføj filer. Tryk på den for at begynde. Indtil da kører intet.</string>
     <string name="tour_queue_title">Fanen Kø</string>

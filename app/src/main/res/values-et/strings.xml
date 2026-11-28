@@ -229,7 +229,7 @@
     <string name="tour_add_title">Lisa failid</string>
     <string name="tour_add_body">Puuduta seda nuppu ja vali oma failid. Midagi ei käivitu veel. Need ootavad, kuni puudutad nuppu Start.</string>
     <string name="tour_pick_title">Vali teisendus</string>
-    <string name="tour_pick_body">Riistvara eelseaded on kiired ja säästavad akut. Tarkvara eelseaded on aeglasemad, kuid annavad parima kvaliteedi. Kohandatud valik laseb sul kõik ise seadistada.</string>
+    <string name="tour_pick_body">Riistvara eelseaded on kiired ja säästavad akut. Tarkvara eelseaded on aeglasemad, kuid annavad parima kvaliteedi. Kohandatud valik laseb sul kõik ise seadistada. Vali esmalt: iga lisatav fail kasutab sinu valitud teisendust.</string>
     <string name="tour_start_title">Alusta, kui valmis oled</string>
     <string name="tour_start_body">Pärast failide lisamist ilmub nupu Lisa failid alla nupp Start. Alustamiseks puuduta seda. Seni ei tööta midagi.</string>
     <string name="tour_queue_title">Vahekaart Järjekord</string>

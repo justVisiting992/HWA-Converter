@@ -229,7 +229,7 @@
     <string name="tour_add_title">Afegeix fitxers</string>
     <string name="tour_add_body">Toca aquest botó i tria els teus fitxers. Encara no comença res. Esperen fins que toquis Inicia.</string>
     <string name="tour_pick_title">Tria una conversió</string>
-    <string name="tour_pick_body">Les preconfiguracions de maquinari són ràpides i gasten poca bateria. Les de programari són més lentes però donen la millor qualitat. Personalitzat et deixa configurar-ho tot tu mateix.</string>
+    <string name="tour_pick_body">Les preconfiguracions de maquinari són ràpides i gasten poca bateria. Les de programari són més lentes però donen la millor qualitat. Personalitzat et deixa configurar-ho tot tu mateix. Tria primer: cada fitxer que afegeixis utilitza la conversió que has triat.</string>
     <string name="tour_start_title">Comença quan estiguis a punt</string>
     <string name="tour_start_body">Després d\'afegir fitxers, apareix un botó Inicia a sota d\'Afegeix fitxers. Toca\'l per començar. Fins aleshores, no s\'executa res.</string>
     <string name="tour_queue_title">La pestanya Cua</string>

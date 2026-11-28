@@ -229,7 +229,7 @@
     <string name="tour_add_title">Přidat soubory</string>
     <string name="tour_add_body">Klepněte na toto tlačítko a vyberte soubory. Ještě se nic nespustí. Čekají, dokud neklepnete na Start.</string>
     <string name="tour_pick_title">Vyberte převod</string>
-    <string name="tour_pick_body">Hardwarové předvolby jsou rychlé a šetrné k baterii. Softwarové předvolby jsou pomalejší, ale dávají nejlepší kvalitu. Vlastní vám umožní nastavit vše sami.</string>
+    <string name="tour_pick_body">Hardwarové předvolby jsou rychlé a šetrné k baterii. Softwarové předvolby jsou pomalejší, ale dávají nejlepší kvalitu. Vlastní vám umožní nastavit vše sami. Vyberte nejdřív: každý soubor, který přidáte, použije konverzi, kterou jste zvolili.</string>
     <string name="tour_start_title">Spusťte, až budete připraveni</string>
     <string name="tour_start_body">Po přidání souborů se pod Přidat soubory objeví tlačítko Start. Klepnutím začnete. Do té doby nic neběží.</string>
     <string name="tour_queue_title">Karta Fronta</string>

@@ -229,7 +229,7 @@
     <string name="tour_add_title">Dateien hinzufügen</string>
     <string name="tour_add_body">Tippe auf diese Schaltfläche und wähle deine Dateien. Noch startet nichts. Sie warten, bis du auf Start tippst.</string>
     <string name="tour_pick_title">Eine Konvertierung wählen</string>
-    <string name="tour_pick_body">Hardware-Voreinstellungen sind schnell und schonen den Akku. Software-Voreinstellungen sind langsamer, liefern aber die beste Qualität. Mit Benutzerdefiniert stellst du alles selbst ein.</string>
+    <string name="tour_pick_body">Hardware-Voreinstellungen sind schnell und schonen den Akku. Software-Voreinstellungen sind langsamer, liefern aber die beste Qualität. Mit Benutzerdefiniert stellst du alles selbst ein. Wähle zuerst: Jede Datei, die du hinzufügst, verwendet die von dir gewählte Umwandlung.</string>
     <string name="tour_start_title">Starten, wenn du bereit bist</string>
     <string name="tour_start_body">Nachdem du Dateien hinzugefügt hast, erscheint unter „Dateien hinzufügen“ eine Start-Schaltfläche. Tippe darauf, um zu beginnen. Bis dahin läuft nichts.</string>
     <string name="tour_queue_title">Der Tab Warteschlange</string>

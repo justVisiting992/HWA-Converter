@@ -236,7 +236,7 @@
     <string name="tour_add_title">Add files</string>
     <string name="tour_add_body">Tap this button and pick your files. Nothing starts yet. They wait until you tap Start.</string>
     <string name="tour_pick_title">Pick a conversion</string>
-    <string name="tour_pick_body">Hardware presets are fast and easy on the battery. Software presets are slower but give the best quality. Custom lets you set everything yourself.</string>
+    <string name="tour_pick_body">Hardware presets are fast and easy on the battery. Software presets are slower but give the best quality. Custom lets you set everything yourself. Pick first: every file you add uses the conversion you chose.</string>
     <string name="tour_start_title">Start when you\'re ready</string>
     <string name="tour_start_body">After you add files, a Start button appears under Add files. Tap it to begin. Until then, nothing runs.</string>
     <string name="tour_queue_title">The Queue tab</string>

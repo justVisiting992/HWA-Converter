@@ -229,7 +229,7 @@
     <string name="tour_add_title">Adicionar ficheiros</string>
     <string name="tour_add_body">Toque neste botão e escolha os seus ficheiros. Ainda não começa nada. Eles esperam até tocar em Iniciar.</string>
     <string name="tour_pick_title">Escolher uma conversão</string>
-    <string name="tour_pick_body">As predefinições de hardware são rápidas e suaves para a bateria. As predefinições de software são mais lentas, mas dão a melhor qualidade. Personalizado deixa-o definir tudo sozinho.</string>
+    <string name="tour_pick_body">As predefinições de hardware são rápidas e suaves para a bateria. As predefinições de software são mais lentas, mas dão a melhor qualidade. Personalizado deixa-o definir tudo sozinho. Escolha primeiro: cada ficheiro que adicionar utiliza a conversão que escolheu.</string>
     <string name="tour_start_title">Comece quando estiver pronto</string>
     <string name="tour_start_body">Depois de adicionar ficheiros, aparece um botão Iniciar por baixo de Adicionar ficheiros. Toque nele para começar. Até lá, nada corre.</string>
     <string name="tour_queue_title">O separador Fila</string>

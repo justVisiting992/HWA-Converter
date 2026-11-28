@@ -229,7 +229,7 @@
     <string name="tour_add_title">Añadir archivos</string>
     <string name="tour_add_body">Toca este botón y elige tus archivos. Todavía no empieza nada. Esperan hasta que toques Iniciar.</string>
     <string name="tour_pick_title">Elige una conversión</string>
-    <string name="tour_pick_body">Los preajustes de hardware son rápidos y cuidan la batería. Los preajustes de software son más lentos pero dan la mejor calidad. Personalizado te deja ajustarlo todo tú mismo.</string>
+    <string name="tour_pick_body">Los preajustes de hardware son rápidos y cuidan la batería. Los preajustes de software son más lentos pero dan la mejor calidad. Personalizado te deja ajustarlo todo tú mismo. Elige primero: cada archivo que añadas usa la conversión que elegiste.</string>
     <string name="tour_start_title">Inicia cuando estés listo</string>
     <string name="tour_start_body">Después de añadir archivos, aparece un botón Iniciar debajo de Añadir archivos. Tócalo para empezar. Hasta entonces, nada se ejecuta.</string>
     <string name="tour_queue_title">La pestaña Cola</string>

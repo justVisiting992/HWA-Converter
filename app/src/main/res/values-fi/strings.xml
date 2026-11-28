@@ -229,7 +229,7 @@
     <string name="tour_add_title">Lisää tiedostoja</string>
     <string name="tour_add_body">Napauta tätä painiketta ja valitse tiedostosi. Mikään ei käynnisty vielä. Ne odottavat, kunnes napautat Aloita.</string>
     <string name="tour_pick_title">Valitse muunnos</string>
-    <string name="tour_pick_body">Laitteistoesiasetukset ovat nopeita ja säästävät akkua. Ohjelmistoesiasetukset ovat hitaampia, mutta antavat parhaan laadun. Mukautetulla voit asettaa kaiken itse.</string>
+    <string name="tour_pick_body">Laitteistoesiasetukset ovat nopeita ja säästävät akkua. Ohjelmistoesiasetukset ovat hitaampia, mutta antavat parhaan laadun. Mukautetulla voit asettaa kaiken itse. Valitse ensin: jokainen lisäämäsi tiedosto käyttää valitsemaasi muunnosta.</string>
     <string name="tour_start_title">Aloita, kun olet valmis</string>
     <string name="tour_start_body">Kun olet lisännyt tiedostoja, Lisää tiedostoja -kohdan alle ilmestyy Aloita-painike. Aloita napauttamalla sitä. Siihen asti mikään ei käynnisty.</string>
     <string name="tour_queue_title">Jono-välilehti</string>

@@ -229,7 +229,7 @@
     <string name="tour_add_title">Pridėti failus</string>
     <string name="tour_add_body">Palieskite šį mygtuką ir pasirinkite failus. Dar niekas neprasideda. Jie laukia, kol paliesite „Pradėti“.</string>
     <string name="tour_pick_title">Pasirinkite konvertavimą</string>
-    <string name="tour_pick_body">Aparatiniai nustatymai yra greiti ir tausoja akumuliatorių. Programiniai nustatymai lėtesni, bet suteikia geriausią kokybę. „Pasirinktinis“ leidžia viską nustatyti patiems.</string>
+    <string name="tour_pick_body">Aparatiniai nustatymai yra greiti ir tausoja akumuliatorių. Programiniai nustatymai lėtesni, bet suteikia geriausią kokybę. „Pasirinktinis“ leidžia viską nustatyti patiems. Pirmiausia pasirinkite: kiekvienas pridedamas failas naudoja jūsų pasirinktą konvertavimą.</string>
     <string name="tour_start_title">Pradėkite, kai būsite pasirengę</string>
     <string name="tour_start_body">Pridėjus failų, po „Pridėti failus“ atsiranda mygtukas „Pradėti“. Palieskite jį, kad pradėtumėte. Iki tol niekas nevyksta.</string>
     <string name="tour_queue_title">Skirtukas „Eilė“</string>

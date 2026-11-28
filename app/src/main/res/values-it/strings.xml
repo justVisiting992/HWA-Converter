@@ -229,7 +229,7 @@
     <string name="tour_add_title">Aggiungi file</string>
     <string name="tour_add_body">Tocca questo pulsante e scegli i tuoi file. Non parte ancora nulla. Aspettano finché non tocchi Avvia.</string>
     <string name="tour_pick_title">Scegli una conversione</string>
-    <string name="tour_pick_body">Le preimpostazioni hardware sono veloci e leggere sulla batteria. Le preimpostazioni software sono più lente ma danno la migliore qualità. Personalizzato ti lascia impostare tutto da solo.</string>
+    <string name="tour_pick_body">Le preimpostazioni hardware sono veloci e leggere sulla batteria. Le preimpostazioni software sono più lente ma danno la migliore qualità. Personalizzato ti lascia impostare tutto da solo. Scegli prima: ogni file che aggiungi usa la conversione che hai scelto.</string>
     <string name="tour_start_title">Avvia quando sei pronto</string>
     <string name="tour_start_body">Dopo aver aggiunto i file, sotto Aggiungi file appare un pulsante Avvia. Toccalo per iniziare. Fino ad allora, non parte nulla.</string>
     <string name="tour_queue_title">La scheda Coda</string>

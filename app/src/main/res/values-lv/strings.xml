@@ -229,7 +229,7 @@
     <string name="tour_add_title">Pievienot failus</string>
     <string name="tour_add_body">Pieskarieties šai pogai un izvēlieties failus. Vēl nekas nesākas. Tie gaida, kamēr pieskarsieties „Sākt“.</string>
     <string name="tour_pick_title">Izvēlieties konvertēšanu</string>
-    <string name="tour_pick_body">Aparatūras priekšiestatījumi ir ātri un taupa akumulatoru. Programmatūras priekšiestatījumi ir lēnāki, bet sniedz labāko kvalitāti. „Pielāgots“ ļauj visu iestatīt pašam.</string>
+    <string name="tour_pick_body">Aparatūras priekšiestatījumi ir ātri un taupa akumulatoru. Programmatūras priekšiestatījumi ir lēnāki, bet sniedz labāko kvalitāti. „Pielāgots“ ļauj visu iestatīt pašam. Vispirms izvēlieties: katrs pievienotais fails izmanto jūsu izvēlēto konvertēšanu.</string>
     <string name="tour_start_title">Sāciet, kad esat gatavs</string>
     <string name="tour_start_body">Pēc failu pievienošanas zem „Pievienot failus“ parādās poga „Sākt“. Pieskarieties tai, lai sāktu. Līdz tam nekas nedarbojas.</string>
     <string name="tour_queue_title">Cilne „Rinda“</string>

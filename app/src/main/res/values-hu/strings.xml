@@ -229,7 +229,7 @@
     <string name="tour_add_title">Fájlok hozzáadása</string>
     <string name="tour_add_body">Koppints erre a gombra, és válaszd ki a fájljaidat. Még semmi nem indul. Megvárják, amíg az Indításra koppintasz.</string>
     <string name="tour_pick_title">Válassz konvertálást</string>
-    <string name="tour_pick_body">A hardveres presetek gyorsak és kímélik az akkumulátort. A szoftveres presetek lassabbak, de a legjobb minőséget adják. Az Egyénivel mindent magad állíthatsz be.</string>
+    <string name="tour_pick_body">A hardveres presetek gyorsak és kímélik az akkumulátort. A szoftveres presetek lassabbak, de a legjobb minőséget adják. Az Egyénivel mindent magad állíthatsz be. Előbb válassz: minden hozzáadott fájl az általad kiválasztott konvertálást használja.</string>
     <string name="tour_start_title">Indíts, amikor készen állsz</string>
     <string name="tour_start_body">Miután fájlokat adtál hozzá, megjelenik egy Indítás gomb a Fájlok hozzáadása alatt. Koppints rá a kezdéshez. Addig semmi nem fut.</string>
     <string name="tour_queue_title">A Sor fül</string>
