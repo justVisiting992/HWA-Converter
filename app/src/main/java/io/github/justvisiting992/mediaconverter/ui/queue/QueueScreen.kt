@@ -480,10 +480,11 @@ private fun JobCard(
                 }
             }
             if (info != null) {
-                // Source and destination as two stacks of tall chips
-                // with a flash between them: every fact on its own
-                // line, so nothing is cut short. What the file is on
-                // the left, what it becomes on the right.
+                // Source and destination as two tall chips with a
+                // flash between them: each chip holds all of its
+                // facts, one per line, so nothing is cut short. What
+                // the file is on the left, what it becomes on the
+                // right.
                 val sourceFacts = listOfNotNull(
                     info.videoCodec?.uppercase(),
                     if (info.width != null && info.height != null) {
@@ -510,24 +511,14 @@ private fun JobCard(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            sourceFacts.forEach { FactChip(it) }
-                        }
+                        FactStack(sourceFacts, Modifier.weight(1f))
                         Icon(
                             Icons.Filled.Bolt,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp),
                         )
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            destFacts.forEach { FactChip(it) }
-                        }
+                        FactStack(destFacts, Modifier.weight(1f))
                     }
                 }
             }
@@ -833,26 +824,27 @@ private fun JobCard(
     }
 }
 
-/** One tall chip holding a single fact, in the source and
- * destination stacks. */
+/** One tall chip holding all of a side's facts, one per line. */
 @Composable
-private fun FactChip(text: String) {
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(percent = 50))
+private fun FactStack(facts: List<String>, modifier: Modifier = Modifier) {
+    Column(
+        modifier
+            .clip(RoundedCornerShape(20.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .padding(horizontal = 12.dp, vertical = 10.dp),
-        contentAlignment = Alignment.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Text(
-            text,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-        )
+        facts.forEach { fact ->
+            Text(
+                fact,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }
 
