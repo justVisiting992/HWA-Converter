@@ -481,45 +481,24 @@ private fun JobCard(
             }
             if (info != null) {
                 // Source and destination as two tall chips with a
-                // flash between them: each chip holds all of its
-                // facts, one per line, so nothing is cut short. What
+                // flash between them. The rows correspond, so the two
+                // chips always hold the same number of lines: codec
+                // and format, resolution, audio, then duration and
+                // size, with the destination size the estimate. What
                 // the file is on the left, what it becomes on the
                 // right.
-                val sourceFacts = listOfNotNull(
-                    info.videoCodec?.uppercase(),
-                    if (info.width != null && info.height != null) {
-                        "${info.width}×${info.height}"
-                    } else {
-                        null
-                    },
-                    info.durationMs?.let { formatDurationMs(it) },
-                    info.sizeBytes?.let { formatSizeBytes(it) },
-                    info.audioCodec?.uppercase(),
-                )
-                val outExt = job.outputName
-                    .substringAfterLast('.', "")
-                    .uppercase()
-                val target = targetCodecShort(job.preset, info)
-                val destFacts = listOfNotNull(
-                    target?.takeUnless {
-                        it.equals(outExt, ignoreCase = true)
-                    },
-                    outExt.ifEmpty { null },
-                )
-                if (sourceFacts.isNotEmpty() && destFacts.isNotEmpty()) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        FactStack(sourceFacts, Modifier.weight(1f))
-                        Icon(
-                            Icons.Filled.Bolt,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        FactStack(destFacts, Modifier.weight(1f))
-                    }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    FactStack(sourceFactLines(job, info), Modifier.weight(1f))
+                    Icon(
+                        Icons.Filled.Bolt,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    FactStack(destFactLines(job, info), Modifier.weight(1f))
                 }
             }
             if (job.command.isNotEmpty()) {
@@ -822,6 +801,189 @@ private fun JobCard(
             }
         }
     }
+}
+
+/** The token right after [flag] in an ffmpeg argument list. */
+private fun argAfter(cmd: List<String>, flag: String): String? {
+    val i = cmd.indexOf(flag)
+    return if (i >= 0 && i + 1 < cmd.size) cmd[i + 1] else null
+}
+
+/** A short container name from the probe's format string. */
+private fun formatShortFromProbe(format: String?): String? {
+    val f = format?.lowercase() ?: return null
+    return when {
+        "webm" in f -> "WEBM"
+        "matroska" in f -> "MKV"
+        "mp4" in f || "mov" in f -> "MP4"
+        "mp3" in f -> "MP3"
+        "flac" in f -> "FLAC"
+        "wav" in f -> "WAV"
+        "ogg" in f -> "OGG"
+        else -> null
+    }
+}
+
+/**
+ * The source chip's four lines, in the row order both chips share:
+ * codec and format, resolution, audio, duration and size.
+ */
+private fun sourceFactLines(
+    job: ConversionJob,
+    info: InputInfo,
+): List<String> {
+    val codec = (info.videoCodec ?: info.audioCodec)?.uppercase()
+    val ext = job.inputName.substringAfterLast('.', "")
+        .uppercase()
+        .ifEmpty { null } ?: formatShortFromProbe(info.format)
+    val line1 = listOfNotNull(
+        codec,
+        ext?.takeUnless { it.equals(codec, ignoreCase = true) },
+    ).joinToString(" · ")
+    val line2 = if (info.width != null && info.height != null) {
+        "${info.width}×${info.height}"
+    } else {
+        "-"
+    }
+    val line3 = info.audioCodec?.uppercase() ?: "-"
+    val line4 = listOfNotNull(
+        info.durationMs?.let { formatDurationMs(it) },
+        info.sizeBytes?.let { formatSizeBytes(it) },
+    ).joinToString(" · ")
+    return listOf(
+        line1.ifEmpty { "-" },
+        line2,
+        line3,
+        line4.ifEmpty { "-" },
+    )
+}
+
+/** The short name of the audio a command produces. */
+private fun destAudioShort(
+    cmd: List<String>,
+    info: InputInfo,
+): String? {
+    if ("-an" in cmd) return null
+    return when (argAfter(cmd, "-c:a") ?: argAfter(cmd, "-c")) {
+        "aac" -> "AAC"
+        "libmp3lame" -> "MP3"
+        "libopus" -> "Opus"
+        "flac" -> "FLAC"
+        "pcm_s16le" -> "WAV"
+        "copy" -> info.audioCodec?.uppercase()
+        else -> null
+    }
+}
+
+/** The output's duration when the command trims, else null. */
+private fun trimDurationMs(cmd: List<String>): Long? {
+    val start = argAfter(cmd, "-ss")?.toDoubleOrNull()
+    val end = argAfter(cmd, "-to")?.toDoubleOrNull()
+    return if (start != null && end != null && end > start) {
+        ((end - start) * 1000).toLong()
+    } else {
+        null
+    }
+}
+
+private fun evenRound(v: Double): Int {
+    val r = Math.round(v).toInt()
+    return if (r % 2 == 0) r else r - 1
+}
+
+/** The output's resolution, following the command's scale filter. */
+private fun destResolution(
+    cmd: List<String>,
+    srcW: Long,
+    srcH: Long,
+): String {
+    val vf = argAfter(cmd, "-vf") ?: argAfter(cmd, "-filter:v")
+        ?: return "$srcW×$srcH"
+    // The GIF form: scale=480:-2, a fixed width.
+    Regex("scale=(\\d+):-2").find(vf)?.let { m ->
+        val w = m.groupValues[1].toLong()
+        return "$w×${evenRound(srcH.toDouble() * w / srcW)}"
+    }
+    // The manual form: scale=-2:min(ih\,720), a height cap.
+    Regex("scale=-2:min\\(ih\\\\,(\\d+)\\)").find(vf)?.let { m ->
+        val maxH = m.groupValues[1].toLong()
+        if (srcH <= maxH) return "$srcW×$srcH"
+        return "${evenRound(srcW.toDouble() * maxH / srcH)}×$maxH"
+    }
+    return "$srcW×$srcH"
+}
+
+/** The output's estimated size in bytes, when one can be known. */
+private fun destEstimateBytes(
+    cmd: List<String>,
+    info: InputInfo,
+    destDurMs: Long?,
+): Long? {
+    if (destDurMs == null) return null
+    val videoArg = argAfter(cmd, "-c:v") ?: argAfter(cmd, "-c")
+    if (videoArg == "copy") {
+        // A copy keeps the source's bytes, scaled by any trim.
+        val srcSize = info.sizeBytes ?: return null
+        val srcDur = info.durationMs ?: return null
+        if (srcDur <= 0) return null
+        return srcSize * destDurMs / srcDur
+    }
+    if ("-crf" in cmd) {
+        // CRF encodes carry no usable bitrate: a "-b:v 0" beside a
+        // "-crf" is a placeholder, so no honest estimate exists.
+        val bv = argAfter(cmd, "-b:v")
+        if (bv == null || bv == "0") return null
+    }
+    return estimateOutputBytes(cmd, destDurMs)
+}
+
+/**
+ * The destination chip's four lines, mirroring the source's rows.
+ * The facts are read from the job's own command, so they describe
+ * the conversion that will actually run.
+ */
+private fun destFactLines(
+    job: ConversionJob,
+    info: InputInfo,
+): List<String> {
+    val cmd = job.command
+    val audioOnly = "-vn" in cmd
+    val outExt = job.outputName.substringAfterLast('.', "").uppercase()
+    val videoCodec = when (argAfter(cmd, "-c:v") ?: argAfter(cmd, "-c")) {
+        "hevc_mediacodec", "libx265" -> "HEVC"
+        "h264_mediacodec", "libx264" -> "H.264"
+        "vp9_mediacodec", "libvpx-vp9" -> "VP9"
+        "av1_mediacodec", "libaom-av1" -> "AV1"
+        "gif" -> "GIF"
+        "copy" -> info.videoCodec?.uppercase()
+        else -> null
+    } ?: targetCodecShort(job.preset, info)
+    val audioCodec = destAudioShort(cmd, info)
+    val headCodec = if (audioOnly) audioCodec else videoCodec
+    val line1 = listOfNotNull(
+        headCodec,
+        outExt.ifEmpty { null }?.takeUnless {
+            it.equals(headCodec, ignoreCase = true)
+        },
+    ).joinToString(" · ")
+    val line2 = when {
+        audioOnly -> "-"
+        info.width == null || info.height == null -> "-"
+        else -> destResolution(cmd, info.width, info.height)
+    }
+    val line3 = audioCodec ?: "-"
+    val destDurMs = trimDurationMs(cmd) ?: info.durationMs
+    val est = destEstimateBytes(cmd, info, destDurMs)
+    val line4 = listOfNotNull(
+        destDurMs?.let { formatDurationMs(it) },
+        est?.let { "≈ " + formatSizeBytes(it) },
+    ).joinToString(" · ")
+    return listOf(
+        line1.ifEmpty { "-" },
+        line2,
+        line3,
+        line4.ifEmpty { "-" },
+    )
 }
 
 /** One tall chip holding all of a side's facts, one per line. */
