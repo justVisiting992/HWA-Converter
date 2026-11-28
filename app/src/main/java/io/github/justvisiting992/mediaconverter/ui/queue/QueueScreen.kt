@@ -75,6 +75,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.engine.ConversionPreset
@@ -309,23 +310,30 @@ fun QueueScreen(
             }
         }
     }
+    // The dialog's strings are resolved here, in the screen's own
+    // composition: a dialog window composes with the raw activity
+    // context, not the app's localized one, so stringResource calls
+    // inside the dialog itself would come out in the system
+    // language instead of the chosen one.
+    val deleteTitle = stringResource(
+        if (deletable.size == 1) {
+            R.string.delete_original_title_one
+        } else {
+            R.string.delete_originals_title
+        },
+    )
+    val deleteBody = stringResource(R.string.delete_originals_body)
+    val deleteConfirmLabel = stringResource(
+        R.string.delete_originals_confirm,
+    )
+    val cancelLabel = stringResource(R.string.job_cancel)
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = {
-                Text(
-                    stringResource(
-                        if (deletable.size == 1) {
-                            R.string.delete_original_title_one
-                        } else {
-                            R.string.delete_originals_title
-                        },
-                    ),
-                )
-            },
+            title = { Text(deleteTitle) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.delete_originals_body))
+                    Text(deleteBody)
                     Text(
                         listOfNotNull(
                             "${deletable.size}",
@@ -344,14 +352,14 @@ fun QueueScreen(
                     },
                 ) {
                     Text(
-                        stringResource(R.string.delete_originals_confirm),
+                        deleteConfirmLabel,
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { confirmDelete = false }) {
-                    Text(stringResource(R.string.job_cancel))
+                    Text(cancelLabel)
                 }
             },
         )
@@ -536,27 +544,15 @@ private fun JobCard(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column {
-                        Text(
-                            if (waitingToStart) {
-                                stringResource(R.string.job_waiting)
-                            } else {
-                                stringResource(R.string.job_queued)
-                            },
-                            style = MaterialTheme.typography.bodyMedium
-                                .copy(shadow = OnGradientTextShadow),
-                        )
-                        estimateOutputBytes(job.command, info?.durationMs)?.let {
-                            Text(
-                                stringResource(
-                                    R.string.job_est_output,
-                                    formatSizeBytes(it),
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
+                    Text(
+                        if (waitingToStart) {
+                            stringResource(R.string.job_waiting)
+                        } else {
+                            stringResource(R.string.job_queued)
+                        },
+                        style = MaterialTheme.typography.bodyMedium
+                            .copy(shadow = OnGradientTextShadow),
+                    )
                     TextButton(onClick = onCancel) {
                         Text(stringResource(R.string.job_cancel))
                     }
@@ -686,6 +682,7 @@ private fun JobCard(
                         ) {
                             FilledTonalButton(
                                 modifier = Modifier.weight(1f),
+                                contentPadding = PaddingValues(horizontal = 12.dp),
                                 onClick = {
                                 runCatching {
                                     context.startActivity(
@@ -702,13 +699,11 @@ private fun JobCard(
                                     modifier = Modifier.size(16.dp),
                                 )
                                 Spacer(Modifier.size(4.dp))
-                                Text(
-                                    stringResource(R.string.job_open),
-                                    style = MaterialTheme.typography.labelLarge,
-                                )
+                                ButtonLabel(stringResource(R.string.job_open))
                             }
                             FilledTonalButton(
                                 modifier = Modifier.weight(1f),
+                                contentPadding = PaddingValues(horizontal = 12.dp),
                                 onClick = {
                                 runCatching {
                                     val send = Intent(Intent.ACTION_SEND).apply {
@@ -727,10 +722,7 @@ private fun JobCard(
                                     modifier = Modifier.size(16.dp),
                                 )
                                 Spacer(Modifier.size(4.dp))
-                                Text(
-                                    stringResource(R.string.job_share),
-                                    style = MaterialTheme.typography.labelLarge,
-                                )
+                                ButtonLabel(stringResource(R.string.job_share))
                             }
                             if (job.debugLog != null) {
                                 ShareLogButton(
@@ -1010,17 +1002,42 @@ private fun FactStack(facts: List<String>, modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * A button label that never wraps: it starts at the label size and
+ * shrinks until it fits its button on one line, so the button row
+ * stays exactly one line tall in every language.
+ */
+@Composable
+private fun ButtonLabel(text: String) {
+    val base = MaterialTheme.typography.labelLarge
+    var sizeSp by remember(text) {
+        mutableStateOf(base.fontSize.value)
+    }
+    Text(
+        text,
+        style = base.copy(fontSize = sizeSp.sp),
+        maxLines = 1,
+        softWrap = false,
+        onTextLayout = { result ->
+            if (result.hasVisualOverflow && sizeSp > 10f) {
+                sizeSp = (sizeSp * 0.9f).coerceAtLeast(10f)
+            }
+        },
+    )
+}
+
 /** The Share log action as a real themed button. */
 @Composable
 private fun ShareLogButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FilledTonalButton(onClick = onClick, modifier = modifier) {
-        Text(
-            stringResource(R.string.job_share_log),
-            style = MaterialTheme.typography.labelLarge,
-        )
+    FilledTonalButton(
+        onClick = onClick,
+        modifier = modifier,
+        contentPadding = PaddingValues(horizontal = 12.dp),
+    ) {
+        ButtonLabel(stringResource(R.string.job_share_log))
     }
 }
 
