@@ -89,16 +89,22 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
-      # Tagging a version (e.g. v0.2.0) publishes a GitHub Release with
-      # the three signed APKs as downloadable assets. If the release was
-      # already created by hand in the web UI (which is how the tag gets
-      # made), the create fails and the APKs are uploaded into it instead.
+      # Tagging a version (e.g. v1.0.0) publishes a GitHub Release with
+      # the three signed APKs as downloadable assets, renamed first so
+      # a downloaded file says what it is: HWA-Converter-v1.0.0-arm64-v8a.apk.
+      # If the release was already created by hand in the web UI (which
+      # is how the tag gets made), the create fails and the APKs are
+      # uploaded into it instead.
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          APKS="app/build/outputs/apk/release/app-arm64-v8a-release.apk app/build/outputs/apk/release/app-x86_64-release.apk app/build/outputs/apk/release/app-universal-release.apk"
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-arm64-v8a-release.apk "dist/HWA-Converter-${GITHUB_REF_NAME}-arm64-v8a.apk"
+          cp app/build/outputs/apk/release/app-x86_64-release.apk "dist/HWA-Converter-${GITHUB_REF_NAME}-x86_64.apk"
+          cp app/build/outputs/apk/release/app-universal-release.apk "dist/HWA-Converter-${GITHUB_REF_NAME}-universal.apk"
+          APKS="dist/HWA-Converter-${GITHUB_REF_NAME}-arm64-v8a.apk dist/HWA-Converter-${GITHUB_REF_NAME}-x86_64.apk dist/HWA-Converter-${GITHUB_REF_NAME}-universal.apk"
           gh release create "${GITHUB_REF_NAME}" \
             --title "HWA Converter ${GITHUB_REF_NAME}" \
             --generate-notes \
@@ -169,12 +175,15 @@ jobs:
 
       # Same create-or-upload pattern as the main job: whichever job
       # runs second finds the release already there and just uploads.
+      # Same friendly name: HWA-Converter-v1.0.0-armeabi-v7a.apk.
       - name: Publish legacy APK to the release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          APK="app/build/outputs/apk/release/app-armeabi-v7a-release.apk"
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-armeabi-v7a-release.apk "dist/HWA-Converter-${GITHUB_REF_NAME}-armeabi-v7a.apk"
+          APK="dist/HWA-Converter-${GITHUB_REF_NAME}-armeabi-v7a.apk"
           gh release create "${GITHUB_REF_NAME}" \
             --title "HWA Converter ${GITHUB_REF_NAME}" \
             --generate-notes \
