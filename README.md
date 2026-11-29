@@ -1,5 +1,8 @@
 <div align="center">
 
+| [English](README.md) | [پارسی (Persian)](README.fa.md) |
+| :---: | :---: |
+
 <img src="https://raw.githubusercontent.com/justVisiting992/HWA-Converter/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="HWA Converter icon">
 
 # HWA Converter
@@ -46,6 +49,30 @@ Which one?
 
 Older releases live on the **[Releases page](https://github.com/justVisiting992/HWA-Converter/releases)**.
 Requires **Android 7.0 (API 24)** or newer.
+
+---
+
+## 📸 Screenshots
+
+<div align="center">
+
+<img src="screenshots/convert-light.jpg" width="300" alt="Convert screen in light mode">
+<img src="screenshots/queue-light.jpg" width="300" alt="A finished conversion in light mode">
+
+*Light mode. Pick a preset, and the result: 1.2 GB in, 257.9 MB out.*
+
+<img src="screenshots/convert-dark.jpg" width="300" alt="Convert screen in dark mode">
+<img src="screenshots/queue-dark.jpg" width="300" alt="A finished conversion in dark mode">
+
+*Dark mode, the same screens.*
+
+<img src="screenshots/hardware-dark.jpg" width="270" alt="The hardware report in dark mode">
+<img src="screenshots/themes-dark.jpg" width="270" alt="Color schemes in Look and Feel">
+<img src="screenshots/icons-dark.jpg" width="270" alt="App icons in Look and Feel">
+
+*The hardware report, and Look & Feel: color schemes and app icons.*
+
+</div>
 
 ---
 
