@@ -14,12 +14,17 @@
 همه‌ی مبدل‌های دیگر روی پردازنده انکود می‌کنند، در حالی که گوشی شما یک موتور رسانه‌ای اختصاصی دارد که دقیقاً برای همین کار ساخته شده است.
 HWA Converter از دستگاه می‌پرسد آن موتور چه کارهایی بلد است و پریست‌هایش را بر همان اساس می‌سازد.
 
-[![نسخه](https://img.shields.io/badge/نسخه-1.0.0-2ea44f?style=for-the-badge)](https://github.com/justVisiting992/HWA-Converter/releases/tag/v1.0.0)
-[![مجوز: GPL v3](https://img.shields.io/badge/مجوز-GPL--3.0-2b6cb0?style=for-the-badge)](https://github.com/justVisiting992/HWA-Converter/blob/main/LICENSE)
-[![اندروید](https://img.shields.io/badge/اندروید-7.0%20به%20بالا-3ddc84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/justVisiting992/HWA-Converter/releases)
+[![Release](https://img.shields.io/github/v/release/justVisiting992/HWA-Converter?style=for-the-badge&labelColor=404040)](https://github.com/justVisiting992/HWA-Converter/releases)
+[![Downloads](https://img.shields.io/github/downloads/justVisiting992/HWA-Converter/total?style=for-the-badge&labelColor=404040)](https://github.com/justVisiting992/HWA-Converter/releases)
+[![Stars](https://img.shields.io/github/stars/justVisiting992/HWA-Converter?style=for-the-badge&labelColor=404040)](https://github.com/justVisiting992/HWA-Converter)
+[![License](https://img.shields.io/github/license/justVisiting992/HWA-Converter?style=for-the-badge&labelColor=404040)](https://github.com/justVisiting992/HWA-Converter/blob/main/LICENSE)
 
-[![مخزن](https://img.shields.io/badge/سورس%20کد-گیت‌هاب-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/justVisiting992/HWA-Converter)
-[![انتشارها](https://img.shields.io/badge/همه‌ی%20نسخه‌ها-انتشارها-6e5494?style=for-the-badge&logo=github&logoColor=white)](https://github.com/justVisiting992/HWA-Converter/releases)
+![Hardware first](https://img.shields.io/badge/HARDWARE--FIRST-MEDIACODEC-00C853?style=for-the-badge&labelColor=404040)
+![Updates](https://img.shields.io/badge/UPDATES-VIA_GITHUB-1E88E5?style=for-the-badge&labelColor=404040)
+![Languages](https://img.shields.io/badge/LANGUAGES-36-7B1FA2?style=for-the-badge&labelColor=404040)
+
+![Conversion](https://img.shields.io/badge/CONVERSION-100%25_ON--DEVICE-FF9800?style=for-the-badge&labelColor=404040)
+![Engine](https://img.shields.io/badge/ENGINE-FFMPEG_8.1-00ACC1?style=for-the-badge&labelColor=404040)
 
 </div>
 
@@ -31,7 +36,7 @@ HWA Converter از دستگاه می‌پرسد آن موتور چه کارها�
 
 | سیستم‌عامل | دانلود |
 |:---:|:---:|
-| اندروید | <a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/ARMv8%20(64--bit)-دانلود-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="دانلود ARMv8"></a> <a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-universal.apk"><img src="https://img.shields.io/badge/Universal-دانلود-555555?style=for-the-badge&logo=android&logoColor=white" alt="دانلود Universal"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-armeabi-v7a.apk"><img src="https://img.shields.io/badge/ARMv7%20(32--bit)-دانلود-555555?style=for-the-badge&logo=android&logoColor=white" alt="دانلود ARMv7"></a> <a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-x86_64.apk"><img src="https://img.shields.io/badge/x86__64-دانلود-555555?style=for-the-badge&logo=android&logoColor=white" alt="دانلود x86_64"></a> |
+| اندروید | <a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-universal.apk"><img alt="APK Universal" src="https://img.shields.io/badge/APK-Universal-1F7A3D?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-arm64-v8a.apk"><img alt="APK ARMv8" src="https://img.shields.io/badge/APK-ARMv8-2EA043?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-armeabi-v7a.apk"><img alt="APK ARMv7" src="https://img.shields.io/badge/APK-ARMv7-3FB950?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-x86_64.apk"><img alt="APK x64" src="https://img.shields.io/badge/APK-x64-57AB5A?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a> |
 
 **کدام را بگیرم؟**
 
