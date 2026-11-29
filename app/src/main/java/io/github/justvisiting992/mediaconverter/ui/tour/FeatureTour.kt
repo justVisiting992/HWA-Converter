@@ -218,9 +218,14 @@ internal fun FeatureTour(
         val padPx = with(density) { 6.dp.toPx() }
         val cardRisePx = with(density) { 12.dp.toPx() }
 
-        // The spotlight: a circle centered on the target, with a
-        // diameter twice the target's own diameter (its diagonal),
-        // animated as its bounding square. On a step with a target
+        // The spotlight: a circle centered on the target and sized
+        // to hold it with room to breathe: its diameter is the
+        // target's own diameter (its diagonal, the smallest circle
+        // that contains the target) plus a fixed 24dp margin on
+        // every side. A fixed margin, not a multiplier, so big
+        // targets get the same breathing room as small ones instead
+        // of a circle that swallows the page, animated as its
+        // bounding square. On a step with a target
         // the square closes in from the whole screen; on steps that
         // stay on the same screen it glides from wherever it is now,
         // even mid-flight when Next is tapped early, because the
@@ -228,11 +233,13 @@ internal fun FeatureTour(
         // step without a target, or one still in its watching pause,
         // resets it to the whole screen, unseen: no window is cut
         // then.
+        val spotMarginPx = with(density) { 24.dp.toPx() }
         val spotRect = hole?.let {
             val diag = sqrt(it.width * it.width + it.height * it.height)
+            val radius = diag / 2f + spotMarginPx
             Rect(
-                it.center.x - diag, it.center.y - diag,
-                it.center.x + diag, it.center.y + diag,
+                it.center.x - radius, it.center.y - radius,
+                it.center.x + radius, it.center.y + radius,
             )
         }
         val fullScreen = Rect(0f, 0f, screenW, screenH)
@@ -275,7 +282,7 @@ internal fun FeatureTour(
         }.coerceIn(marginPx, (screenH - cardH - marginPx).coerceAtLeast(marginPx))
 
         // The backdrop: the theme's colors as a gradient at 80%
-        // transparency, with the spotlight circle left out of the
+        // strength, with the spotlight circle left out of the
         // fill so the target itself shows through, live and sharp.
         // Nothing is drawn at all while a step is in its watching
         // pause: the page shows plain.
@@ -288,9 +295,9 @@ internal fun FeatureTour(
             ) {
                 val gradient = Brush.linearGradient(
                     colors = listOf(
-                        scheme.primary.copy(alpha = 0.2f),
-                        scheme.secondary.copy(alpha = 0.2f),
-                        scheme.tertiary.copy(alpha = 0.2f),
+                        scheme.primary.copy(alpha = 0.8f),
+                        scheme.secondary.copy(alpha = 0.8f),
+                        scheme.tertiary.copy(alpha = 0.8f),
                     ),
                     start = Offset.Zero,
                     end = Offset(size.width, size.height),
