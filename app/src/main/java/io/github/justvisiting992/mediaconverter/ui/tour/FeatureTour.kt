@@ -37,10 +37,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
@@ -55,6 +53,8 @@ import androidx.compose.ui.unit.dp
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.Tab
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
+import kotlinx.coroutines.delay
 
 /** Anchor keys for the UI elements the tour points at. */
 object TourKeys {
@@ -158,14 +158,18 @@ private val TOUR_STEPS = listOf(
  * simple card sits right against the element a step is about, with a
  * title, one short text, step dots, and Skip / Next (Got it on the
  * last step) inside the card. Behind the card the app is covered by
- * a solid gradient in the current theme's colors, with a clear
- * window over the target so the real element stays visible and
+ * a gradient in the current theme's colors at 80% transparency,
+ * with a clear circular window over the target, twice the target's
+ * size and centered on it, so the real element stays visible and
  * sharp. On every step the window opens as the whole screen and
  * closes in from the edges until it wraps the target, gliding from
  * target to target on steps that stay on one screen, and the card
- * fades in as it settles. The backdrop is drawn, never captured:
- * there is no snapshot anywhere in this design, so there is nothing
- * to race, go stale, or fail.
+ * fades in as it settles. At the start of the tour, and again
+ * whenever a step changes the tab, the tour waits about 750 ms
+ * before it commences, so the page itself gets a moment to be seen.
+ * The backdrop is drawn, never captured: there is no snapshot
+ * anywhere in this design, so there is nothing to race, go stale,
+ * or fail.
  */
 @Composable
 internal fun FeatureTour(
@@ -177,9 +181,22 @@ internal fun FeatureTour(
     val step = TOUR_STEPS[index]
     val isLast = index == TOUR_STEPS.lastIndex
 
+    // A step commences at once when it stays on the current tab.
+    // At the start of the tour, and whenever a step changes the
+    // tab, the tour first lets the page be watched for about
+    // 750 ms with nothing drawn over it, and only then commences.
+    var stepReady by remember { mutableStateOf(false) }
     LaunchedEffect(index) {
         val target = step.tab
-        if (target != null && target != currentTab) onSelectTab(target)
+        val needsSwitch = target != null && target != currentTab
+        if (needsSwitch) onSelectTab(target!!)
+        if (index == 0 || needsSwitch) {
+            stepReady = false
+            delay(750)
+            stepReady = true
+        } else {
+            stepReady = true
+        }
     }
 
     val hole: Rect? = step.targetKey?.let { TourBounds.map[it] }
@@ -199,44 +216,52 @@ internal fun FeatureTour(
         val marginPx = with(density) { 16.dp.toPx() }
         val gapPx = with(density) { 12.dp.toPx() }
         val padPx = with(density) { 6.dp.toPx() }
-        val holeRadiusPx = with(density) { 18.dp.toPx() }
         val cardRisePx = with(density) { 12.dp.toPx() }
 
-        // The spotlight window: one animated rect. On a step with a
-        // target it closes in from the whole screen to the padded
-        // target rect; on steps that stay on the same screen it
-        // glides from wherever it is now, even mid-flight when Next
-        // is tapped early, because the animation always starts from
-        // the rect's current value. A step without a target resets
-        // it to the whole screen, unseen: no window is cut then.
-        val paddedHole = hole?.let {
+        // The spotlight: a circle centered on the target, with a
+        // diameter twice the target's own diameter (its diagonal),
+        // animated as its bounding square. On a step with a target
+        // the square closes in from the whole screen; on steps that
+        // stay on the same screen it glides from wherever it is now,
+        // even mid-flight when Next is tapped early, because the
+        // animation always starts from the rect's current value. A
+        // step without a target, or one still in its watching pause,
+        // resets it to the whole screen, unseen: no window is cut
+        // then.
+        val spotRect = hole?.let {
+            val diag = sqrt(it.width * it.width + it.height * it.height)
             Rect(
-                it.left - padPx, it.top - padPx,
-                it.right + padPx, it.bottom + padPx,
+                it.center.x - diag, it.center.y - diag,
+                it.center.x + diag, it.center.y + diag,
             )
         }
         val fullScreen = Rect(0f, 0f, screenW, screenH)
         val holeAnim = remember { Animatable(fullScreen, RectConverter) }
         val scrimIn = remember { Animatable(0f) }
         val cardIn = remember { Animatable(0f) }
-        LaunchedEffect(paddedHole) {
-            if (paddedHole == null) {
+        LaunchedEffect(spotRect, stepReady) {
+            if (!stepReady || spotRect == null) {
                 holeAnim.snapTo(fullScreen)
             } else {
                 holeAnim.animateTo(
-                    paddedHole,
+                    spotRect,
                     tween(550, easing = FastOutSlowInEasing),
                 )
             }
         }
-        LaunchedEffect(Unit) {
-            scrimIn.animateTo(1f, tween(180))
+        LaunchedEffect(stepReady) {
+            if (stepReady) {
+                scrimIn.snapTo(0f)
+                scrimIn.animateTo(1f, tween(180))
+            }
         }
-        LaunchedEffect(index) {
-            cardIn.snapTo(0f)
-            cardIn.animateTo(1f, tween(320))
+        LaunchedEffect(index, stepReady) {
+            if (stepReady) {
+                cardIn.snapTo(0f)
+                cardIn.animateTo(1f, tween(320))
+            }
         }
-        val animatedHole = if (paddedHole != null) holeAnim.value else null
+        val animatedSpot = if (spotRect != null) holeAnim.value else null
 
         // Card placement: right against the target, just below it
         // when it sits in the top half of the screen, just above it
@@ -249,46 +274,46 @@ internal fun FeatureTour(
             else -> hole.top - padPx - gapPx - cardH
         }.coerceIn(marginPx, (screenH - cardH - marginPx).coerceAtLeast(marginPx))
 
-        // The backdrop: a solid gradient in the theme's colors,
-        // with the spotlight window left out of the fill so the
-        // target itself shows through, live and sharp.
-        val scheme = MaterialTheme.colorScheme
-        Canvas(
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer { alpha = scrimIn.value },
-        ) {
-            val gradient = Brush.linearGradient(
-                colors = listOf(
-                    scheme.primary,
-                    scheme.secondary,
-                    scheme.tertiary,
-                ),
-                start = Offset.Zero,
-                end = Offset(size.width, size.height),
-            )
-            if (animatedHole != null) {
-                val path = Path().apply {
-                    addRect(Rect(Offset.Zero, size))
-                    addRoundRect(
-                        RoundRect(
-                            animatedHole,
-                            CornerRadius(holeRadiusPx, holeRadiusPx),
-                        ),
-                    )
-                    fillType = PathFillType.EvenOdd
+        // The backdrop: the theme's colors as a gradient at 80%
+        // transparency, with the spotlight circle left out of the
+        // fill so the target itself shows through, live and sharp.
+        // Nothing is drawn at all while a step is in its watching
+        // pause: the page shows plain.
+        if (stepReady) {
+            val scheme = MaterialTheme.colorScheme
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer { alpha = scrimIn.value },
+            ) {
+                val gradient = Brush.linearGradient(
+                    colors = listOf(
+                        scheme.primary.copy(alpha = 0.2f),
+                        scheme.secondary.copy(alpha = 0.2f),
+                        scheme.tertiary.copy(alpha = 0.2f),
+                    ),
+                    start = Offset.Zero,
+                    end = Offset(size.width, size.height),
+                )
+                if (animatedSpot != null) {
+                    val path = Path().apply {
+                        addRect(Rect(Offset.Zero, size))
+                        addOval(animatedSpot)
+                        fillType = PathFillType.EvenOdd
+                    }
+                    drawPath(path, gradient)
+                } else {
+                    drawRect(gradient)
                 }
-                drawPath(path, gradient)
-            } else {
-                drawRect(gradient)
             }
         }
 
+        if (stepReady) {
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier
-                .offset { IntOffset(marginPx.roundToInt(), cardY.roundToInt()) }
+                .offset { IntOffset(0, cardY.roundToInt()) }
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
                 .graphicsLayer {
@@ -339,6 +364,7 @@ internal fun FeatureTour(
                     }
                 }
             }
+        }
         }
     }
 }
