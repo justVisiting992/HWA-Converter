@@ -24,6 +24,7 @@ what its media engine can actually do, and builds its presets from the answer.
 
 ![Conversion](https://img.shields.io/badge/CONVERSION-100%25_ON--DEVICE-FF9800?style=for-the-badge&labelColor=404040)
 ![Engine](https://img.shields.io/badge/ENGINE-FFMPEG_8.1-00ACC1?style=for-the-badge&labelColor=404040)
+![Kotlin](https://img.shields.io/badge/KOTLIN-100%25-7F52FF?style=for-the-badge&labelColor=404040)
 
 </div>
 
