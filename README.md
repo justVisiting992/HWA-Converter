@@ -5,7 +5,7 @@
 
 <img src="https://raw.githubusercontent.com/justVisiting992/HWA-Converter/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="HWA Converter icon">
 
-# HWA Converter
+# Hardware Accelerated Converter
 
 **The Android media converter that encodes on your phone's hardware first.**
 

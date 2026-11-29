@@ -7,7 +7,7 @@
 
 <img src="https://raw.githubusercontent.com/justVisiting992/HWA-Converter/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="آیکن HWA Converter">
 
-# ⚡ HWA Converter
+# Hardware Accelerated Converter
 
 **مبدل رسانه‌ای اندروید که اول از همه روی سخت‌افزار گوشی شما انکود می‌کند.**
 
