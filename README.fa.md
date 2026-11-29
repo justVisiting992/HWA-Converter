@@ -30,26 +30,34 @@ HWA Converter از دستگاه می‌پرسد آن موتور چه کارها�
 
 ---
 
+<div align="right">
+
 ## ⬇️ دانلود
+
+</div>
 
 برای گرفتن APK نسخه‌ی فعلی روی دکمه‌ی معماری گوشی‌تان بزنید:
 
 | سیستم‌عامل | دانلود |
 |:---:|:---:|
-| اندروید | <a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-universal.apk"><img alt="APK Universal" src="https://img.shields.io/badge/APK-Universal-1F7A3D?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-arm64-v8a.apk"><img alt="APK ARMv8" src="https://img.shields.io/badge/APK-ARMv8-2EA043?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-armeabi-v7a.apk"><img alt="APK ARMv7" src="https://img.shields.io/badge/APK-ARMv7-3FB950?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-x86_64.apk"><img alt="APK x64" src="https://img.shields.io/badge/APK-x64-57AB5A?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a> |
+| اندروید | <div align="right"><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-universal.apk"><img alt="APK Universal" src="https://img.shields.io/badge/APK-Universal-1F7A3D?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-arm64-v8a.apk"><img alt="APK ARMv8" src="https://img.shields.io/badge/APK-ARMv8-2EA043?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-armeabi-v7a.apk"><img alt="APK ARMv7" src="https://img.shields.io/badge/APK-ARMv7-3FB950?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.0.0/HWA-Converter-v1.0.0-x86_64.apk"><img alt="APK x64" src="https://img.shields.io/badge/APK-x64-57AB5A?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a></div> |
 
 **کدام را بگیرم؟**
 
-- **ARMv8:** برای تقریباً همه‌ی گوشی‌ها همین درست است، از جمله همه‌ی دستگاه‌های تازه‌ی مدیاتک، کوالکام، اگزینوس و تنسور
-- **Universal:** اگر مطمئن نیستید این را بگیرید، روی همه‌ی گوشی‌ها کار می‌کند، فقط حجمش بیشتر است
-- **ARMv7:** نسخه‌ی قدیمی برای گوشی‌های ۳۲ بیتی قدیمی. همان برنامه است، ولی روی موتور قدیمی‌تر FFmpeg 6.0 ساخته شده، آخرین نسخه‌ای که بیلد ۳۲ بیتی داشت، پس پریست سخت‌افزاری VP9 و AV1 ندارد
-- **x86_64:** برای امولاتورها و کروم‌بوک‌ها
+- نسخه‌ی **ARMv8:** برای تقریباً همه‌ی گوشی‌ها همین درست است، از جمله همه‌ی دستگاه‌های تازه‌ی مدیاتک، کوالکام، اگزینوس و تنسور
+- نسخه‌ی **Universal:** اگر مطمئن نیستید این را بگیرید، روی همه‌ی گوشی‌ها کار می‌کند، فقط حجمش بیشتر است
+- نسخه‌ی **ARMv7:** نسخه‌ی قدیمی برای گوشی‌های ۳۲ بیتی قدیمی. همان برنامه است، ولی روی موتور قدیمی‌تر FFmpeg 6.0 ساخته شده، آخرین نسخه‌ای که بیلد ۳۲ بیتی داشت، پس پریست سخت‌افزاری VP9 و AV1 ندارد
+- نسخه‌ی **x86_64:** برای امولاتورها و کروم‌بوک‌ها
 
 نسخه‌های قدیمی‌تر در [صفحه‌ی انتشارها](https://github.com/justVisiting992/HWA-Converter/releases) هستند. به اندروید ۷٫۰ (API 24) یا بالاتر نیاز دارد.
 
 ---
 
+<div align="right">
+
 ## 📸 تصاویری از برنامه
+
+</div>
 
 <div align="center">
 
@@ -73,7 +81,11 @@ HWA Converter از دستگاه می‌پرسد آن موتور چه کارها�
 
 ---
 
+<div align="right">
+
 ## 🤔 چرا سخت‌افزار اول؟
+
+</div>
 
 تراشه‌ی گوشی شما یک موتور رسانه‌ای دارد: سخت‌افزاری ثابت که ویدیو را خیلی سریع‌تر و خنک‌تر از پردازنده انکود و دیکود می‌کند. روی Dimensity 9400+ یک تبدیل ۲۵ دقیقه‌ای 1080p از AV1 به HEVC با سرعت **۸٫۳ برابر زمان واقعی** انجام شد، در حالی که هم دیکود و هم انکود روی موتور رسانه‌ای بود. پردازنده بیشتر وقت فقط تماشا می‌کرد.
 
@@ -90,7 +102,11 @@ HWA Converter این پیش‌فرض را برعکس می‌کند:
 
 ---
 
+<div align="right">
+
 ## 🎛️ پریست‌ها
+
+</div>
 
 هفده پریست در پنج خانواده، به‌علاوه‌ی یک حالت دستی کامل:
 
@@ -108,7 +124,11 @@ HWA Converter این پیش‌فرض را برعکس می‌کند:
 
 ---
 
+<div align="right">
+
 ## ✨ امکانات
+
+</div>
 
 - 🔍 **صفحه‌ی سخت‌افزار شما.** گزارش کامل کاوش: همه‌ی انکودرها و دیکودرهای ویدیویی دستگاه شما، توانایی هرکدام، و این که موتور را کدام شرکت ساخته است
 - 🧵 **تبدیل در پس‌زمینه.** یک سرویس پیش‌زمینه کارها را با یک اعلان زنده نگه می‌دارد: پیشرفت، سرعت، زمان باقی‌مانده، حجم خروجی و دکمه‌ی لغو
@@ -123,21 +143,33 @@ HWA Converter این پیش‌فرض را برعکس می‌کند:
 
 ---
 
+<div align="right">
+
 ## 🔒 حریم خصوصی
+
+</div>
 
 تنها استفاده‌ی برنامه از شبکه، به‌روزرسانی است: انتشارهای گیت‌هاب همین مخزن را چک می‌کند و وقتی روی دانلود و نصب می‌زنید، APK تازه را دانلود می‌کند. مجوز `INTERNET` فقط برای همین است و بس. چک خودکار پیش‌فرض روشن است، در بخش درباره خاموش می‌شود، و وقتی برنامه به شبکه دسترسی نداشته باشد خودش غیرفعال می‌شود. نه آپلودی در کار است، نه آمارگیری‌ای، نه تبلیغی، نه حسابی. فایل‌های شما روی گوشی خودتان تبدیل می‌شوند و همان‌جا می‌مانند.
 
 ---
 
+<div align="right">
+
 ## 🛠️ ساختن از سورس
 
-- Kotlin + Jetpack Compose (Material 3)، با minSdk 24 و targetSdk 35
+</div>
+
+- ساخته‌شده با Kotlin + Jetpack Compose (Material 3)، با minSdk 24 و targetSdk 35
 - موتور: [FFmpegKit](https://github.com/ffmpegkit-maintained/ffmpeg) نسخه‌ی full-GPL 8.1.9 (یعنی FFmpeg 8.1.2 با libx264، libx265، libvpx، libaom، LAME و Opus) که CI آن را از Maven Central با یک SHA-256 ثابت می‌گیرد
 - با JDK 17 دستور `./gradlew assembleDebug` را بزنید، یا فقط ورک‌فلوی GitHub Actions را بخوانید که با هر پوش بیلد می‌گیرد و به انتشارهای تگ‌دار، APK جدا برای هر معماری پیوست می‌کند
 
 ---
 
+<div align="right">
+
 ## 📜 مجوز و اعتبارها
+
+</div>
 
 GPL-3.0. ببینید: [LICENSE](https://github.com/justVisiting992/HWA-Converter/blob/main/LICENSE).
 این GPL از بیلد full-GPL برنامه‌ی FFmpeg به ارث رسیده و با آغوش باز پذیرفته شده، نه از سر اجبار: برنامه‌ای که روی نرم‌افزار آزاد ساخته شده، آزاد می‌ماند.
