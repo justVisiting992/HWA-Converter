@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">デバッグログを共有</string>
     <string name="share_file_title">変換したファイルを共有</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">コマンドをコピーしました</string>
     <string name="queue_output_create_failed">MediaStore に出力ファイルを作成できませんでした。</string>
     <string name="queue_conversion_failed">変換に失敗しました。ffmpeg の出力: %1$s</string>
     <string name="queue_conversion_failed_silent">変換に失敗しました (ffmpeg からメッセージがありません)。</string>

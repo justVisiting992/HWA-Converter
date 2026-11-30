@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.lazy.LazyRow
@@ -192,7 +193,9 @@ class MainActivity : ComponentActivity() {
                 // moves between tabs, and the pill and the tour
                 // move the pager. Two one-way bridges keep them in
                 // sync: a tab change scrolls the pager to it, and
-                // a settled swipe becomes the tab.
+                // the page a swipe is crossing to becomes the tab
+                // as soon as it is more than half shown, so the
+                // pill moves with the swipe instead of after it.
                 val pagerState = rememberPagerState(initialPage = 0) {
                     visibleTabs.size
                 }
@@ -203,7 +206,7 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 LaunchedEffect(pagerState, visibleTabs) {
-                    snapshotFlow { pagerState.settledPage }.collect { page ->
+                    snapshotFlow { pagerState.currentPage }.collect { page ->
                         visibleTabs.getOrNull(page)?.let { landed ->
                             if (landed != tab) tab = landed
                         }
@@ -355,6 +358,13 @@ private fun FloatingNavBar(
     LazyRow(
         state = listState,
         modifier = modifier
+            // A fixed width, the same on every tab: the row used
+            // to wrap its content, so a wider or narrower label
+            // resized the pill and recentered it mid-animation,
+            // on top of the row's own scroll. The frame and its
+            // paddings now never move; only the items inside do.
+            .fillMaxWidth()
+            .widthIn(max = 600.dp)
             .navigationBarsPadding()
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .floatingSurface(shape)

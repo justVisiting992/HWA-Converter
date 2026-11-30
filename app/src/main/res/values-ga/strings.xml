@@ -181,6 +181,7 @@
     <string name="share_debug_log_title">Roinn an loga dífhabhtaithe</string>
     <string name="share_file_title">Roinn an comhad tiontaithe</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Ordú cóipeáilte</string>
     <string name="queue_output_create_failed">Níorbh fhéidir an comhad aschuir a chruthú i MediaStore.</string>
     <string name="queue_conversion_failed">Theip ar an tiontú. Dúirt ffmpeg: %1$s</string>
     <string name="queue_conversion_failed_silent">Theip ar an tiontú (níor thug ffmpeg aon teachtaireacht).</string>

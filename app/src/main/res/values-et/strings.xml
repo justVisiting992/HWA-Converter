@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Jaga silumislogi</string>
     <string name="share_file_title">Jaga teisendatud faili</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Käsk kopeeritud</string>
     <string name="queue_output_create_failed">Väljundfaili ei õnnestunud MediaStore\'is luua.</string>
     <string name="queue_conversion_failed">Teisendamine nurjus. ffmpeg ütles: %1$s</string>
     <string name="queue_conversion_failed_silent">Teisendamine nurjus (ffmpeg ei andnud teadet).</string>

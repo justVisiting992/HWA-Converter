@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Κοινοποίηση αρχείου καταγραφής σφαλμάτων</string>
     <string name="share_file_title">Κοινοποίηση μετατρεμμένου αρχείου</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Η εντολή αντιγράφηκε</string>
     <string name="queue_output_create_failed">Δεν ήταν δυνατή η δημιουργία του αρχείου εξόδου στο MediaStore.</string>
     <string name="queue_conversion_failed">Η μετατροπή απέτυχε. Το ffmpeg είπε: %1$s</string>
     <string name="queue_conversion_failed_silent">Η μετατροπή απέτυχε (το ffmpeg δεν έδωσε μήνυμα).</string>

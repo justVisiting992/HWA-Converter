@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Deila villuleitarskrá</string>
     <string name="share_file_title">Deila umbreyttri skrá</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Skipun afrituð</string>
     <string name="queue_output_create_failed">Ekki tókst að búa til úttaksskrána í MediaStore.</string>
     <string name="queue_conversion_failed">Umbreytingin mistókst. ffmpeg sagði: %1$s</string>
     <string name="queue_conversion_failed_silent">Umbreytingin mistókst (ffmpeg gaf engin skilaboð).</string>

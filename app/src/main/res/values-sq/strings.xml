@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Ndaj regjistrin e korrigjimit</string>
     <string name="share_file_title">Ndaj skedarin e konvertuar</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Komanda u kopjua</string>
     <string name="queue_output_create_failed">Skedari i daljes nuk mund të krijohej në MediaStore.</string>
     <string name="queue_conversion_failed">Konvertimi dështoi. ffmpeg tha: %1$s</string>
     <string name="queue_conversion_failed_silent">Konvertimi dështoi (ffmpeg nuk dha asnjë mesazh).</string>

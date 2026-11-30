@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Поделиться журналом отладки</string>
     <string name="share_file_title">Поделиться сконвертированным файлом</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Команда скопирована</string>
     <string name="queue_output_create_failed">Не удалось создать выходной файл в MediaStore.</string>
     <string name="queue_conversion_failed">Конвертация не удалась. ffmpeg сообщил: %1$s</string>
     <string name="queue_conversion_failed_silent">Конвертация не удалась (ffmpeg не дал сообщения).</string>

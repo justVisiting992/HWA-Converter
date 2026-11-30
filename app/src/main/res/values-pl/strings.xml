@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Udostępnij dziennik debugowania</string>
     <string name="share_file_title">Udostępnij przekonwertowany plik</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Polecenie skopiowane</string>
     <string name="queue_output_create_failed">Nie udało się utworzyć pliku wyjściowego w MediaStore.</string>
     <string name="queue_conversion_failed">Konwersja nie powiodła się. ffmpeg powiedział: %1$s</string>
     <string name="queue_conversion_failed_silent">Konwersja nie powiodła się (ffmpeg nie zwrócił komunikatu).</string>

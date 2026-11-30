@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Zdieľať protokol ladenia</string>
     <string name="share_file_title">Zdieľať konvertovaný súbor</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Príkaz skopírovaný</string>
     <string name="queue_output_create_failed">Nepodarilo sa vytvoriť výstupný súbor v MediaStore.</string>
     <string name="queue_conversion_failed">Konverzia zlyhala. ffmpeg povedal: %1$s</string>
     <string name="queue_conversion_failed_silent">Konverzia zlyhala (ffmpeg nedal žiadnu správu).</string>

@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Bendrinti derinimo žurnalą</string>
     <string name="share_file_title">Bendrinti konvertuotą failą</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Komanda nukopijuota</string>
     <string name="queue_output_create_failed">Nepavyko sukurti išvesties failo MediaStore.</string>
     <string name="queue_conversion_failed">Konvertavimas nepavyko. ffmpeg pasakė: %1$s</string>
     <string name="queue_conversion_failed_silent">Konvertavimas nepavyko (ffmpeg nepateikė pranešimo).</string>

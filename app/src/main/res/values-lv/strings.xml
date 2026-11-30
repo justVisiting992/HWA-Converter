@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Kopīgot atkļūdošanas žurnālu</string>
     <string name="share_file_title">Kopīgot konvertēto failu</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Komanda nokopēta</string>
     <string name="queue_output_create_failed">Nevarēja izveidot izvades failu MediaStore.</string>
     <string name="queue_conversion_failed">Konvertēšana neizdevās. ffmpeg teica: %1$s</string>
     <string name="queue_conversion_failed_silent">Konvertēšana neizdevās (ffmpeg nesniedza ziņojumu).</string>

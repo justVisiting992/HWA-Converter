@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Partajează jurnalul de depanare</string>
     <string name="share_file_title">Partajează fișierul convertit</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Comandă copiată</string>
     <string name="queue_output_create_failed">Nu s-a putut crea fișierul de ieșire în MediaStore.</string>
     <string name="queue_conversion_failed">Conversia a eșuat. ffmpeg a spus: %1$s</string>
     <string name="queue_conversion_failed_silent">Conversia a eșuat (ffmpeg nu a dat niciun mesaj).</string>

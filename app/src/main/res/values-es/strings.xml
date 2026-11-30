@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Compartir registro de depuración</string>
     <string name="share_file_title">Compartir archivo convertido</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Comando copiado</string>
     <string name="queue_output_create_failed">No se pudo crear el archivo de salida en MediaStore.</string>
     <string name="queue_conversion_failed">La conversión falló. ffmpeg dijo: %1$s</string>
     <string name="queue_conversion_failed_silent">La conversión falló (ffmpeg no dio ningún mensaje).</string>

@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Del feilsøkingslogg</string>
     <string name="share_file_title">Del konvertert fil</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Kommando kopiert</string>
     <string name="queue_output_create_failed">Kunne ikke opprette utdatafilen i MediaStore.</string>
     <string name="queue_conversion_failed">Konverteringen mislyktes. ffmpeg sa: %1$s</string>
     <string name="queue_conversion_failed_silent">Konverteringen mislyktes (ffmpeg ga ingen melding).</string>

@@ -33,6 +33,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -152,8 +153,22 @@ class ConversionQueue(private val appContext: Context) {
     private var nextId = 1L
     private var pumpJob: Job? = null
 
-    @Volatile
-    private var runningDeferred: Deferred<EngineResult>? = null
+    /**
+     * Batches whose jobs are still being created. Creating a job
+     * probes its file and builds its command on a background
+     * thread, which takes a moment, and [start] is tapped before
+     * the jobs land. The pump reads this so a Start is never spent
+     * on a momentarily empty queue.
+     */
+    private var pendingCreations = 0
+
+    /**
+     * The cancel handle of each running job, by job id. Cancel
+     * must stop the job it was tapped on, never whichever job
+     * happened to run last.
+     */
+    private val runningDeferreds =
+        mutableMapOf<Long, Deferred<EngineResult>>()
 
     // The latest capability report, kept so a failed job's command can be
     // rebuilt (the decode retry ladder) without re-probing the device.
@@ -174,16 +189,21 @@ class ConversionQueue(private val appContext: Context) {
         manual: PresetCommands.ManualOptions? = null,
     ) {
         codecReport = report
+        pendingCreations++
         scope.launch {
-            val created = withContext(Dispatchers.IO) {
-                uris.map { uri ->
-                    createJob(
-                        appContext, uri, preset, report,
-                        trimStartSeconds, trimEndSeconds, manual,
-                    )
+            try {
+                val created = withContext(Dispatchers.IO) {
+                    uris.map { uri ->
+                        createJob(
+                            appContext, uri, preset, report,
+                            trimStartSeconds, trimEndSeconds, manual,
+                        )
+                    }
                 }
+                _jobs.update { it + created }
+            } finally {
+                pendingCreations--
             }
-            _jobs.update { it + created }
             pump()
         }
     }
@@ -285,7 +305,7 @@ class ConversionQueue(private val appContext: Context) {
                 discardOutput(job)
                 setStatus(jobId, JobStatus.Cancelled)
             }
-            is JobStatus.Running -> runningDeferred?.cancel()
+            is JobStatus.Running -> runningDeferreds[jobId]?.cancel()
             else -> Unit
         }
     }
@@ -376,7 +396,19 @@ class ConversionQueue(private val appContext: Context) {
         pumpJob = scope.launch {
             while (true) {
                 val next = _jobs.value.firstOrNull { it.status is JobStatus.Queued }
-                    ?: break
+                if (next == null) {
+                    // No job right now. A batch whose Start was
+                    // already tapped can still be in creation (see
+                    // pendingCreations): wait for it to land
+                    // instead of leaving and closing the gate,
+                    // which stranded the landed jobs behind a
+                    // second Start.
+                    if (pendingCreations > 0) {
+                        delay(50)
+                        continue
+                    }
+                    break
+                }
                 // The Start gate: queued jobs wait here until the
                 // user taps Start. Jobs added while a batch is already
                 // running join it, the gate is open by then.
@@ -433,7 +465,7 @@ class ConversionQueue(private val appContext: Context) {
                         onLog = { line -> collector.append(line) },
                     )
                 }
-                runningDeferred = deferred
+                runningDeferreds[job.id] = deferred
                 deferred.await()
             }
 
@@ -530,7 +562,7 @@ class ConversionQueue(private val appContext: Context) {
             finishWithLog(latest, inputInfo, collector, "Cancelled", elapsedSec)
             setStatus(job.id, JobStatus.Cancelled)
         } finally {
-            runningDeferred = null
+            runningDeferreds.remove(job.id)
         }
     }
 

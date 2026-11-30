@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Debuglog delen</string>
     <string name="share_file_title">Geconverteerd bestand delen</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Opdracht gekopieerd</string>
     <string name="queue_output_create_failed">Het uitvoerbestand kon niet worden gemaakt in MediaStore.</string>
     <string name="queue_conversion_failed">Conversie mislukt. ffmpeg zei: %1$s</string>
     <string name="queue_conversion_failed_silent">Conversie mislukt (ffmpeg gaf geen melding).</string>

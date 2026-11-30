@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Дели дневник за отклањање грешака</string>
     <string name="share_file_title">Дели конвертовану датотеку</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Команда је копирана</string>
     <string name="queue_output_create_failed">Излазна датотека није могла да се направи у MediaStore-у.</string>
     <string name="queue_conversion_failed">Конверзија није успела. ffmpeg је рекао: %1$s</string>
     <string name="queue_conversion_failed_silent">Конверзија није успела (ffmpeg није дао поруку).</string>

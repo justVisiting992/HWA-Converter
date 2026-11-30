@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">分享调试日志</string>
     <string name="share_file_title">分享转换后的文件</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">命令已复制</string>
     <string name="queue_output_create_failed">无法在 MediaStore 中创建输出文件。</string>
     <string name="queue_conversion_failed">转换失败。ffmpeg 输出：%1$s</string>
     <string name="queue_conversion_failed_silent">转换失败（ffmpeg 没有给出消息）。</string>

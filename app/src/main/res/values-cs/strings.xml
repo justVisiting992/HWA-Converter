@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Sdílet protokol ladění</string>
     <string name="share_file_title">Sdílet převedený soubor</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Příkaz zkopírován</string>
     <string name="queue_output_create_failed">Výstupní soubor se v MediaStore nepodařilo vytvořit.</string>
     <string name="queue_conversion_failed">Převod selhal. ffmpeg řekl: %1$s</string>
     <string name="queue_conversion_failed_silent">Převod selhal (ffmpeg nevydal žádnou zprávu).</string>

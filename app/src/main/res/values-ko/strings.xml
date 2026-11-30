@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">디버그 로그 공유</string>
     <string name="share_file_title">변환된 파일 공유</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">명령어가 복사되었습니다</string>
     <string name="queue_output_create_failed">MediaStore에 출력 파일을 만들 수 없습니다.</string>
     <string name="queue_conversion_failed">변환에 실패했습니다. ffmpeg 출력: %1$s</string>
     <string name="queue_conversion_failed_silent">변환에 실패했습니다(ffmpeg 메시지가 없음).</string>

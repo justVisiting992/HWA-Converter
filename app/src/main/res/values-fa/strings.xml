@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">اشتراک‌گذاری گزارش اشکال‌زدایی</string>
     <string name="share_file_title">اشتراک‌گذاری فایل تبدیل‌شده</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">دستور کپی شد</string>
     <string name="queue_output_create_failed">ساخت فایل خروجی در MediaStore ممکن نشد.</string>
     <string name="queue_conversion_failed">تبدیل ناموفق بود. ffmpeg گفت: %1$s</string>
     <string name="queue_conversion_failed_silent">تبدیل ناموفق بود (ffmpeg پیامی نداد).</string>

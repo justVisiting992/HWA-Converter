@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">分享偵錯記錄</string>
     <string name="share_file_title">分享轉換後的檔案</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">指令已複製</string>
     <string name="queue_output_create_failed">無法在 MediaStore 中建立輸出檔案。</string>
     <string name="queue_conversion_failed">轉換失敗。ffmpeg 輸出：%1$s</string>
     <string name="queue_conversion_failed_silent">轉換失敗（ffmpeg 沒有給出訊息）。</string>

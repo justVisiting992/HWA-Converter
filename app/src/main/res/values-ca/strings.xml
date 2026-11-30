@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Comparteix el registre de depuració</string>
     <string name="share_file_title">Comparteix el fitxer convertit</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Ordre copiada</string>
     <string name="queue_output_create_failed">No s\'ha pogut crear el fitxer de sortida a MediaStore.</string>
     <string name="queue_conversion_failed">La conversió ha fallat. ffmpeg ha dit: %1$s</string>
     <string name="queue_conversion_failed_silent">La conversió ha fallat (ffmpeg no ha donat cap missatge).</string>

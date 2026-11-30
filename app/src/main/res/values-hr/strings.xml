@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Dijeli zapisnik otklanjanja pogrešaka</string>
     <string name="share_file_title">Dijeli pretvorenu datoteku</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Naredba je kopirana</string>
     <string name="queue_output_create_failed">Nije bilo moguće stvoriti izlaznu datoteku u MediaStoreu.</string>
     <string name="queue_conversion_failed">Pretvorba nije uspjela. ffmpeg je rekao: %1$s</string>
     <string name="queue_conversion_failed_silent">Pretvorba nije uspjela (ffmpeg nije dao poruku).</string>

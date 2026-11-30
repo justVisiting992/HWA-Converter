@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Jaa vianmääritysloki</string>
     <string name="share_file_title">Jaa muunnettu tiedosto</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Komento kopioitu</string>
     <string name="queue_output_create_failed">Tulostiedostoa ei voitu luoda MediaStoreen.</string>
     <string name="queue_conversion_failed">Muunnos epäonnistui. ffmpeg sanoi: %1$s</string>
     <string name="queue_conversion_failed_silent">Muunnos epäonnistui (ffmpeg ei antanut viestiä).</string>

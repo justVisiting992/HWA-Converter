@@ -190,6 +190,7 @@
     <string name="share_debug_log_title">Share debug log</string>
     <string name="share_file_title">Share converted file</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Command copied</string>
     <string name="queue_output_create_failed">Could not create the output file in MediaStore.</string>
     <string name="queue_conversion_failed">Conversion failed. ffmpeg said: %1$s</string>
     <string name="queue_conversion_failed_silent">Conversion failed (ffmpeg gave no message).</string>

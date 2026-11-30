@@ -15,9 +15,12 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import android.widget.Toast
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,7 +42,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.FlashOn
+import androidx.compose.material.icons.filled.Flare
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ClearAll
 import androidx.compose.material.icons.filled.Delete
@@ -74,9 +77,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -393,7 +398,7 @@ fun QueueScreen(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 private fun JobCard(
     job: ConversionJob,
@@ -542,10 +547,12 @@ private fun JobCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     FactStack(sourceFactLines(job, info), Modifier.weight(1f))
-                    // The flash leans with the reading direction:
-                    // mirrored in right-to-left languages, so it
-                    // always falls from the source chip toward the
-                    // destination chip as the row reverses.
+                    // The flash sits between the chips: a burst,
+                    // not a lightning bolt. It is mirrored in
+                    // right-to-left languages like the rest of the
+                    // row, so it always belongs to the direction
+                    // from the source chip toward the destination
+                    // chip as the row reverses.
                     val flashScale =
                         if (LocalLayoutDirection.current ==
                             LayoutDirection.Rtl
@@ -555,7 +562,7 @@ private fun JobCard(
                             1f
                         }
                     Icon(
-                        Icons.Filled.FlashOn,
+                        Icons.Filled.Flare,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
@@ -568,7 +575,13 @@ private fun JobCard(
             if (expertMode && job.command.isNotEmpty()) {
                 // The command in a rectangle like the old log box:
                 // one line at a glance, and a tap expands it to the
-                // full command. Another tap folds it back.
+                // full command. Another tap folds it back. A long
+                // press, folded or expanded, copies the command to
+                // the clipboard, so it can be run or shared anywhere.
+                val clipboard = LocalClipboardManager.current
+                val commandText = stringResource(R.string.job_command_prefix) +
+                    PresetCommands.displayCommand(job.command)
+                val copiedText = stringResource(R.string.command_copied)
                 Box(
                     Modifier
                         .fillMaxWidth()
@@ -576,12 +589,19 @@ private fun JobCard(
                         .background(
                             MaterialTheme.colorScheme.surfaceContainerHigh,
                         )
-                        .clickable { commandExpanded = !commandExpanded }
+                        .combinedClickable(
+                            onClick = { commandExpanded = !commandExpanded },
+                            onLongClick = {
+                                clipboard.setText(AnnotatedString(commandText))
+                                Toast.makeText(
+                                    context, copiedText, Toast.LENGTH_SHORT,
+                                ).show()
+                            },
+                        )
                         .padding(horizontal = 10.dp, vertical = 8.dp),
                 ) {
                     Text(
-                        stringResource(R.string.job_command_prefix) +
-                            PresetCommands.displayCommand(job.command),
+                        commandText,
                         style = MaterialTheme.typography.bodySmall,
                         fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

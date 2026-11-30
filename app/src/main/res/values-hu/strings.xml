@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Hibakeresési napló megosztása</string>
     <string name="share_file_title">Konvertált fájl megosztása</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Parancs másolva</string>
     <string name="queue_output_create_failed">Nem sikerült létrehozni a kimeneti fájlt a MediaStore-ban.</string>
     <string name="queue_conversion_failed">A konvertálás sikertelen. Az ffmpeg ezt mondta: %1$s</string>
     <string name="queue_conversion_failed_silent">A konvertálás sikertelen (az ffmpeg nem adott üzenetet).</string>

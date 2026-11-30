@@ -183,6 +183,7 @@
     <string name="share_debug_log_title">Споделяне на журнала за отстраняване на грешки</string>
     <string name="share_file_title">Споделяне на конвертирания файл</string>
     <string name="job_command_prefix">ffmpeg </string>
+    <string name="command_copied">Командата е копирана</string>
     <string name="queue_output_create_failed">Изходният файл не можа да се създаде в MediaStore.</string>
     <string name="queue_conversion_failed">Конвертирането е неуспешно. ffmpeg каза: %1$s</string>
     <string name="queue_conversion_failed_silent">Конвертирането е неуспешно (ffmpeg не даде съобщение).</string>
