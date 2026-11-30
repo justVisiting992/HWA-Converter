@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW dekodiranje</string>
     <string name="chip_av1_hw_decode">AV1 HW dekodiranje</string>
     <string name="convert_with">Pretvori pomoću</string>
+    <string name="convert_pick_first">Odaberite datoteku za početak, a zatim odaberite konverziju.</string>
     <string name="category_hardware">Hardversko kodiranje</string>
     <string name="category_software">Softversko kodiranje</string>
     <string name="category_audio">Samo zvuk</string>
     <string name="category_no_reencode">Bez ponovnog kodiranja</string>
     <string name="category_create">Stvori</string>
-    <string name="convert_helper">Odaberite pretvorbu, dodajte datoteke, zatim dodirnite Pokreni. Ništa se ne pokreće dok vi to ne kažete.</string>
     <string name="trim_start">Početak (sekunde)</string>
     <string name="trim_end">Kraj (sekunde)</string>
     <string name="add_files">Dodaj datoteke</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Dodajte datoteke</string>
     <string name="tour_add_body">Dodirnite ovaj gumb i odaberite datoteke. Ništa se još ne pokreće. Čekaju dok ne dodirnete Pokreni.</string>
     <string name="tour_pick_title">Odaberite pretvorbu</string>
-    <string name="tour_pick_body">Hardverske postavke brze su i štede bateriju. Softverske postavke sporije su, ali daju najbolju kvalitetu. Prilagođeno vam omogućuje da sve postavite sami. Odaberite prvo: svaka datoteka koju dodate koristi konverziju koju ste odabrali.</string>
+    <string name="tour_pick_body">Kad odaberete datoteke, pojavljuje se izbornik konverzije. Hardverske postavke brze su i štede bateriju. Softverske postavke sporije su, ali daju najbolju kvalitetu. Prilagođeno vam omogućuje da sve postavite sami.</string>
     <string name="tour_start_title">Pokrenite kad budete spremni</string>
-    <string name="tour_start_body">Nakon što dodate datoteke, ispod Dodaj datoteke pojavljuje se gumb Pokreni. Dodirnite ga za početak. Do tada ništa ne radi.</string>
+    <string name="tour_start_body">Nakon što odaberete datoteke i konverziju, ispod Dodaj datoteke pojavljuje se gumb Pokreni. Dodirnite ga za početak. Do tada ništa ne radi.</string>
     <string name="tour_queue_title">Kartica Red čekanja</string>
     <string name="tour_queue_body">Sve vaše pretvorbe nalaze se ovdje. Možete pratiti napredak i brzinu, vidjeti točnu naredbu koja je izvedena i spremiti zapisnik otklanjanja pogrešaka posla.</string>
     <string name="tour_hardware_title">Vaš hardver</string>

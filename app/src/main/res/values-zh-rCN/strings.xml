@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW 解码</string>
     <string name="chip_av1_hw_decode">AV1 HW 解码</string>
     <string name="convert_with">转换方式</string>
+    <string name="convert_pick_first">先选择一个文件开始，然后选择一种转换。</string>
     <string name="category_hardware">硬件编码</string>
     <string name="category_software">软件编码</string>
     <string name="category_audio">仅音频</string>
     <string name="category_no_reencode">不重新编码</string>
     <string name="category_create">创建</string>
-    <string name="convert_helper">选择一种转换，添加文件，然后点按开始。在您点按开始之前，不会运行任何任务。</string>
     <string name="trim_start">开始（秒）</string>
     <string name="trim_end">结束（秒）</string>
     <string name="add_files">添加文件</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">添加文件</string>
     <string name="tour_add_body">点按此按钮并选择您的文件。还不会开始。它们会等待您点按开始。</string>
     <string name="tour_pick_title">选择转换</string>
-    <string name="tour_pick_body">硬件预设快速且省电。软件预设较慢，但质量最佳。自定义可让您自己设置一切。请先选择：您添加的每个文件都会使用您选择的转换。</string>
+    <string name="tour_pick_body">选择文件后，转换菜单会出现。硬件预设快速且省电。软件预设较慢，但质量最佳。自定义可让您自己设置一切。</string>
     <string name="tour_start_title">准备好后开始</string>
-    <string name="tour_start_body">添加文件后，添加文件按钮下方会出现开始按钮。点按它即可开始。在此之前，不会运行任何任务。</string>
+    <string name="tour_start_body">选择文件和转换后，添加文件按钮下方会出现开始按钮。点按它即可开始。在此之前，不会运行任何任务。</string>
     <string name="tour_queue_title">队列选项卡</string>
     <string name="tour_queue_body">您的所有转换都在这里。您可以查看进度和速度、查看实际运行的确切命令，并保存任务的调试日志。</string>
     <string name="tour_hardware_title">您的硬件</string>

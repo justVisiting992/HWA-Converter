@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW dekódovanie</string>
     <string name="chip_av1_hw_decode">AV1 HW dekódovanie</string>
     <string name="convert_with">Konvertovať pomocou</string>
+    <string name="convert_pick_first">Vyberte súbor, aby ste mohli začať, a potom zvoľte konverziu.</string>
     <string name="category_hardware">Hardvérové kódovanie</string>
     <string name="category_software">Softvérové kódovanie</string>
     <string name="category_audio">Iba zvuk</string>
     <string name="category_no_reencode">Bez prekódovania</string>
     <string name="category_create">Vytvoriť</string>
-    <string name="convert_helper">Vyberte konverziu, pridajte súbory a potom ťuknite na Štart. Nič sa nespustí, kým to nepoviete.</string>
     <string name="trim_start">Začiatok (sekundy)</string>
     <string name="trim_end">Koniec (sekundy)</string>
     <string name="add_files">Pridať súbory</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Pridať súbory</string>
     <string name="tour_add_body">Ťuknite na toto tlačidlo a vyberte súbory. Zatiaľ sa nič nespustí. Počkajú, kým ťuknete na Štart.</string>
     <string name="tour_pick_title">Vyberte konverziu</string>
-    <string name="tour_pick_body">Hardvérové predvoľby sú rýchle a šetrné k batérii. Softvérové predvoľby sú pomalšie, ale dávajú najlepšiu kvalitu. Vlastné vám umožní nastaviť všetko sami. Vyberte najprv: každý súbor, ktorý pridáte, použije konverziu, ktorú ste zvolili.</string>
+    <string name="tour_pick_body">Keď vyberiete súbory, zobrazí sa ponuka konverzie. Hardvérové predvoľby sú rýchle a šetrné k batérii. Softvérové predvoľby sú pomalšie, ale dávajú najlepšiu kvalitu. Vlastné vám umožní nastaviť všetko sami.</string>
     <string name="tour_start_title">Začnite, keď budete pripravení</string>
-    <string name="tour_start_body">Po pridaní súborov sa pod Pridať súbory objaví tlačidlo Štart. Ťuknutím naň začnete. Dovtedy nič nebeží.</string>
+    <string name="tour_start_body">Po výbere súborov a konverzie sa pod Pridať súbory objaví tlačidlo Štart. Ťuknutím naň začnete. Dovtedy nič nebeží.</string>
     <string name="tour_queue_title">Karta Fronta</string>
     <string name="tour_queue_body">Všetky vaše konverzie sú tu. Môžete sledovať priebeh a rýchlosť, vidieť presný príkaz, ktorý bežal, a uložiť protokol ladenia úlohy.</string>
     <string name="tour_hardware_title">Váš hardvér</string>

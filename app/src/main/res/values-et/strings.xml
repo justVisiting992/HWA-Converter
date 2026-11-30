@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC riistvaradekodeering</string>
     <string name="chip_av1_hw_decode">AV1 riistvaradekodeering</string>
     <string name="convert_with">Teisendus</string>
+    <string name="convert_pick_first">Vali alustamiseks fail ja seejärel teisendus.</string>
     <string name="category_hardware">Riistvaraline kodeerimine</string>
     <string name="category_software">Tarkvaraline kodeerimine</string>
     <string name="category_audio">Ainult heli</string>
     <string name="category_no_reencode">Ilma ümberkodeerimiseta</string>
     <string name="category_create">Loo</string>
-    <string name="convert_helper">Vali teisendus, lisa failid ja puuduta nuppu Start. Midagi ei käivitu enne, kui ütled.</string>
     <string name="trim_start">Algus (sekundites)</string>
     <string name="trim_end">Lõpp (sekundites)</string>
     <string name="add_files">Lisa failid</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Lisa failid</string>
     <string name="tour_add_body">Puuduta seda nuppu ja vali oma failid. Midagi ei käivitu veel. Need ootavad, kuni puudutad nuppu Start.</string>
     <string name="tour_pick_title">Vali teisendus</string>
-    <string name="tour_pick_body">Riistvara eelseaded on kiired ja säästavad akut. Tarkvara eelseaded on aeglasemad, kuid annavad parima kvaliteedi. Kohandatud valik laseb sul kõik ise seadistada. Vali esmalt: iga lisatav fail kasutab sinu valitud teisendust.</string>
+    <string name="tour_pick_body">Kui oled failid valinud, ilmub teisendusmenüü. Riistvara eelseaded on kiired ja säästavad akut. Tarkvara eelseaded on aeglasemad, kuid annavad parima kvaliteedi. Kohandatud valik laseb sul kõik ise seadistada.</string>
     <string name="tour_start_title">Alusta, kui valmis oled</string>
-    <string name="tour_start_body">Pärast failide lisamist ilmub nupu Lisa failid alla nupp Start. Alustamiseks puuduta seda. Seni ei tööta midagi.</string>
+    <string name="tour_start_body">Pärast failide ja teisenduse valimist ilmub nupu Lisa failid alla nupp Start. Alustamiseks puuduta seda. Seni ei tööta midagi.</string>
     <string name="tour_queue_title">Vahekaart Järjekord</string>
     <string name="tour_queue_body">Kõik sinu teisendused on siin. Saad jälgida edenemist ja kiirust, näha täpset käsku, mis käivitati, ja salvestada töö silumislogi.</string>
     <string name="tour_hardware_title">Sinu riistvara</string>

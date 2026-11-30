@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">Dekódování HW HEVC</string>
     <string name="chip_av1_hw_decode">Dekódování HW AV1</string>
     <string name="convert_with">Převést pomocí</string>
+    <string name="convert_pick_first">Vyberte soubor, abyste mohli začít, a pak zvolte konverzi.</string>
     <string name="category_hardware">Hardwarové kódování</string>
     <string name="category_software">Softwarové kódování</string>
     <string name="category_audio">Pouze zvuk</string>
     <string name="category_no_reencode">Bez překódování</string>
     <string name="category_create">Vytvořit</string>
-    <string name="convert_helper">Vyberte převod, přidejte soubory a klepněte na Start. Nic se nespustí, dokud neřeknete.</string>
     <string name="trim_start">Začátek (sekundy)</string>
     <string name="trim_end">Konec (sekundy)</string>
     <string name="add_files">Přidat soubory</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Přidat soubory</string>
     <string name="tour_add_body">Klepněte na toto tlačítko a vyberte soubory. Ještě se nic nespustí. Čekají, dokud neklepnete na Start.</string>
     <string name="tour_pick_title">Vyberte převod</string>
-    <string name="tour_pick_body">Hardwarové předvolby jsou rychlé a šetrné k baterii. Softwarové předvolby jsou pomalejší, ale dávají nejlepší kvalitu. Vlastní vám umožní nastavit vše sami. Vyberte nejdřív: každý soubor, který přidáte, použije konverzi, kterou jste zvolili.</string>
+    <string name="tour_pick_body">Jakmile vyberete soubory, objeví se nabídka konverze. Hardwarové předvolby jsou rychlé a šetrné k baterii. Softwarové předvolby jsou pomalejší, ale dávají nejlepší kvalitu. Vlastní vám umožní nastavit vše sami.</string>
     <string name="tour_start_title">Spusťte, až budete připraveni</string>
-    <string name="tour_start_body">Po přidání souborů se pod Přidat soubory objeví tlačítko Start. Klepnutím začnete. Do té doby nic neběží.</string>
+    <string name="tour_start_body">Po výběru souborů a konverze se pod Přidat soubory objeví tlačítko Start. Klepnutím začnete. Do té doby nic neběží.</string>
     <string name="tour_queue_title">Karta Fronta</string>
     <string name="tour_queue_body">Tady žijí všechny vaše převody. Můžete sledovat průběh a rychlost, vidět přesný příkaz, který běžel, a uložit protokol ladění úlohy.</string>
     <string name="tour_hardware_title">Váš hardware</string>

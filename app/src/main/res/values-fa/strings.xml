@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">رمزگشایی سخت‌افزاری HEVC</string>
     <string name="chip_av1_hw_decode">رمزگشایی سخت‌افزاری AV1</string>
     <string name="convert_with">تبدیل با</string>
+    <string name="convert_pick_first">برای شروع یک فایل انتخاب کنید، بعد یک تبدیل انتخاب کنید.</string>
     <string name="category_hardware">رمزگذاری سخت‌افزاری</string>
     <string name="category_software">رمزگذاری نرم‌افزاری</string>
     <string name="category_audio">فقط صدا</string>
     <string name="category_no_reencode">بدون رمزگذاری دوباره</string>
     <string name="category_create">ساختن</string>
-    <string name="convert_helper">یک تبدیل انتخاب کنید، فایل‌ها را اضافه کنید و بعد شروع را بزنید. تا وقتی شما نگویید، هیچ‌چیز اجرا نمی‌شود.</string>
     <string name="trim_start">شروع (ثانیه)</string>
     <string name="trim_end">پایان (ثانیه)</string>
     <string name="add_files">افزودن فایل‌ها</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">افزودن فایل‌ها</string>
     <string name="tour_add_body">این دکمه را بزنید و فایل‌هایتان را انتخاب کنید. هنوز چیزی شروع نمی‌شود. تا وقتی شروع را بزنید منتظر می‌مانند.</string>
     <string name="tour_pick_title">یک تبدیل انتخاب کنید</string>
-    <string name="tour_pick_body">پیش‌تنظیم‌های سخت‌افزاری سریع‌اند و با باتری مهربان. پیش‌تنظیم‌های نرم‌افزاری کندترند اما بهترین کیفیت را می‌دهند. سفارشی می‌گذارد همه‌چیز را خودتان تنظیم کنید. اول انتخاب کنید: هر فایلی که اضافه می‌کنید از همان تبدیلی استفاده می‌کند که انتخاب کرده‌اید.</string>
+    <string name="tour_pick_body">وقتی فایل‌ها را انتخاب کردید، منوی تبدیل ظاهر می‌شود. پیش‌تنظیم‌های سخت‌افزاری سریع‌اند و با باتری مهربان. پیش‌تنظیم‌های نرم‌افزاری کندترند اما بهترین کیفیت را می‌دهند. سفارشی می‌گذارد همه‌چیز را خودتان تنظیم کنید.</string>
     <string name="tour_start_title">وقتی آماده بودید شروع کنید</string>
-    <string name="tour_start_body">پس از افزودن فایل‌ها، دکمه شروع زیر دکمه افزودن فایل‌ها دیده می‌شود. برای آغاز آن را بزنید. تا آن موقع هیچ‌چیز اجرا نمی‌شود.</string>
+    <string name="tour_start_body">پس از انتخاب فایل‌ها و یک تبدیل، دکمه شروع زیر دکمه افزودن فایل‌ها دیده می‌شود. برای آغاز آن را بزنید. تا آن موقع هیچ‌چیز اجرا نمی‌شود.</string>
     <string name="tour_queue_title">زبانه صف</string>
     <string name="tour_queue_body">همه تبدیل‌های شما اینجاست. می‌توانید پیشرفت و سرعت را ببینید، دقیقاً فرمانی را که اجرا شده ببینید و گزارش اشکال‌زدایی یک کار را ذخیره کنید.</string>
     <string name="tour_hardware_title">سخت‌افزار شما</string>

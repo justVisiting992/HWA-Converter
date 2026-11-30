@@ -1,5 +1,9 @@
 package io.github.justvisiting992.mediaconverter.ui.components
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -19,9 +24,52 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.justvisiting992.mediaconverter.R
+
+/**
+ * Starts an intent from a composable, on the real hosting Activity.
+ *
+ * The UI composes under the language-wrapped configuration context
+ * (AppLocale, provided as LocalContext), which is not an Activity
+ * and cannot start activities: the platform refuses the call, and a
+ * runCatching around it hides the refusal completely, which is how
+ * the queue card's Open and Share buttons sat dead. The view's
+ * context chain does hold the Activity, so the starter walks it
+ * from LocalView. When no Activity is found it falls back to a
+ * new-task launch on the composition context rather than failing
+ * silently.
+ */
+@Composable
+fun rememberActivityStarter(): (Intent) -> Unit {
+    val context = LocalContext.current
+    val view = LocalView.current
+    return remember(context, view) {
+        { intent: Intent ->
+            val activity = view.context.findHostActivity()
+            if (activity != null) {
+                activity.startActivity(intent)
+            } else {
+                context.startActivity(
+                    intent.apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) },
+                )
+            }
+        }
+    }
+}
+
+/** The Activity in this context's wrapper chain, or null. */
+fun Context.findHostActivity(): Activity? {
+    var ctx: Context? = this
+    while (ctx is ContextWrapper) {
+        if (ctx is Activity) return ctx
+        ctx = ctx.baseContext
+    }
+    return null
+}
 
 /**
  * The legibility shadow for text that sits on the app's gradient

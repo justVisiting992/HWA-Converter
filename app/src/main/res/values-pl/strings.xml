@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">Dekodowanie HW HEVC</string>
     <string name="chip_av1_hw_decode">Dekodowanie HW AV1</string>
     <string name="convert_with">Konwertuj za pomocą</string>
+    <string name="convert_pick_first">Wybierz plik, aby zacząć, a potem wybierz konwersję.</string>
     <string name="category_hardware">Kodowanie sprzętowe</string>
     <string name="category_software">Kodowanie programowe</string>
     <string name="category_audio">Tylko audio</string>
     <string name="category_no_reencode">Bez ponownego kodowania</string>
     <string name="category_create">Utwórz</string>
-    <string name="convert_helper">Wybierz konwersję, dodaj pliki i dotknij Start. Nic nie ruszy, dopóki nie każesz.</string>
     <string name="trim_start">Początek (sekundy)</string>
     <string name="trim_end">Koniec (sekundy)</string>
     <string name="add_files">Dodaj pliki</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Dodaj pliki</string>
     <string name="tour_add_body">Dotknij tego przycisku i wybierz pliki. Jeszcze nic się nie zaczyna. Poczekają, aż dotkniesz Start.</string>
     <string name="tour_pick_title">Wybierz konwersję</string>
-    <string name="tour_pick_body">Presety sprzętowe są szybkie i oszczędzają baterię. Presety programowe są wolniejsze, ale dają najlepszą jakość. Własne pozwala ustawić wszystko samodzielnie. Wybierz najpierw: każdy dodany plik używa wybranej konwersji.</string>
+    <string name="tour_pick_body">Po wybraniu plików pojawia się menu konwersji. Presety sprzętowe są szybkie i oszczędzają baterię. Presety programowe są wolniejsze, ale dają najlepszą jakość. Własne pozwala ustawić wszystko samodzielnie.</string>
     <string name="tour_start_title">Zacznij, gdy będziesz gotowy</string>
-    <string name="tour_start_body">Po dodaniu plików pod Dodaj pliki pojawi się przycisk Start. Dotknij go, aby zacząć. Do tego czasu nic nie działa.</string>
+    <string name="tour_start_body">Po wybraniu plików i konwersji pod Dodaj pliki pojawi się przycisk Start. Dotknij go, aby zacząć. Do tego czasu nic nie działa.</string>
     <string name="tour_queue_title">Karta Kolejka</string>
     <string name="tour_queue_body">Tu znajdują się wszystkie Twoje konwersje. Możesz obserwować postęp i prędkość, zobaczyć dokładne polecenie, które zostało uruchomione, oraz zapisać dziennik debugowania zadania.</string>
     <string name="tour_hardware_title">Twój sprzęt</string>

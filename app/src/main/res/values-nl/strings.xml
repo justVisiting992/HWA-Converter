@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW-decodering</string>
     <string name="chip_av1_hw_decode">AV1 HW-decodering</string>
     <string name="convert_with">Converteren met</string>
+    <string name="convert_pick_first">Kies een bestand om te beginnen en kies daarna een conversie.</string>
     <string name="category_hardware">Hardwarecodering</string>
     <string name="category_software">Softwarecodering</string>
     <string name="category_audio">Alleen audio</string>
     <string name="category_no_reencode">Niet opnieuw coderen</string>
     <string name="category_create">Maken</string>
-    <string name="convert_helper">Kies een conversie, voeg bestanden toe en tik op Start. Er gebeurt niets tot je het zegt.</string>
     <string name="trim_start">Start (seconden)</string>
     <string name="trim_end">Einde (seconden)</string>
     <string name="add_files">Bestanden toevoegen</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Bestanden toevoegen</string>
     <string name="tour_add_body">Tik op deze knop en kies je bestanden. Er start nog niets. Ze wachten tot je op Start tikt.</string>
     <string name="tour_pick_title">Kies een conversie</string>
-    <string name="tour_pick_body">Hardwarepresets zijn snel en zuinig met de batterij. Softwarepresets zijn langzamer maar geven de beste kwaliteit. Met Aangepast stel je alles zelf in. Kies eerst: elk bestand dat je toevoegt, gebruikt de conversie die je hebt gekozen.</string>
+    <string name="tour_pick_body">Zodra je bestanden kiest, verschijnt het conversiemenu. Hardwarepresets zijn snel en zuinig met de batterij. Softwarepresets zijn langzamer maar geven de beste kwaliteit. Met Aangepast stel je alles zelf in.</string>
     <string name="tour_start_title">Start wanneer je er klaar voor bent</string>
-    <string name="tour_start_body">Nadat je bestanden hebt toegevoegd, verschijnt er een Start-knop onder Bestanden toevoegen. Tik erop om te beginnen. Tot dan draait er niets.</string>
+    <string name="tour_start_body">Nadat je bestanden en een conversie hebt gekozen, verschijnt er een Start-knop onder Bestanden toevoegen. Tik erop om te beginnen. Tot dan draait er niets.</string>
     <string name="tour_queue_title">Het tabblad Wachtrij</string>
     <string name="tour_queue_body">Al je conversies staan hier. Je kunt de voortgang en snelheid volgen, het exacte commando zien dat draaide en het debuglog van een taak opslaan.</string>
     <string name="tour_hardware_title">Je hardware</string>

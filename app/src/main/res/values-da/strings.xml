@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW-afkodning</string>
     <string name="chip_av1_hw_decode">AV1 HW-afkodning</string>
     <string name="convert_with">Konvertér med</string>
+    <string name="convert_pick_first">Vælg en fil for at begynde, og vælg derefter en konvertering.</string>
     <string name="category_hardware">Hardwarekodning</string>
     <string name="category_software">Softwarekodning</string>
     <string name="category_audio">Kun lyd</string>
     <string name="category_no_reencode">Ingen genkodning</string>
     <string name="category_create">Opret</string>
-    <string name="convert_helper">Vælg en konvertering, tilføj filer, og tryk derefter på Start. Intet kører, før du siger til.</string>
     <string name="trim_start">Start (sekunder)</string>
     <string name="trim_end">Slut (sekunder)</string>
     <string name="add_files">Tilføj filer</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Tilføj filer</string>
     <string name="tour_add_body">Tryk på denne knap, og vælg dine filer. Intet starter endnu. De venter, indtil du trykker på Start.</string>
     <string name="tour_pick_title">Vælg en konvertering</string>
-    <string name="tour_pick_body">Hardwareforudindstillinger er hurtige og skånsomme mod batteriet. Softwareforudindstillinger er langsommere, men giver den bedste kvalitet. Brugerdefineret lader dig indstille alt selv. Vælg først: hver fil, du tilføjer, bruger den konvertering, du har valgt.</string>
+    <string name="tour_pick_body">Når du har valgt filer, vises konverteringsmenuen. Hardwareforudindstillinger er hurtige og skånsomme mod batteriet. Softwareforudindstillinger er langsommere, men giver den bedste kvalitet. Brugerdefineret lader dig indstille alt selv.</string>
     <string name="tour_start_title">Start, når du er klar</string>
-    <string name="tour_start_body">Når du har tilføjet filer, vises en Start-knap under Tilføj filer. Tryk på den for at begynde. Indtil da kører intet.</string>
+    <string name="tour_start_body">Når du har valgt filer og en konvertering, vises en Start-knap under Tilføj filer. Tryk på den for at begynde. Indtil da kører intet.</string>
     <string name="tour_queue_title">Fanen Kø</string>
     <string name="tour_queue_body">Alle dine konverteringer bor her. Du kan se fremskridt og hastighed, se den nøjagtige kommando, der kørte, og gemme et jobs fejlfindinglog.</string>
     <string name="tour_hardware_title">Din hardware</string>

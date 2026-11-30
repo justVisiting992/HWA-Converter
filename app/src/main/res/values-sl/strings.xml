@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW dekodiranje</string>
     <string name="chip_av1_hw_decode">AV1 HW dekodiranje</string>
     <string name="convert_with">Pretvori z</string>
+    <string name="convert_pick_first">Izberite datoteko za začetek, nato izberite pretvorbo.</string>
     <string name="category_hardware">Strojno kodiranje</string>
     <string name="category_software">Programsko kodiranje</string>
     <string name="category_audio">Samo zvok</string>
     <string name="category_no_reencode">Brez ponovnega kodiranja</string>
     <string name="category_create">Ustvari</string>
-    <string name="convert_helper">Izberite pretvorbo, dodajte datoteke in tapnite »Začni«. Nič se ne zažene, dokler ne rečete.</string>
     <string name="trim_start">Začetek (sekunde)</string>
     <string name="trim_end">Konec (sekunde)</string>
     <string name="add_files">Dodaj datoteke</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Dodaj datoteke</string>
     <string name="tour_add_body">Tapnite ta gumb in izberite datoteke. Nič se še ne začne. Počakajo, dokler ne tapnete »Začni«.</string>
     <string name="tour_pick_title">Izberite pretvorbo</string>
-    <string name="tour_pick_body">Strojne prednastavitve so hitre in varčne z baterijo. Programske prednastavitve so počasnejše, a dajo najboljšo kakovost. »Po meri« vam omogoča, da vse nastavite sami. Najprej izberite: vsaka datoteka, ki jo dodate, uporabi pretvorbo, ki ste jo izbrali.</string>
+    <string name="tour_pick_body">Ko izberete datoteke, se prikaže meni pretvorbe. Strojne prednastavitve so hitre in varčne z baterijo. Programske prednastavitve so počasnejše, a dajo najboljšo kakovost. »Po meri« vam omogoča, da vse nastavite sami.</string>
     <string name="tour_start_title">Začnite, ko boste pripravljeni</string>
-    <string name="tour_start_body">Ko dodate datoteke, se pod »Dodaj datoteke« prikaže gumb »Začni«. Tapnite ga za začetek. Do takrat se nič ne izvaja.</string>
+    <string name="tour_start_body">Ko izberete datoteke in pretvorbo, se pod »Dodaj datoteke« prikaže gumb »Začni«. Tapnite ga za začetek. Do takrat se nič ne izvaja.</string>
     <string name="tour_queue_title">Zavihek »Čakalna vrsta«</string>
     <string name="tour_queue_body">Vse vaše pretvorbe so tukaj. Spremljate lahko napredek in hitrost, vidite natančen ukaz, ki se je izvedel, in shranite dnevnik za odpravljanje napak posameznega opravila.</string>
     <string name="tour_hardware_title">Vaša strojna oprema</string>

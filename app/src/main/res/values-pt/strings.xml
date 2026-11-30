@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">Descodificação HW HEVC</string>
     <string name="chip_av1_hw_decode">Descodificação HW AV1</string>
     <string name="convert_with">Converter com</string>
+    <string name="convert_pick_first">Escolha um ficheiro para começar e depois escolha uma conversão.</string>
     <string name="category_hardware">Codificação por hardware</string>
     <string name="category_software">Codificação por software</string>
     <string name="category_audio">Apenas áudio</string>
     <string name="category_no_reencode">Sem recodificação</string>
     <string name="category_create">Criar</string>
-    <string name="convert_helper">Escolha uma conversão, adicione ficheiros e depois toque em Iniciar. Nada é executado até dar a ordem.</string>
     <string name="trim_start">Início (segundos)</string>
     <string name="trim_end">Fim (segundos)</string>
     <string name="add_files">Adicionar ficheiros</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Adicionar ficheiros</string>
     <string name="tour_add_body">Toque neste botão e escolha os seus ficheiros. Ainda não começa nada. Eles esperam até tocar em Iniciar.</string>
     <string name="tour_pick_title">Escolher uma conversão</string>
-    <string name="tour_pick_body">As predefinições de hardware são rápidas e suaves para a bateria. As predefinições de software são mais lentas, mas dão a melhor qualidade. Personalizado deixa-o definir tudo sozinho. Escolha primeiro: cada ficheiro que adicionar utiliza a conversão que escolheu.</string>
+    <string name="tour_pick_body">Quando escolhe ficheiros, aparece o menu de conversão. As predefinições de hardware são rápidas e suaves para a bateria. As predefinições de software são mais lentas, mas dão a melhor qualidade. Personalizado deixa-o definir tudo sozinho.</string>
     <string name="tour_start_title">Comece quando estiver pronto</string>
-    <string name="tour_start_body">Depois de adicionar ficheiros, aparece um botão Iniciar por baixo de Adicionar ficheiros. Toque nele para começar. Até lá, nada corre.</string>
+    <string name="tour_start_body">Depois de escolher ficheiros e uma conversão, aparece um botão Iniciar por baixo de Adicionar ficheiros. Toque nele para começar. Até lá, nada corre.</string>
     <string name="tour_queue_title">O separador Fila</string>
     <string name="tour_queue_body">Todas as suas conversões vivem aqui. Pode ver o progresso e a velocidade, ver o comando exato que foi executado e guardar o registo de depuração de uma tarefa.</string>
     <string name="tour_hardware_title">O seu hardware</string>

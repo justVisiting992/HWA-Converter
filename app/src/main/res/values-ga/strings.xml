@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC díchódú crua-earraí</string>
     <string name="chip_av1_hw_decode">AV1 díchódú crua-earraí</string>
     <string name="convert_with">Tiontaigh le</string>
+    <string name="convert_pick_first">Roghnaigh comhad le tosú, ansin roghnaigh tiontú.</string>
     <string name="category_hardware">Ionchódú crua-earraí</string>
     <string name="category_software">Ionchódú bogearraí</string>
     <string name="category_audio">Fuaim amháin</string>
     <string name="category_no_reencode">Gan ath-ionchódú</string>
     <string name="category_create">Cruthaigh</string>
-    <string name="convert_helper">Roghnaigh tiontú, cuir comhaid leis, ansin tapáil Tosaigh. Ní ritheann aon rud go dtí go ndeir tú é.</string>
     <string name="trim_start">Tús (soicindí)</string>
     <string name="trim_end">Deireadh (soicindí)</string>
     <string name="add_files">Cuir comhaid leis</string>
@@ -227,9 +227,9 @@
     <string name="tour_add_title">Cuir comhaid leis</string>
     <string name="tour_add_body">Tapáil an cnaipe seo agus roghnaigh do chomhaid. Ní thosaíonn aon rud fós. Fanann siad go dtí go dtapálann tú Tosaigh.</string>
     <string name="tour_pick_title">Roghnaigh tiontú</string>
-    <string name="tour_pick_body">Tá réamhshocruithe crua-earraí tapa agus éadrom ar an gceallra. Tá réamhshocruithe bogearraí níos moille ach tugann siad an cháilíocht is fearr. Ligeann Saincheaptha duit gach rud a shocrú tú féin. Roghnaigh ar dtús: úsáideann gach comhad a chuireann tú leis an tiontú a roghnaigh tú.</string>
+    <string name="tour_pick_body">Nuair a roghnaíonn tú comhaid, feictear an roghchlár tiontaithe. Tá réamhshocruithe crua-earraí tapa agus éadrom ar an gceallra. Tá réamhshocruithe bogearraí níos moille ach tugann siad an cháilíocht is fearr. Ligeann Saincheaptha duit gach rud a shocrú tú féin.</string>
     <string name="tour_start_title">Tosaigh nuair atá tú réidh</string>
-    <string name="tour_start_body">Tar éis duit comhaid a chur leis, feictear cnaipe Tosaigh faoi Cuir comhaid leis. Tapáil é chun tosú. Go dtí sin, ní ritheann aon rud.</string>
+    <string name="tour_start_body">Tar éis duit comhaid agus tiontú a roghnú, feictear cnaipe Tosaigh faoi Cuir comhaid leis. Tapáil é chun tosú. Go dtí sin, ní ritheann aon rud.</string>
     <string name="tour_queue_title">An táb Ciú</string>
     <string name="tour_queue_body">Tá do thiontuithe go léir anseo. Is féidir leat dul chun cinn agus luas a fheiceáil, an t-ordú cruinn a ritheadh a fheiceáil, agus loga dífhabhtaithe jab a shábháil.</string>
     <string name="tour_hardware_title">Do chrua-earraí</string>

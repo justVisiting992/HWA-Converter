@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW 解碼</string>
     <string name="chip_av1_hw_decode">AV1 HW 解碼</string>
     <string name="convert_with">轉換方式</string>
+    <string name="convert_pick_first">先選擇一個檔案開始，然後選擇一種轉換。</string>
     <string name="category_hardware">硬體編碼</string>
     <string name="category_software">軟體編碼</string>
     <string name="category_audio">僅音訊</string>
     <string name="category_no_reencode">不重新編碼</string>
     <string name="category_create">建立</string>
-    <string name="convert_helper">選擇一種轉換，加入檔案，然後點按開始。在您點按開始之前，不會執行任何工作。</string>
     <string name="trim_start">開始（秒）</string>
     <string name="trim_end">結束（秒）</string>
     <string name="add_files">加入檔案</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">加入檔案</string>
     <string name="tour_add_body">點按此按鈕並選擇您的檔案。還不會開始。它們會等待您點按開始。</string>
     <string name="tour_pick_title">選擇轉換</string>
-    <string name="tour_pick_body">硬體預設快速且省電。軟體預設較慢，但品質最佳。自訂可讓您自己設定一切。請先選擇：您新增的每個檔案都會使用您選擇的轉換。</string>
+    <string name="tour_pick_body">選擇檔案後，轉換選單會出現。硬體預設快速且省電。軟體預設較慢，但品質最佳。自訂可讓您自己設定一切。</string>
     <string name="tour_start_title">準備好後開始</string>
-    <string name="tour_start_body">加入檔案後，加入檔案按鈕下方會出現開始按鈕。點按它即可開始。在此之前，不會執行任何工作。</string>
+    <string name="tour_start_body">選擇檔案和轉換後，加入檔案按鈕下方會出現開始按鈕。點按它即可開始。在此之前，不會執行任何工作。</string>
     <string name="tour_queue_title">佇列分頁</string>
     <string name="tour_queue_body">您的所有轉換都在這裡。您可以查看進度和速度、查看實際執行的確切命令，並儲存工作的偵錯記錄。</string>
     <string name="tour_hardware_title">您的硬體</string>

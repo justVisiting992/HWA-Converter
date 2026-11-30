@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">Decodificación HW HEVC</string>
     <string name="chip_av1_hw_decode">Decodificación HW AV1</string>
     <string name="convert_with">Convertir con</string>
+    <string name="convert_pick_first">Elige un archivo para empezar y luego elige una conversión.</string>
     <string name="category_hardware">Codificación por hardware</string>
     <string name="category_software">Codificación por software</string>
     <string name="category_audio">Solo audio</string>
     <string name="category_no_reencode">Sin recodificar</string>
     <string name="category_create">Crear</string>
-    <string name="convert_helper">Elige una conversión, añade archivos y luego toca Iniciar. Nada se ejecuta hasta que tú lo digas.</string>
     <string name="trim_start">Inicio (segundos)</string>
     <string name="trim_end">Fin (segundos)</string>
     <string name="add_files">Añadir archivos</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Añadir archivos</string>
     <string name="tour_add_body">Toca este botón y elige tus archivos. Todavía no empieza nada. Esperan hasta que toques Iniciar.</string>
     <string name="tour_pick_title">Elige una conversión</string>
-    <string name="tour_pick_body">Los preajustes de hardware son rápidos y cuidan la batería. Los preajustes de software son más lentos pero dan la mejor calidad. Personalizado te deja ajustarlo todo tú mismo. Elige primero: cada archivo que añadas usa la conversión que elegiste.</string>
+    <string name="tour_pick_body">Cuando eliges archivos, aparece el menú de conversión. Los preajustes de hardware son rápidos y cuidan la batería. Los preajustes de software son más lentos pero dan la mejor calidad. Personalizado te deja ajustarlo todo tú mismo.</string>
     <string name="tour_start_title">Inicia cuando estés listo</string>
-    <string name="tour_start_body">Después de añadir archivos, aparece un botón Iniciar debajo de Añadir archivos. Tócalo para empezar. Hasta entonces, nada se ejecuta.</string>
+    <string name="tour_start_body">Después de elegir archivos y una conversión, aparece un botón Iniciar debajo de Añadir archivos. Tócalo para empezar. Hasta entonces, nada se ejecuta.</string>
     <string name="tour_queue_title">La pestaña Cola</string>
     <string name="tour_queue_body">Todas tus conversiones viven aquí. Puedes ver el progreso y la velocidad, ver el comando exacto que se ejecutó y guardar el registro de depuración de una tarea.</string>
     <string name="tour_hardware_title">Tu hardware</string>

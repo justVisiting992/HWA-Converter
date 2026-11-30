@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW dekodavimas</string>
     <string name="chip_av1_hw_decode">AV1 HW dekodavimas</string>
     <string name="convert_with">Konvertuoti naudojant</string>
+    <string name="convert_pick_first">Pasirinkite failą, kad pradėtumėte, tada pasirinkite konvertavimą.</string>
     <string name="category_hardware">Aparatinis kodavimas</string>
     <string name="category_software">Programinis kodavimas</string>
     <string name="category_audio">Tik garsas</string>
     <string name="category_no_reencode">Be perkodavimo</string>
     <string name="category_create">Kurti</string>
-    <string name="convert_helper">Pasirinkite konvertavimą, pridėkite failus ir palieskite „Pradėti“. Nieko nevyksta, kol nepasakysite.</string>
     <string name="trim_start">Pradžia (sekundės)</string>
     <string name="trim_end">Pabaiga (sekundės)</string>
     <string name="add_files">Pridėti failus</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Pridėti failus</string>
     <string name="tour_add_body">Palieskite šį mygtuką ir pasirinkite failus. Dar niekas neprasideda. Jie laukia, kol paliesite „Pradėti“.</string>
     <string name="tour_pick_title">Pasirinkite konvertavimą</string>
-    <string name="tour_pick_body">Aparatiniai nustatymai yra greiti ir tausoja akumuliatorių. Programiniai nustatymai lėtesni, bet suteikia geriausią kokybę. „Pasirinktinis“ leidžia viską nustatyti patiems. Pirmiausia pasirinkite: kiekvienas pridedamas failas naudoja jūsų pasirinktą konvertavimą.</string>
+    <string name="tour_pick_body">Pasirinkus failus, pasirodo konvertavimo meniu. Aparatiniai nustatymai yra greiti ir tausoja akumuliatorių. Programiniai nustatymai lėtesni, bet suteikia geriausią kokybę. „Pasirinktinis“ leidžia viską nustatyti patiems.</string>
     <string name="tour_start_title">Pradėkite, kai būsite pasirengę</string>
-    <string name="tour_start_body">Pridėjus failų, po „Pridėti failus“ atsiranda mygtukas „Pradėti“. Palieskite jį, kad pradėtumėte. Iki tol niekas nevyksta.</string>
+    <string name="tour_start_body">Pasirinkus failus ir konvertavimą, po „Pridėti failus“ atsiranda mygtukas „Pradėti“. Palieskite jį, kad pradėtumėte. Iki tol niekas nevyksta.</string>
     <string name="tour_queue_title">Skirtukas „Eilė“</string>
     <string name="tour_queue_body">Čia yra visi jūsų konvertavimai. Galite stebėti eigą ir greitį, matyti tiksliai vykdytą komandą ir įrašyti užduoties derinimo žurnalą.</string>
     <string name="tour_hardware_title">Jūsų aparatinė įranga</string>

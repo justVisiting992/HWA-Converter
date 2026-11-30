@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW-avkodning</string>
     <string name="chip_av1_hw_decode">AV1 HW-avkodning</string>
     <string name="convert_with">Konvertera med</string>
+    <string name="convert_pick_first">Välj en fil för att börja och välj sedan en konvertering.</string>
     <string name="category_hardware">Maskinvarukodning</string>
     <string name="category_software">Programvarukodning</string>
     <string name="category_audio">Endast ljud</string>
     <string name="category_no_reencode">Ingen omkodning</string>
     <string name="category_create">Skapa</string>
-    <string name="convert_helper">Välj en konvertering, lägg till filer och tryck sedan på Start. Inget körs förrän du säger till.</string>
     <string name="trim_start">Start (sekunder)</string>
     <string name="trim_end">Slut (sekunder)</string>
     <string name="add_files">Lägg till filer</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Lägg till filer</string>
     <string name="tour_add_body">Tryck på den här knappen och välj dina filer. Inget startar ännu. De väntar tills du trycker på Start.</string>
     <string name="tour_pick_title">Välj en konvertering</string>
-    <string name="tour_pick_body">Maskinvaruförinställningar är snabba och snälla mot batteriet. Programvaruförinställningar är långsammare men ger bästa kvalitet. Anpassad låter dig ställa in allt själv. Välj först: varje fil du lägger till använder den konvertering du valde.</string>
+    <string name="tour_pick_body">När du har valt filer visas konverteringsmenyn. Maskinvaruförinställningar är snabba och snälla mot batteriet. Programvaruförinställningar är långsammare men ger bästa kvalitet. Anpassad låter dig ställa in allt själv.</string>
     <string name="tour_start_title">Starta när du är redo</string>
-    <string name="tour_start_body">När du har lagt till filer visas en Start-knapp under Lägg till filer. Tryck på den för att börja. Fram till dess körs inget.</string>
+    <string name="tour_start_body">När du har valt filer och en konvertering visas en Start-knapp under Lägg till filer. Tryck på den för att börja. Fram till dess körs inget.</string>
     <string name="tour_queue_title">Fliken Kö</string>
     <string name="tour_queue_body">Alla dina konverteringar bor här. Du kan följa förlopp och hastighet, se det exakta kommandot som kördes och spara ett jobbs felsökningslogg.</string>
     <string name="tour_hardware_title">Din maskinvara</string>

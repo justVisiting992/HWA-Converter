@@ -30,7 +30,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -38,6 +37,7 @@ import io.github.justvisiting992.mediaconverter.BuildConfig
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.update.UpdateController
 import io.github.justvisiting992.mediaconverter.ui.components.OnGradientTextShadow
+import io.github.justvisiting992.mediaconverter.ui.components.rememberActivityStarter
 import io.github.justvisiting992.mediaconverter.ui.components.HeroPanel
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
 import io.github.justvisiting992.mediaconverter.ui.components.InfoChip
@@ -57,9 +57,9 @@ fun AboutScreen(
     updateController: UpdateController,
     onReplayTour: () -> Unit = {},
 ) {
-    val context = LocalContext.current
+    val startActivity = rememberActivityStarter()
     fun open(url: String) {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     }
     val updateStatus by updateController.status.collectAsState()
     val autoCheck by updateController.autoCheck.collectAsState()

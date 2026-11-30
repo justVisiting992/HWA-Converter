@@ -86,6 +86,7 @@ import io.github.justvisiting992.mediaconverter.core.queue.ConversionQueue
 import io.github.justvisiting992.mediaconverter.core.queue.ConversionQueueViewModel
 import io.github.justvisiting992.mediaconverter.core.queue.JobStatus
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
+import io.github.justvisiting992.mediaconverter.ui.components.rememberActivityStarter
 import io.github.justvisiting992.mediaconverter.ui.components.InfoChip
 import io.github.justvisiting992.mediaconverter.ui.components.OnGradientTextShadow
 import io.github.justvisiting992.mediaconverter.ui.components.Thumbnails
@@ -376,6 +377,10 @@ private fun JobCard(
     onSaveLog: () -> Unit = {},
 ) {
     val context = LocalContext.current
+    // Intents leave through the hosting Activity: the composition
+    // context is the language-wrapped configuration context, which
+    // cannot start activities (see rememberActivityStarter).
+    val startActivity = rememberActivityStarter()
     // Sharing a log that is not saved yet saves it first, then shares
     // when the saved URI lands on the job.
     var pendingLogShare by remember(job.id) { mutableStateOf(false) }
@@ -389,7 +394,7 @@ private fun JobCard(
                 putExtra(Intent.EXTRA_STREAM, savedLogUri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_debug_log_title)))
+            startActivity(Intent.createChooser(intent, context.getString(R.string.share_debug_log_title)))
         }
     }
     // Share the debug log: share the saved file when there is one,
@@ -402,7 +407,7 @@ private fun JobCard(
                 putExtra(Intent.EXTRA_STREAM, job.logUri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            context.startActivity(
+            startActivity(
                 Intent.createChooser(
                     intent,
                     context.getString(R.string.share_debug_log_title),
@@ -685,7 +690,7 @@ private fun JobCard(
                                 contentPadding = PaddingValues(horizontal = 12.dp),
                                 onClick = {
                                 runCatching {
-                                    context.startActivity(
+                                    startActivity(
                                         Intent(Intent.ACTION_VIEW).apply {
                                             setDataAndType(outUri, outMime)
                                             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -711,7 +716,7 @@ private fun JobCard(
                                         putExtra(Intent.EXTRA_STREAM, outUri)
                                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                     }
-                                    context.startActivity(
+                                    startActivity(
                                         Intent.createChooser(send, context.getString(R.string.share_file_title)),
                                     )
                                 }

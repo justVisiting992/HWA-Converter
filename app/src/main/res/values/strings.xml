@@ -29,12 +29,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW decode</string>
     <string name="chip_av1_hw_decode">AV1 HW decode</string>
     <string name="convert_with">Convert with</string>
+    <string name="convert_pick_first">Pick a file to begin, then choose a conversion.</string>
     <string name="category_hardware">Hardware encode</string>
     <string name="category_software">Software encode</string>
     <string name="category_audio">Audio only</string>
     <string name="category_no_reencode">No re-encode</string>
     <string name="category_create">Create</string>
-    <string name="convert_helper">Pick a conversion, add files, then tap Start. Nothing runs until you say so.</string>
     <string name="trim_start">Start (seconds)</string>
     <string name="trim_end">End (seconds)</string>
     <string name="add_files">Add files</string>
@@ -236,9 +236,9 @@
     <string name="tour_add_title">Add files</string>
     <string name="tour_add_body">Tap this button and pick your files. Nothing starts yet. They wait until you tap Start.</string>
     <string name="tour_pick_title">Pick a conversion</string>
-    <string name="tour_pick_body">Hardware presets are fast and easy on the battery. Software presets are slower but give the best quality. Custom lets you set everything yourself. Pick first: every file you add uses the conversion you chose.</string>
+    <string name="tour_pick_body">Once you pick files, the conversion menu appears. Hardware presets are fast and easy on the battery. Software presets are slower but give the best quality. Custom lets you set everything yourself.</string>
     <string name="tour_start_title">Start when you\'re ready</string>
-    <string name="tour_start_body">After you add files, a Start button appears under Add files. Tap it to begin. Until then, nothing runs.</string>
+    <string name="tour_start_body">After you pick files and choose a conversion, a Start button appears under Add files. Tap it to begin. Until then, nothing runs.</string>
     <string name="tour_queue_title">The Queue tab</string>
     <string name="tour_queue_body">All your conversions live here. You can watch progress and speed, see the exact command that ran, and save a job\'s debug log.</string>
     <string name="tour_hardware_title">Your hardware</string>

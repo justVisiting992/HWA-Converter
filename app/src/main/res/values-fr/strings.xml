@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">Décodage HW HEVC</string>
     <string name="chip_av1_hw_decode">Décodage HW AV1</string>
     <string name="convert_with">Convertir avec</string>
+    <string name="convert_pick_first">Choisissez un fichier pour commencer, puis choisissez une conversion.</string>
     <string name="category_hardware">Encodage matériel</string>
     <string name="category_software">Encodage logiciel</string>
     <string name="category_audio">Audio seul</string>
     <string name="category_no_reencode">Sans réencodage</string>
     <string name="category_create">Créer</string>
-    <string name="convert_helper">Choisissez une conversion, ajoutez des fichiers, puis touchez Démarrer. Rien ne se lance tant que vous ne le demandez pas.</string>
     <string name="trim_start">Début (secondes)</string>
     <string name="trim_end">Fin (secondes)</string>
     <string name="add_files">Ajouter des fichiers</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Ajouter des fichiers</string>
     <string name="tour_add_body">Touchez ce bouton et choisissez vos fichiers. Rien ne démarre encore. Ils attendent que vous touchiez Démarrer.</string>
     <string name="tour_pick_title">Choisir une conversion</string>
-    <string name="tour_pick_body">Les préréglages matériels sont rapides et doux pour la batterie. Les préréglages logiciels sont plus lents mais donnent la meilleure qualité. Personnalisé vous laisse tout régler vous-même. Choisissez d\'abord : chaque fichier que vous ajoutez utilise la conversion que vous avez choisie.</string>
+    <string name="tour_pick_body">Une fois vos fichiers choisis, le menu de conversion apparaît. Les préréglages matériels sont rapides et doux pour la batterie. Les préréglages logiciels sont plus lents mais donnent la meilleure qualité. Personnalisé vous laisse tout régler vous-même.</string>
     <string name="tour_start_title">Démarrez quand vous êtes prêt</string>
-    <string name="tour_start_body">Après avoir ajouté des fichiers, un bouton Démarrer apparaît sous Ajouter des fichiers. Touchez-le pour commencer. Jusque-là, rien ne se lance.</string>
+    <string name="tour_start_body">Après avoir choisi des fichiers et une conversion, un bouton Démarrer apparaît sous Ajouter des fichiers. Touchez-le pour commencer. Jusque-là, rien ne se lance.</string>
     <string name="tour_queue_title">L\'onglet File d\'attente</string>
     <string name="tour_queue_body">Toutes vos conversions vivent ici. Vous pouvez suivre la progression et la vitesse, voir la commande exacte exécutée et enregistrer le journal de débogage d\'une tâche.</string>
     <string name="tour_hardware_title">Votre matériel</string>

@@ -117,14 +117,14 @@ private val TOUR_STEPS = listOf(
         bodyRes = R.string.tour_welcome_body,
     ),
     TourStep(
-        tab = Tab.CONVERT, targetKey = TourKeys.PRESETS,
-        titleRes = R.string.tour_pick_title,
-        bodyRes = R.string.tour_pick_body,
-    ),
-    TourStep(
         tab = Tab.CONVERT, targetKey = TourKeys.ADD_FILES,
         titleRes = R.string.tour_add_title,
         bodyRes = R.string.tour_add_body,
+    ),
+    TourStep(
+        tab = Tab.CONVERT, targetKey = TourKeys.PRESETS,
+        titleRes = R.string.tour_pick_title,
+        bodyRes = R.string.tour_pick_body,
     ),
     TourStep(
         tab = Tab.CONVERT, targetKey = TourKeys.START,

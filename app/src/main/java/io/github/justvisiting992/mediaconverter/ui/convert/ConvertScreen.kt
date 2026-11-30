@@ -2,6 +2,7 @@ package io.github.justvisiting992.mediaconverter.ui.convert
 
 import android.Manifest
 import android.content.Intent
+import android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -141,10 +142,14 @@ private fun categoriesFor(available: List<ConversionPreset>): List<PresetCategor
 }
 
 /**
- * The Convert tab: pick files, pick a conversion from the categorized
- * menu (only what this device can actually run is shown), and watch the
- * queue work through the jobs one at a time. The Custom entry opens the
- * manual panel: container, codecs, quality, size, decode path.
+ * The Convert tab, in three staged steps: pick files, pick a
+ * conversion from the categorized menu (only what this device can
+ * actually run is shown), then tap Start. Before the first pick the
+ * tab shows only the hero and a line saying to pick a file; the
+ * menus appear for a staged batch and leave with it, while the
+ * queue works through the jobs one at a time. The Custom entry
+ * opens the manual panel: container, codecs, quality, size, decode
+ * path.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -181,12 +186,16 @@ fun ConvertScreen(
         report?.let { PresetCommands.availablePresets(it) } ?: emptyList()
     }
     val categories = remember(presets) { categoriesFor(presets) }
-    var selectedPresetId by remember { mutableStateOf<String?>(null) }
-    val selected = presets.firstOrNull { it.id == selectedPresetId } ?: presets.firstOrNull()
+    // The staged batch: the files picked for the next conversion.
+    // Picking only stages them; the menus below belong to a staged
+    // batch, and nothing is pre-chosen, the conversion is picked
+    // after the menus appear. Start creates the jobs.
+    var stagedUris by remember { mutableStateOf<List<Uri>>(emptyList()) }
+    var batchPresetId by remember { mutableStateOf<String?>(null) }
+    val batchPreset = presets.firstOrNull { it.id == batchPresetId }
+    val staged = stagedUris.isNotEmpty()
     var expandedTitle by remember(categories) {
-        mutableStateOf(
-            categories.firstOrNull { cat -> cat.members.any { it == selected } }?.titleRes,
-        )
+        mutableStateOf(categories.firstOrNull()?.titleRes)
     }
 
     var trimStart by remember { mutableStateOf("") }
@@ -205,8 +214,7 @@ fun ConvertScreen(
     val picker = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenMultipleDocuments(),
     ) { uris ->
-        val preset = selected
-        if (uris.isNotEmpty() && report != null && preset != null) {
+        if (uris.isNotEmpty() && report != null) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                 ContextCompat.checkSelfPermission(
                     context, Manifest.permission.POST_NOTIFICATIONS,
@@ -214,31 +222,10 @@ fun ConvertScreen(
             ) {
                 notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
-            val manual = if (preset == ConversionPreset.CUSTOM) {
-                PresetCommands.ManualOptions(
-                    container = manualContainer,
-                    video = manualVideo,
-                    audio = manualAudio,
-                    videoBitrateKbps = manualBitrate.toIntOrNull(),
-                    crf = manualCrf.toIntOrNull(),
-                    audioBitrateKbps = manualAudioBitrate.toIntOrNull() ?: 128,
-                    maxHeight = manualMaxHeight,
-                    hardwareDecode = manualHwDecode,
-                )
-            } else {
-                null
-            }
-            queueViewModel.addJobs(
-                context = context,
-                uris = uris,
-                preset = preset,
-                report = report,
-                trimStartSeconds = trimStart.toDoubleOrNull(),
-                trimEndSeconds = trimEnd.toDoubleOrNull(),
-                manual = manual,
-            )
-            // No tab jump: the jobs wait for Start right here, and
-            // the Start button below is how the user says go.
+            // Stage the files, convert nothing: the menus appear
+            // for them, and Start (below) creates their jobs with
+            // the conversion the user picks next.
+            stagedUris = stagedUris + uris
         }
     }
 
@@ -252,6 +239,16 @@ fun ConvertScreen(
             item { Text(stringResource(R.string.convert_probing)) }
         } else {
             item { ConvertHero(report) }
+            if (!staged) {
+                item {
+                    Text(
+                        stringResource(R.string.convert_pick_first),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
+            } else {
             item {
                 Text(
                     stringResource(R.string.convert_with),
@@ -264,7 +261,7 @@ fun ConvertScreen(
                 val card: @Composable () -> Unit = {
                     CategoryCard(
                         category = category,
-                        selected = selected,
+                        selected = batchPreset,
                         expanded = expandedTitle == category.titleRes,
                         onToggle = {
                             expandedTitle =
@@ -272,7 +269,7 @@ fun ConvertScreen(
                                 else category.titleRes
                         },
                         onSelect = { preset ->
-                            selectedPresetId = preset.id
+                            batchPresetId = preset.id
                         },
                     )
                 }
@@ -284,7 +281,7 @@ fun ConvertScreen(
             }
             item {
                 AnimatedVisibility(
-                    visible = selected == ConversionPreset.CUSTOM,
+                    visible = batchPreset == ConversionPreset.CUSTOM,
                     enter = expandVertically() + fadeIn(),
                     exit = shrinkVertically() + fadeOut(),
                 ) {
@@ -311,7 +308,7 @@ fun ConvertScreen(
             }
             item {
                 AnimatedVisibility(
-                    visible = selected == ConversionPreset.TRIM_COPY,
+                    visible = batchPreset == ConversionPreset.TRIM_COPY,
                     enter = expandVertically() + fadeIn(),
                     exit = shrinkVertically() + fadeOut(),
                 ) {
@@ -342,23 +339,14 @@ fun ConvertScreen(
                     }
                 }
             }
-        }
-
-        if (report != null) {
-            item {
-                Text(
-                    stringResource(R.string.convert_helper),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp),
-                )
             }
         }
     }
     if (report != null) {
         // The action stack, floating above the navigation pill:
-        // Add files on top; Start below it, present only while
-        // picked files are waiting. Nothing converts until Start.
+        // Add files on top; Start below it once a staged batch has
+        // its conversion, and a second Start for jobs already
+        // waiting on the gate. Nothing converts until Start.
         // The stack is measured from the same navigation-bar inset
         // the pill floats above, not from the screen's edge: the
         // pill is 60 dp tall with a 12 dp margin, so 84 dp leaves
@@ -379,6 +367,60 @@ fun ConvertScreen(
                 text = { Text(stringResource(R.string.add_files)) },
                 modifier = Modifier.tourTarget(TourKeys.ADD_FILES),
             )
+            if (staged && batchPreset != null) {
+                ExtendedFloatingActionButton(
+                    onClick = {
+                        batchPreset?.let { preset ->
+                            val rep = report ?: return@let
+                            val manual = if (preset == ConversionPreset.CUSTOM) {
+                                PresetCommands.ManualOptions(
+                                    container = manualContainer,
+                                    video = manualVideo,
+                                    audio = manualAudio,
+                                    videoBitrateKbps = manualBitrate.toIntOrNull(),
+                                    crf = manualCrf.toIntOrNull(),
+                                    audioBitrateKbps = manualAudioBitrate.toIntOrNull() ?: 128,
+                                    maxHeight = manualMaxHeight,
+                                    hardwareDecode = manualHwDecode,
+                                )
+                            } else {
+                                null
+                            }
+                            queueViewModel.addJobs(
+                                context = context,
+                                uris = stagedUris,
+                                preset = preset,
+                                report = rep,
+                                trimStartSeconds = trimStart.toDoubleOrNull(),
+                                trimEndSeconds = trimEnd.toDoubleOrNull(),
+                                manual = manual,
+                            )
+                            queueViewModel.start(context)
+                            // The batch is the queue's now: the tab
+                            // goes back to waiting for the next pick.
+                            stagedUris = emptyList()
+                            batchPresetId = null
+                            onStartPressed()
+                        }
+                    },
+                    icon = { Icon(Icons.Filled.PlayArrow, contentDescription = null) },
+                    text = {
+                        Text(
+                            if (stagedUris.size == 1) {
+                                stringResource(R.string.start_conversion)
+                            } else {
+                                stringResource(
+                                    R.string.start_conversions_n,
+                                    stagedUris.size,
+                                )
+                            },
+                        )
+                    },
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.tourTarget(TourKeys.START),
+                )
+            }
             if (awaitingStart) {
                 ExtendedFloatingActionButton(
                     onClick = {
@@ -400,7 +442,6 @@ fun ConvertScreen(
                     },
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.tourTarget(TourKeys.START),
                 )
             }
         }

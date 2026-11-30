@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">Декодирование HW HEVC</string>
     <string name="chip_av1_hw_decode">Декодирование HW AV1</string>
     <string name="convert_with">Конвертировать с помощью</string>
+    <string name="convert_pick_first">Выберите файл, чтобы начать, а затем выберите конвертацию.</string>
     <string name="category_hardware">Аппаратное кодирование</string>
     <string name="category_software">Программное кодирование</string>
     <string name="category_audio">Только аудио</string>
     <string name="category_no_reencode">Без перекодирования</string>
     <string name="category_create">Создать</string>
-    <string name="convert_helper">Выберите конвертацию, добавьте файлы и нажмите «Запуск». Ничего не начнётся, пока вы не скажете.</string>
     <string name="trim_start">Начало (секунды)</string>
     <string name="trim_end">Конец (секунды)</string>
     <string name="add_files">Добавить файлы</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Добавить файлы</string>
     <string name="tour_add_body">Нажмите эту кнопку и выберите файлы. Пока ничего не начинается. Они подождут, пока вы не нажмёте «Запуск».</string>
     <string name="tour_pick_title">Выберите конвертацию</string>
-    <string name="tour_pick_body">Аппаратные пресеты быстрые и экономят заряд. Программные пресеты медленнее, но дают лучшее качество. «Своё» позволяет настроить всё самостоятельно. Выбирайте сначала: каждый добавленный файл использует выбранную вами конвертацию.</string>
+    <string name="tour_pick_body">Когда вы выберете файлы, появится меню конвертации. Аппаратные пресеты быстрые и экономят заряд. Программные пресеты медленнее, но дают лучшее качество. «Своё» позволяет настроить всё самостоятельно.</string>
     <string name="tour_start_title">Начинайте, когда будете готовы</string>
-    <string name="tour_start_body">После добавления файлов под кнопкой «Добавить файлы» появится кнопка «Запуск». Нажмите её, чтобы начать. До этого ничего не работает.</string>
+    <string name="tour_start_body">После выбора файлов и конвертации под кнопкой «Добавить файлы» появится кнопка «Запуск». Нажмите её, чтобы начать. До этого ничего не работает.</string>
     <string name="tour_queue_title">Вкладка «Очередь»</string>
     <string name="tour_queue_body">Здесь живут все ваши конвертации. Вы можете следить за прогрессом и скоростью, видеть точную команду, которая выполнялась, и сохранять журнал отладки задания.</string>
     <string name="tour_hardware_title">Ваше оборудование</string>

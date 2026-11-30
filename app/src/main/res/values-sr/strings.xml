@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW декодирање</string>
     <string name="chip_av1_hw_decode">AV1 HW декодирање</string>
     <string name="convert_with">Конвертуј помоћу</string>
+    <string name="convert_pick_first">Изаберите фајл да бисте почели, а затим изаберите конверзију.</string>
     <string name="category_hardware">Хардверско кодирање</string>
     <string name="category_software">Софтверско кодирање</string>
     <string name="category_audio">Само звук</string>
     <string name="category_no_reencode">Без поновног кодирања</string>
     <string name="category_create">Креирање</string>
-    <string name="convert_helper">Изаберите конверзију, додајте датотеке, па додирните „Старт“. Ништа се не покреће док ви то не кажете.</string>
     <string name="trim_start">Почетак (секунде)</string>
     <string name="trim_end">Крај (секунде)</string>
     <string name="add_files">Додај датотеке</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Додај датотеке</string>
     <string name="tour_add_body">Додирните ово дугме и изаберите датотеке. Још ништа не почиње. Чекају док не додирнете „Старт“.</string>
     <string name="tour_pick_title">Изаберите конверзију</string>
-    <string name="tour_pick_body">Хардверски пресети су брзи и штеде батерију. Софтверски пресети су спорији, али дају најбољи квалитет. „Прилагођено“ вам омогућава да све подесите сами. Изаберите прво: сваки додати фајл користи конверзију коју сте изабрали.</string>
+    <string name="tour_pick_body">Када изаберете фајлове, појављује се мени конверзије. Хардверски пресети су брзи и штеде батерију. Софтверски пресети су спорији, али дају најбољи квалитет. „Прилагођено“ вам омогућава да све подесите сами.</string>
     <string name="tour_start_title">Почните када будете спремни</string>
-    <string name="tour_start_body">Након што додате датотеке, испод „Додај датотеке“ појављује се дугме „Старт“. Додирните га да бисте почели. До тада се ништа не покреће.</string>
+    <string name="tour_start_body">Након што изаберете датотеке и конверзију, испод „Додај датотеке“ појављује се дугме „Старт“. Додирните га да бисте почели. До тада се ништа не покреће.</string>
     <string name="tour_queue_title">Картица „Ред чекања“</string>
     <string name="tour_queue_body">Све ваше конверзије су овде. Можете пратити напредак и брзину, видети тачну команду која је извршена и сачувати дневник за отклањање грешака неког посла.</string>
     <string name="tour_hardware_title">Ваш хардвер</string>

@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW-purku</string>
     <string name="chip_av1_hw_decode">AV1 HW-purku</string>
     <string name="convert_with">Muunna muodossa</string>
+    <string name="convert_pick_first">Valitse tiedosto aloittaaksesi ja valitse sitten muunnos.</string>
     <string name="category_hardware">Laitteistokoodaus</string>
     <string name="category_software">Ohjelmistokoodaus</string>
     <string name="category_audio">Vain ääni</string>
     <string name="category_no_reencode">Ei uudelleenkoodausta</string>
     <string name="category_create">Luo</string>
-    <string name="convert_helper">Valitse muunnos, lisää tiedostot ja napauta sitten Aloita. Mikään ei käynnisty, ennen kuin sanot niin.</string>
     <string name="trim_start">Alku (sekuntia)</string>
     <string name="trim_end">Loppu (sekuntia)</string>
     <string name="add_files">Lisää tiedostoja</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Lisää tiedostoja</string>
     <string name="tour_add_body">Napauta tätä painiketta ja valitse tiedostosi. Mikään ei käynnisty vielä. Ne odottavat, kunnes napautat Aloita.</string>
     <string name="tour_pick_title">Valitse muunnos</string>
-    <string name="tour_pick_body">Laitteistoesiasetukset ovat nopeita ja säästävät akkua. Ohjelmistoesiasetukset ovat hitaampia, mutta antavat parhaan laadun. Mukautetulla voit asettaa kaiken itse. Valitse ensin: jokainen lisäämäsi tiedosto käyttää valitsemaasi muunnosta.</string>
+    <string name="tour_pick_body">Kun olet valinnut tiedostoja, muunnosvalikko tulee näkyviin. Laitteistoesiasetukset ovat nopeita ja säästävät akkua. Ohjelmistoesiasetukset ovat hitaampia, mutta antavat parhaan laadun. Mukautetulla voit asettaa kaiken itse.</string>
     <string name="tour_start_title">Aloita, kun olet valmis</string>
-    <string name="tour_start_body">Kun olet lisännyt tiedostoja, Lisää tiedostoja -kohdan alle ilmestyy Aloita-painike. Aloita napauttamalla sitä. Siihen asti mikään ei käynnisty.</string>
+    <string name="tour_start_body">Kun olet valinnut tiedostoja ja muunnoksen, Lisää tiedostoja -kohdan alle ilmestyy Aloita-painike. Aloita napauttamalla sitä. Siihen asti mikään ei käynnisty.</string>
     <string name="tour_queue_title">Jono-välilehti</string>
     <string name="tour_queue_body">Kaikki muunnoksesi ovat täällä. Voit seurata edistymistä ja nopeutta, nähdä tarkan ajetun komennon ja tallentaa työn vianmäärityslokin.</string>
     <string name="tour_hardware_title">Laitteistosi</string>

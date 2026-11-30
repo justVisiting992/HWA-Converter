@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC dekodim hardueri</string>
     <string name="chip_av1_hw_decode">AV1 dekodim hardueri</string>
     <string name="convert_with">Konverto me</string>
+    <string name="convert_pick_first">Zgjidh një skedar për të filluar, pastaj zgjidh një konvertim.</string>
     <string name="category_hardware">Kodim me harduer</string>
     <string name="category_software">Kodim me softuer</string>
     <string name="category_audio">Vetëm audio</string>
     <string name="category_no_reencode">Pa rikodim</string>
     <string name="category_create">Krijo</string>
-    <string name="convert_helper">Zgjidh një konvertim, shto skedarë, pastaj prek Fillo. Asgjë nuk ekzekutohet derisa ta thuash ti.</string>
     <string name="trim_start">Fillimi (sekonda)</string>
     <string name="trim_end">Fundi (sekonda)</string>
     <string name="add_files">Shto skedarë</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Shto skedarë</string>
     <string name="tour_add_body">Prek këtë buton dhe zgjidh skedarët e tu. Asgjë nuk fillon ende. Ata presin derisa të prekësh Fillo.</string>
     <string name="tour_pick_title">Zgjidh një konvertim</string>
-    <string name="tour_pick_body">Paracaktimet e harduerit janë të shpejta dhe kursejnë baterinë. Paracaktimet e softuerit janë më të ngadalta por japin cilësinë më të mirë. I personalizuari të lë t\'i caktosh vetë të gjitha. Zgjidh i pari: çdo skedar që shton përdor konvertimin që zgjodhe.</string>
+    <string name="tour_pick_body">Kur zgjedh skedarë, shfaqet menyja e konvertimit. Paracaktimet e harduerit janë të shpejta dhe kursejnë baterinë. Paracaktimet e softuerit janë më të ngadalta por japin cilësinë më të mirë. I personalizuari të lë t\'i caktosh vetë të gjitha.</string>
     <string name="tour_start_title">Fillo kur të jesh gati</string>
-    <string name="tour_start_body">Pasi të shtosh skedarë, një buton Fillo shfaqet poshtë Shto skedarë. Preke për të filluar. Deri atëherë, asgjë nuk ekzekutohet.</string>
+    <string name="tour_start_body">Pasi të zgjedhësh skedarë dhe një konvertim, një buton Fillo shfaqet poshtë Shto skedarë. Preke për të filluar. Deri atëherë, asgjë nuk ekzekutohet.</string>
     <string name="tour_queue_title">Skeda Radha</string>
     <string name="tour_queue_body">Të gjitha konvertimet e tua janë këtu. Mund të shikosh ecurinë dhe shpejtësinë, të shohësh komandën e saktë që u ekzekutua dhe të ruash regjistrin e korrigjimit të një pune.</string>
     <string name="tour_hardware_title">Hardueri yt</string>

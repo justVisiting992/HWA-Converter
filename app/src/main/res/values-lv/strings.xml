@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW dekodēšana</string>
     <string name="chip_av1_hw_decode">AV1 HW dekodēšana</string>
     <string name="convert_with">Konvertēt ar</string>
+    <string name="convert_pick_first">Izvēlieties failu, lai sāktu, pēc tam izvēlieties konvertēšanu.</string>
     <string name="category_hardware">Aparatūras kodēšana</string>
     <string name="category_software">Programmatūras kodēšana</string>
     <string name="category_audio">Tikai audio</string>
     <string name="category_no_reencode">Bez pārkodēšanas</string>
     <string name="category_create">Izveidot</string>
-    <string name="convert_helper">Izvēlieties konvertēšanu, pievienojiet failus un pieskarieties „Sākt“. Nekas nesākas, kamēr nepateiksiet.</string>
     <string name="trim_start">Sākums (sekundes)</string>
     <string name="trim_end">Beigas (sekundes)</string>
     <string name="add_files">Pievienot failus</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Pievienot failus</string>
     <string name="tour_add_body">Pieskarieties šai pogai un izvēlieties failus. Vēl nekas nesākas. Tie gaida, kamēr pieskarsieties „Sākt“.</string>
     <string name="tour_pick_title">Izvēlieties konvertēšanu</string>
-    <string name="tour_pick_body">Aparatūras priekšiestatījumi ir ātri un taupa akumulatoru. Programmatūras priekšiestatījumi ir lēnāki, bet sniedz labāko kvalitāti. „Pielāgots“ ļauj visu iestatīt pašam. Vispirms izvēlieties: katrs pievienotais fails izmanto jūsu izvēlēto konvertēšanu.</string>
+    <string name="tour_pick_body">Kad esat izvēlējies failus, parādās konvertēšanas izvēlne. Aparatūras priekšiestatījumi ir ātri un taupa akumulatoru. Programmatūras priekšiestatījumi ir lēnāki, bet sniedz labāko kvalitāti. „Pielāgots“ ļauj visu iestatīt pašam.</string>
     <string name="tour_start_title">Sāciet, kad esat gatavs</string>
-    <string name="tour_start_body">Pēc failu pievienošanas zem „Pievienot failus“ parādās poga „Sākt“. Pieskarieties tai, lai sāktu. Līdz tam nekas nedarbojas.</string>
+    <string name="tour_start_body">Pēc failu un konvertēšanas izvēles zem „Pievienot failus“ parādās poga „Sākt“. Pieskarieties tai, lai sāktu. Līdz tam nekas nedarbojas.</string>
     <string name="tour_queue_title">Cilne „Rinda“</string>
     <string name="tour_queue_body">Šeit ir visas jūsu konvertēšanas. Varat vērot progresu un ātrumu, redzēt precīzu izpildīto komandu un saglabāt darba atkļūdošanas žurnālu.</string>
     <string name="tour_hardware_title">Jūsu aparatūra</string>

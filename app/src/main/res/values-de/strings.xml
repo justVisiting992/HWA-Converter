@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW-Decodierung</string>
     <string name="chip_av1_hw_decode">AV1 HW-Decodierung</string>
     <string name="convert_with">Konvertieren mit</string>
+    <string name="convert_pick_first">Wähle eine Datei, um zu beginnen, und dann eine Umwandlung.</string>
     <string name="category_hardware">Hardware-Kodierung</string>
     <string name="category_software">Software-Kodierung</string>
     <string name="category_audio">Nur Audio</string>
     <string name="category_no_reencode">Ohne Neukodierung</string>
     <string name="category_create">Erstellen</string>
-    <string name="convert_helper">Wähle eine Konvertierung, füge Dateien hinzu und tippe dann auf Start. Nichts läuft, bis du es sagst.</string>
     <string name="trim_start">Start (Sekunden)</string>
     <string name="trim_end">Ende (Sekunden)</string>
     <string name="add_files">Dateien hinzufügen</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Dateien hinzufügen</string>
     <string name="tour_add_body">Tippe auf diese Schaltfläche und wähle deine Dateien. Noch startet nichts. Sie warten, bis du auf Start tippst.</string>
     <string name="tour_pick_title">Eine Konvertierung wählen</string>
-    <string name="tour_pick_body">Hardware-Voreinstellungen sind schnell und schonen den Akku. Software-Voreinstellungen sind langsamer, liefern aber die beste Qualität. Mit Benutzerdefiniert stellst du alles selbst ein. Wähle zuerst: Jede Datei, die du hinzufügst, verwendet die von dir gewählte Umwandlung.</string>
+    <string name="tour_pick_body">Sobald du Dateien ausgewählt hast, erscheint das Umwandlungsmenü. Hardware-Voreinstellungen sind schnell und schonen den Akku. Software-Voreinstellungen sind langsamer, liefern aber die beste Qualität. Mit Benutzerdefiniert stellst du alles selbst ein.</string>
     <string name="tour_start_title">Starten, wenn du bereit bist</string>
-    <string name="tour_start_body">Nachdem du Dateien hinzugefügt hast, erscheint unter „Dateien hinzufügen“ eine Start-Schaltfläche. Tippe darauf, um zu beginnen. Bis dahin läuft nichts.</string>
+    <string name="tour_start_body">Nachdem du Dateien und eine Umwandlung ausgewählt hast, erscheint unter „Dateien hinzufügen“ eine Start-Schaltfläche. Tippe darauf, um zu beginnen. Bis dahin läuft nichts.</string>
     <string name="tour_queue_title">Der Tab Warteschlange</string>
     <string name="tour_queue_body">Alle deine Konvertierungen leben hier. Du kannst Fortschritt und Geschwindigkeit ansehen, den genauen Befehl sehen, der lief, und das Debug-Protokoll eines Auftrags speichern.</string>
     <string name="tour_hardware_title">Deine Hardware</string>

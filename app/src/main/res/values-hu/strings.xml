@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW dekódolás</string>
     <string name="chip_av1_hw_decode">AV1 HW dekódolás</string>
     <string name="convert_with">Konvertálás ezzel</string>
+    <string name="convert_pick_first">Válassz egy fájlt a kezdéshez, majd válassz egy konvertálást.</string>
     <string name="category_hardware">Hardveres kódolás</string>
     <string name="category_software">Szoftveres kódolás</string>
     <string name="category_audio">Csak hang</string>
     <string name="category_no_reencode">Újrakódolás nélkül</string>
     <string name="category_create">Létrehozás</string>
-    <string name="convert_helper">Válassz egy konvertálást, adj hozzá fájlokat, majd koppints az Indításra. Semmi nem fut, amíg nem mondod.</string>
     <string name="trim_start">Kezdés (másodperc)</string>
     <string name="trim_end">Vége (másodperc)</string>
     <string name="add_files">Fájlok hozzáadása</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Fájlok hozzáadása</string>
     <string name="tour_add_body">Koppints erre a gombra, és válaszd ki a fájljaidat. Még semmi nem indul. Megvárják, amíg az Indításra koppintasz.</string>
     <string name="tour_pick_title">Válassz konvertálást</string>
-    <string name="tour_pick_body">A hardveres presetek gyorsak és kímélik az akkumulátort. A szoftveres presetek lassabbak, de a legjobb minőséget adják. Az Egyénivel mindent magad állíthatsz be. Előbb válassz: minden hozzáadott fájl az általad kiválasztott konvertálást használja.</string>
+    <string name="tour_pick_body">Amint fájlokat választasz, megjelenik a konvertálás menü. A hardveres presetek gyorsak és kímélik az akkumulátort. A szoftveres presetek lassabbak, de a legjobb minőséget adják. Az Egyénivel mindent magad állíthatsz be.</string>
     <string name="tour_start_title">Indíts, amikor készen állsz</string>
-    <string name="tour_start_body">Miután fájlokat adtál hozzá, megjelenik egy Indítás gomb a Fájlok hozzáadása alatt. Koppints rá a kezdéshez. Addig semmi nem fut.</string>
+    <string name="tour_start_body">Miután fájlokat és konvertálást választottál, megjelenik egy Indítás gomb a Fájlok hozzáadása alatt. Koppints rá a kezdéshez. Addig semmi nem fut.</string>
     <string name="tour_queue_title">A Sor fül</string>
     <string name="tour_queue_body">Itt él az összes konvertálásod. Követheted a haladást és a sebességet, láthatod a pontos parancsot, amely futott, és mentheted egy feladat hibakeresési naplóját.</string>
     <string name="tour_hardware_title">A hardvered</string>

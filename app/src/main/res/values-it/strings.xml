@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">Decodifica HW HEVC</string>
     <string name="chip_av1_hw_decode">Decodifica HW AV1</string>
     <string name="convert_with">Converti con</string>
+    <string name="convert_pick_first">Scegli un file per iniziare, poi scegli una conversione.</string>
     <string name="category_hardware">Codifica hardware</string>
     <string name="category_software">Codifica software</string>
     <string name="category_audio">Solo audio</string>
     <string name="category_no_reencode">Nessuna ricodifica</string>
     <string name="category_create">Crea</string>
-    <string name="convert_helper">Scegli una conversione, aggiungi i file, poi tocca Avvia. Non parte nulla finché non lo dici tu.</string>
     <string name="trim_start">Inizio (secondi)</string>
     <string name="trim_end">Fine (secondi)</string>
     <string name="add_files">Aggiungi file</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Aggiungi file</string>
     <string name="tour_add_body">Tocca questo pulsante e scegli i tuoi file. Non parte ancora nulla. Aspettano finché non tocchi Avvia.</string>
     <string name="tour_pick_title">Scegli una conversione</string>
-    <string name="tour_pick_body">Le preimpostazioni hardware sono veloci e leggere sulla batteria. Le preimpostazioni software sono più lente ma danno la migliore qualità. Personalizzato ti lascia impostare tutto da solo. Scegli prima: ogni file che aggiungi usa la conversione che hai scelto.</string>
+    <string name="tour_pick_body">Quando scegli i file, compare il menu di conversione. Le preimpostazioni hardware sono veloci e leggere sulla batteria. Le preimpostazioni software sono più lente ma danno la migliore qualità. Personalizzato ti lascia impostare tutto da solo.</string>
     <string name="tour_start_title">Avvia quando sei pronto</string>
-    <string name="tour_start_body">Dopo aver aggiunto i file, sotto Aggiungi file appare un pulsante Avvia. Toccalo per iniziare. Fino ad allora, non parte nulla.</string>
+    <string name="tour_start_body">Dopo aver scelto i file e una conversione, sotto Aggiungi file appare un pulsante Avvia. Toccalo per iniziare. Fino ad allora, non parte nulla.</string>
     <string name="tour_queue_title">La scheda Coda</string>
     <string name="tour_queue_body">Tutte le tue conversioni vivono qui. Puoi guardare progresso e velocità, vedere il comando esatto che è stato eseguito e salvare il log di debug di un lavoro.</string>
     <string name="tour_hardware_title">Il tuo hardware</string>

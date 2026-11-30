@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">Decodare HW HEVC</string>
     <string name="chip_av1_hw_decode">Decodare HW AV1</string>
     <string name="convert_with">Convertește cu</string>
+    <string name="convert_pick_first">Alege un fișier pentru a începe, apoi alege o conversie.</string>
     <string name="category_hardware">Codare hardware</string>
     <string name="category_software">Codare software</string>
     <string name="category_audio">Doar audio</string>
     <string name="category_no_reencode">Fără recodare</string>
     <string name="category_create">Creare</string>
-    <string name="convert_helper">Alege o conversie, adaugă fișiere, apoi apasă Start. Nimic nu pornește până nu spui tu.</string>
     <string name="trim_start">Început (secunde)</string>
     <string name="trim_end">Sfârșit (secunde)</string>
     <string name="add_files">Adaugă fișiere</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Adaugă fișiere</string>
     <string name="tour_add_body">Apasă acest buton și alege fișierele. Nimic nu pornește încă. Așteaptă până apeși Start.</string>
     <string name="tour_pick_title">Alege o conversie</string>
-    <string name="tour_pick_body">Presetările hardware sunt rapide și blânde cu bateria. Presetările software sunt mai lente, dar oferă cea mai bună calitate. Personalizat îți permite să setezi totul singur. Alege mai întâi: fiecare fișier pe care îl adaugi folosește conversia pe care ai ales-o.</string>
+    <string name="tour_pick_body">După ce alegi fișiere, apare meniul de conversie. Presetările hardware sunt rapide și blânde cu bateria. Presetările software sunt mai lente, dar oferă cea mai bună calitate. Personalizat îți permite să setezi totul singur.</string>
     <string name="tour_start_title">Pornește când ești gata</string>
-    <string name="tour_start_body">După ce adaugi fișiere, un buton Start apare sub Adaugă fișiere. Apasă-l ca să începi. Până atunci, nimic nu rulează.</string>
+    <string name="tour_start_body">După ce alegi fișiere și o conversie, un buton Start apare sub Adaugă fișiere. Apasă-l ca să începi. Până atunci, nimic nu rulează.</string>
     <string name="tour_queue_title">Fila Coadă</string>
     <string name="tour_queue_body">Toate conversiile tale sunt aici. Poți urmări progresul și viteza, poți vedea comanda exactă care a rulat și poți salva jurnalul de depanare al unei lucrări.</string>
     <string name="tour_hardware_title">Hardware-ul tău</string>

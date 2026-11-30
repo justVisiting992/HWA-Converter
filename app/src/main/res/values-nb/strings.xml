@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW-dekoding</string>
     <string name="chip_av1_hw_decode">AV1 HW-dekoding</string>
     <string name="convert_with">Konverter med</string>
+    <string name="convert_pick_first">Velg en fil for å begynne, og velg deretter en konvertering.</string>
     <string name="category_hardware">Maskinvarekoding</string>
     <string name="category_software">Programvarekoding</string>
     <string name="category_audio">Kun lyd</string>
     <string name="category_no_reencode">Ingen omkoding</string>
     <string name="category_create">Opprett</string>
-    <string name="convert_helper">Velg en konvertering, legg til filer, og trykk deretter på Start. Ingenting kjører før du sier fra.</string>
     <string name="trim_start">Start (sekunder)</string>
     <string name="trim_end">Slutt (sekunder)</string>
     <string name="add_files">Legg til filer</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Legg til filer</string>
     <string name="tour_add_body">Trykk på denne knappen og velg filene dine. Ingenting starter ennå. De venter til du trykker på Start.</string>
     <string name="tour_pick_title">Velg en konvertering</string>
-    <string name="tour_pick_body">Maskinvareforhåndsinnstillinger er raske og snille mot batteriet. Programvareforhåndsinnstillinger er tregere, men gir best kvalitet. Tilpasset lar deg stille inn alt selv. Velg først: hver fil du legger til, bruker konverteringen du valgte.</string>
+    <string name="tour_pick_body">Når du har valgt filer, vises konverteringsmenyen. Maskinvareforhåndsinnstillinger er raske og snille mot batteriet. Programvareforhåndsinnstillinger er tregere, men gir best kvalitet. Tilpasset lar deg stille inn alt selv.</string>
     <string name="tour_start_title">Start når du er klar</string>
-    <string name="tour_start_body">Etter at du har lagt til filer, vises en Start-knapp under Legg til filer. Trykk på den for å begynne. Før det kjører ingenting.</string>
+    <string name="tour_start_body">Etter at du har valgt filer og en konvertering, vises en Start-knapp under Legg til filer. Trykk på den for å begynne. Før det kjører ingenting.</string>
     <string name="tour_queue_title">Kø-fanen</string>
     <string name="tour_queue_body">Alle konverteringene dine bor her. Du kan se fremdrift og hastighet, se den nøyaktige kommandoen som kjørte, og lagre en jobbs feilsøkingslogg.</string>
     <string name="tour_hardware_title">Maskinvaren din</string>

@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC descodificació maquinari</string>
     <string name="chip_av1_hw_decode">AV1 descodificació maquinari</string>
     <string name="convert_with">Converteix amb</string>
+    <string name="convert_pick_first">Tria un fitxer per començar i després tria una conversió.</string>
     <string name="category_hardware">Codificació per maquinari</string>
     <string name="category_software">Codificació per programari</string>
     <string name="category_audio">Només àudio</string>
     <string name="category_no_reencode">Sense recodificar</string>
     <string name="category_create">Crea</string>
-    <string name="convert_helper">Tria una conversió, afegeix fitxers i toca Inicia. No s\'executa res fins que tu ho diguis.</string>
     <string name="trim_start">Inici (segons)</string>
     <string name="trim_end">Final (segons)</string>
     <string name="add_files">Afegeix fitxers</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Afegeix fitxers</string>
     <string name="tour_add_body">Toca aquest botó i tria els teus fitxers. Encara no comença res. Esperen fins que toquis Inicia.</string>
     <string name="tour_pick_title">Tria una conversió</string>
-    <string name="tour_pick_body">Les preconfiguracions de maquinari són ràpides i gasten poca bateria. Les de programari són més lentes però donen la millor qualitat. Personalitzat et deixa configurar-ho tot tu mateix. Tria primer: cada fitxer que afegeixis utilitza la conversió que has triat.</string>
+    <string name="tour_pick_body">Un cop triïs fitxers, apareix el menú de conversió. Les preconfiguracions de maquinari són ràpides i gasten poca bateria. Les de programari són més lentes però donen la millor qualitat. Personalitzat et deixa configurar-ho tot tu mateix.</string>
     <string name="tour_start_title">Comença quan estiguis a punt</string>
-    <string name="tour_start_body">Després d\'afegir fitxers, apareix un botó Inicia a sota d\'Afegeix fitxers. Toca\'l per començar. Fins aleshores, no s\'executa res.</string>
+    <string name="tour_start_body">Després de triar fitxers i una conversió, apareix un botó Inicia a sota d\'Afegeix fitxers. Toca\'l per començar. Fins aleshores, no s\'executa res.</string>
     <string name="tour_queue_title">La pestanya Cua</string>
     <string name="tour_queue_body">Totes les teves conversions són aquí. Pots veure el progrés i la velocitat, veure l\'ordre exacta que s\'ha executat i desar el registre de depuració d\'una tasca.</string>
     <string name="tour_hardware_title">El teu maquinari</string>

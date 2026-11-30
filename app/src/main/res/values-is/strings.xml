@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC vélbúnaðarafkóðun</string>
     <string name="chip_av1_hw_decode">AV1 vélbúnaðarafkóðun</string>
     <string name="convert_with">Umbreyta með</string>
+    <string name="convert_pick_first">Veldu skrá til að byrja og veldu síðan umbreytingu.</string>
     <string name="category_hardware">Vélbúnaðarkóðun</string>
     <string name="category_software">Hugbúnaðarkóðun</string>
     <string name="category_audio">Aðeins hljóð</string>
     <string name="category_no_reencode">Engin endurkóðun</string>
     <string name="category_create">Búa til</string>
-    <string name="convert_helper">Veldu umbreytingu, bættu við skrám og ýttu síðan á Byrja. Ekkert keyrir fyrr en þú segir til.</string>
     <string name="trim_start">Upphaf (sekúndur)</string>
     <string name="trim_end">Lok (sekúndur)</string>
     <string name="add_files">Bæta við skrám</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Bæta við skrám</string>
     <string name="tour_add_body">Ýttu á þennan hnapp og veldu skrárnar þínar. Ekkert byrjar enn. Þær bíða þar til þú ýtir á Byrja.</string>
     <string name="tour_pick_title">Veldu umbreytingu</string>
-    <string name="tour_pick_body">Vélbúnaðarforstillingar eru fljótar og léttar á rafhlöðunni. Hugbúnaðarforstillingar eru hægari en gefa bestu gæðin. Sérsniðið veitir fulla stjórn á stillingum. Veldu fyrst: sérhver skrá sem þú bætir við notar umbreytinguna sem þú valdir.</string>
+    <string name="tour_pick_body">Þegar þú hefur valið skrár birtist umbreytingarvalmyndin. Vélbúnaðarforstillingar eru fljótar og léttar á rafhlöðunni. Hugbúnaðarforstillingar eru hægari en gefa bestu gæðin. Sérsniðið veitir fulla stjórn á stillingum.</string>
     <string name="tour_start_title">Byrjaðu þegar þú vilt</string>
-    <string name="tour_start_body">Eftir að þú bætir við skrám birtist Byrja hnappur fyrir neðan Bæta við skrám. Ýttu á hann til að byrja. Þangað til keyrir ekkert.</string>
+    <string name="tour_start_body">Eftir að þú velur skrár og umbreytingu birtist Byrja hnappur fyrir neðan Bæta við skrám. Ýttu á hann til að byrja. Þangað til keyrir ekkert.</string>
     <string name="tour_queue_title">Biðröð flipinn</string>
     <string name="tour_queue_body">Allar umbreytingarnar þínar eru hér. Þú getur fylgst með framvindu og hraða, séð nákvæmlega þá skipun sem var keyrð og vistað villuleitarskrá verks.</string>
     <string name="tour_hardware_title">Vélbúnaðurinn þinn</string>

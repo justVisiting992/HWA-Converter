@@ -22,12 +22,12 @@
     <string name="chip_hevc_hw_decode">HEVC HW декодиране</string>
     <string name="chip_av1_hw_decode">AV1 HW декодиране</string>
     <string name="convert_with">Конвертиране с</string>
+    <string name="convert_pick_first">Изберете файл, за да започнете, и после изберете преобразуване.</string>
     <string name="category_hardware">Хардуерно кодиране</string>
     <string name="category_software">Софтуерно кодиране</string>
     <string name="category_audio">Само аудио</string>
     <string name="category_no_reencode">Без прекодиране</string>
     <string name="category_create">Създаване</string>
-    <string name="convert_helper">Изберете конвертиране, добавете файлове и докоснете „Старт“. Нищо не се изпълнява, докато не кажете.</string>
     <string name="trim_start">Начало (секунди)</string>
     <string name="trim_end">Край (секунди)</string>
     <string name="add_files">Добавяне на файлове</string>
@@ -229,9 +229,9 @@
     <string name="tour_add_title">Добавяне на файлове</string>
     <string name="tour_add_body">Докоснете този бутон и изберете файловете си. Все още нищо не започва. Те изчакват, докато докоснете „Старт“.</string>
     <string name="tour_pick_title">Избор на конвертиране</string>
-    <string name="tour_pick_body">Хардуерните настройки са бързи и щадят батерията. Софтуерните настройки са по-бавни, но дават най-добро качество. „По избор“ ви позволява да настроите всичко сами. Изберете първо: всеки файл, който добавите, използва избраното от вас преобразуване.</string>
+    <string name="tour_pick_body">След като изберете файлове, се появява менюто за преобразуване. Хардуерните настройки са бързи и щадят батерията. Софтуерните настройки са по-бавни, но дават най-добро качество. „По избор“ ви позволява да настроите всичко сами.</string>
     <string name="tour_start_title">Започнете, когато сте готови</string>
-    <string name="tour_start_body">След като добавите файлове, под „Добавяне на файлове“ се появява бутон „Старт“. Докоснете го, за да започнете. Дотогава нищо не се изпълнява.</string>
+    <string name="tour_start_body">След като изберете файлове и преобразуване, под „Добавяне на файлове“ се появява бутон „Старт“. Докоснете го, за да започнете. Дотогава нищо не се изпълнява.</string>
     <string name="tour_queue_title">Разделът „Опашка“</string>
     <string name="tour_queue_body">Всички ваши конвертирания са тук. Можете да следите напредъка и скоростта, да видите точната изпълнена команда и да запазите журнала за отстраняване на грешки на дадена задача.</string>
     <string name="tour_hardware_title">Вашият хардуер</string>
