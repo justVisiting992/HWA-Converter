@@ -27,10 +27,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
@@ -50,6 +48,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -86,6 +85,7 @@ import io.github.justvisiting992.mediaconverter.ui.tour.TourKeys
 import io.github.justvisiting992.mediaconverter.ui.tour.TourPrefs
 import io.github.justvisiting992.mediaconverter.ui.tour.tourTarget
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 internal enum class Tab(@StringRes val titleRes: Int, val icon: ImageVector) {
@@ -177,8 +177,9 @@ class MainActivity : ComponentActivity() {
                     expertMode = on
                     ModePrefs.setExpert(applicationContext, on)
                     // The hardware tab does not exist in Easy Mode:
-                    // never leave the user standing on a hidden tab.
-                    if (!on && tab == Tab.HARDWARE) tab = Tab.CONVERT
+                    // the pager bridge below moves the user off a
+                    // tab that stops being visible, never leaving
+                    // them standing on a hidden one.
                 }
                 // The tabs the pill and the pager hold: one fewer
                 // in Easy Mode, where the hardware tab hides.
@@ -187,20 +188,29 @@ class MainActivity : ComponentActivity() {
                 } else {
                     Tab.entries.filter { it != Tab.HARDWARE }
                 }
-                // The pager is the tab body: swiping left or right
-                // moves between tabs, and the pill and the tour
-                // move the pager. Two one-way bridges keep them in
-                // sync: a tab change scrolls the pager to it, and
-                // the page a swipe is crossing to becomes the tab
-                // as soon as it is more than half shown, so the
-                // pill moves with the swipe instead of after it.
+                // The pager is the tab body, and it is the single
+                // source of truth for where the user is. The tab
+                // state only ever mirrors the pager's current page:
+                // one bridge, one direction. Navigation requests
+                // (the pill, the tour, the Convert tab's Start)
+                // animate the pager itself and write nothing, so
+                // nothing can fight the animation. The old design
+                // also wrote the tab on a tap and let a second
+                // bridge scroll the pager to it, while the first
+                // bridge rewrote the tab from every page the
+                // animation crossed: each crossing retriggered the
+                // scroll toward the page being crossed, and a tap
+                // on Settings landed on Queue, one tab short.
                 val pagerState = rememberPagerState(initialPage = 0) {
                     visibleTabs.size
                 }
-                LaunchedEffect(tab, visibleTabs) {
-                    val index = visibleTabs.indexOf(tab)
+                val navScope = rememberCoroutineScope()
+                fun goTo(target: Tab) {
+                    val index = visibleTabs.indexOf(target)
                     if (index >= 0 && index != pagerState.currentPage) {
-                        pagerState.animateScrollToPage(index)
+                        navScope.launch {
+                            pagerState.animateScrollToPage(index)
+                        }
                     }
                 }
                 LaunchedEffect(pagerState, visibleTabs) {
@@ -209,6 +219,12 @@ class MainActivity : ComponentActivity() {
                             if (landed != tab) tab = landed
                         }
                     }
+                }
+                // A tab that stops being visible (the hardware tab
+                // when Expert Mode turns off) hands the user to
+                // Convert.
+                LaunchedEffect(visibleTabs) {
+                    if (tab !in visibleTabs) goTo(Tab.CONVERT)
                 }
                 var tourOpen by remember {
                     mutableStateOf(!TourPrefs.seen(applicationContext))
@@ -239,7 +255,7 @@ class MainActivity : ComponentActivity() {
                             Tab.CONVERT -> ConvertScreen(
                                 reportState.value,
                                 Modifier.fillMaxSize().statusBarsPadding(),
-                                onStartPressed = { tab = Tab.QUEUE },
+                                onStartPressed = { goTo(Tab.QUEUE) },
                                 expertMode = expertMode,
                             )
                             Tab.QUEUE -> QueueScreen(
@@ -267,14 +283,14 @@ class MainActivity : ComponentActivity() {
                     }
                     FloatingNavBar(
                         selected = tab,
-                        onSelect = { tab = it },
+                        onSelect = { goTo(it) },
                         expertMode = expertMode,
                         modifier = Modifier.align(Alignment.BottomCenter),
                     )
                     if (tourOpen) {
                         FeatureTour(
                             currentTab = tab,
-                            onSelectTab = { tab = it },
+                            onSelectTab = { goTo(it) },
                             expertMode = expertMode,
                             onFinish = {
                                 TourPrefs.markSeen(applicationContext)
@@ -332,9 +348,10 @@ class MainActivity : ComponentActivity() {
  * together read as a stutter before the bar settled. Now the only
  * motion when the selection changes is the selected label itself
  * expanding or shrinking on its single tween, and the pill is
- * exactly as wide as its tabs make it, on every tab. On a screen
- * too narrow for every tab the row can still be dragged sideways
- * by hand; nothing ever scrolls it programmatically.
+ * exactly as wide as its tabs make it, on every tab. It is not
+ * scrollable either: as a scrollable row it kept whatever offset
+ * a wide moment left behind, with the first tab left half cut at
+ * the edge after the animation had already settled.
  */
 @Composable
 private fun FloatingNavBar(
@@ -357,7 +374,6 @@ private fun FloatingNavBar(
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .floatingSurface(shape)
             .clip(shape)
-            .horizontalScroll(rememberScrollState())
             .padding(6.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
