@@ -8,8 +8,13 @@ import android.webkit.MimeTypeMap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -261,27 +266,36 @@ fun QueueScreen(
             }
         }
         items(jobs, key = { it.id }) { job ->
-            JobCard(
-                job,
-                waitingToStart = awaitingStart,
-                onCancel = { queueViewModel.cancel(job.id) },
-                onSaveLog = { queueViewModel.saveLog(job.id) },
-                expertMode = expertMode,
-            )
+            // Cards fade in as jobs land and fade out when they
+            // are cleared, gliding over the gaps they leave.
+            Box(Modifier.animateItem()) {
+                JobCard(
+                    job,
+                    waitingToStart = awaitingStart,
+                    onCancel = { queueViewModel.cancel(job.id) },
+                    onSaveLog = { queueViewModel.saveLog(job.id) },
+                    expertMode = expertMode,
+                )
+            }
         }
     }
-    if (hasFinished || deletable.isNotEmpty()) {
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .navigationBarsPadding()
-                .padding(end = 16.dp, bottom = 84.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            horizontalAlignment = Alignment.End,
+    Column(
+        modifier = Modifier
+            .align(Alignment.BottomEnd)
+            .navigationBarsPadding()
+            .padding(end = 16.dp, bottom = 84.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalAlignment = Alignment.End,
+    ) {
+        AnimatedVisibility(
+            visible = hasFinished,
+            enter = fadeIn(tween(200)) +
+                slideInVertically(tween(200)) { it / 2 },
+            exit = fadeOut(tween(150)) +
+                slideOutVertically(tween(150)) { it / 2 },
         ) {
-            if (hasFinished) {
-                ExtendedFloatingActionButton(
-                    onClick = { queueViewModel.clearFinished() },
+            ExtendedFloatingActionButton(
+                onClick = { queueViewModel.clearFinished() },
                     icon = {
                         Icon(Icons.Filled.ClearAll, contentDescription = null)
                     },
@@ -293,9 +307,15 @@ fun QueueScreen(
                     contentColor = MaterialTheme.colorScheme.onSurface,
                 )
             }
-            if (deletable.isNotEmpty()) {
-                ExtendedFloatingActionButton(
-                    onClick = { confirmDelete = true },
+        AnimatedVisibility(
+            visible = deletable.isNotEmpty(),
+            enter = fadeIn(tween(200)) +
+                slideInVertically(tween(200)) { it / 2 },
+            exit = fadeOut(tween(150)) +
+                slideOutVertically(tween(150)) { it / 2 },
+        ) {
+            ExtendedFloatingActionButton(
+                onClick = { confirmDelete = true },
                     icon = {
                         Icon(Icons.Filled.Delete, contentDescription = null)
                     },
@@ -314,7 +334,6 @@ fun QueueScreen(
                     contentColor =
                         MaterialTheme.colorScheme.onErrorContainer,
                 )
-            }
         }
     }
     // The dialog's strings are resolved here, in the screen's own

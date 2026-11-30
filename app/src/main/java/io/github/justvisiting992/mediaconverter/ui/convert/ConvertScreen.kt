@@ -7,12 +7,17 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import android.webkit.MimeTypeMap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -30,7 +35,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -104,6 +111,7 @@ import io.github.justvisiting992.mediaconverter.ui.components.estimateOutputByte
 import io.github.justvisiting992.mediaconverter.ui.components.formatDurationMs
 import io.github.justvisiting992.mediaconverter.ui.components.formatEtaLeft
 import io.github.justvisiting992.mediaconverter.ui.components.formatSizeBytes
+import kotlinx.coroutines.delay
 
 /** Preset groups, in display order, the Convert tab's menu structure. */
 private data class PresetCategory(
@@ -259,7 +267,20 @@ fun ConvertScreen(
     }
 
     Box(modifier = modifier.fillMaxSize()) {
-    if (report != null && !staged) {
+    // The tab's two faces crossfade: picking the first file brings
+    // the staged list in over the empty state, and removing the
+    // last file fades the list back out into it.
+    AnimatedContent(
+        targetState = staged,
+        transitionSpec = {
+            (fadeIn(tween(220)) +
+                slideInVertically(tween(220)) { it / 10 })
+                .togetherWith(fadeOut(tween(160)))
+        },
+        label = "stagedState",
+        modifier = Modifier.fillMaxSize(),
+    ) { targetStaged ->
+    if (report != null && !targetStaged) {
         // Nothing staged: the hero, and the pick-first line
         // centered in the space between the hero and the bottom
         // bar, badged the way the Queue tab's empty state is.
@@ -294,8 +315,7 @@ fun ConvertScreen(
                 }
             }
         }
-    }
-    if (report == null || staged) {
+    } else {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 120.dp),
@@ -304,22 +324,39 @@ fun ConvertScreen(
         if (report == null) {
             item { Text(stringResource(R.string.convert_probing)) }
         } else {
-            item { if (expertMode) ConvertHero(report) else EasyHero() }
-            items(stagedFiles, key = { it.uri.toString() }) { file ->
-                StagedFileCard(
-                    file,
-                    onRemove = { queueViewModel.unstage(file.uri) },
-                    expertMode = expertMode,
-                )
+            item(key = "hero") {
+                StaggeredContent(index = 0, animatePlacement = false) {
+                    if (expertMode) ConvertHero(report) else EasyHero()
+                }
             }
-            item {
-                Text(
-                    stringResource(R.string.convert_with),
-                    style = MaterialTheme.typography.titleMedium,
-                )
+            itemsIndexed(
+                stagedFiles,
+                key = { _, f -> f.uri.toString() },
+            ) { index, file ->
+                StaggeredContent(index = 1 + index, animatePlacement = true) {
+                    StagedFileCard(
+                        file,
+                        onRemove = { queueViewModel.unstage(file.uri) },
+                        expertMode = expertMode,
+                    )
+                }
+            }
+            item(key = "convert_with") {
+                StaggeredContent(
+                    index = 1 + stagedFiles.size,
+                    animatePlacement = false,
+                ) {
+                    Text(
+                        stringResource(R.string.convert_with),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
             }
             if (expertMode) {
-            items(categories, key = { it.titleRes }) { category ->
+            itemsIndexed(
+                categories,
+                key = { _, c -> c.titleRes },
+            ) { index, category ->
                 // The first category card doubles as the tour's
                 // "presets" anchor.
                 val card: @Composable () -> Unit = {
@@ -337,10 +374,15 @@ fun ConvertScreen(
                         },
                     )
                 }
-                if (category == categories.first()) {
-                    Box(Modifier.tourTarget(TourKeys.PRESETS)) { card() }
-                } else {
-                    card()
+                StaggeredContent(
+                    index = 2 + stagedFiles.size + index,
+                    animatePlacement = true,
+                ) {
+                    if (category == categories.first()) {
+                        Box(Modifier.tourTarget(TourKeys.PRESETS)) { card() }
+                    } else {
+                        card()
+                    }
                 }
             }
             item {
@@ -371,17 +413,22 @@ fun ConvertScreen(
                 }
             }
             } else {
-                item {
-                    // The tour's Pick anchor, same as the first
-                    // expert category card carries.
-                    Box(Modifier.tourTarget(TourKeys.PRESETS)) {
-                        EasyMenuCard(
-                            presets = presets,
-                            selectedId = batchPresetId,
-                            onSelect = { preset ->
-                                queueViewModel.setBatchPreset(preset.id)
-                            },
-                        )
+                item(key = "easy_menu") {
+                    StaggeredContent(
+                        index = 2 + stagedFiles.size,
+                        animatePlacement = true,
+                    ) {
+                        // The tour's Pick anchor, same as the first
+                        // expert category card carries.
+                        Box(Modifier.tourTarget(TourKeys.PRESETS)) {
+                            EasyMenuCard(
+                                presets = presets,
+                                selectedId = batchPresetId,
+                                onSelect = { preset ->
+                                    queueViewModel.setBatchPreset(preset.id)
+                                },
+                            )
+                        }
                     }
                 }
             }
@@ -421,6 +468,7 @@ fun ConvertScreen(
             }
         }
     }
+    }
     if (report != null) {
         // The action stack, floating above the navigation pill:
         // Add files on top; Start below it once a staged batch has
@@ -446,7 +494,13 @@ fun ConvertScreen(
                 text = { Text(stringResource(R.string.add_files)) },
                 modifier = Modifier.tourTarget(TourKeys.ADD_FILES),
             )
-            if (staged && batchPreset != null) {
+            AnimatedVisibility(
+                visible = staged && batchPreset != null,
+                enter = fadeIn(tween(200)) +
+                    slideInVertically(tween(200)) { it / 2 },
+                exit = fadeOut(tween(150)) +
+                    slideOutVertically(tween(150)) { it / 2 },
+            ) {
                 ExtendedFloatingActionButton(
                     onClick = {
                         batchPreset?.let { preset ->
@@ -499,7 +553,13 @@ fun ConvertScreen(
                     modifier = Modifier.tourTarget(TourKeys.START),
                 )
             }
-            if (awaitingStart) {
+            AnimatedVisibility(
+                visible = awaitingStart,
+                enter = fadeIn(tween(200)) +
+                    slideInVertically(tween(200)) { it / 2 },
+                exit = fadeOut(tween(150)) +
+                    slideOutVertically(tween(150)) { it / 2 },
+            ) {
                 ExtendedFloatingActionButton(
                     onClick = {
                         queueViewModel.start(context)
@@ -1230,5 +1290,42 @@ private fun EasyOptionRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+}
+
+/**
+ * One item of the staged list, arriving in a cascade: each item
+ * waits a beat longer than the one above it, then fades and
+ * rises in, so picking files unfolds the whole list top to
+ * bottom instead of snapping it in. The wait is capped, so a
+ * long list never keeps the user waiting. Keyed items also
+ * carry the lazy list's item animation, so a card removed with
+ * the × fades out while the rest glide up to fill its place.
+ */
+@Composable
+private fun LazyItemScope.StaggeredContent(
+    index: Int,
+    animatePlacement: Boolean,
+    content: @Composable () -> Unit,
+) {
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(index.coerceAtMost(6) * 60L)
+        visible = true
+    }
+    AnimatedVisibility(
+        visible = visible,
+        modifier = if (animatePlacement) {
+            Modifier.animateItem(
+                fadeInSpec = null,
+                fadeOutSpec = tween(200),
+            )
+        } else {
+            Modifier
+        },
+        enter = fadeIn(tween(260)) +
+            slideInVertically(tween(260)) { it / 3 },
+    ) {
+        content()
     }
 }

@@ -8,7 +8,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
@@ -16,9 +15,6 @@ import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +27,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -54,6 +52,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -182,6 +181,34 @@ class MainActivity : ComponentActivity() {
                     // never leave the user standing on a hidden tab.
                     if (!on && tab == Tab.HARDWARE) tab = Tab.CONVERT
                 }
+                // The tabs the pill and the pager hold: one fewer
+                // in Easy Mode, where the hardware tab hides.
+                val visibleTabs = if (expertMode) {
+                    Tab.entries
+                } else {
+                    Tab.entries.filter { it != Tab.HARDWARE }
+                }
+                // The pager is the tab body: swiping left or right
+                // moves between tabs, and the pill and the tour
+                // move the pager. Two one-way bridges keep them in
+                // sync: a tab change scrolls the pager to it, and
+                // a settled swipe becomes the tab.
+                val pagerState = rememberPagerState(initialPage = 0) {
+                    visibleTabs.size
+                }
+                LaunchedEffect(tab, visibleTabs) {
+                    val index = visibleTabs.indexOf(tab)
+                    if (index >= 0 && index != pagerState.currentPage) {
+                        pagerState.animateScrollToPage(index)
+                    }
+                }
+                LaunchedEffect(pagerState, visibleTabs) {
+                    snapshotFlow { pagerState.settledPage }.collect { page ->
+                        visibleTabs.getOrNull(page)?.let { landed ->
+                            if (landed != tab) tab = landed
+                        }
+                    }
+                }
                 var tourOpen by remember {
                     mutableStateOf(!TourPrefs.seen(applicationContext))
                 }
@@ -203,23 +230,11 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                 ) {
                 Box(modifier = Modifier.fillMaxSize()) {
-                    AnimatedContent(
-                        targetState = tab,
-                        transitionSpec = {
-                            val direction =
-                                if (targetState.ordinal > initialState.ordinal) 1 else -1
-                            (fadeIn(tween(180)) +
-                                slideInHorizontally(tween(180)) { it / 6 * direction })
-                                .togetherWith(
-                                    fadeOut(tween(120)) +
-                                        slideOutHorizontally(tween(180)) {
-                                            -it / 6 * direction
-                                        },
-                                )
-                        },
-                        label = "tab",
-                    ) { currentTab ->
-                        when (currentTab) {
+                    HorizontalPager(
+                        state = pagerState,
+                        modifier = Modifier.fillMaxSize(),
+                    ) { page ->
+                        when (visibleTabs[page]) {
                             Tab.CONVERT -> ConvertScreen(
                                 reportState.value,
                                 Modifier.fillMaxSize().statusBarsPadding(),
