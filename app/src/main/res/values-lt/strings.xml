@@ -269,6 +269,7 @@
     <string name="update_downloading">Atsisiunčiama… %1$d%%</string>
     <string name="update_downloading_short">Atsisiunčiama…</string>
     <string name="update_later">Atsisiųsti vėliau</string>
+    <string name="update_cancel_download">Atšaukti atsisiuntimą</string>
     <string name="update_install">Atsisiųsti ir įdiegti</string>
     <string name="update_status_checking">Tikrinama GitHub…</string>
     <string name="update_status_available">Versija %1$s yra prieinama.</string>

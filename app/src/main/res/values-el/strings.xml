@@ -269,6 +269,7 @@
     <string name="update_downloading">Λήψη… %1$d%%</string>
     <string name="update_downloading_short">Λήψη…</string>
     <string name="update_later">Λήψη αργότερα</string>
+    <string name="update_cancel_download">Ακύρωση λήψης</string>
     <string name="update_install">Λήψη και εγκατάσταση</string>
     <string name="update_status_checking">Έλεγχος στο GitHub…</string>
     <string name="update_status_available">Η έκδοση %1$s είναι διαθέσιμη.</string>

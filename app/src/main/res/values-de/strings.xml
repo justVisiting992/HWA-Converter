@@ -269,6 +269,7 @@
     <string name="update_downloading">Herunterladen… %1$d%%</string>
     <string name="update_downloading_short">Herunterladen…</string>
     <string name="update_later">Später herunterladen</string>
+    <string name="update_cancel_download">Download abbrechen</string>
     <string name="update_install">Herunterladen &amp; Installieren</string>
     <string name="update_status_checking">GitHub wird geprüft…</string>
     <string name="update_status_available">Version %1$s ist verfügbar.</string>

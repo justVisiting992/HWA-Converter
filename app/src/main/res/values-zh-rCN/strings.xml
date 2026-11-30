@@ -269,6 +269,7 @@
     <string name="update_downloading">正在下载… %1$d%%</string>
     <string name="update_downloading_short">正在下载…</string>
     <string name="update_later">稍后下载</string>
+    <string name="update_cancel_download">取消下载</string>
     <string name="update_install">下载并安装</string>
     <string name="update_status_checking">正在检查 GitHub…</string>
     <string name="update_status_available">版本 %1$s 可用。</string>

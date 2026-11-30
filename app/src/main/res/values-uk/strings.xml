@@ -269,6 +269,7 @@
     <string name="update_downloading">Завантаження… %1$d%%</string>
     <string name="update_downloading_short">Завантаження…</string>
     <string name="update_later">Завантажити пізніше</string>
+    <string name="update_cancel_download">Скасувати завантаження</string>
     <string name="update_install">Завантажити та встановити</string>
     <string name="update_status_checking">Перевірка GitHub…</string>
     <string name="update_status_available">Доступна версія %1$s.</string>

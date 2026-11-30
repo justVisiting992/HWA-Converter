@@ -138,11 +138,21 @@ fun UpdateDialog(controller: UpdateController) {
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TextButton(
-                    onClick = { controller.postpone() },
-                    enabled = progress == null,
-                ) {
-                    Text(stringResource(R.string.update_later))
+                if (progress != null) {
+                    // While the APK downloads, the way out is
+                    // cancelling the download itself, not a
+                    // greyed-out Download Later.
+                    TextButton(
+                        onClick = { controller.cancelDownload() },
+                    ) {
+                        Text(stringResource(R.string.update_cancel_download))
+                    }
+                } else {
+                    TextButton(
+                        onClick = { controller.postpone() },
+                    ) {
+                        Text(stringResource(R.string.update_later))
+                    }
                 }
                 GradientButton(
                     text = if (progress != null) stringResource(R.string.update_downloading_short) else stringResource(R.string.update_install),

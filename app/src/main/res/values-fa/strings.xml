@@ -269,6 +269,7 @@
     <string name="update_downloading">در حال دانلود… %1$d%%</string>
     <string name="update_downloading_short">در حال دانلود…</string>
     <string name="update_later">دانلود در آینده</string>
+    <string name="update_cancel_download">لغو دانلود</string>
     <string name="update_install">دانلود و نصب</string>
     <string name="update_status_checking">در حال بررسی GitHub…</string>
     <string name="update_status_available">نسخه %1$s در دسترس است.</string>

@@ -267,6 +267,7 @@
     <string name="update_downloading">Ag íoslódáil… %1$d%%</string>
     <string name="update_downloading_short">Ag íoslódáil…</string>
     <string name="update_later">Íoslódáil Níos Déanaí</string>
+    <string name="update_cancel_download">Cealaigh an íoslódáil</string>
     <string name="update_install">Íoslódáil &amp; Suiteáil</string>
     <string name="update_status_checking">GitHub á sheiceáil…</string>
     <string name="update_status_available">Tá leagan %1$s ar fáil.</string>

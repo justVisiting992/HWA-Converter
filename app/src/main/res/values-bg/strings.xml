@@ -269,6 +269,7 @@
     <string name="update_downloading">Изтегляне… %1$d%%</string>
     <string name="update_downloading_short">Изтегляне…</string>
     <string name="update_later">Изтегляне по-късно</string>
+    <string name="update_cancel_download">Отказ на изтеглянето</string>
     <string name="update_install">Изтегляне и инсталиране</string>
     <string name="update_status_checking">Проверка в GitHub…</string>
     <string name="update_status_available">Версия %1$s е налична.</string>

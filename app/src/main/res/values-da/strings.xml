@@ -269,6 +269,7 @@
     <string name="update_downloading">Downloader… %1$d%%</string>
     <string name="update_downloading_short">Downloader…</string>
     <string name="update_later">Download senere</string>
+    <string name="update_cancel_download">Annuller download</string>
     <string name="update_install">Download &amp; Installer</string>
     <string name="update_status_checking">Tjekker GitHub…</string>
     <string name="update_status_available">Version %1$s er tilgængelig.</string>

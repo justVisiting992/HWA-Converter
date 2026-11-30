@@ -269,6 +269,7 @@
     <string name="update_downloading">ダウンロード中… %1$d%%</string>
     <string name="update_downloading_short">ダウンロード中…</string>
     <string name="update_later">後でダウンロード</string>
+    <string name="update_cancel_download">ダウンロードをキャンセル</string>
     <string name="update_install">ダウンロードしてインストール</string>
     <string name="update_status_checking">GitHub を確認中…</string>
     <string name="update_status_available">バージョン %1$s が利用できます。</string>

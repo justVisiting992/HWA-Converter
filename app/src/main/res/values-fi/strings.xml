@@ -269,6 +269,7 @@
     <string name="update_downloading">Ladataan… %1$d%%</string>
     <string name="update_downloading_short">Ladataan…</string>
     <string name="update_later">Lataa myöhemmin</string>
+    <string name="update_cancel_download">Peruuta lataus</string>
     <string name="update_install">Lataa &amp; Asenna</string>
     <string name="update_status_checking">Tarkistetaan GitHubia…</string>
     <string name="update_status_available">Versio %1$s on saatavilla.</string>

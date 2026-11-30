@@ -269,6 +269,7 @@
     <string name="update_downloading">Allalaadimine… %1$d%%</string>
     <string name="update_downloading_short">Allalaadimine…</string>
     <string name="update_later">Laadi hiljem alla</string>
+    <string name="update_cancel_download">Tühista allalaadimine</string>
     <string name="update_install">Laadi alla &amp; installi</string>
     <string name="update_status_checking">GitHubi kontrollimine…</string>
     <string name="update_status_available">Versioon %1$s on saadaval.</string>

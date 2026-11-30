@@ -269,6 +269,7 @@
     <string name="update_downloading">Se descarcă… %1$d%%</string>
     <string name="update_downloading_short">Se descarcă…</string>
     <string name="update_later">Descarcă mai târziu</string>
+    <string name="update_cancel_download">Anulează descărcarea</string>
     <string name="update_install">Descarcă și instalează</string>
     <string name="update_status_checking">Se verifică pe GitHub…</string>
     <string name="update_status_available">Versiunea %1$s este disponibilă.</string>

@@ -269,6 +269,7 @@
     <string name="update_downloading">A transferir… %1$d%%</string>
     <string name="update_downloading_short">A transferir…</string>
     <string name="update_later">Transferir mais tarde</string>
+    <string name="update_cancel_download">Cancelar download</string>
     <string name="update_install">Transferir &amp; instalar</string>
     <string name="update_status_checking">A verificar o GitHub…</string>
     <string name="update_status_available">A versão %1$s está disponível.</string>

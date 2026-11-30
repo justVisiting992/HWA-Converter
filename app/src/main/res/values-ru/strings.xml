@@ -269,6 +269,7 @@
     <string name="update_downloading">Загрузка… %1$d%%</string>
     <string name="update_downloading_short">Загрузка…</string>
     <string name="update_later">Загрузить позже</string>
+    <string name="update_cancel_download">Отменить загрузку</string>
     <string name="update_install">Загрузить и установить</string>
     <string name="update_status_checking">Проверка GitHub…</string>
     <string name="update_status_available">Доступна версия %1$s.</string>

@@ -42,7 +42,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.Flare
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ClearAll
 import androidx.compose.material.icons.filled.Delete
@@ -75,18 +75,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.annotation.StringRes
@@ -547,27 +544,18 @@ private fun JobCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     FactStack(sourceFactLines(job, info), Modifier.weight(1f))
-                    // The flash sits between the chips: a burst,
-                    // not a lightning bolt. It is mirrored in
-                    // right-to-left languages like the rest of the
-                    // row, so it always belongs to the direction
-                    // from the source chip toward the destination
-                    // chip as the row reverses.
-                    val flashScale =
-                        if (LocalLayoutDirection.current ==
-                            LayoutDirection.Rtl
-                        ) {
-                            -1f
-                        } else {
-                            1f
-                        }
+                    // The flash between the chips: an arrow, the
+                    // sign that points from what the file is to
+                    // what it becomes. The auto-mirrored icon flips
+                    // on its own in right-to-left languages, so in
+                    // Persian it points left, from the source chip
+                    // toward the destination chip as the row
+                    // reverses.
                     Icon(
-                        Icons.Filled.Flare,
+                        Icons.AutoMirrored.Filled.ArrowForward,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .size(18.dp)
-                            .graphicsLayer { scaleX = flashScale },
+                        modifier = Modifier.size(18.dp),
                     )
                     FactStack(destFactLines(job, info), Modifier.weight(1f))
                 }

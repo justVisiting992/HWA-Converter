@@ -269,6 +269,7 @@
     <string name="update_downloading">Po shkarkohet… %1$d%%</string>
     <string name="update_downloading_short">Po shkarkohet…</string>
     <string name="update_later">Shkarko më vonë</string>
+    <string name="update_cancel_download">Anulo shkarkimin</string>
     <string name="update_install">Shkarko &amp; instalo</string>
     <string name="update_status_checking">Po kontrollohet GitHub…</string>
     <string name="update_status_available">Versioni %1$s është i disponueshëm.</string>

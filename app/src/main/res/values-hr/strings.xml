@@ -269,6 +269,7 @@
     <string name="update_downloading">Preuzimanje… %1$d%%</string>
     <string name="update_downloading_short">Preuzimanje…</string>
     <string name="update_later">Preuzmi kasnije</string>
+    <string name="update_cancel_download">Otkaži preuzimanje</string>
     <string name="update_install">Preuzmi &amp; Instaliraj</string>
     <string name="update_status_checking">Provjerava se GitHub…</string>
     <string name="update_status_available">Verzija %1$s je dostupna.</string>

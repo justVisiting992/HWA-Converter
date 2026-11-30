@@ -27,12 +27,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
@@ -326,14 +324,17 @@ class MainActivity : ComponentActivity() {
 }
 
 /**
- * The floating navigation pill: all five tabs in a horizontally
- * sweepable row. The pill's width is fixed by the screen, never by
- * its content, a selected tab's expanding label used to widen the
- * whole pill, push the last tab off the screen's edge, and (when
- * the label wrapped mid-animation) balloon the pill's height before
- * dropping it back. Now the pill cannot resize at all: anything
- * that doesn't fit is a swipe away inside the pill, and selecting
- * a tab scrolls it fully into view on its own.
+ * The floating navigation pill: all five tabs in a plain row that
+ * hugs its content. It is deliberately not a lazy list and has no
+ * fixed width: as a scrollable list it animated a scroll to the
+ * selected tab on every change, on top of the label's own expand
+ * animation and the pill's recentering, and the three motions
+ * together read as a stutter before the bar settled. Now the only
+ * motion when the selection changes is the selected label itself
+ * expanding or shrinking on its single tween, and the pill is
+ * exactly as wide as its tabs make it, on every tab. On a screen
+ * too narrow for every tab the row can still be dragged sideways
+ * by hand; nothing ever scrolls it programmatically.
  */
 @Composable
 private fun FloatingNavBar(
@@ -343,37 +344,25 @@ private fun FloatingNavBar(
     modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(percent = 50)
-    val listState = rememberLazyListState()
     // Easy Mode has no hardware tab: the pill simply holds one
-    // entry fewer, and scroll positions follow the visible list.
+    // entry fewer.
     val visibleTabs = if (expertMode) {
         Tab.entries
     } else {
         Tab.entries.filter { it != Tab.HARDWARE }
     }
-    LaunchedEffect(selected, visibleTabs) {
-        val index = visibleTabs.indexOf(selected)
-        if (index >= 0) listState.animateScrollToItem(index)
-    }
-    LazyRow(
-        state = listState,
+    Row(
         modifier = modifier
-            // A fixed width, the same on every tab: the row used
-            // to wrap its content, so a wider or narrower label
-            // resized the pill and recentered it mid-animation,
-            // on top of the row's own scroll. The frame and its
-            // paddings now never move; only the items inside do.
-            .fillMaxWidth()
-            .widthIn(max = 600.dp)
             .navigationBarsPadding()
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .floatingSurface(shape)
-            .clip(shape),
-        contentPadding = PaddingValues(6.dp),
+            .clip(shape)
+            .horizontalScroll(rememberScrollState())
+            .padding(6.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        items(visibleTabs, key = { it.name }) { entry ->
+        visibleTabs.forEach { entry ->
             NavPillItem(
                 entry = entry,
                 selected = entry == selected,

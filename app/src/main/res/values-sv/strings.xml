@@ -269,6 +269,7 @@
     <string name="update_downloading">Laddar ner… %1$d%%</string>
     <string name="update_downloading_short">Laddar ner…</string>
     <string name="update_later">Ladda ner senare</string>
+    <string name="update_cancel_download">Avbryt nedladdning</string>
     <string name="update_install">Ladda ner och installera</string>
     <string name="update_status_checking">Söker på GitHub…</string>
     <string name="update_status_available">Version %1$s är tillgänglig.</string>

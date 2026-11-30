@@ -269,6 +269,7 @@
     <string name="update_downloading">Sækir… %1$d%%</string>
     <string name="update_downloading_short">Sækir…</string>
     <string name="update_later">Sækja síðar</string>
+    <string name="update_cancel_download">Hætta við niðurhal</string>
     <string name="update_install">Sækja &amp; setja upp</string>
     <string name="update_status_checking">Athugar GitHub…</string>
     <string name="update_status_available">Útgáfa %1$s er í boði.</string>

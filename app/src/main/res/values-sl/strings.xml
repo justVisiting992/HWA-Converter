@@ -269,6 +269,7 @@
     <string name="update_downloading">Prenašanje… %1$d%%</string>
     <string name="update_downloading_short">Prenašanje…</string>
     <string name="update_later">Prenesi pozneje</string>
+    <string name="update_cancel_download">Prekliči prenos</string>
     <string name="update_install">Prenesi in namesti</string>
     <string name="update_status_checking">Preverjanje na GitHubu…</string>
     <string name="update_status_available">Različica %1$s je na voljo.</string>

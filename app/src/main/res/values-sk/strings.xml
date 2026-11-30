@@ -269,6 +269,7 @@
     <string name="update_downloading">Sťahuje sa… %1$d%%</string>
     <string name="update_downloading_short">Sťahuje sa…</string>
     <string name="update_later">Stiahnuť neskôr</string>
+    <string name="update_cancel_download">Zrušiť sťahovanie</string>
     <string name="update_install">Stiahnuť &amp; Inštalovať</string>
     <string name="update_status_checking">Kontroluje sa GitHub…</string>
     <string name="update_status_available">Verzia %1$s je k dispozícii.</string>

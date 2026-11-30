@@ -9,9 +9,13 @@ import androidx.core.content.FileProvider
 import io.github.justvisiting992.mediaconverter.BuildConfig
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.locale.Strings
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -125,6 +129,12 @@ object UpdateChecker {
     ): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "updates").apply { mkdirs() }
         val target = File(dir, info.apkName)
+        // One update APK at a time: each version's file has its
+        // own name, so without this the downloads of every past
+        // version would pile up in the cache forever. A new
+        // download replaces the old ones; only the file being
+        // installed is ever kept.
+        dir.listFiles()?.forEach { if (it != target) it.delete() }
         if (target.exists() && info.sizeBytes > 0 &&
             target.length() == info.sizeBytes
         ) {
@@ -141,12 +151,23 @@ object UpdateChecker {
             target.outputStream().use { output ->
                 val buffer = ByteArray(64 * 1024)
                 var copied = 0L
-                while (true) {
-                    val read = input.read(buffer)
-                    if (read < 0) break
-                    output.write(buffer, 0, read)
-                    copied += read
-                    if (total > 0) onProgress(copied.toFloat() / total)
+                try {
+                    while (true) {
+                        // Checked per chunk, so a cancel lands
+                        // between chunks instead of at the end of
+                        // a 50 MB download.
+                        currentCoroutineContext().ensureActive()
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        output.write(buffer, 0, read)
+                        copied += read
+                        if (total > 0) onProgress(copied.toFloat() / total)
+                    }
+                } catch (e: CancellationException) {
+                    // A cancelled download leaves no partial
+                    // APK behind.
+                    target.delete()
+                    throw e
                 }
             }
         }
@@ -333,17 +354,24 @@ class UpdateController(context: Context) {
         _progress.value = null
     }
 
+    private var downloadJob: Job? = null
+
     fun downloadAndInstall() {
         val info = _dialogInfo.value ?: return
         if (_progress.value != null) return
         _progress.value = 0f
-        scope.launch {
+        downloadJob = scope.launch {
             try {
                 val file = UpdateChecker.download(appContext, info) { fraction ->
                     _progress.value = fraction
                 }
                 _progress.value = null
                 install(file)
+            } catch (e: CancellationException) {
+                // Cancelled from the card: the progress clears
+                // and the card stays open, so the user can
+                // download again or postpone. Not a failure.
+                _progress.value = null
             } catch (e: Exception) {
                 _progress.value = null
                 _status.value =
@@ -351,6 +379,11 @@ class UpdateController(context: Context) {
                 _dialogInfo.value = null
             }
         }
+    }
+
+    /** Stop an in-flight update download (the card's button). */
+    fun cancelDownload() {
+        downloadJob?.cancel()
     }
 
     private fun install(file: File) {

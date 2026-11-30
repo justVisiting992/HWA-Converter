@@ -269,6 +269,7 @@
     <string name="update_downloading">Stahuje se… %1$d%%</string>
     <string name="update_downloading_short">Stahuje se…</string>
     <string name="update_later">Stáhnout později</string>
+    <string name="update_cancel_download">Zrušit stahování</string>
     <string name="update_install">Stáhnout a nainstalovat</string>
     <string name="update_status_checking">Kontroluje se GitHub…</string>
     <string name="update_status_available">Je dostupná verze %1$s.</string>

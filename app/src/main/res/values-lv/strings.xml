@@ -269,6 +269,7 @@
     <string name="update_downloading">Lejupielādē… %1$d%%</string>
     <string name="update_downloading_short">Lejupielādē…</string>
     <string name="update_later">Lejupielādēt vēlāk</string>
+    <string name="update_cancel_download">Atcelt lejupielādi</string>
     <string name="update_install">Lejupielādēt un instalēt</string>
     <string name="update_status_checking">Pārbauda GitHub…</string>
     <string name="update_status_available">Versija %1$s ir pieejama.</string>

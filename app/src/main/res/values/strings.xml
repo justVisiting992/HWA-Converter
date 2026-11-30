@@ -276,6 +276,7 @@
     <string name="update_downloading">Downloading… %1$d%%</string>
     <string name="update_downloading_short">Downloading…</string>
     <string name="update_later">Download Later</string>
+    <string name="update_cancel_download">Cancel download</string>
     <string name="update_install">Download &amp; Install</string>
     <string name="update_status_checking">Checking GitHub…</string>
     <string name="update_status_available">Version %1$s is available.</string>

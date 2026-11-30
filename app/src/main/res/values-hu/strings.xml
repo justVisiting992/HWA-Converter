@@ -269,6 +269,7 @@
     <string name="update_downloading">Letöltés… %1$d%%</string>
     <string name="update_downloading_short">Letöltés…</string>
     <string name="update_later">Letöltés később</string>
+    <string name="update_cancel_download">Letöltés megszakítása</string>
     <string name="update_install">Letöltés és telepítés</string>
     <string name="update_status_checking">Keresés a GitHubon…</string>
     <string name="update_status_available">Elérhető a(z) %1$s verzió.</string>

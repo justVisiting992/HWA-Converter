@@ -269,6 +269,7 @@
     <string name="update_downloading">다운로드 중… %1$d%%</string>
     <string name="update_downloading_short">다운로드 중…</string>
     <string name="update_later">나중에 다운로드</string>
+    <string name="update_cancel_download">다운로드 취소</string>
     <string name="update_install">다운로드 및 설치</string>
     <string name="update_status_checking">GitHub 확인 중…</string>
     <string name="update_status_available">버전 %1$s을 사용할 수 있습니다.</string>

@@ -170,6 +170,12 @@ class ConversionQueue(private val appContext: Context) {
     private val runningDeferreds =
         mutableMapOf<Long, Deferred<EngineResult>>()
 
+    /**
+     * The coroutine running each job, by job id. Cancel stops the
+     * whole run, not only the engine call inside it.
+     */
+    private val runningJobs = mutableMapOf<Long, Job>()
+
     // The latest capability report, kept so a failed job's command can be
     // rebuilt (the decode retry ladder) without re-probing the device.
     @Volatile
@@ -305,7 +311,18 @@ class ConversionQueue(private val appContext: Context) {
                 discardOutput(job)
                 setStatus(jobId, JobStatus.Cancelled)
             }
-            is JobStatus.Running -> runningDeferreds[jobId]?.cancel()
+            is JobStatus.Running -> {
+                // Stop the whole run, and say so on the card at
+                // once: the job is cancelled from this tap,
+                // whatever the encoder does afterwards. Writes
+                // that land later for this job are ignored once
+                // it is Cancelled (see setStatusWhileRunning), so
+                // nothing can revive it.
+                runningDeferreds[jobId]?.cancel()
+                runningJobs[jobId]?.cancel()
+                discardOutput(job)
+                setStatus(jobId, JobStatus.Cancelled)
+            }
             else -> Unit
         }
     }
@@ -415,11 +432,60 @@ class ConversionQueue(private val appContext: Context) {
                 if (!gateOpen.value) {
                     gateOpen.first { it }
                 }
-                runJob(next)
+                // Never two at once, whoever called this loop: if
+                // a job is already running, wait for it to leave
+                // Running before starting the next. Hardware codec
+                // instances are scarce, and parallel encodes are
+                // how the queue wedged.
+                if (_jobs.value.any { it.status is JobStatus.Running }) {
+                    delay(100)
+                    continue
+                }
+                // The job runs as its own coroutine, so Cancel can
+                // stop the whole run, and so nothing inside one job
+                // can kill this loop or strand the jobs behind it:
+                // a run that ends by cancellation is expected here,
+                // and any other escape lands the job as Failed
+                // instead of leaving it frozen at Running.
+                val running = scope.async { runJob(next) }
+                runningJobs[next.id] = running
+                try {
+                    running.await()
+                } catch (e: CancellationException) {
+                    // The job was cancelled; its status already
+                    // says so. Keep the loop going.
+                } catch (e: Exception) {
+                    if (_jobs.value.firstOrNull { it.id == next.id }
+                            ?.status is JobStatus.Running
+                    ) {
+                        discardOutput(next)
+                        setStatus(
+                            next.id,
+                            JobStatus.Failed(
+                                Strings.get(
+                                    R.string.queue_conversion_failed_silent,
+                                ),
+                            ),
+                        )
+                    }
+                } finally {
+                    runningJobs.remove(next.id)
+                }
             }
             // Drained: re-arm the gate, so the next picked batch
             // waits for its own Start.
             gateOpen.value = false
+            // A batch can land in the same beat this loop leaves:
+            // its own pump() call then finds this loop still
+            // marked active and is turned away. Look once more
+            // before going, so landed work is never stranded
+            // waiting for a Start that was already tapped.
+            pumpJob = null
+            if (pendingCreations > 0 ||
+                _jobs.value.any { it.status is JobStatus.Queued }
+            ) {
+                pump()
+            }
         }
     }
 
@@ -456,7 +522,7 @@ class ConversionQueue(private val appContext: Context) {
                             ) {
                                 lastForwardAt = now
                                 lastPercent = percent
-                                setStatus(
+                                setStatusWhileRunning(
                                     job.id,
                                     JobStatus.Running(fraction, speed, size),
                                 )
@@ -523,36 +589,48 @@ class ConversionQueue(private val appContext: Context) {
             val finishedJob = current
             when (result) {
                 EngineResult.Success -> {
-                    finishedJob.outputUri?.let { MediaStoreOutput.publish(context, it) }
-                    // Capture the output's real size for the card's
-                    // size verdict, while the entry is fresh.
-                    val outSize = finishedJob.outputUri?.let {
-                        originalSizeBytes(it)
-                    }
-                    if (outSize != null) {
-                        _jobs.update { jobs ->
-                            jobs.map {
-                                if (it.id == job.id) {
-                                    it.copy(outputSizeBytes = outSize)
-                                } else {
-                                    it
+                    // A success that lost the race with the user's
+                    // Cancel is not published: the job was cancelled,
+                    // its output is discarded like any cancelled job's.
+                    val stillRunning = _jobs.value
+                        .firstOrNull { it.id == job.id }
+                        ?.status is JobStatus.Running
+                    if (stillRunning) {
+                        finishedJob.outputUri?.let {
+                            MediaStoreOutput.publish(context, it)
+                        }
+                        // Capture the output's real size for the
+                        // card's size verdict, while the entry is fresh.
+                        val outSize = finishedJob.outputUri?.let {
+                            originalSizeBytes(it)
+                        }
+                        if (outSize != null) {
+                            _jobs.update { jobs ->
+                                jobs.map {
+                                    if (it.id == job.id) {
+                                        it.copy(outputSizeBytes = outSize)
+                                    } else {
+                                        it
+                                    }
                                 }
                             }
                         }
+                    } else {
+                        discardOutput(finishedJob)
                     }
                     finishWithLog(finishedJob, inputInfo, collector, "Done", elapsedSec)
-                    setStatus(job.id, JobStatus.Done)
+                    setStatusWhileRunning(job.id, JobStatus.Done)
                 }
                 EngineResult.Cancelled -> {
                     discardOutput(finishedJob)
                     finishWithLog(finishedJob, inputInfo, collector, "Cancelled", elapsedSec)
-                    setStatus(job.id, JobStatus.Cancelled)
+                    setStatusWhileRunning(job.id, JobStatus.Cancelled)
                 }
                 is EngineResult.Failed -> {
                     discardOutput(finishedJob)
                     val reason = failureReason(result.logTail)
                     finishWithLog(finishedJob, inputInfo, collector, "Failed: $reason", elapsedSec)
-                    setStatus(job.id, JobStatus.Failed(reason))
+                    setStatusWhileRunning(job.id, JobStatus.Failed(reason))
                 }
             }
         } catch (e: CancellationException) {
@@ -560,7 +638,7 @@ class ConversionQueue(private val appContext: Context) {
             val elapsedSec = (System.nanoTime() - startedAt) / 1e9
             val latest = _jobs.value.firstOrNull { it.id == job.id } ?: job
             finishWithLog(latest, inputInfo, collector, "Cancelled", elapsedSec)
-            setStatus(job.id, JobStatus.Cancelled)
+            setStatusWhileRunning(job.id, JobStatus.Cancelled)
         } finally {
             runningDeferreds.remove(job.id)
         }
@@ -696,6 +774,24 @@ class ConversionQueue(private val appContext: Context) {
     private fun setStatus(jobId: Long, status: JobStatus) {
         _jobs.update { jobs ->
             jobs.map { if (it.id == jobId) it.copy(status = status) else it }
+        }
+    }
+
+    /**
+     * Write a status only while the job is still Running. Once the
+     * user has cancelled a job its card says Cancelled, and nothing
+     * that lands afterwards, a late progress tick, a session that
+     * finished anyway, may revive it to Running or Done.
+     */
+    private fun setStatusWhileRunning(jobId: Long, status: JobStatus) {
+        _jobs.update { jobs ->
+            jobs.map {
+                if (it.id == jobId && it.status is JobStatus.Running) {
+                    it.copy(status = status)
+                } else {
+                    it
+                }
+            }
         }
     }
 
