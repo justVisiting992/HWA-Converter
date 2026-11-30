@@ -14,6 +14,8 @@
 همه‌ی مبدل‌های دیگر روی پردازنده انکود می‌کنند، در حالی که گوشی شما یک موتور رسانه‌ای اختصاصی دارد که دقیقاً برای همین کار ساخته شده است.
 HWA Converter از دستگاه می‌پرسد آن موتور چه کارهایی بلد است و پریست‌هایش را بر همان اساس می‌سازد.
 
+![Made by Muse](https://img.shields.io/badge/MADE_BY-MUSE-FF4081?style=for-the-badge&labelColor=404040)
+
 [![Release](https://img.shields.io/github/v/release/justVisiting992/HWA-Converter?style=for-the-badge&labelColor=404040)](https://github.com/justVisiting992/HWA-Converter/releases)
 [![Downloads](https://img.shields.io/github/downloads/justVisiting992/HWA-Converter/total?style=for-the-badge&labelColor=404040)](https://github.com/justVisiting992/HWA-Converter/releases)
 [![Stars](https://img.shields.io/github/stars/justVisiting992/HWA-Converter?style=for-the-badge&labelColor=404040)](https://github.com/justVisiting992/HWA-Converter)
@@ -51,6 +53,8 @@ HWA Converter از دستگاه می‌پرسد آن موتور چه کارها�
 - نسخه‌ی **x86_64:** برای امولاتورها و کروم‌بوک‌ها
 
 نسخه‌های قدیمی‌تر در [صفحه‌ی انتشارها](https://github.com/justVisiting992/HWA-Converter/releases) هستند. به اندروید ۷٫۰ (API 24) یا بالاتر نیاز دارد.
+
+هنگام نصب، ممکن است Google Play Protect پیشنهاد اسکن برنامه را بدهد، چون برنامه تازه است و هنوز از پلی‌استور نیامده است. این پیام برای برنامه‌های تازه عادی است. روی «نصب بدون اسکن» بزنید تا نصب انجام شود.
 
 ---
 

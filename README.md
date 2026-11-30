@@ -13,6 +13,8 @@ Every other converter app encodes on the CPU, even though your phone has a
 dedicated media engine built for exactly this. HWA Converter asks the device
 what its media engine can actually do, and builds its presets from the answer.
 
+![Made by Muse](https://img.shields.io/badge/MADE_BY-MUSE-FF4081?style=for-the-badge&labelColor=404040)
+
 [![Release](https://img.shields.io/github/v/release/justVisiting992/HWA-Converter?style=for-the-badge&labelColor=404040)](https://github.com/justVisiting992/HWA-Converter/releases)
 [![Downloads](https://img.shields.io/github/downloads/justVisiting992/HWA-Converter/total?style=for-the-badge&labelColor=404040)](https://github.com/justVisiting992/HWA-Converter/releases)
 [![Stars](https://img.shields.io/github/stars/justVisiting992/HWA-Converter?style=for-the-badge&labelColor=404040)](https://github.com/justVisiting992/HWA-Converter)
@@ -50,6 +52,11 @@ Which one?
 
 Older releases live on the **[Releases page](https://github.com/justVisiting992/HWA-Converter/releases)**.
 Requires **Android 7.0 (API 24)** or newer.
+
+When you install, Google Play Protect may offer to scan the app,
+because it is new and does not come from the Play Store yet. That
+prompt is normal for new apps. Tap **Install without scanning** and
+the install goes ahead.
 
 ---
 
