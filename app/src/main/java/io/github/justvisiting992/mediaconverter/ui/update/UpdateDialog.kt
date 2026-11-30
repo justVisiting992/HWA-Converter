@@ -133,9 +133,13 @@ fun UpdateDialog(controller: UpdateController) {
                     )
                 }
             }
+            // The row is two equal halves: the text button fills
+            // and centers in the left half, the pill button
+            // centers in the right half. Packed to the end, the
+            // text button used to sit glued to the pill, right of
+            // its own half's center.
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (progress != null) {
@@ -144,21 +148,28 @@ fun UpdateDialog(controller: UpdateController) {
                     // greyed-out Download Later.
                     TextButton(
                         onClick = { controller.cancelDownload() },
+                        modifier = Modifier.weight(1f),
                     ) {
                         Text(stringResource(R.string.update_cancel_download))
                     }
                 } else {
                     TextButton(
                         onClick = { controller.postpone() },
+                        modifier = Modifier.weight(1f),
                     ) {
                         Text(stringResource(R.string.update_later))
                     }
                 }
-                GradientButton(
-                    text = if (progress != null) stringResource(R.string.update_downloading_short) else stringResource(R.string.update_install),
-                    enabled = progress == null,
-                    onClick = { controller.downloadAndInstall() },
-                )
+                Box(
+                    modifier = Modifier.weight(1f),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    GradientButton(
+                        text = if (progress != null) stringResource(R.string.update_downloading_short) else stringResource(R.string.update_install),
+                        enabled = progress == null,
+                        onClick = { controller.downloadAndInstall() },
+                    )
+                }
             }
         }
     }

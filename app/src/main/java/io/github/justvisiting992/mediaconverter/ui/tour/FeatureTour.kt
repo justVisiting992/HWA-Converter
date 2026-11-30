@@ -3,9 +3,7 @@ package io.github.justvisiting992.mediaconverter.ui.tour
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector4D
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.TwoWayConverter
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -55,6 +53,7 @@ import io.github.justvisiting992.mediaconverter.Tab
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /** Anchor keys for the UI elements the tour points at. */
 object TourKeys {
@@ -78,14 +77,6 @@ object TourBounds {
 /** Mark this element as a tour target under [key]. */
 fun Modifier.tourTarget(key: String): Modifier = onGloballyPositioned {
     TourBounds.map[key] = it.boundsInWindow()
-}
-
-/** Animates a [Rect] corner by corner. */
-private val RectConverter = object : TwoWayConverter<Rect, AnimationVector4D> {
-    override val convertFromVector: (AnimationVector4D) -> Rect =
-        { v -> Rect(v.v1, v.v2, v.v3, v.v4) }
-    override val convertToVector: (Rect) -> AnimationVector4D =
-        { r -> AnimationVector4D(r.left, r.top, r.right, r.bottom) }
 }
 
 /** Remembers whether the first-run tour has been completed. */
@@ -204,15 +195,19 @@ private val TOUR_STEPS_EASY = listOf(
  * a gradient in the current theme's colors at 80% transparency,
  * with a clear circular window over the target, twice the target's
  * size and centered on it, so the real element stays visible and
- * sharp. On every step the window opens as the whole screen and
- * closes in from the edges until it wraps the target, gliding from
- * target to target on steps that stay on one screen, and the card
- * fades in as it settles. At the start of the tour, and again
- * whenever a step changes the tab, the tour waits about 750 ms
- * before it commences, so the page itself gets a moment to be seen.
- * The backdrop is drawn, never captured: there is no snapshot
- * anywhere in this design, so there is nothing to race, go stale,
- * or fail.
+ * sharp. The backdrop fades in once when the tour starts and then
+ * stays for the whole tour: it never drops out between steps. The
+ * window is a true circle at every moment, animated as a center
+ * and a radius: at the start of the tour, and on every step that
+ * changes the tab, it closes in concentrically from a circle that
+ * covers the whole screen until it wraps the target, and on steps
+ * that stay on one screen it glides from target to target, staying
+ * circular. At the start of the tour, and again whenever a step
+ * changes the tab, the card and the window wait about 750 ms
+ * before they commence, so the page change itself gets a moment
+ * to be seen under the backdrop. The backdrop is drawn, never
+ * captured: there is no snapshot anywhere in this design, so there
+ * is nothing to race, go stale, or fail.
  */
 @Composable
 internal fun FeatureTour(
@@ -230,13 +225,21 @@ internal fun FeatureTour(
 
     // A step commences at once when it stays on the current tab.
     // At the start of the tour, and whenever a step changes the
-    // tab, the tour first lets the page be watched for about
-    // 750 ms with nothing drawn over it, and only then commences.
+    // tab, the card and the window first let the page change be
+    // watched for about 750 ms under the backdrop, and only then
+    // commence. The backdrop itself stays up through the pause:
+    // dropping it and fading it back was half of a visible flash
+    // on every tab change.
     var stepReady by remember { mutableStateOf(false) }
+    // Whether the current step's window closes in from the whole
+    // screen (tour start and tab changes) or glides from the
+    // previous target (steps that stay on the screen).
+    var fromScreen by remember { mutableStateOf(true) }
     LaunchedEffect(index) {
         val target = step.tab
         val needsSwitch = target != null && target != currentTab
         if (needsSwitch) onSelectTab(target!!)
+        fromScreen = index == 0 || needsSwitch
         if (index == 0 || needsSwitch) {
             stepReady = false
             delay(750)
@@ -266,47 +269,86 @@ internal fun FeatureTour(
         val cardRisePx = with(density) { 12.dp.toPx() }
 
         // The spotlight: a circle centered on the target and sized
-        // to hold it with room to breathe: its diameter is the
+        // to hold it with room to breathe: its radius is half the
         // target's own diameter (its diagonal, the smallest circle
-        // that contains the target) plus a fixed 24dp margin on
-        // every side. A fixed margin, not a multiplier, so big
-        // targets get the same breathing room as small ones instead
-        // of a circle that swallows the page, animated as its
-        // bounding square. On a step with a target
-        // the square closes in from the whole screen; on steps that
-        // stay on the same screen it glides from wherever it is now,
-        // even mid-flight when Next is tapped early, because the
-        // animation always starts from the rect's current value. A
-        // step without a target, or one still in its watching pause,
-        // resets it to the whole screen, unseen: no window is cut
-        // then.
+        // that contains the target) plus a fixed 24dp margin. A
+        // fixed margin, not a multiplier, so big targets get the
+        // same breathing room as small ones instead of a circle
+        // that swallows the page. The circle is animated as a
+        // center and a radius, never as its bounding rectangle: a
+        // rectangle tweened corner by corner inscribes an oval
+        // that sweeps and bulges across the screen while it
+        // morphs, which is the flashing black blob the recordings
+        // showed on tab changes. As a center and a radius the
+        // window is a true circle at every moment: closing in
+        // concentrically on steps that changed the tab, gliding
+        // from wherever it is now on steps that stay on the
+        // screen, even mid-flight when Next is tapped early.
         val spotMarginPx = with(density) { 24.dp.toPx() }
-        val spotRect = hole?.let {
-            val diag = sqrt(it.width * it.width + it.height * it.height)
-            val radius = diag / 2f + spotMarginPx
-            Rect(
-                it.center.x - radius, it.center.y - radius,
-                it.center.x + radius, it.center.y + radius,
-            )
+        val spotCenter = hole?.center
+        val spotRadius = hole?.let {
+            sqrt(it.width * it.width + it.height * it.height) / 2f +
+                spotMarginPx
         }
-        val fullScreen = Rect(0f, 0f, screenW, screenH)
-        val holeAnim = remember { Animatable(fullScreen, RectConverter) }
+        // The center animates as two plain floats, one per axis:
+        // no converter types involved.
+        val centerXAnim = remember { Animatable(0f) }
+        val centerYAnim = remember { Animatable(0f) }
+        val radiusAnim = remember { Animatable(0f) }
         val scrimIn = remember { Animatable(0f) }
         val cardIn = remember { Animatable(0f) }
-        LaunchedEffect(spotRect, stepReady) {
-            if (!stepReady || spotRect == null) {
-                holeAnim.snapTo(fullScreen)
-            } else {
-                holeAnim.animateTo(
-                    spotRect,
-                    tween(550, easing = FastOutSlowInEasing),
-                )
-            }
+        // The backdrop fades in once, when the tour starts, and
+        // never again: re-fading it on every tab change was the
+        // other half of the flash.
+        LaunchedEffect(Unit) {
+            scrimIn.animateTo(1f, tween(180))
         }
-        LaunchedEffect(stepReady) {
-            if (stepReady) {
-                scrimIn.snapTo(0f)
-                scrimIn.animateTo(1f, tween(180))
+        var commencedIndex by remember { mutableStateOf(-1) }
+        LaunchedEffect(index, stepReady, spotCenter, spotRadius) {
+            val center = spotCenter ?: return@LaunchedEffect
+            val radius = spotRadius ?: return@LaunchedEffect
+            if (!stepReady) return@LaunchedEffect
+            if (commencedIndex == index) {
+                // This step is already showing: if its target
+                // shifts under the window, keep the circle glued
+                // to it instead of commencing again.
+                centerXAnim.snapTo(center.x)
+                centerYAnim.snapTo(center.y)
+                radiusAnim.snapTo(radius)
+                return@LaunchedEffect
+            }
+            commencedIndex = index
+            if (fromScreen || radiusAnim.value == 0f) {
+                // Close in: the center snaps to the target and
+                // the radius shrinks from a circle big enough to
+                // cover the whole screen from that center, so the
+                // window stays centered on the target throughout.
+                val cover = listOf(
+                    Offset(0f, 0f), Offset(screenW, 0f),
+                    Offset(0f, screenH), Offset(screenW, screenH),
+                ).maxOf { (it - center).getDistance() }
+                centerXAnim.snapTo(center.x)
+                centerYAnim.snapTo(center.y)
+                radiusAnim.snapTo(cover)
+                radiusAnim.animateTo(
+                    radius, tween(550, easing = FastOutSlowInEasing),
+                )
+            } else {
+                launch {
+                    centerXAnim.animateTo(
+                        center.x, tween(550, easing = FastOutSlowInEasing),
+                    )
+                }
+                launch {
+                    centerYAnim.animateTo(
+                        center.y, tween(550, easing = FastOutSlowInEasing),
+                    )
+                }
+                launch {
+                    radiusAnim.animateTo(
+                        radius, tween(550, easing = FastOutSlowInEasing),
+                    )
+                }
             }
         }
         LaunchedEffect(index, stepReady) {
@@ -315,7 +357,6 @@ internal fun FeatureTour(
                 cardIn.animateTo(1f, tween(320))
             }
         }
-        val animatedSpot = if (spotRect != null) holeAnim.value else null
 
         // Card placement: right against the target, just below it
         // when it sits in the top half of the screen, just above it
@@ -331,34 +372,36 @@ internal fun FeatureTour(
         // The backdrop: the theme's colors as a gradient at 80%
         // strength, with the spotlight circle left out of the
         // fill so the target itself shows through, live and sharp.
-        // Nothing is drawn at all while a step is in its watching
-        // pause: the page shows plain.
-        if (stepReady) {
-            val scheme = MaterialTheme.colorScheme
-            Canvas(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer { alpha = scrimIn.value },
-            ) {
-                val gradient = Brush.linearGradient(
-                    colors = listOf(
-                        scheme.primary.copy(alpha = 0.8f),
-                        scheme.secondary.copy(alpha = 0.8f),
-                        scheme.tertiary.copy(alpha = 0.8f),
-                    ),
-                    start = Offset.Zero,
-                    end = Offset(size.width, size.height),
-                )
-                if (animatedSpot != null) {
-                    val path = Path().apply {
-                        addRect(Rect(Offset.Zero, size))
-                        addOval(animatedSpot)
-                        fillType = PathFillType.EvenOdd
-                    }
-                    drawPath(path, gradient)
-                } else {
-                    drawRect(gradient)
+        // It is drawn for the whole tour, through the watching
+        // pauses too: while a step is in its pause no window is
+        // cut, so the page change plays out under the plain wash.
+        val scheme = MaterialTheme.colorScheme
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer { alpha = scrimIn.value },
+        ) {
+            val gradient = Brush.linearGradient(
+                colors = listOf(
+                    scheme.primary.copy(alpha = 0.8f),
+                    scheme.secondary.copy(alpha = 0.8f),
+                    scheme.tertiary.copy(alpha = 0.8f),
+                ),
+                start = Offset.Zero,
+                end = Offset(size.width, size.height),
+            )
+            if (stepReady && spotCenter != null) {
+                val cx = centerXAnim.value
+                val cy = centerYAnim.value
+                val r = radiusAnim.value
+                val path = Path().apply {
+                    addRect(Rect(Offset.Zero, size))
+                    addOval(Rect(cx - r, cy - r, cx + r, cy + r))
+                    fillType = PathFillType.EvenOdd
                 }
+                drawPath(path, gradient)
+            } else {
+                drawRect(gradient)
             }
         }
 
