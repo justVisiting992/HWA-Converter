@@ -240,33 +240,7 @@ fun QueueScreen(
                 }
             }
         }
-        if (jobs.isEmpty()) {
-            item {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 48.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    IconBadge(
-                        icon = Icons.Filled.Queue,
-                        container = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        content = MaterialTheme.colorScheme.onSurfaceVariant,
-                        size = 52.dp,
-                    )
-                    Text(
-                        stringResource(R.string.queue_empty_title),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        stringResource(R.string.queue_empty_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
+
         items(jobs, key = { it.id }) { job ->
             // Cards fade in as jobs land and fade out when they
             // are cleared, gliding over the gaps they leave.
@@ -279,6 +253,41 @@ fun QueueScreen(
                     expertMode = expertMode,
                 )
             }
+        }
+    }
+    if (jobs.isEmpty()) {
+        // The empty state stands centered in the space the user
+        // actually sees: from below the status bar (the screen's
+        // own top padding) to the top edge of the floating pill.
+        // The pill stack measures 84 dp over the navigation inset,
+        // the same measure the floating buttons clear by, so
+        // reserving that much at the bottom centers the block in
+        // exactly the space between the two.
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .navigationBarsPadding()
+                .padding(start = 16.dp, end = 16.dp, bottom = 84.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(
+                12.dp, Alignment.CenterVertically,
+            ),
+        ) {
+            IconBadge(
+                icon = Icons.Filled.Queue,
+                container = MaterialTheme.colorScheme.surfaceContainerHigh,
+                content = MaterialTheme.colorScheme.onSurfaceVariant,
+                size = 52.dp,
+            )
+            Text(
+                stringResource(R.string.queue_empty_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                stringResource(R.string.queue_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
     Column(

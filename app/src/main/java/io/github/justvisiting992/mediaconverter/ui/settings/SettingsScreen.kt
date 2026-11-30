@@ -226,7 +226,7 @@ fun SettingsScreen(
         }
         item {
             // Two cards per row, each taking half the width by weight
-            // and holding a near-square aspect, so the eight themes
+            // and holding a wide, short aspect, so the eight themes
             // form a 4x2 grid that adapts to any screen size.
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 ThemeTemplate.entries.chunked(2).forEach { rowEntries ->
@@ -375,7 +375,10 @@ private fun TemplateCard(
         shape = shape,
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(1.3f)
+            // Two thirds of the old height: the aspect was 1.3,
+            // and height follows the width, so 1.95 wide-to-tall
+            // is exactly two thirds as tall.
+            .aspectRatio(1.95f)
             .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
     ) {
