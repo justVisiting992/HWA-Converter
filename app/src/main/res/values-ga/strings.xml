@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">AV1 díchódú crua-earraí</string>
     <string name="convert_with">Tiontaigh le</string>
     <string name="convert_pick_first">Roghnaigh comhad le tosú, ansin roghnaigh tiontú.</string>
+    <string name="staged_remove">Bain an comhad</string>
     <string name="category_hardware">Ionchódú crua-earraí</string>
     <string name="category_software">Ionchódú bogearraí</string>
     <string name="category_audio">Fuaim amháin</string>

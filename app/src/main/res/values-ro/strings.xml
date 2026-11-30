@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">Decodare HW AV1</string>
     <string name="convert_with">Convertește cu</string>
     <string name="convert_pick_first">Alege un fișier pentru a începe, apoi alege o conversie.</string>
+    <string name="staged_remove">Elimină fișierul</string>
     <string name="category_hardware">Codare hardware</string>
     <string name="category_software">Codare software</string>
     <string name="category_audio">Doar audio</string>

@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">AV1 dekodim hardueri</string>
     <string name="convert_with">Konverto me</string>
     <string name="convert_pick_first">Zgjidh një skedar për të filluar, pastaj zgjidh një konvertim.</string>
+    <string name="staged_remove">Hiq skedarin</string>
     <string name="category_hardware">Kodim me harduer</string>
     <string name="category_software">Kodim me softuer</string>
     <string name="category_audio">Vetëm audio</string>

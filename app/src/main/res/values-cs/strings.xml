@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">Dekódování HW AV1</string>
     <string name="convert_with">Převést pomocí</string>
     <string name="convert_pick_first">Vyberte soubor, abyste mohli začít, a pak zvolte konverzi.</string>
+    <string name="staged_remove">Odebrat soubor</string>
     <string name="category_hardware">Hardwarové kódování</string>
     <string name="category_software">Softwarové kódování</string>
     <string name="category_audio">Pouze zvuk</string>

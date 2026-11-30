@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">Descodificação HW AV1</string>
     <string name="convert_with">Converter com</string>
     <string name="convert_pick_first">Escolha um ficheiro para começar e depois escolha uma conversão.</string>
+    <string name="staged_remove">Remover ficheiro</string>
     <string name="category_hardware">Codificação por hardware</string>
     <string name="category_software">Codificação por software</string>
     <string name="category_audio">Apenas áudio</string>

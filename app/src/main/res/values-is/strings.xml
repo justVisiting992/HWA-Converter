@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">AV1 vélbúnaðarafkóðun</string>
     <string name="convert_with">Umbreyta með</string>
     <string name="convert_pick_first">Veldu skrá til að byrja og veldu síðan umbreytingu.</string>
+    <string name="staged_remove">Fjarlægja skrá</string>
     <string name="category_hardware">Vélbúnaðarkóðun</string>
     <string name="category_software">Hugbúnaðarkóðun</string>
     <string name="category_audio">Aðeins hljóð</string>

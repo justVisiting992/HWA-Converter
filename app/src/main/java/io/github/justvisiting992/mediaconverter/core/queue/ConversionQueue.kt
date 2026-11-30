@@ -897,6 +897,16 @@ class ConversionQueueViewModel : ViewModel() {
         _batchPresetId.value = id
     }
 
+    /**
+     * Take one file back out of the staged batch. Removing the
+     * last one also forgets the chosen conversion: the next batch
+     * starts unchosen, like the first.
+     */
+    fun unstage(uri: Uri) {
+        _stagedFiles.value = _stagedFiles.value.filterNot { it.uri == uri }
+        if (_stagedFiles.value.isEmpty()) _batchPresetId.value = null
+    }
+
     /** Start took the batch: forget the staging. */
     fun clearStaging() {
         _stagedFiles.value = emptyList()

@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">Декодування HW AV1</string>
     <string name="convert_with">Конвертувати за допомогою</string>
     <string name="convert_pick_first">Виберіть файл, щоб почати, а потім виберіть конверсію.</string>
+    <string name="staged_remove">Прибрати файл</string>
     <string name="category_hardware">Апаратне кодування</string>
     <string name="category_software">Програмне кодування</string>
     <string name="category_audio">Лише аудіо</string>

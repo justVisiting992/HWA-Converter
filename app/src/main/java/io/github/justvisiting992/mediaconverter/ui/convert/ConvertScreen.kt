@@ -37,6 +37,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Movie
@@ -51,6 +52,7 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -280,7 +282,10 @@ fun ConvertScreen(
         } else {
             item { ConvertHero(report) }
             items(stagedFiles, key = { it.uri.toString() }) { file ->
-                StagedFileCard(file)
+                StagedFileCard(
+                    file,
+                    onRemove = { queueViewModel.unstage(file.uri) },
+                )
             }
             item {
                 Text(
@@ -488,7 +493,10 @@ fun ConvertScreen(
  * resolution, then duration and size.
  */
 @Composable
-private fun StagedFileCard(file: ConversionQueueViewModel.StagedFile) {
+private fun StagedFileCard(
+    file: ConversionQueueViewModel.StagedFile,
+    onRemove: () -> Unit,
+) {
     val context = LocalContext.current
     var thumb by remember(file.uri) { mutableStateOf(Thumbnails.cached(file.uri)) }
     LaunchedEffect(file.uri) { thumb = Thumbnails.load(context, file.uri) }
@@ -552,7 +560,10 @@ private fun StagedFileCard(file: ConversionQueueViewModel.StagedFile) {
                     )
                 }
             }
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
                 Text(
                     file.name,
                     style = MaterialTheme.typography.bodyMedium,
@@ -574,6 +585,17 @@ private fun StagedFileCard(file: ConversionQueueViewModel.StagedFile) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+            }
+            // The remove button sits at the row's end edge: the
+            // right in left-to-right languages, the left in
+            // right-to-left ones, because the row follows the
+            // layout direction.
+            IconButton(onClick = onRemove) {
+                Icon(
+                    Icons.Filled.Close,
+                    contentDescription = stringResource(R.string.staged_remove),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

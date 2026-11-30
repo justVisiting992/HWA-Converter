@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">AV1 HW-dekoding</string>
     <string name="convert_with">Konverter med</string>
     <string name="convert_pick_first">Velg en fil for å begynne, og velg deretter en konvertering.</string>
+    <string name="staged_remove">Fjern fil</string>
     <string name="category_hardware">Maskinvarekoding</string>
     <string name="category_software">Programvarekoding</string>
     <string name="category_audio">Kun lyd</string>

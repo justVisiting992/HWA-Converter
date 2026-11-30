@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">AV1 HW dekodiranje</string>
     <string name="convert_with">Pretvori pomoću</string>
     <string name="convert_pick_first">Odaberite datoteku za početak, a zatim odaberite konverziju.</string>
+    <string name="staged_remove">Ukloni datoteku</string>
     <string name="category_hardware">Hardversko kodiranje</string>
     <string name="category_software">Softversko kodiranje</string>
     <string name="category_audio">Samo zvuk</string>

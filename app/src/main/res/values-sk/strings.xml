@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">AV1 HW dekódovanie</string>
     <string name="convert_with">Konvertovať pomocou</string>
     <string name="convert_pick_first">Vyberte súbor, aby ste mohli začať, a potom zvoľte konverziu.</string>
+    <string name="staged_remove">Odstrániť súbor</string>
     <string name="category_hardware">Hardvérové kódovanie</string>
     <string name="category_software">Softvérové kódovanie</string>
     <string name="category_audio">Iba zvuk</string>

@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">Αποκωδικοποίηση HW AV1</string>
     <string name="convert_with">Μετατροπή με</string>
     <string name="convert_pick_first">Επιλέξτε ένα αρχείο για να ξεκινήσετε και μετά επιλέξτε μια μετατροπή.</string>
+    <string name="staged_remove">Κατάργηση αρχείου</string>
     <string name="category_hardware">Κωδικοποίηση υλικού</string>
     <string name="category_software">Κωδικοποίηση λογισμικού</string>
     <string name="category_audio">Μόνο ήχος</string>

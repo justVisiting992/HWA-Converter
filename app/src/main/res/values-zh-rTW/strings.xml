@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">AV1 HW 解碼</string>
     <string name="convert_with">轉換方式</string>
     <string name="convert_pick_first">先選擇一個檔案開始，然後選擇一種轉換。</string>
+    <string name="staged_remove">移除檔案</string>
     <string name="category_hardware">硬體編碼</string>
     <string name="category_software">軟體編碼</string>
     <string name="category_audio">僅音訊</string>

@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">AV1 descodificació maquinari</string>
     <string name="convert_with">Converteix amb</string>
     <string name="convert_pick_first">Tria un fitxer per començar i després tria una conversió.</string>
+    <string name="staged_remove">Elimina el fitxer</string>
     <string name="category_hardware">Codificació per maquinari</string>
     <string name="category_software">Codificació per programari</string>
     <string name="category_audio">Només àudio</string>

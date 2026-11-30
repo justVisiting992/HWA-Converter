@@ -23,6 +23,7 @@
     <string name="chip_av1_hw_decode">AV1 HW-purku</string>
     <string name="convert_with">Muunna muodossa</string>
     <string name="convert_pick_first">Valitse tiedosto aloittaaksesi ja valitse sitten muunnos.</string>
+    <string name="staged_remove">Poista tiedosto</string>
     <string name="category_hardware">Laitteistokoodaus</string>
     <string name="category_software">Ohjelmistokoodaus</string>
     <string name="category_audio">Vain ääni</string>
