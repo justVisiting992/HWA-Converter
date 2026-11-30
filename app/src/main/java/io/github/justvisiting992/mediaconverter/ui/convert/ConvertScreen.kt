@@ -40,6 +40,8 @@ import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.ContentCut
+import androidx.compose.material.icons.filled.Gif
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PermMedia
@@ -162,6 +164,7 @@ fun ConvertScreen(
     modifier: Modifier = Modifier,
     queueViewModel: ConversionQueueViewModel = viewModel(),
     onStartPressed: () -> Unit = {},
+    expertMode: Boolean = true,
 ) {
     val context = LocalContext.current
 
@@ -197,6 +200,27 @@ fun ConvertScreen(
     // pre-chosen, and Start creates the jobs.
     val stagedFiles by queueViewModel.stagedFiles.collectAsState()
     val batchPresetId by queueViewModel.batchPresetId.collectAsState()
+    // Easy Mode offers only its five plain choices. A conversion
+    // chosen in Expert Mode that Easy does not offer (a codec
+    // preset, remux, manual) is forgotten when the mode flips, so
+    // nothing invisible is set to run behind a plain menu.
+    val easyPresetIds = remember {
+        setOf(
+            ConversionPreset.HEVC_HARDWARE.id,
+            ConversionPreset.H264_HARDWARE.id,
+            ConversionPreset.HEVC_SOFTWARE.id,
+            ConversionPreset.AUDIO_MP3.id,
+            ConversionPreset.TRIM_COPY.id,
+            ConversionPreset.GIF.id,
+        )
+    }
+    LaunchedEffect(expertMode, batchPresetId) {
+        if (!expertMode && batchPresetId != null &&
+            batchPresetId !in easyPresetIds
+        ) {
+            queueViewModel.setBatchPreset(null)
+        }
+    }
     val batchPreset = presets.firstOrNull { it.id == batchPresetId }
     val staged = stagedFiles.isNotEmpty()
     var expandedTitle by remember(categories) {
@@ -244,7 +268,7 @@ fun ConvertScreen(
                 .fillMaxSize()
                 .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 120.dp),
         ) {
-            ConvertHero(report)
+            if (expertMode) ConvertHero(report) else EasyHero()
             Box(
                 modifier = Modifier
                     .weight(1f)
@@ -280,11 +304,12 @@ fun ConvertScreen(
         if (report == null) {
             item { Text(stringResource(R.string.convert_probing)) }
         } else {
-            item { ConvertHero(report) }
+            item { if (expertMode) ConvertHero(report) else EasyHero() }
             items(stagedFiles, key = { it.uri.toString() }) { file ->
                 StagedFileCard(
                     file,
                     onRemove = { queueViewModel.unstage(file.uri) },
+                    expertMode = expertMode,
                 )
             }
             item {
@@ -293,6 +318,7 @@ fun ConvertScreen(
                     style = MaterialTheme.typography.titleMedium,
                 )
             }
+            if (expertMode) {
             items(categories, key = { it.titleRes }) { category ->
                 // The first category card doubles as the tour's
                 // "presets" anchor.
@@ -342,6 +368,21 @@ fun ConvertScreen(
                         hwDecode = manualHwDecode,
                         onHwDecode = { manualHwDecode = it },
                     )
+                }
+            }
+            } else {
+                item {
+                    // The tour's Pick anchor, same as the first
+                    // expert category card carries.
+                    Box(Modifier.tourTarget(TourKeys.PRESETS)) {
+                        EasyMenuCard(
+                            presets = presets,
+                            selectedId = batchPresetId,
+                            onSelect = { preset ->
+                                queueViewModel.setBatchPreset(preset.id)
+                            },
+                        )
+                    }
                 }
             }
             item {
@@ -496,6 +537,7 @@ fun ConvertScreen(
 private fun StagedFileCard(
     file: ConversionQueueViewModel.StagedFile,
     onRemove: () -> Unit,
+    expertMode: Boolean = true,
 ) {
     val context = LocalContext.current
     var thumb by remember(file.uri) { mutableStateOf(Thumbnails.cached(file.uri)) }
@@ -571,7 +613,10 @@ private fun StagedFileCard(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (codecLine.isNotEmpty()) {
+                // The codec and resolution line is technical
+                // detail: Expert Mode only. Duration and size
+                // below it are plain facts and stay in both.
+                if (expertMode && codecLine.isNotEmpty()) {
                     Text(
                         codecLine,
                         style = MaterialTheme.typography.bodySmall,
@@ -1008,6 +1053,182 @@ private fun ConvertHero(report: DeviceCodecReport) {
             ) {
                 chips.forEach { InfoChip(it) }
             }
+        }
+    }
+}
+
+/**
+ * The Easy Mode hero: the same panel, one plain promise. No
+ * engine name, no codec chips, nothing to decode.
+ */
+@Composable
+private fun EasyHero() {
+    val scheme = MaterialTheme.colorScheme
+    HeroPanel(Modifier.fillMaxWidth()) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            IconBadge(
+                Icons.Filled.Bolt,
+                scheme.primary,
+                scheme.onPrimary,
+                size = 48.dp,
+            )
+            Column {
+                Text(
+                    stringResource(R.string.easy_hero_title),
+                    style = MaterialTheme.typography.titleLarge
+                        .copy(shadow = OnGradientTextShadow),
+                    fontWeight = FontWeight.Bold,
+                    color = scheme.onPrimaryContainer,
+                )
+                Text(
+                    stringResource(R.string.easy_hero_body),
+                    style = MaterialTheme.typography.bodyMedium
+                        .copy(shadow = OnGradientTextShadow),
+                    color = scheme.onPrimaryContainer.copy(alpha = 0.8f),
+                )
+            }
+        }
+    }
+}
+
+/** One plain choice in the Easy Mode menu. */
+private data class EasyOption(
+    val preset: ConversionPreset,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector,
+    @StringRes val titleRes: Int,
+    @StringRes val bodyRes: Int,
+)
+
+/**
+ * The Easy Mode conversion menu: five plain choices in one card,
+ * each with its explanation always showing, because the
+ * explanation is the point. Behind every choice sits one of the
+ * ordinary presets, picked seamlessly: Fast conversion is the
+ * best hardware encoder this phone has (HEVC where it exists,
+ * H.264 otherwise), Best quality is the software HEVC preset,
+ * and the rest map one to one.
+ */
+@Composable
+private fun EasyMenuCard(
+    presets: List<ConversionPreset>,
+    selectedId: String?,
+    onSelect: (ConversionPreset) -> Unit,
+) {
+    val fast = presets.firstOrNull { it == ConversionPreset.HEVC_HARDWARE }
+        ?: presets.firstOrNull { it == ConversionPreset.H264_HARDWARE }
+    val options = buildList {
+        fast?.let {
+            add(
+                EasyOption(
+                    it, Icons.Filled.Bolt,
+                    R.string.easy_fast_title, R.string.easy_fast_body,
+                ),
+            )
+        }
+        if (ConversionPreset.HEVC_SOFTWARE in presets) {
+            add(
+                EasyOption(
+                    ConversionPreset.HEVC_SOFTWARE, Icons.Filled.AutoAwesome,
+                    R.string.easy_quality_title, R.string.easy_quality_body,
+                ),
+            )
+        }
+        if (ConversionPreset.AUDIO_MP3 in presets) {
+            add(
+                EasyOption(
+                    ConversionPreset.AUDIO_MP3, Icons.Filled.MusicNote,
+                    R.string.easy_audio_title, R.string.easy_audio_body,
+                ),
+            )
+        }
+        if (ConversionPreset.TRIM_COPY in presets) {
+            add(
+                EasyOption(
+                    ConversionPreset.TRIM_COPY, Icons.Filled.ContentCut,
+                    R.string.easy_trim_title, R.string.easy_trim_body,
+                ),
+            )
+        }
+        if (ConversionPreset.GIF in presets) {
+            add(
+                EasyOption(
+                    ConversionPreset.GIF, Icons.Filled.Gif,
+                    R.string.easy_gif_title, R.string.easy_gif_body,
+                ),
+            )
+        }
+    }
+    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+        Column(Modifier.padding(vertical = 8.dp)) {
+            options.forEach { option ->
+                EasyOptionRow(
+                    option = option,
+                    selected = option.preset.id == selectedId,
+                    onClick = { onSelect(option.preset) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EasyOptionRow(
+    option: EasyOption,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(16.dp)
+    val (badgeContainer, badgeContent) = when (option.preset) {
+        ConversionPreset.HEVC_HARDWARE, ConversionPreset.H264_HARDWARE ->
+            scheme.primaryContainer to scheme.onPrimaryContainer
+        ConversionPreset.HEVC_SOFTWARE ->
+            scheme.tertiaryContainer to scheme.onTertiaryContainer
+        ConversionPreset.AUDIO_MP3 ->
+            scheme.secondaryContainer to scheme.onSecondaryContainer
+        ConversionPreset.TRIM_COPY ->
+            scheme.tertiaryContainer to scheme.onTertiaryContainer
+        else -> scheme.primaryContainer to scheme.onPrimaryContainer
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+            .clip(shape)
+            .then(
+                if (selected) {
+                    Modifier.background(
+                        Brush.linearGradient(
+                            listOf(
+                                scheme.secondaryContainer,
+                                scheme.primaryContainer,
+                            ),
+                        ),
+                    )
+                } else {
+                    Modifier
+                },
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        IconBadge(option.icon, badgeContainer, badgeContent)
+        Column {
+            Text(
+                stringResource(option.titleRes),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+            )
+            Text(
+                stringResource(option.bodyRes),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

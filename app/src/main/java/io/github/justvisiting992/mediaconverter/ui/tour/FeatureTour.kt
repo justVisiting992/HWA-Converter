@@ -154,6 +154,49 @@ private val TOUR_STEPS = listOf(
 )
 
 /**
+ * The Easy Mode tour: the same walk, minus the hardware step
+ * (that tab does not exist in Easy Mode), and the Pick step in
+ * plain words, with none of the hardware and software talk.
+ */
+private val TOUR_STEPS_EASY = listOf(
+    TourStep(
+        tab = null, targetKey = null,
+        titleRes = R.string.tour_welcome_title,
+        bodyRes = R.string.tour_welcome_body,
+    ),
+    TourStep(
+        tab = Tab.CONVERT, targetKey = TourKeys.ADD_FILES,
+        titleRes = R.string.tour_add_title,
+        bodyRes = R.string.tour_add_body,
+    ),
+    TourStep(
+        tab = Tab.CONVERT, targetKey = TourKeys.PRESETS,
+        titleRes = R.string.tour_pick_title,
+        bodyRes = R.string.tour_pick_body_easy,
+    ),
+    TourStep(
+        tab = Tab.CONVERT, targetKey = TourKeys.START,
+        titleRes = R.string.tour_start_title,
+        bodyRes = R.string.tour_start_body,
+    ),
+    TourStep(
+        tab = Tab.CONVERT, targetKey = TourKeys.NAV_QUEUE,
+        titleRes = R.string.tour_queue_title,
+        bodyRes = R.string.tour_queue_body,
+    ),
+    TourStep(
+        tab = Tab.SETTINGS, targetKey = TourKeys.NAV_SETTINGS,
+        titleRes = R.string.tour_settings_title,
+        bodyRes = R.string.tour_settings_body,
+    ),
+    TourStep(
+        tab = null, targetKey = null,
+        titleRes = R.string.tour_done_title,
+        bodyRes = R.string.tour_done_body,
+    ),
+)
+
+/**
  * The first-run feature tour, in the style of Google's app tours: a
  * simple card sits right against the element a step is about, with a
  * title, one short text, step dots, and Skip / Next (Got it on the
@@ -176,10 +219,14 @@ internal fun FeatureTour(
     currentTab: Tab,
     onSelectTab: (Tab) -> Unit,
     onFinish: () -> Unit,
+    expertMode: Boolean = true,
 ) {
+    val steps = if (expertMode) TOUR_STEPS else TOUR_STEPS_EASY
     var index by remember { mutableStateOf(0) }
-    val step = TOUR_STEPS[index]
-    val isLast = index == TOUR_STEPS.lastIndex
+    // The easy list is one step shorter: never read past its end
+    // if the mode flipped while the tour was open.
+    val step = steps[index.coerceIn(0, steps.lastIndex)]
+    val isLast = index >= steps.lastIndex
 
     // A step commences at once when it stays on the current tab.
     // At the start of the tour, and whenever a step changes the
@@ -345,7 +392,7 @@ internal fun FeatureTour(
                         horizontalArrangement = Arrangement.spacedBy(5.dp),
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                     ) {
-                        TOUR_STEPS.indices.forEach { i ->
+                        steps.indices.forEach { i ->
                             Box(
                                 modifier = Modifier
                                     .width(if (i == index) 18.dp else 6.dp)

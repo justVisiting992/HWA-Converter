@@ -79,6 +79,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.annotation.StringRes
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.engine.ConversionPreset
@@ -110,6 +111,7 @@ import kotlinx.coroutines.withContext
 fun QueueScreen(
     modifier: Modifier = Modifier,
     queueViewModel: ConversionQueueViewModel = viewModel(),
+    expertMode: Boolean = true,
 ) {
     val jobs by queueViewModel.jobs.collectAsState()
     val awaitingStart by queueViewModel.awaitingStart.collectAsState()
@@ -264,6 +266,7 @@ fun QueueScreen(
                 waitingToStart = awaitingStart,
                 onCancel = { queueViewModel.cancel(job.id) },
                 onSaveLog = { queueViewModel.saveLog(job.id) },
+                expertMode = expertMode,
             )
         }
     }
@@ -378,6 +381,7 @@ private fun JobCard(
     waitingToStart: Boolean = false,
     onCancel: () -> Unit,
     onSaveLog: () -> Unit = {},
+    expertMode: Boolean = true,
 ) {
     val context = LocalContext.current
     // Intents leave through the hosting Activity: the composition
@@ -487,15 +491,26 @@ private fun JobCard(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Text(
-                        stringResource(job.preset.labelRes),
-                        style = MaterialTheme.typography.bodySmall
-                            .copy(shadow = OnGradientTextShadow),
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+                    // The preset's name: its own label in Expert
+                    // Mode; in Easy Mode the plain name of the
+                    // choice it came from. Jobs whose conversion
+                    // has no plain name (remux, manual) show none.
+                    val presetTitleRes = if (expertMode) {
+                        job.preset.labelRes
+                    } else {
+                        easyPresetTitleRes(job.preset)
+                    }
+                    if (presetTitleRes != null) {
+                        Text(
+                            stringResource(presetTitleRes),
+                            style = MaterialTheme.typography.bodySmall
+                                .copy(shadow = OnGradientTextShadow),
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                 }
             }
-            if (info != null) {
+            if (expertMode && info != null) {
                 // Source and destination as two tall chips with a
                 // flash between them. The rows correspond, so the two
                 // chips always hold the same number of lines: codec
@@ -531,7 +546,7 @@ private fun JobCard(
                     FactStack(destFactLines(job, info), Modifier.weight(1f))
                 }
             }
-            if (job.command.isNotEmpty()) {
+            if (expertMode && job.command.isNotEmpty()) {
                 // The command in a rectangle like the old log box:
                 // one line at a glance, and a tap expands it to the
                 // full command. Another tap folds it back.
@@ -612,7 +627,11 @@ private fun JobCard(
                                 )
                                 Text(
                                     listOfNotNull(
-                                        status.speed?.let {
+                                        // The speed multiplier is a
+                                        // technical figure: Expert
+                                        // Mode only. The time left and
+                                        // the size are plain and stay.
+                                        (if (expertMode) status.speed else null)?.let {
                                             stringResource(
                                                 R.string.job_speed,
                                                 "%.1f".format(it),
@@ -632,7 +651,7 @@ private fun JobCard(
                         Text(
                             listOfNotNull(
                                 stringResource(R.string.job_converting),
-                                status.speed?.let {
+                                (if (expertMode) status.speed else null)?.let {
                                     stringResource(R.string.job_speed, "%.1f".format(it))
                                 },
                                 status.sizeBytes?.let { formatSizeBytes(it) },
@@ -746,7 +765,7 @@ private fun JobCard(
                                 Spacer(Modifier.size(4.dp))
                                 ButtonLabel(stringResource(R.string.job_share))
                             }
-                            if (job.debugLog != null) {
+                            if (expertMode && job.debugLog != null) {
                                 ShareLogButton(
                                     onClick = shareLog,
                                     modifier = Modifier.weight(1f),
@@ -791,7 +810,14 @@ private fun JobCard(
                     }
                 }
                 is JobStatus.Failed -> Text(
-                    status.reason,
+                    // The failure reason is engine language. Easy
+                    // Mode shows one plain sentence instead; the
+                    // reason still lives in the job's debug log.
+                    if (expertMode) {
+                        status.reason
+                    } else {
+                        stringResource(R.string.easy_job_failed)
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -805,7 +831,9 @@ private fun JobCard(
             // Share log stands here on its own, filling the line. On
             // done cards it sits in the button row above, right
             // after Share.
-            if (job.debugLog != null && job.status !is JobStatus.Done) {
+            if (expertMode && job.debugLog != null &&
+                job.status !is JobStatus.Done
+            ) {
                 Row(Modifier.fillMaxWidth()) {
                     ShareLogButton(
                         onClick = shareLog,
@@ -1091,5 +1119,28 @@ private fun targetCodecShort(
     ConversionPreset.TRIM_COPY ->
         info?.videoCodec?.uppercase() ?: info?.audioCodec?.uppercase()
     ConversionPreset.GIF -> "GIF"
+    ConversionPreset.CUSTOM -> null
+}
+
+/**
+ * The plain name of a conversion, for Easy Mode job cards: the
+ * name of the easy choice the preset belongs to. Conversions
+ * with no easy counterpart (remux, manual) return null and the
+ * card shows no preset line at all.
+ */
+@StringRes
+private fun easyPresetTitleRes(preset: ConversionPreset): Int? = when (preset) {
+    ConversionPreset.H264_HARDWARE, ConversionPreset.HEVC_HARDWARE,
+    ConversionPreset.VP9_HARDWARE, ConversionPreset.AV1_HARDWARE ->
+        R.string.easy_fast_title
+    ConversionPreset.H264_SOFTWARE, ConversionPreset.HEVC_SOFTWARE,
+    ConversionPreset.VP9_SOFTWARE, ConversionPreset.AV1_SOFTWARE ->
+        R.string.easy_quality_title
+    ConversionPreset.AUDIO_AAC, ConversionPreset.AUDIO_MP3,
+    ConversionPreset.AUDIO_OPUS, ConversionPreset.AUDIO_FLAC,
+    ConversionPreset.AUDIO_WAV -> R.string.easy_audio_title
+    ConversionPreset.TRIM_COPY -> R.string.easy_trim_title
+    ConversionPreset.GIF -> R.string.easy_gif_title
+    ConversionPreset.REMUX_MP4, ConversionPreset.REMUX_MKV,
     ConversionPreset.CUSTOM -> null
 }

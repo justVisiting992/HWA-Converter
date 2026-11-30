@@ -74,6 +74,7 @@ import io.github.justvisiting992.mediaconverter.ui.capability.CapabilityScreen
 import io.github.justvisiting992.mediaconverter.ui.about.AboutScreen
 import io.github.justvisiting992.mediaconverter.ui.convert.ConvertScreen
 import io.github.justvisiting992.mediaconverter.ui.queue.QueueScreen
+import io.github.justvisiting992.mediaconverter.ui.settings.ModePrefs
 import io.github.justvisiting992.mediaconverter.ui.settings.SettingsScreen
 import io.github.justvisiting992.mediaconverter.ui.theme.MediaConverterTheme
 import io.github.justvisiting992.mediaconverter.ui.theme.ThemeMode
@@ -167,7 +168,20 @@ class MainActivity : ComponentActivity() {
                 val reportState = produceState<DeviceCodecReport?>(initialValue = null) {
                     value = withContext(Dispatchers.Default) { HardwareCodecProbe.probe() }
                 }
+                // The app's two faces: Easy Mode (the default) hides
+                // the hardware tab and every technical detail; Expert
+                // Mode is the full app. The switch lives in Settings.
+                var expertMode by remember {
+                    mutableStateOf(ModePrefs.expert(applicationContext))
+                }
                 var tab by remember { mutableStateOf(Tab.CONVERT) }
+                fun changeExpertMode(on: Boolean) {
+                    expertMode = on
+                    ModePrefs.setExpert(applicationContext, on)
+                    // The hardware tab does not exist in Easy Mode:
+                    // never leave the user standing on a hidden tab.
+                    if (!on && tab == Tab.HARDWARE) tab = Tab.CONVERT
+                }
                 var tourOpen by remember {
                     mutableStateOf(!TourPrefs.seen(applicationContext))
                 }
@@ -210,9 +224,11 @@ class MainActivity : ComponentActivity() {
                                 reportState.value,
                                 Modifier.fillMaxSize().statusBarsPadding(),
                                 onStartPressed = { tab = Tab.QUEUE },
+                                expertMode = expertMode,
                             )
                             Tab.QUEUE -> QueueScreen(
                                 modifier = Modifier.fillMaxSize().statusBarsPadding(),
+                                expertMode = expertMode,
                             )
                             Tab.HARDWARE -> CapabilityScreen(reportState.value, Modifier.fillMaxSize().statusBarsPadding())
                             Tab.SETTINGS -> SettingsScreen(
@@ -222,6 +238,8 @@ class MainActivity : ComponentActivity() {
                                 onModeChange = { update(template, it) },
                                 languageTag = languageTag,
                                 onLanguageChange = { changeLanguage(it) },
+                                expertMode = expertMode,
+                                onExpertModeChange = { changeExpertMode(it) },
                                 modifier = Modifier.fillMaxSize().statusBarsPadding(),
                             )
                             Tab.ABOUT -> AboutScreen(
@@ -234,12 +252,14 @@ class MainActivity : ComponentActivity() {
                     FloatingNavBar(
                         selected = tab,
                         onSelect = { tab = it },
+                        expertMode = expertMode,
                         modifier = Modifier.align(Alignment.BottomCenter),
                     )
                     if (tourOpen) {
                         FeatureTour(
                             currentTab = tab,
                             onSelectTab = { tab = it },
+                            expertMode = expertMode,
                             onFinish = {
                                 TourPrefs.markSeen(applicationContext)
                                 tourOpen = false
@@ -301,12 +321,21 @@ class MainActivity : ComponentActivity() {
 private fun FloatingNavBar(
     selected: Tab,
     onSelect: (Tab) -> Unit,
+    expertMode: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(percent = 50)
     val listState = rememberLazyListState()
-    LaunchedEffect(selected) {
-        listState.animateScrollToItem(selected.ordinal)
+    // Easy Mode has no hardware tab: the pill simply holds one
+    // entry fewer, and scroll positions follow the visible list.
+    val visibleTabs = if (expertMode) {
+        Tab.entries
+    } else {
+        Tab.entries.filter { it != Tab.HARDWARE }
+    }
+    LaunchedEffect(selected, visibleTabs) {
+        val index = visibleTabs.indexOf(selected)
+        if (index >= 0) listState.animateScrollToItem(index)
     }
     LazyRow(
         state = listState,
@@ -319,7 +348,7 @@ private fun FloatingNavBar(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        items(Tab.entries, key = { it.name }) { entry ->
+        items(visibleTabs, key = { it.name }) { entry ->
             NavPillItem(
                 entry = entry,
                 selected = entry == selected,

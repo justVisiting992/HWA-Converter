@@ -1,5 +1,6 @@
 package io.github.justvisiting992.mediaconverter.ui.settings
 
+import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -59,6 +60,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -90,6 +92,8 @@ fun SettingsScreen(
     onModeChange: (ThemeMode) -> Unit,
     languageTag: String,
     onLanguageChange: (String) -> Unit,
+    expertMode: Boolean = false,
+    onExpertModeChange: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -99,6 +103,38 @@ fun SettingsScreen(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 120.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        item {
+            // The mode switch: the app's two faces. Off is Easy
+            // Mode, plain words and no technical detail; on is
+            // Expert Mode, the full app. It sits at the top of
+            // Look & Feel, above every appearance choice.
+            Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.expert_mode),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            stringResource(R.string.expert_mode_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = expertMode,
+                        onCheckedChange = onExpertModeChange,
+                    )
+                }
+            }
+        }
         item {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -588,5 +624,25 @@ private fun LanguageRow(
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
         )
+    }
+}
+
+/**
+ * Which of the app's two faces is showing. Easy Mode is the
+ * default: plain words, no technical detail, no hardware tab.
+ * Expert Mode is the full app, exactly as it always was. The
+ * switch lives at the top of the Settings tab.
+ */
+object ModePrefs {
+    private const val PREFS = "app_mode"
+    private const val KEY = "expert"
+
+    fun expert(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY, false)
+
+    fun setExpert(context: Context, on: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putBoolean(KEY, on).apply()
     }
 }
