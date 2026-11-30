@@ -49,4 +49,57 @@ object Thumbnails {
         cache.put(uri.toString(), scaled)
         return scaled
     }
+
+    private const val STRIP_WIDTH = 144
+
+    private val stripCache = LruCache<String, List<Bitmap>>(12)
+
+    /**
+     * The filmstrip for the trimmer: [count] frames spread evenly
+     * across the file, grabbed with the same retriever on a
+     * background thread and cached per file, so reopening the
+     * trimmer or switching back to a file costs nothing.
+     */
+    suspend fun strip(
+        context: Context,
+        uri: Uri,
+        durationMs: Long,
+        count: Int = 10,
+    ): List<Bitmap> {
+        stripCache.get(uri.toString())?.let { return it }
+        if (durationMs <= 0) return emptyList()
+        val frames = withContext(Dispatchers.IO) {
+            runCatching {
+                val retriever = MediaMetadataRetriever()
+                try {
+                    retriever.setDataSource(context, uri)
+                    val out = ArrayList<Bitmap>(count)
+                    for (i in 0 until count) {
+                        val atUs = (durationMs * 1000.0 * (i + 0.5) / count)
+                            .toLong()
+                        val frame = retriever.getFrameAtTime(
+                            atUs,
+                            MediaMetadataRetriever.OPTION_CLOSEST_SYNC,
+                        ) ?: continue
+                        val scaled = if (frame.width > STRIP_WIDTH) {
+                            val height = (frame.height *
+                                (STRIP_WIDTH.toFloat() / frame.width))
+                                .toInt().coerceAtLeast(1)
+                            Bitmap.createScaledBitmap(
+                                frame, STRIP_WIDTH, height, true,
+                            )
+                        } else {
+                            frame
+                        }
+                        out.add(scaled)
+                    }
+                    out
+                } finally {
+                    retriever.release()
+                }
+            }.getOrNull()
+        } ?: emptyList()
+        if (frames.isNotEmpty()) stripCache.put(uri.toString(), frames)
+        return frames
+    }
 }

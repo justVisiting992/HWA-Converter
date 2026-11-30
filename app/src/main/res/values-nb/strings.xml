@@ -47,6 +47,7 @@
     <string name="category_create">Opprett</string>
     <string name="trim_start">Start (sekunder)</string>
     <string name="trim_end">Slutt (sekunder)</string>
+    <string name="start_trimming">Start beskjæring</string>
     <string name="add_files">Legg til filer</string>
     <string name="start_conversion">Start konvertering</string>
     <string name="start_conversions_n">Start %1$d konverteringer</string>

@@ -47,6 +47,7 @@
     <string name="category_create">创建</string>
     <string name="trim_start">开始（秒）</string>
     <string name="trim_end">结束（秒）</string>
+    <string name="start_trimming">开始修剪</string>
     <string name="add_files">添加文件</string>
     <string name="start_conversion">开始转换</string>
     <string name="start_conversions_n">开始 %1$d 个转换</string>

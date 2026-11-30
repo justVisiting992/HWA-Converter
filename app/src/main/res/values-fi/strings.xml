@@ -47,6 +47,7 @@
     <string name="category_create">Luo</string>
     <string name="trim_start">Alku (sekuntia)</string>
     <string name="trim_end">Loppu (sekuntia)</string>
+    <string name="start_trimming">Aloita rajaus</string>
     <string name="add_files">Lisää tiedostoja</string>
     <string name="start_conversion">Aloita muunnos</string>
     <string name="start_conversions_n">Aloita %1$d muunnosta</string>

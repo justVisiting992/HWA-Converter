@@ -47,6 +47,7 @@
     <string name="category_create">Создать</string>
     <string name="trim_start">Начало (секунды)</string>
     <string name="trim_end">Конец (секунды)</string>
+    <string name="start_trimming">Начать обрезку</string>
     <string name="add_files">Добавить файлы</string>
     <string name="start_conversion">Начать конвертацию</string>
     <string name="start_conversions_n">Начать конвертаций: %1$d</string>

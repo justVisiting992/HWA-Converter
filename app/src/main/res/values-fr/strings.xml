@@ -47,6 +47,7 @@
     <string name="category_create">Créer</string>
     <string name="trim_start">Début (secondes)</string>
     <string name="trim_end">Fin (secondes)</string>
+    <string name="start_trimming">Lancer le découpage</string>
     <string name="add_files">Ajouter des fichiers</string>
     <string name="start_conversion">Démarrer la conversion</string>
     <string name="start_conversions_n">Démarrer %1$d conversions</string>

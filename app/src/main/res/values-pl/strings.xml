@@ -47,6 +47,7 @@
     <string name="category_create">Utwórz</string>
     <string name="trim_start">Początek (sekundy)</string>
     <string name="trim_end">Koniec (sekundy)</string>
+    <string name="start_trimming">Rozpocznij przycinanie</string>
     <string name="add_files">Dodaj pliki</string>
     <string name="start_conversion">Rozpocznij konwersję</string>
     <string name="start_conversions_n">Rozpocznij konwersje (%1$d)</string>

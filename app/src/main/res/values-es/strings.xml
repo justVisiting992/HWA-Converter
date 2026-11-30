@@ -47,6 +47,7 @@
     <string name="category_create">Crear</string>
     <string name="trim_start">Inicio (segundos)</string>
     <string name="trim_end">Fin (segundos)</string>
+    <string name="start_trimming">Empezar a recortar</string>
     <string name="add_files">Añadir archivos</string>
     <string name="start_conversion">Iniciar conversión</string>
     <string name="start_conversions_n">Iniciar %1$d conversiones</string>

@@ -47,6 +47,7 @@
     <string name="category_create">Loo</string>
     <string name="trim_start">Algus (sekundites)</string>
     <string name="trim_end">Lõpp (sekundites)</string>
+    <string name="start_trimming">Alusta kärpimist</string>
     <string name="add_files">Lisa failid</string>
     <string name="start_conversion">Alusta teisendamist</string>
     <string name="start_conversions_n">Alusta %1$d teisendust</string>

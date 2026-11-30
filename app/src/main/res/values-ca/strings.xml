@@ -47,6 +47,7 @@
     <string name="category_create">Crea</string>
     <string name="trim_start">Inici (segons)</string>
     <string name="trim_end">Final (segons)</string>
+    <string name="start_trimming">Inicia la retallada</string>
     <string name="add_files">Afegeix fitxers</string>
     <string name="start_conversion">Inicia la conversió</string>
     <string name="start_conversions_n">Inicia %1$d conversions</string>

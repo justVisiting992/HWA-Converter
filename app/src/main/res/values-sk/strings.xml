@@ -47,6 +47,7 @@
     <string name="category_create">Vytvoriť</string>
     <string name="trim_start">Začiatok (sekundy)</string>
     <string name="trim_end">Koniec (sekundy)</string>
+    <string name="start_trimming">Začať orezanie</string>
     <string name="add_files">Pridať súbory</string>
     <string name="start_conversion">Spustiť konverziu</string>
     <string name="start_conversions_n">Spustiť %1$d konverzie</string>

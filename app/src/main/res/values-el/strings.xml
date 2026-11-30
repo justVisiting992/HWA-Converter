@@ -47,6 +47,7 @@
     <string name="category_create">Δημιουργία</string>
     <string name="trim_start">Έναρξη (δευτερόλεπτα)</string>
     <string name="trim_end">Λήξη (δευτερόλεπτα)</string>
+    <string name="start_trimming">Έναρξη περικοπής</string>
     <string name="add_files">Προσθήκη αρχείων</string>
     <string name="start_conversion">Έναρξη μετατροπής</string>
     <string name="start_conversions_n">Έναρξη %1$d μετατροπών</string>

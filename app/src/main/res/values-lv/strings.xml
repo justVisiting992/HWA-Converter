@@ -47,6 +47,7 @@
     <string name="category_create">Izveidot</string>
     <string name="trim_start">Sākums (sekundes)</string>
     <string name="trim_end">Beigas (sekundes)</string>
+    <string name="start_trimming">Sākt apgriešanu</string>
     <string name="add_files">Pievienot failus</string>
     <string name="start_conversion">Sākt konvertēšanu</string>
     <string name="start_conversions_n">Sākt %1$d konvertējumus</string>

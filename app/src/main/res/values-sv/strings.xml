@@ -47,6 +47,7 @@
     <string name="category_create">Skapa</string>
     <string name="trim_start">Start (sekunder)</string>
     <string name="trim_end">Slut (sekunder)</string>
+    <string name="start_trimming">Starta beskärning</string>
     <string name="add_files">Lägg till filer</string>
     <string name="start_conversion">Starta konvertering</string>
     <string name="start_conversions_n">Starta %1$d konverteringar</string>

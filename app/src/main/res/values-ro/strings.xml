@@ -47,6 +47,7 @@
     <string name="category_create">Creare</string>
     <string name="trim_start">Început (secunde)</string>
     <string name="trim_end">Sfârșit (secunde)</string>
+    <string name="start_trimming">Începe tăierea</string>
     <string name="add_files">Adaugă fișiere</string>
     <string name="start_conversion">Pornește conversia</string>
     <string name="start_conversions_n">Pornește %1$d conversii</string>

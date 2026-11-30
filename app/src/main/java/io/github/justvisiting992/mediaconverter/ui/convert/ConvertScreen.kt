@@ -235,8 +235,16 @@ fun ConvertScreen(
         mutableStateOf(categories.firstOrNull()?.titleRes)
     }
 
-    var trimStart by remember { mutableStateOf("") }
-    var trimEnd by remember { mutableStateOf("") }
+    // Trimming keeps a range per staged file, not one for the
+    // batch: the trimmer shows one file at a time, and each file's
+    // start and end are its own, kept here by file while the user
+    // moves between them.
+    var trimRanges by remember {
+        mutableStateOf<Map<String, TrimRange>>(emptyMap())
+    }
+    var trimSelectedUri by remember { mutableStateOf<Uri?>(null) }
+    val trimFile = stagedFiles.firstOrNull { it.uri == trimSelectedUri }
+        ?: stagedFiles.firstOrNull()
 
     // Manual (Custom) panel state.
     var manualContainer by remember { mutableStateOf(PresetCommands.ManualContainer.MP4) }
@@ -318,7 +326,18 @@ fun ConvertScreen(
     } else {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 120.dp),
+        // With the trimmer open the list ends lower: the extra
+        // bottom room lets the whole card scroll clear of the
+        // floating Add files and Start buttons, which used to
+        // cover the trim fields at the end of the list.
+        contentPadding = PaddingValues(
+            start = 16.dp, end = 16.dp, top = 16.dp,
+            bottom = if (batchPreset == ConversionPreset.TRIM_COPY) {
+                236.dp
+            } else {
+                120.dp
+            },
+        ),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (report == null) {
@@ -432,35 +451,26 @@ fun ConvertScreen(
                     }
                 }
             }
-            item {
+            item(key = "trimmer") {
                 AnimatedVisibility(
                     visible = batchPreset == ConversionPreset.TRIM_COPY,
                     enter = expandVertically() + fadeIn(),
                     exit = shrinkVertically() + fadeOut(),
                 ) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        OutlinedTextField(
-                            value = trimStart,
-                            onValueChange = { trimStart = it },
-                            label = { Text(stringResource(R.string.trim_start)) },
-                            keyboardOptions = KeyboardOptions(
-                                keyboardType = KeyboardType.Decimal,
-                            ),
-                            singleLine = true,
-                            modifier = Modifier.weight(1f),
-                        )
-                        OutlinedTextField(
-                            value = trimEnd,
-                            onValueChange = { trimEnd = it },
-                            label = { Text(stringResource(R.string.trim_end)) },
-                            keyboardOptions = KeyboardOptions(
-                                keyboardType = KeyboardType.Decimal,
-                            ),
-                            singleLine = true,
-                            modifier = Modifier.weight(1f),
+                    val file = trimFile
+                    if (file != null) {
+                        val durSec = (file.info?.durationMs ?: 0L) / 1000.0
+                        val range = trimRanges[file.uri.toString()]
+                            ?: TrimRange(0.0, durSec)
+                        TrimmerCard(
+                            files = stagedFiles,
+                            file = file,
+                            range = range,
+                            onSelectFile = { trimSelectedUri = it },
+                            onRangeChange = { newRange ->
+                                trimRanges = trimRanges +
+                                    (file.uri.toString() to newRange)
+                            },
                         )
                     }
                 }
@@ -505,6 +515,44 @@ fun ConvertScreen(
                     onClick = {
                         batchPreset?.let { preset ->
                             val rep = report ?: return@let
+                            if (preset == ConversionPreset.TRIM_COPY) {
+                                // Trimming commits one file at a
+                                // time: the file in the trimmer goes
+                                // to the queue with its own range
+                                // and starts, leaves the batch, and
+                                // the trimmer lands on the next file
+                                // by itself. No file can reach the
+                                // queue untrimmed, and the rest of
+                                // the batch is never swept in unset.
+                                val file = trimFile ?: return@let
+                                val durSec =
+                                    (file.info?.durationMs ?: 0L) / 1000.0
+                                val range = trimRanges[file.uri.toString()]
+                                    ?: TrimRange(0.0, durSec)
+                                val wasLast = stagedFiles.size == 1
+                                queueViewModel.addJobs(
+                                    context = context,
+                                    uris = listOf(file.uri),
+                                    preset = preset,
+                                    report = rep,
+                                    // Both ends always go: the
+                                    // trim build refuses a range
+                                    // with a missing end, and the
+                                    // range's own end defaults to
+                                    // the file's end.
+                                    trimStartSeconds = range.startSec,
+                                    trimEndSeconds = range.endSec,
+                                    manual = null,
+                                )
+                                queueViewModel.start(context)
+                                trimRanges =
+                                    trimRanges - file.uri.toString()
+                                queueViewModel.unstage(file.uri)
+                                // The last file committed: the
+                                // batch is done, land on the Queue
+                                // like an ordinary Start.
+                                if (wasLast) onStartPressed()
+                            } else {
                             val manual = if (preset == ConversionPreset.CUSTOM) {
                                 PresetCommands.ManualOptions(
                                     container = manualContainer,
@@ -524,8 +572,8 @@ fun ConvertScreen(
                                 uris = stagedFiles.map { it.uri },
                                 preset = preset,
                                 report = rep,
-                                trimStartSeconds = trimStart.toDoubleOrNull(),
-                                trimEndSeconds = trimEnd.toDoubleOrNull(),
+                                trimStartSeconds = null,
+                                trimEndSeconds = null,
                                 manual = manual,
                             )
                             queueViewModel.start(context)
@@ -533,15 +581,27 @@ fun ConvertScreen(
                             // goes back to waiting for the next pick.
                             queueViewModel.clearStaging()
                             onStartPressed()
+                            }
                         }
                     },
-                    icon = { Icon(Icons.Filled.PlayArrow, contentDescription = null) },
+                    icon = {
+                        Icon(
+                            if (batchPreset == ConversionPreset.TRIM_COPY) {
+                                Icons.Filled.ContentCut
+                            } else {
+                                Icons.Filled.PlayArrow
+                            },
+                            contentDescription = null,
+                        )
+                    },
                     text = {
                         Text(
-                            if (stagedFiles.size == 1) {
-                                stringResource(R.string.start_conversion)
-                            } else {
-                                stringResource(
+                            when {
+                                batchPreset == ConversionPreset.TRIM_COPY ->
+                                    stringResource(R.string.start_trimming)
+                                stagedFiles.size == 1 ->
+                                    stringResource(R.string.start_conversion)
+                                else -> stringResource(
                                     R.string.start_conversions_n,
                                     stagedFiles.size,
                                 )

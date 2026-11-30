@@ -47,6 +47,7 @@
     <string name="category_create">ساختن</string>
     <string name="trim_start">شروع (ثانیه)</string>
     <string name="trim_end">پایان (ثانیه)</string>
+    <string name="start_trimming">شروع برش</string>
     <string name="add_files">افزودن فایل‌ها</string>
     <string name="start_conversion">شروع تبدیل</string>
     <string name="start_conversions_n">شروع %1$d تبدیل</string>

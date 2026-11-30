@@ -47,6 +47,7 @@
     <string name="category_create">Krijo</string>
     <string name="trim_start">Fillimi (sekonda)</string>
     <string name="trim_end">Fundi (sekonda)</string>
+    <string name="start_trimming">Fillo shkurtimin</string>
     <string name="add_files">Shto skedarë</string>
     <string name="start_conversion">Fillo konvertimin</string>
     <string name="start_conversions_n">Fillo %1$d konvertimet</string>

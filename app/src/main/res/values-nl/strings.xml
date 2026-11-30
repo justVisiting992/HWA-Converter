@@ -47,6 +47,7 @@
     <string name="category_create">Maken</string>
     <string name="trim_start">Start (seconden)</string>
     <string name="trim_end">Einde (seconden)</string>
+    <string name="start_trimming">Bijsnijden starten</string>
     <string name="add_files">Bestanden toevoegen</string>
     <string name="start_conversion">Conversie starten</string>
     <string name="start_conversions_n">%1$d conversies starten</string>

@@ -47,6 +47,7 @@
     <string name="category_create">Ustvari</string>
     <string name="trim_start">Začetek (sekunde)</string>
     <string name="trim_end">Konec (sekunde)</string>
+    <string name="start_trimming">Začni obrezovanje</string>
     <string name="add_files">Dodaj datoteke</string>
     <string name="start_conversion">Začni pretvorbo</string>
     <string name="start_conversions_n">Začni %1$d pretvorb</string>

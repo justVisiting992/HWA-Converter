@@ -47,6 +47,7 @@
     <string name="category_create">Búa til</string>
     <string name="trim_start">Upphaf (sekúndur)</string>
     <string name="trim_end">Lok (sekúndur)</string>
+    <string name="start_trimming">Byrja að klippa</string>
     <string name="add_files">Bæta við skrám</string>
     <string name="start_conversion">Byrja umbreytingu</string>
     <string name="start_conversions_n">Byrja %1$d umbreytingar</string>

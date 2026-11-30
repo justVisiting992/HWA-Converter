@@ -47,6 +47,7 @@
     <string name="category_create">만들기</string>
     <string name="trim_start">시작(초)</string>
     <string name="trim_end">종료(초)</string>
+    <string name="start_trimming">자르기 시작</string>
     <string name="add_files">파일 추가</string>
     <string name="start_conversion">변환 시작</string>
     <string name="start_conversions_n">변환 %1$d개 시작</string>

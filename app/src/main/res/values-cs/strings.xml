@@ -47,6 +47,7 @@
     <string name="category_create">Vytvořit</string>
     <string name="trim_start">Začátek (sekundy)</string>
     <string name="trim_end">Konec (sekundy)</string>
+    <string name="start_trimming">Zahájit oříznutí</string>
     <string name="add_files">Přidat soubory</string>
     <string name="start_conversion">Spustit převod</string>
     <string name="start_conversions_n">Spustit %1$d převodů</string>

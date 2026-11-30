@@ -47,6 +47,7 @@
     <string name="category_create">Креирање</string>
     <string name="trim_start">Почетак (секунде)</string>
     <string name="trim_end">Крај (секунде)</string>
+    <string name="start_trimming">Започни скраћивање</string>
     <string name="add_files">Додај датотеке</string>
     <string name="start_conversion">Започни конверзију</string>
     <string name="start_conversions_n">Започни %1$d конверзије</string>

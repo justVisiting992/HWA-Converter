@@ -47,6 +47,7 @@
     <string name="category_create">Cruthaigh</string>
     <string name="trim_start">Tús (soicindí)</string>
     <string name="trim_end">Deireadh (soicindí)</string>
+    <string name="start_trimming">Tosaigh bearradh</string>
     <string name="add_files">Cuir comhaid leis</string>
     <string name="start_conversion">Tosaigh an tiontú</string>
     <string name="start_conversions_n">Tosaigh %1$d tiontú</string>

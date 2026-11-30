@@ -47,6 +47,7 @@
     <string name="category_create">Kurti</string>
     <string name="trim_start">Pradžia (sekundės)</string>
     <string name="trim_end">Pabaiga (sekundės)</string>
+    <string name="start_trimming">Pradėti apkarpymą</string>
     <string name="add_files">Pridėti failus</string>
     <string name="start_conversion">Pradėti konvertavimą</string>
     <string name="start_conversions_n">Pradėti %1$d konvertavimus</string>
