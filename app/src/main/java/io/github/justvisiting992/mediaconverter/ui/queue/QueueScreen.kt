@@ -34,7 +34,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ClearAll
 import androidx.compose.material.icons.filled.Delete
@@ -67,13 +67,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -505,11 +508,25 @@ private fun JobCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     FactStack(sourceFactLines(job, info), Modifier.weight(1f))
+                    // The flash leans with the reading direction:
+                    // mirrored in right-to-left languages, so it
+                    // always falls from the source chip toward the
+                    // destination chip as the row reverses.
+                    val flashScale =
+                        if (LocalLayoutDirection.current ==
+                            LayoutDirection.Rtl
+                        ) {
+                            -1f
+                        } else {
+                            1f
+                        }
                     Icon(
-                        Icons.Filled.Bolt,
+                        Icons.Filled.FlashOn,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier
+                            .size(18.dp)
+                            .graphicsLayer { scaleX = flashScale },
                     )
                     FactStack(destFactLines(job, info), Modifier.weight(1f))
                 }

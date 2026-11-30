@@ -58,6 +58,15 @@ object UpdateChecker {
         withContext(Dispatchers.IO) {
             try {
                 val connection = open(LATEST_URL)
+                // An HTTP answer, even an error, means GitHub was
+                // reached: it is a failed check, never "no network".
+                // Reading the stream first would throw for every
+                // error status and misreport it as unreachable.
+                if (connection.responseCode != HttpURLConnection.HTTP_OK) {
+                    return@withContext UpdateCheckResult.Failed(
+                        Strings.get(R.string.update_check_failed),
+                    )
+                }
                 val body = connection.inputStream.bufferedReader().readText()
                 val json = JSONObject(body)
                 val remote = json.optString("tag_name").removePrefix("v")
@@ -90,7 +99,7 @@ object UpdateChecker {
                         notes = json.optString("body")
                             .replace("\r\n", "\n")
                             .trim()
-                            .take(280),
+                            .take(2000),
                         apkName = chosen.optString("name"),
                         apkUrl = chosen.optString("browser_download_url"),
                         sizeBytes = chosen.optLong("size"),
@@ -167,15 +176,14 @@ object UpdateChecker {
     }
 }
 
-/** The checker's small memory: the switch, the last check day, the
- *  version the user already said "later" to, and whether the app
- *  found itself without network access (the checker then disables
- *  itself until a check reaches GitHub again). */
+/** The checker's small memory: the switch, the version the user
+ *  already said "later" to, and whether the app found itself
+ *  without network access (the checker then disables itself until
+ *  a check reaches GitHub again). */
 object UpdatePrefs {
 
     private const val PREFS = "updates"
     private const val KEY_AUTO = "auto_check"
-    private const val KEY_LAST_DAY = "last_check_day"
     private const val KEY_DISMISSED = "dismissed_version"
     private const val KEY_NETWORK_OFF = "network_off"
 
@@ -187,13 +195,6 @@ object UpdatePrefs {
 
     fun setAutoCheck(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_AUTO, enabled).apply()
-    }
-
-    fun lastCheckDay(context: Context): Long =
-        prefs(context).getLong(KEY_LAST_DAY, 0)
-
-    fun setLastCheckDay(context: Context, day: Long) {
-        prefs(context).edit().putLong(KEY_LAST_DAY, day).apply()
     }
 
     fun dismissedVersion(context: Context): String? =
@@ -260,13 +261,13 @@ class UpdateController(context: Context) {
         }
     }
 
-    /** The quiet launch check: at most once a day, only if the
+    /** The quiet launch check: runs on every launch, only if the
      *  switch is on and the app has network access, and a version
-     *  the user already postponed does not pop up again. */
+     *  the user already postponed does not pop up again. It used to
+     *  run at most once a day, which hid any release published
+     *  later that same day until the next one. */
     fun maybeAutoCheck() {
         if (!_autoCheck.value || _networkOff.value || checking) return
-        val today = System.currentTimeMillis() / 86_400_000
-        if (UpdatePrefs.lastCheckDay(appContext) >= today) return
         checking = true
         scope.launch {
             val result = UpdateChecker.check(BuildConfig.VERSION_NAME)
@@ -274,7 +275,6 @@ class UpdateController(context: Context) {
             when (result) {
                 is UpdateCheckResult.Available -> {
                     noteReached()
-                    UpdatePrefs.setLastCheckDay(appContext, today)
                     if (UpdatePrefs.dismissedVersion(appContext) !=
                         result.info.version
                     ) {
@@ -283,7 +283,6 @@ class UpdateController(context: Context) {
                 }
                 UpdateCheckResult.UpToDate -> {
                     noteReached()
-                    UpdatePrefs.setLastCheckDay(appContext, today)
                 }
                 is UpdateCheckResult.Failed -> {
                     // No network access: the checker disables

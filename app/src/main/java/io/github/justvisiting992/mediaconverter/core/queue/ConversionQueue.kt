@@ -673,6 +673,9 @@ class ConversionQueue(private val appContext: Context) {
         scope.launch(Dispatchers.IO) { MediaStoreOutput.discard(context, uri) }
     }
 
+    /** The display name of a picked file, for the staging UI. */
+    fun displayName(uri: Uri): String? = queryDisplayName(appContext, uri)
+
     private fun queryDisplayName(context: Context, uri: Uri): String? =
         runCatching {
             context.contentResolver.query(
@@ -827,6 +830,28 @@ class ConversionQueueViewModel : ViewModel() {
     /** Mirror of the shared queue's Start-gate state. */
     val awaitingStart: StateFlow<Boolean> = _awaitingStart
 
+    /** One staged file: what the Convert tab shows before Start. */
+    data class StagedFile(
+        val uri: Uri,
+        val name: String,
+        val info: InputInfo?,
+    )
+
+    private val _stagedFiles = MutableStateFlow<List<StagedFile>>(emptyList())
+
+    /**
+     * Files picked on the Convert tab, waiting for a conversion and
+     * Start. Held here, not in the screen, so switching tabs cannot
+     * lose the batch: the screen is destroyed on every tab switch,
+     * this view model is not.
+     */
+    val stagedFiles: StateFlow<List<StagedFile>> = _stagedFiles
+
+    private val _batchPresetId = MutableStateFlow<String?>(null)
+
+    /** The conversion chosen for the staged batch, once chosen. */
+    val batchPresetId: StateFlow<String?> = _batchPresetId
+
     private var queue: ConversionQueue? = null
 
     /** Connect to the shared queue (idempotent). */
@@ -840,6 +865,42 @@ class ConversionQueueViewModel : ViewModel() {
         viewModelScope.launch {
             shared.awaitingStart.collect { _awaitingStart.value = it }
         }
+    }
+
+    /**
+     * Stage picked files: resolve each name and probe each file,
+     * then hold them here until Start turns them into jobs. The
+     * probe is the same one job creation runs, so the facts on the
+     * staged cards are the facts the jobs will carry.
+     */
+    fun stage(context: Context, uris: List<Uri>) {
+        attach(context)
+        val app = context.applicationContext
+        val shared = queue
+        viewModelScope.launch {
+            val probed = withContext(Dispatchers.IO) {
+                uris.map { uri ->
+                    StagedFile(
+                        uri = uri,
+                        name = shared?.displayName(uri)
+                            ?: uri.lastPathSegment ?: "input",
+                        info = ConversionEngine.probeInput(app, uri),
+                    )
+                }
+            }
+            _stagedFiles.value = _stagedFiles.value + probed
+        }
+    }
+
+    /** Record the conversion chosen for the staged batch. */
+    fun setBatchPreset(id: String?) {
+        _batchPresetId.value = id
+    }
+
+    /** Start took the batch: forget the staging. */
+    fun clearStaging() {
+        _stagedFiles.value = emptyList()
+        _batchPresetId.value = null
     }
 
     /** The Start button: open the gate and run the queued jobs. */

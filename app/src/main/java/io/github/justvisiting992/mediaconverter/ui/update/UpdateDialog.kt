@@ -2,12 +2,15 @@ package io.github.justvisiting992.mediaconverter.ui.update
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -26,7 +29,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.update.UpdateController
@@ -101,14 +103,21 @@ fun UpdateDialog(controller: UpdateController) {
                 }
             }
             if (current.notes.isNotBlank()) {
-                Text(
-                    current.notes,
-                    style = MaterialTheme.typography.bodyMedium
-                        .copy(shadow = OnGradientTextShadow),
-                    color = scheme.onPrimaryContainer,
-                    maxLines = 5,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                // The changelog scrolls inside a capped area, so a
+                // long note is fully readable and the card keeps
+                // its size.
+                Box(
+                    modifier = Modifier
+                        .heightIn(max = 180.dp)
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    Text(
+                        current.notes,
+                        style = MaterialTheme.typography.bodyMedium
+                            .copy(shadow = OnGradientTextShadow),
+                        color = scheme.onPrimaryContainer,
+                    )
+                }
             }
             if (progress != null) {
                 val fraction = progress ?: 0f

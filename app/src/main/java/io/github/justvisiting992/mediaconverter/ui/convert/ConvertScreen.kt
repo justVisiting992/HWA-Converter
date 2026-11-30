@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,6 +41,7 @@ import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.PermMedia
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Share
@@ -186,14 +188,15 @@ fun ConvertScreen(
         report?.let { PresetCommands.availablePresets(it) } ?: emptyList()
     }
     val categories = remember(presets) { categoriesFor(presets) }
-    // The staged batch: the files picked for the next conversion.
-    // Picking only stages them; the menus below belong to a staged
-    // batch, and nothing is pre-chosen, the conversion is picked
-    // after the menus appear. Start creates the jobs.
-    var stagedUris by remember { mutableStateOf<List<Uri>>(emptyList()) }
-    var batchPresetId by remember { mutableStateOf<String?>(null) }
+    // The staged batch lives in the queue view model, not in this
+    // screen: the screen is destroyed on every tab switch, the view
+    // model is not, so the batch survives the switch. Picking only
+    // stages; the menus below belong to a staged batch, nothing is
+    // pre-chosen, and Start creates the jobs.
+    val stagedFiles by queueViewModel.stagedFiles.collectAsState()
+    val batchPresetId by queueViewModel.batchPresetId.collectAsState()
     val batchPreset = presets.firstOrNull { it.id == batchPresetId }
-    val staged = stagedUris.isNotEmpty()
+    val staged = stagedFiles.isNotEmpty()
     var expandedTitle by remember(categories) {
         mutableStateOf(categories.firstOrNull()?.titleRes)
     }
@@ -222,14 +225,51 @@ fun ConvertScreen(
             ) {
                 notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
-            // Stage the files, convert nothing: the menus appear
-            // for them, and Start (below) creates their jobs with
-            // the conversion the user picks next.
-            stagedUris = stagedUris + uris
+            // Stage the files in the view model, convert nothing:
+            // the menus appear for them, and Start (below) creates
+            // their jobs with the conversion the user picks next.
+            queueViewModel.stage(context, uris)
         }
     }
 
     Box(modifier = modifier.fillMaxSize()) {
+    if (report != null && !staged) {
+        // Nothing staged: the hero, and the pick-first line
+        // centered in the space between the hero and the bottom
+        // bar, badged the way the Queue tab's empty state is.
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 120.dp),
+        ) {
+            ConvertHero(report)
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    IconBadge(
+                        icon = Icons.Filled.PermMedia,
+                        container = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        content = MaterialTheme.colorScheme.onSurfaceVariant,
+                        size = 52.dp,
+                    )
+                    Text(
+                        stringResource(R.string.convert_pick_first),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    )
+                }
+            }
+        }
+    }
+    if (report == null || staged) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 120.dp),
@@ -239,16 +279,9 @@ fun ConvertScreen(
             item { Text(stringResource(R.string.convert_probing)) }
         } else {
             item { ConvertHero(report) }
-            if (!staged) {
-                item {
-                    Text(
-                        stringResource(R.string.convert_pick_first),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                }
-            } else {
+            items(stagedFiles, key = { it.uri.toString() }) { file ->
+                StagedFileCard(file)
+            }
             item {
                 Text(
                     stringResource(R.string.convert_with),
@@ -269,7 +302,7 @@ fun ConvertScreen(
                                 else category.titleRes
                         },
                         onSelect = { preset ->
-                            batchPresetId = preset.id
+                            queueViewModel.setBatchPreset(preset.id)
                         },
                     )
                 }
@@ -388,7 +421,7 @@ fun ConvertScreen(
                             }
                             queueViewModel.addJobs(
                                 context = context,
-                                uris = stagedUris,
+                                uris = stagedFiles.map { it.uri },
                                 preset = preset,
                                 report = rep,
                                 trimStartSeconds = trimStart.toDoubleOrNull(),
@@ -398,20 +431,19 @@ fun ConvertScreen(
                             queueViewModel.start(context)
                             // The batch is the queue's now: the tab
                             // goes back to waiting for the next pick.
-                            stagedUris = emptyList()
-                            batchPresetId = null
+                            queueViewModel.clearStaging()
                             onStartPressed()
                         }
                     },
                     icon = { Icon(Icons.Filled.PlayArrow, contentDescription = null) },
                     text = {
                         Text(
-                            if (stagedUris.size == 1) {
+                            if (stagedFiles.size == 1) {
                                 stringResource(R.string.start_conversion)
                             } else {
                                 stringResource(
                                     R.string.start_conversions_n,
-                                    stagedUris.size,
+                                    stagedFiles.size,
                                 )
                             },
                         )
@@ -446,6 +478,104 @@ fun ConvertScreen(
             }
         }
     }
+    }
+}
+
+/**
+ * One staged file's card, between the hero and the conversion
+ * menus: the frame the queue cards use, the file's name, and the
+ * probed facts in the fact lines' own format: codec and container,
+ * resolution, then duration and size.
+ */
+@Composable
+private fun StagedFileCard(file: ConversionQueueViewModel.StagedFile) {
+    val context = LocalContext.current
+    var thumb by remember(file.uri) { mutableStateOf(Thumbnails.cached(file.uri)) }
+    LaunchedEffect(file.uri) { thumb = Thumbnails.load(context, file.uri) }
+    val info = file.info
+    val codecLine = info?.let {
+        val codec = (it.videoCodec ?: it.audioCodec)?.uppercase()
+        val ext = file.name.substringAfterLast('.', "")
+            .uppercase()
+            .ifEmpty { null }
+        val resolution = if (it.width != null && it.height != null) {
+            "${it.width}×${it.height}"
+        } else {
+            null
+        }
+        listOfNotNull(
+            codec,
+            ext?.takeUnless { e -> e.equals(codec, ignoreCase = true) },
+            resolution,
+        ).joinToString(" · ")
+    } ?: ""
+    val metaLine = info?.let {
+        listOfNotNull(
+            it.durationMs?.let { d -> formatDurationMs(d) },
+            it.sizeBytes?.let { s -> formatSizeBytes(s) },
+        ).joinToString(" · ")
+    } ?: ""
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            val frame = thumb
+            if (frame != null) {
+                Image(
+                    bitmap = frame.asImageBitmap(),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(width = 96.dp, height = 54.dp)
+                        .clip(RoundedCornerShape(8.dp)),
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(width = 96.dp, height = 54.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(
+                            MaterialTheme.colorScheme.surfaceContainerHigh,
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        if (info?.videoCodec != null) {
+                            Icons.Filled.Movie
+                        } else {
+                            Icons.Filled.MusicNote
+                        },
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    file.name,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (codecLine.isNotEmpty()) {
+                    Text(
+                        codecLine,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (metaLine.isNotEmpty()) {
+                    Text(
+                        metaLine,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
     }
 }
 
