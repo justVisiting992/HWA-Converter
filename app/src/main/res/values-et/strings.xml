@@ -7,7 +7,7 @@
     <string name="tab_convert">Teisenda</string>
     <string name="tab_queue">Järjekord</string>
     <string name="tab_hardware">Sinu riistvara</string>
-    <string name="tab_settings">Välimus</string>
+    <string name="tab_settings">Seaded</string>
     <string name="tab_about">Teave</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Kõik sinu teisendused on siin. Saad jälgida edenemist ja kiirust, näha täpset käsku, mis käivitati, ja salvestada töö silumislogi.</string>
     <string name="tour_hardware_title">Sinu riistvara</string>
     <string name="tour_hardware_body">See on sinu telefoni sees olev meediamootor, uuritud sellel seadmel. Sinu eelseaded on koostatud selle põhjal. Kui riistvara teed loendis pole, siis sinu kiibil seda pole.</string>
-    <string name="tour_settings_title">Välimus</string>
+    <string name="tour_settings_title">Seaded</string>
     <string name="tour_settings_body">Teemad, värviskeemid, keel ja üheksa käivitaja ikooni on siin.</string>
     <string name="tour_done_title">Ongi kõik</string>
     <string name="tour_done_body">Veel üks asi. Teisendused töötavad täielikult sinu telefonil. Ainus asi, mida rakendus kunagi alla laadib, on selle enda värskendused.</string>

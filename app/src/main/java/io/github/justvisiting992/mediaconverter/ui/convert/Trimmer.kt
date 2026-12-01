@@ -57,10 +57,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.justvisiting992.mediaconverter.R
@@ -559,8 +561,9 @@ private fun TrimStrip(
     val rangeState = rememberUpdatedState(range)
     var widthPx by remember { mutableStateOf(0) }
     val density = LocalDensity.current
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
-    val gesture = Modifier.pointerInput(durationSec) {
+    val gesture = Modifier.pointerInput(durationSec, isRtl) {
         awaitEachGesture {
             val down = awaitFirstDown(
                 requireUnconsumed = false,
@@ -568,14 +571,23 @@ private fun TrimStrip(
             )
             val width = widthPx.toFloat()
             if (width <= 0f) return@awaitEachGesture
+            // Pointer x is always physical, measured from the
+            // left, while the strip's own layout mirrors in RTL:
+            // the frames run right to left and the dim boxes sit
+            // at the layout ends. The gesture therefore reads
+            // every touch in time coordinates, mirrored when the
+            // layout is, so the handle under the finger is the
+            // one that moves in both directions. Without this,
+            // a Persian drag moved the opposite handle.
+            fun timeX(x: Float): Float = if (isRtl) width - x else x
             fun secAt(x: Float): Double =
-                (x / width * durationSec).coerceIn(0.0, durationSec)
+                (timeX(x) / width * durationSec).coerceIn(0.0, durationSec)
             val startX =
                 (rangeState.value.startSec / durationSec * width).toFloat()
             val endX =
                 (rangeState.value.endSec / durationSec * width).toFloat()
-            val dragStart = abs(down.position.x - startX) <=
-                abs(down.position.x - endX)
+            val downX = timeX(down.position.x)
+            val dragStart = abs(downX - startX) <= abs(downX - endX)
             var decided = false
             var dragging = false
             while (true) {
@@ -651,6 +663,12 @@ private fun TrimStrip(
         if (widthPx > 0) {
             val startX = (range.startSec / durationSec * widthPx).toFloat()
             val endX = (range.endSec / durationSec * widthPx).toFloat()
+            // Drawn offsets are physical too, so in RTL the
+            // handles and the playhead sit at the mirrored
+            // position, over the dim edges the layout already
+            // mirrors.
+            fun physX(timePx: Float): Float =
+                if (isRtl) widthPx - timePx else timePx
             Box(
                 Modifier
                     .width(with(density) { startX.toDp() })
@@ -669,14 +687,14 @@ private fun TrimStrip(
                     (positionMs / 1000.0 / durationSec * widthPx).toFloat()
                 Box(
                     Modifier
-                        .offset { IntOffset(playX.toInt() - 1, 0) }
+                        .offset { IntOffset(physX(playX).toInt() - 1, 0) }
                         .width(2.dp)
                         .fillMaxHeight()
                         .background(Color.White),
                 )
             }
-            TrimHandle(xPx = startX, density = density)
-            TrimHandle(xPx = endX, density = density)
+            TrimHandle(xPx = physX(startX), density = density)
+            TrimHandle(xPx = physX(endX), density = density)
         }
     }
 }

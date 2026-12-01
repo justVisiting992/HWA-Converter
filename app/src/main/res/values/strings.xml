@@ -14,7 +14,7 @@
     <string name="tab_convert">Convert</string>
     <string name="tab_queue">Queue</string>
     <string name="tab_hardware">Your hardware</string>
-    <string name="tab_settings">Look &amp; Feel</string>
+    <string name="tab_settings">Settings</string>
     <string name="tab_about">About</string>
 
     <!-- Convert screen -->
@@ -262,7 +262,7 @@
     <string name="tour_queue_body">All your conversions live here. You can watch progress and speed, see the exact command that ran, and save a job\'s debug log.</string>
     <string name="tour_hardware_title">Your hardware</string>
     <string name="tour_hardware_body">This is the media engine inside your phone, probed on this device. Your presets are built from it. If a hardware path is not listed, your chip does not have it.</string>
-    <string name="tour_settings_title">Look &amp; Feel</string>
+    <string name="tour_settings_title">Settings</string>
     <string name="tour_settings_body">Themes, color schemes, language, and nine launcher icons live here.</string>
     <string name="tour_done_title">That\'s it</string>
     <string name="tour_done_body">One last thing. Conversions run entirely on your phone. The only thing the app ever downloads is its own updates.</string>

@@ -7,7 +7,7 @@
     <string name="tab_convert">Converti</string>
     <string name="tab_queue">Coda</string>
     <string name="tab_hardware">Il tuo hardware</string>
-    <string name="tab_settings">Aspetto</string>
+    <string name="tab_settings">Impostazioni</string>
     <string name="tab_about">Informazioni</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Tutte le tue conversioni vivono qui. Puoi guardare progresso e velocità, vedere il comando esatto che è stato eseguito e salvare il log di debug di un lavoro.</string>
     <string name="tour_hardware_title">Il tuo hardware</string>
     <string name="tour_hardware_body">Questo è il motore multimediale dentro il tuo telefono, analizzato su questo dispositivo. Le tue preimpostazioni sono costruite da esso. Se un percorso hardware non è elencato, il tuo chip non lo ha.</string>
-    <string name="tour_settings_title">Aspetto</string>
+    <string name="tour_settings_title">Impostazioni</string>
     <string name="tour_settings_body">Temi, schemi di colori, lingua e nove icone del launcher vivono qui.</string>
     <string name="tour_done_title">È tutto</string>
     <string name="tour_done_body">Un\'ultima cosa. Le conversioni avvengono interamente sul tuo telefono. L\'unica cosa che l\'app scarica sono i suoi aggiornamenti.</string>

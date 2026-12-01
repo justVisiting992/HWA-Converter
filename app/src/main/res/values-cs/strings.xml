@@ -7,7 +7,7 @@
     <string name="tab_convert">Převést</string>
     <string name="tab_queue">Fronta</string>
     <string name="tab_hardware">Váš hardware</string>
-    <string name="tab_settings">Vzhled</string>
+    <string name="tab_settings">Nastavení</string>
     <string name="tab_about">O aplikaci</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Tady žijí všechny vaše převody. Můžete sledovat průběh a rychlost, vidět přesný příkaz, který běžel, a uložit protokol ladění úlohy.</string>
     <string name="tour_hardware_title">Váš hardware</string>
     <string name="tour_hardware_body">Tohle je mediální engine uvnitř vašeho telefonu, prozkoumaný na tomto zařízení. Vaše předvolby jsou z něj postavené. Pokud tu hardwarová cesta není, váš čip ji nemá.</string>
-    <string name="tour_settings_title">Vzhled</string>
+    <string name="tour_settings_title">Nastavení</string>
     <string name="tour_settings_body">Motivy, barevná schémata, jazyk a devět ikon spouštěče žijí tady.</string>
     <string name="tour_done_title">To je vše</string>
     <string name="tour_done_body">Ještě jedna věc. Převody běží celé ve vašem telefonu. Jediné, co aplikace kdy stahuje, jsou její vlastní aktualizace.</string>

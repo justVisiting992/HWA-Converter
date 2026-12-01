@@ -7,7 +7,7 @@
     <string name="tab_convert">تبدیل</string>
     <string name="tab_queue">صف</string>
     <string name="tab_hardware">سخت‌افزار شما</string>
-    <string name="tab_settings">ظاهر</string>
+    <string name="tab_settings">تنظیمات</string>
     <string name="tab_about">درباره</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">همه تبدیل‌های شما اینجاست. می‌توانید پیشرفت و سرعت را ببینید، دقیقاً فرمانی را که اجرا شده ببینید و گزارش اشکال‌زدایی یک کار را ذخیره کنید.</string>
     <string name="tour_hardware_title">سخت‌افزار شما</string>
     <string name="tour_hardware_body">این موتور رسانه درون گوشی شماست که روی همین دستگاه بررسی شده است. پیش‌تنظیم‌های شما بر پایه آن ساخته شده‌اند. اگر مسیر سخت‌افزاری‌ای در فهرست نیست، تراشه شما آن را ندارد.</string>
-    <string name="tour_settings_title">ظاهر</string>
+    <string name="tour_settings_title">تنظیمات</string>
     <string name="tour_settings_body">پوسته‌ها، طرح‌های رنگ، زبان و نه آیکون لانچر اینجاست.</string>
     <string name="tour_done_title">همین بود</string>
     <string name="tour_done_body">یک نکته آخر. تبدیل‌ها کاملاً روی گوشی شما انجام می‌شوند. تنها چیزی که این برنامه دانلود می‌کند، به‌روزرسانی‌های خودش است.</string>

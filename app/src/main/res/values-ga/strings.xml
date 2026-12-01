@@ -7,7 +7,7 @@
     <string name="tab_convert">Tiontaigh</string>
     <string name="tab_queue">Ciú</string>
     <string name="tab_hardware">Do chrua-earraí</string>
-    <string name="tab_settings">Dealramh</string>
+    <string name="tab_settings">Socruithe</string>
     <string name="tab_about">Maidir</string>
 
     <!-- Convert screen -->
@@ -253,7 +253,7 @@
     <string name="tour_queue_body">Tá do thiontuithe go léir anseo. Is féidir leat dul chun cinn agus luas a fheiceáil, an t-ordú cruinn a ritheadh a fheiceáil, agus loga dífhabhtaithe jab a shábháil.</string>
     <string name="tour_hardware_title">Do chrua-earraí</string>
     <string name="tour_hardware_body">Seo é an t-inneall meán taobh istigh de do fhón, scrúdaithe ar an ngléas seo. Tógtar do réamhshocruithe uaidh. Mura bhfuil cosán crua-earraí liostaithe, níl sé ag do tslis.</string>
-    <string name="tour_settings_title">Dealramh</string>
+    <string name="tour_settings_title">Socruithe</string>
     <string name="tour_settings_body">Tá téamaí, scéimeanna dathanna, teanga, agus naoi ndeilbhín lainseálaí anseo.</string>
     <string name="tour_done_title">Sin é</string>
     <string name="tour_done_body">Rud amháin eile. Ritheann tiontuithe go hiomlán ar do fhón. Is iad nuashonruithe na haipe féin an t-aon rud a íoslódálann an aip riamh.</string>

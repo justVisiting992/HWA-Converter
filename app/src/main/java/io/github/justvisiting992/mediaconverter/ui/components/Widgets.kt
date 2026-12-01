@@ -15,7 +15,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,8 +29,12 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.justvisiting992.mediaconverter.R
 
 /**
@@ -205,6 +212,43 @@ fun formatEtaLeft(
             (total % 3600) / 60,
         )
     }
+}
+
+/**
+ * A text that never wraps: it starts at its style's size and
+ * shrinks until it fits its bounds on one line, so the element
+ * holding it stays exactly one line tall in every language and
+ * for every value. A wrapped label broke the update dialog's
+ * install button into two lines, and a wrapped component name
+ * broke the hardware rows mid-word: both are this text now.
+ */
+@Composable
+fun OneLineShrinkText(
+    text: String,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+    fontWeight: FontWeight? = null,
+    fontFamily: FontFamily? = null,
+) {
+    var sizeSp by remember(text, style.fontSize) {
+        mutableStateOf(style.fontSize.value)
+    }
+    Text(
+        text = text,
+        style = style.copy(fontSize = sizeSp.sp),
+        modifier = modifier,
+        color = color,
+        fontWeight = fontWeight,
+        fontFamily = fontFamily,
+        maxLines = 1,
+        softWrap = false,
+        onTextLayout = { result ->
+            if (result.hasVisualOverflow && sizeSp > 10f) {
+                sizeSp = (sizeSp * 0.9f).coerceAtLeast(10f)
+            }
+        },
+    )
 }
 
 /**

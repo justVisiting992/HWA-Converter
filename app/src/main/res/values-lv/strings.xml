@@ -7,7 +7,7 @@
     <string name="tab_convert">Konvertēt</string>
     <string name="tab_queue">Rinda</string>
     <string name="tab_hardware">Jūsu aparatūra</string>
-    <string name="tab_settings">Izskats</string>
+    <string name="tab_settings">Iestatījumi</string>
     <string name="tab_about">Par lietotni</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Šeit ir visas jūsu konvertēšanas. Varat vērot progresu un ātrumu, redzēt precīzu izpildīto komandu un saglabāt darba atkļūdošanas žurnālu.</string>
     <string name="tour_hardware_title">Jūsu aparatūra</string>
     <string name="tour_hardware_body">Šis ir multivides dzinējs jūsu tālrunī, pārbaudīts šajā ierīcē. Jūsu priekšiestatījumi ir veidoti pēc tā. Ja aparatūras ceļš nav norādīts, jūsu mikroshēmai tā nav.</string>
-    <string name="tour_settings_title">Izskats</string>
+    <string name="tour_settings_title">Iestatījumi</string>
     <string name="tour_settings_body">Šeit ir tēmas, krāsu shēmas, valoda un deviņas palaidēja ikonas.</string>
     <string name="tour_done_title">Tas ir viss</string>
     <string name="tour_done_body">Vēl viena lieta. Konvertēšana notiek pilnībā jūsu tālrunī. Vienīgais, ko lietotne lejupielādē, ir tās pašas atjauninājumi.</string>

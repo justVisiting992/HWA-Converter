@@ -7,7 +7,7 @@
     <string name="tab_convert">Konvertálás</string>
     <string name="tab_queue">Sor</string>
     <string name="tab_hardware">A hardvered</string>
-    <string name="tab_settings">Megjelenés</string>
+    <string name="tab_settings">Beállítások</string>
     <string name="tab_about">Névjegy</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Itt él az összes konvertálásod. Követheted a haladást és a sebességet, láthatod a pontos parancsot, amely futott, és mentheted egy feladat hibakeresési naplóját.</string>
     <string name="tour_hardware_title">A hardvered</string>
     <string name="tour_hardware_body">Ez a telefonodban lévő médiamotor, ezen az eszközön felmérve. A presetjeid ebből épülnek. Ha egy hardveres út nincs felsorolva, a chiped nem rendelkezik vele.</string>
-    <string name="tour_settings_title">Megjelenés</string>
+    <string name="tour_settings_title">Beállítások</string>
     <string name="tour_settings_body">A témák, színsémák, a nyelv és kilenc indítóikon itt találhatók.</string>
     <string name="tour_done_title">Ennyi az egész</string>
     <string name="tour_done_body">Még egy dolog. A konvertálások teljes egészében a telefonodon futnak. Az egyetlen dolog, amit az alkalmazás valaha letölt, a saját frissítései.</string>

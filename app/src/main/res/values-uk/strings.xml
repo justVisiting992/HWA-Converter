@@ -7,7 +7,7 @@
     <string name="tab_convert">Конвертувати</string>
     <string name="tab_queue">Черга</string>
     <string name="tab_hardware">Ваше обладнання</string>
-    <string name="tab_settings">Вигляд</string>
+    <string name="tab_settings">Налаштування</string>
     <string name="tab_about">Про застосунок</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Тут живуть усі ваші конвертації. Ви можете стежити за перебігом і швидкістю, бачити точну команду, яка виконувалася, і зберігати журнал налагодження завдання.</string>
     <string name="tour_hardware_title">Ваше обладнання</string>
     <string name="tour_hardware_body">Це медіарушій усередині вашого телефона, перевірений на цьому пристрої. Ваші пресети створено на його основі. Якщо апаратного шляху немає в списку, ваш чип його не має.</string>
-    <string name="tour_settings_title">Вигляд</string>
+    <string name="tour_settings_title">Налаштування</string>
     <string name="tour_settings_body">Тут теми, колірні схеми, мова й дев’ять значків лаунчера.</string>
     <string name="tour_done_title">Це все</string>
     <string name="tour_done_body">Останнє. Конвертації виконуються повністю на вашому телефоні. Єдине, що застосунок коли-небудь завантажує, це власні оновлення.</string>

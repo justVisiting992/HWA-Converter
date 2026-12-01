@@ -7,7 +7,7 @@
     <string name="tab_convert">Conversie</string>
     <string name="tab_queue">Coadă</string>
     <string name="tab_hardware">Hardware-ul tău</string>
-    <string name="tab_settings">Aspect</string>
+    <string name="tab_settings">Setări</string>
     <string name="tab_about">Despre</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Toate conversiile tale sunt aici. Poți urmări progresul și viteza, poți vedea comanda exactă care a rulat și poți salva jurnalul de depanare al unei lucrări.</string>
     <string name="tour_hardware_title">Hardware-ul tău</string>
     <string name="tour_hardware_body">Acesta este motorul media din telefonul tău, verificat pe acest dispozitiv. Presetările tale sunt construite din el. Dacă o cale hardware nu este listată, cipul tău nu o are.</string>
-    <string name="tour_settings_title">Aspect</string>
+    <string name="tour_settings_title">Setări</string>
     <string name="tour_settings_body">Temele, schemele de culori, limba și nouă pictograme de lansator sunt aici.</string>
     <string name="tour_done_title">Asta e tot</string>
     <string name="tour_done_body">Un ultim lucru. Conversiile rulează în întregime pe telefonul tău. Singurul lucru pe care aplicația îl descarcă vreodată sunt propriile actualizări.</string>

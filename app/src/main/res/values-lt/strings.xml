@@ -7,7 +7,7 @@
     <string name="tab_convert">Konvertuoti</string>
     <string name="tab_queue">Eilė</string>
     <string name="tab_hardware">Jūsų aparatinė įranga</string>
-    <string name="tab_settings">Išvaizda</string>
+    <string name="tab_settings">Nustatymai</string>
     <string name="tab_about">Apie</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Čia yra visi jūsų konvertavimai. Galite stebėti eigą ir greitį, matyti tiksliai vykdytą komandą ir įrašyti užduoties derinimo žurnalą.</string>
     <string name="tour_hardware_title">Jūsų aparatinė įranga</string>
     <string name="tour_hardware_body">Tai medijos variklis jūsų telefone, patikrintas šiame įrenginyje. Jūsų nustatymai sukurti pagal jį. Jei aparatinio kelio sąraše nėra, jūsų lustas jo neturi.</string>
-    <string name="tour_settings_title">Išvaizda</string>
+    <string name="tour_settings_title">Nustatymai</string>
     <string name="tour_settings_body">Čia yra temos, spalvų schemos, kalba ir devynios paleidiklio piktogramos.</string>
     <string name="tour_done_title">Tai viskas</string>
     <string name="tour_done_body">Dar vienas dalykas. Konvertavimas vyksta visiškai jūsų telefone. Vienintelis dalykas, kurį programa atsisiunčia, yra jos pačios naujiniai.</string>

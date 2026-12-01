@@ -7,7 +7,7 @@
     <string name="tab_convert">変換</string>
     <string name="tab_queue">キュー</string>
     <string name="tab_hardware">ハードウェア</string>
-    <string name="tab_settings">外観</string>
+    <string name="tab_settings">設定</string>
     <string name="tab_about">アプリについて</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">すべての変換はここに集まります。進捗と速度の確認、実行されたコマンドの表示、ジョブのデバッグログの保存ができます。</string>
     <string name="tour_hardware_title">お使いのハードウェア</string>
     <string name="tour_hardware_body">これはお使いのスマートフォン内部のメディアエンジンで、このデバイスで調べたものです。プリセットはこれをもとに作られます。ハードウェア経路が一覧にない場合、そのチップには搭載されていません。</string>
-    <string name="tour_settings_title">外観</string>
+    <string name="tour_settings_title">設定</string>
     <string name="tour_settings_body">テーマ、カラースキーム、言語、9 種類のランチャーアイコンはここにあります。</string>
     <string name="tour_done_title">以上です</string>
     <string name="tour_done_body">最後に 1 つ。変換はすべてスマートフォン上で実行されます。このアプリがダウンロードするのは自身のアップデートだけです。</string>

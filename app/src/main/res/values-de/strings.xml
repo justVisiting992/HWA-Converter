@@ -7,7 +7,7 @@
     <string name="tab_convert">Konvertieren</string>
     <string name="tab_queue">Warteschlange</string>
     <string name="tab_hardware">Deine Hardware</string>
-    <string name="tab_settings">Darstellung</string>
+    <string name="tab_settings">Einstellungen</string>
     <string name="tab_about">Info</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Alle deine Konvertierungen leben hier. Du kannst Fortschritt und Geschwindigkeit ansehen, den genauen Befehl sehen, der lief, und das Debug-Protokoll eines Auftrags speichern.</string>
     <string name="tour_hardware_title">Deine Hardware</string>
     <string name="tour_hardware_body">Das ist die Media-Engine in deinem Telefon, auf diesem Gerät geprüft. Deine Voreinstellungen werden daraus erstellt. Wenn ein Hardware-Pfad nicht aufgeführt ist, hat dein Chip ihn nicht.</string>
-    <string name="tour_settings_title">Darstellung</string>
+    <string name="tour_settings_title">Einstellungen</string>
     <string name="tour_settings_body">Designs, Farbschemata, Sprache und neun Launcher-Symbole findest du hier.</string>
     <string name="tour_done_title">Das war\'s</string>
     <string name="tour_done_body">Noch eins. Konvertierungen laufen vollständig auf deinem Telefon. Das Einzige, was die App je herunterlädt, sind ihre eigenen Updates.</string>

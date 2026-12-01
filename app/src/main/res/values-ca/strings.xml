@@ -7,7 +7,7 @@
     <string name="tab_convert">Converteix</string>
     <string name="tab_queue">Cua</string>
     <string name="tab_hardware">El teu maquinari</string>
-    <string name="tab_settings">Aspecte</string>
+    <string name="tab_settings">Configuració</string>
     <string name="tab_about">Informació</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Totes les teves conversions són aquí. Pots veure el progrés i la velocitat, veure l\'ordre exacta que s\'ha executat i desar el registre de depuració d\'una tasca.</string>
     <string name="tour_hardware_title">El teu maquinari</string>
     <string name="tour_hardware_body">Aquest és el motor de mitjans de dins del teu telèfon, analitzat en aquest dispositiu. Les teves preconfiguracions es creen a partir d\'ell. Si un camí de maquinari no apareix a la llista, el teu xip no el té.</string>
-    <string name="tour_settings_title">Aspecte</string>
+    <string name="tour_settings_title">Configuració</string>
     <string name="tour_settings_body">Els temes, els esquemes de colors, l\'idioma i nou icones de llançador són aquí.</string>
     <string name="tour_done_title">Això és tot</string>
     <string name="tour_done_body">Una última cosa. Les conversions s\'executen completament al teu telèfon. L\'única cosa que l\'aplicació baixa mai són les seves pròpies actualitzacions.</string>

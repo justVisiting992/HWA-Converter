@@ -7,7 +7,7 @@
     <string name="tab_convert">Конвертиране</string>
     <string name="tab_queue">Опашка</string>
     <string name="tab_hardware">Вашият хардуер</string>
-    <string name="tab_settings">Външен вид</string>
+    <string name="tab_settings">Настройки</string>
     <string name="tab_about">Относно</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Всички ваши конвертирания са тук. Можете да следите напредъка и скоростта, да видите точната изпълнена команда и да запазите журнала за отстраняване на грешки на дадена задача.</string>
     <string name="tour_hardware_title">Вашият хардуер</string>
     <string name="tour_hardware_body">Това е медийният модул във вашия телефон, проверен на това устройство. Вашите настройки са изградени въз основа на него. Ако даден хардуерен път не е в списъка, чипът ви го няма.</string>
-    <string name="tour_settings_title">Външен вид</string>
+    <string name="tour_settings_title">Настройки</string>
     <string name="tour_settings_body">Тук са темите, цветовите схеми, езикът и девет икони за стартера.</string>
     <string name="tour_done_title">Това е всичко</string>
     <string name="tour_done_body">Едно последно нещо. Конвертирането се извършва изцяло на телефона ви. Единственото, което приложението изтегля, са собствените му актуализации.</string>

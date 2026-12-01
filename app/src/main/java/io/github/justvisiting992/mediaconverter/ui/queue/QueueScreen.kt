@@ -97,6 +97,7 @@ import io.github.justvisiting992.mediaconverter.core.queue.ConversionQueue
 import io.github.justvisiting992.mediaconverter.core.queue.ConversionQueueViewModel
 import io.github.justvisiting992.mediaconverter.core.queue.JobStatus
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
+import io.github.justvisiting992.mediaconverter.ui.components.OneLineShrinkText
 import io.github.justvisiting992.mediaconverter.ui.components.rememberActivityStarter
 import io.github.justvisiting992.mediaconverter.ui.components.InfoChip
 import io.github.justvisiting992.mediaconverter.ui.components.OnGradientTextShadow
@@ -1089,27 +1090,13 @@ private fun FactStack(facts: List<String>, modifier: Modifier = Modifier) {
 }
 
 /**
- * A button label that never wraps: it starts at the label size and
- * shrinks until it fits its button on one line, so the button row
- * stays exactly one line tall in every language.
+ * A button label that never wraps: the shared one-line shrink
+ * text at the label size, so the button row stays exactly one
+ * line tall in every language.
  */
 @Composable
 private fun ButtonLabel(text: String) {
-    val base = MaterialTheme.typography.labelLarge
-    var sizeSp by remember(text) {
-        mutableStateOf(base.fontSize.value)
-    }
-    Text(
-        text,
-        style = base.copy(fontSize = sizeSp.sp),
-        maxLines = 1,
-        softWrap = false,
-        onTextLayout = { result ->
-            if (result.hasVisualOverflow && sizeSp > 10f) {
-                sizeSp = (sizeSp * 0.9f).coerceAtLeast(10f)
-            }
-        },
-    )
+    OneLineShrinkText(text, MaterialTheme.typography.labelLarge)
 }
 
 /** The Share log action as a real themed button. */

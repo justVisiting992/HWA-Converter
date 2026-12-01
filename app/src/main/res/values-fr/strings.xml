@@ -7,7 +7,7 @@
     <string name="tab_convert">Convertir</string>
     <string name="tab_queue">File d\'attente</string>
     <string name="tab_hardware">Votre matériel</string>
-    <string name="tab_settings">Apparence</string>
+    <string name="tab_settings">Paramètres</string>
     <string name="tab_about">À propos</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Toutes vos conversions vivent ici. Vous pouvez suivre la progression et la vitesse, voir la commande exacte exécutée et enregistrer le journal de débogage d\'une tâche.</string>
     <string name="tour_hardware_title">Votre matériel</string>
     <string name="tour_hardware_body">C\'est le moteur média de votre téléphone, testé sur cet appareil. Vos préréglages sont construits à partir de lui. Si un chemin matériel n\'est pas listé, votre puce ne l\'a pas.</string>
-    <string name="tour_settings_title">Apparence</string>
+    <string name="tour_settings_title">Paramètres</string>
     <string name="tour_settings_body">Thèmes, palettes de couleurs, langue et neuf icônes de lanceur vivent ici.</string>
     <string name="tour_done_title">C\'est tout</string>
     <string name="tour_done_body">Une dernière chose. Les conversions se font entièrement sur votre téléphone. La seule chose que l\'app télécharge, ce sont ses propres mises à jour.</string>

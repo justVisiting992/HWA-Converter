@@ -7,7 +7,7 @@
     <string name="tab_convert">Konverto</string>
     <string name="tab_queue">Radha</string>
     <string name="tab_hardware">Hardueri yt</string>
-    <string name="tab_settings">Pamja</string>
+    <string name="tab_settings">Cilësimet</string>
     <string name="tab_about">Rreth</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Të gjitha konvertimet e tua janë këtu. Mund të shikosh ecurinë dhe shpejtësinë, të shohësh komandën e saktë që u ekzekutua dhe të ruash regjistrin e korrigjimit të një pune.</string>
     <string name="tour_hardware_title">Hardueri yt</string>
     <string name="tour_hardware_body">Ky është motori i medias brenda telefonit tënd, i kontrolluar në këtë pajisje. Paracaktimet e tua ndërtohen prej tij. Nëse një rrugë hardueri nuk është në listë, çipi yt nuk e ka.</string>
-    <string name="tour_settings_title">Pamja</string>
+    <string name="tour_settings_title">Cilësimet</string>
     <string name="tour_settings_body">Temat, skemat e ngjyrave, gjuha dhe nëntë ikonat e lëshuesit janë këtu.</string>
     <string name="tour_done_title">Kaq ishte</string>
     <string name="tour_done_body">Edhe një gjë. Konvertimet ekzekutohen plotësisht në telefonin tënd. E vetmja gjë që aplikacioni shkarkon ndonjëherë janë përditësimet e tij.</string>

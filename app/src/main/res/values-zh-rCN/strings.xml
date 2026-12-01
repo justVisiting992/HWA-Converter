@@ -7,7 +7,7 @@
     <string name="tab_convert">转换</string>
     <string name="tab_queue">队列</string>
     <string name="tab_hardware">您的硬件</string>
-    <string name="tab_settings">外观</string>
+    <string name="tab_settings">设置</string>
     <string name="tab_about">关于</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">您的所有转换都在这里。您可以查看进度和速度、查看实际运行的确切命令，并保存任务的调试日志。</string>
     <string name="tour_hardware_title">您的硬件</string>
     <string name="tour_hardware_body">这是您手机内部的媒体引擎，已在此设备上检测。您的预设就是基于它构建的。如果某个硬件路径未列出，说明您的芯片没有它。</string>
-    <string name="tour_settings_title">外观</string>
+    <string name="tour_settings_title">设置</string>
     <string name="tour_settings_body">主题、配色方案、语言和九个启动器图标都在这里。</string>
     <string name="tour_done_title">就是这样</string>
     <string name="tour_done_body">最后一件事。转换完全在您的手机上运行。此应用唯一下载的是它自己的更新。</string>

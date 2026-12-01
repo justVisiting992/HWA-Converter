@@ -7,7 +7,7 @@
     <string name="tab_convert">Converteren</string>
     <string name="tab_queue">Wachtrij</string>
     <string name="tab_hardware">Je hardware</string>
-    <string name="tab_settings">Uiterlijk</string>
+    <string name="tab_settings">Instellingen</string>
     <string name="tab_about">Over</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Al je conversies staan hier. Je kunt de voortgang en snelheid volgen, het exacte commando zien dat draaide en het debuglog van een taak opslaan.</string>
     <string name="tour_hardware_title">Je hardware</string>
     <string name="tour_hardware_body">Dit is de media-engine in je telefoon, onderzocht op dit apparaat. Je presets worden eruit gebouwd. Als een hardwarepad niet vermeld staat, heeft je chip het niet.</string>
-    <string name="tour_settings_title">Uiterlijk</string>
+    <string name="tour_settings_title">Instellingen</string>
     <string name="tour_settings_body">Thema\'s, kleurenschema\'s, taal en negen launcherpictogrammen staan hier.</string>
     <string name="tour_done_title">Dat is alles</string>
     <string name="tour_done_body">Nog één ding. Conversies draaien volledig op je telefoon. Het enige dat de app ooit downloadt, zijn zijn eigen updates.</string>

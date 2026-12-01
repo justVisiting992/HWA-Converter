@@ -49,6 +49,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -213,18 +214,41 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
-                LaunchedEffect(pagerState, visibleTabs) {
+                // The bridge reads the tab list through an updated
+                // state, never as an effect key: when Expert Mode
+                // flips, the list changes under a pager whose page
+                // is an index, and a bridge restarted by that
+                // change would read the standing index through the
+                // new list at once and land the user on another
+                // tab (the Settings index is Hardware in the
+                // expert list and About in the easy one, which is
+                // exactly where the flip used to throw them).
+                // Keyed on the pager alone, the bridge stays
+                // silent until the page itself moves.
+                val visibleTabsState = rememberUpdatedState(visibleTabs)
+                LaunchedEffect(pagerState) {
                     snapshotFlow { pagerState.currentPage }.collect { page ->
-                        visibleTabs.getOrNull(page)?.let { landed ->
+                        visibleTabsState.value.getOrNull(page)?.let { landed ->
                             if (landed != tab) tab = landed
                         }
                     }
                 }
-                // A tab that stops being visible (the hardware tab
-                // when Expert Mode turns off) hands the user to
-                // Convert.
+                // A mode flip remaps every index, so the pager
+                // snaps to the standing tab's new index and the
+                // user stays exactly where they were: the flip
+                // lives on the Settings tab, which must not move.
+                // A tab that stops being visible (the hardware
+                // tab when Expert Mode turns off) hands the user
+                // to Convert.
                 LaunchedEffect(visibleTabs) {
-                    if (tab !in visibleTabs) goTo(Tab.CONVERT)
+                    val index = visibleTabs.indexOf(tab)
+                    if (index >= 0) {
+                        if (index != pagerState.currentPage) {
+                            pagerState.scrollToPage(index)
+                        }
+                    } else {
+                        goTo(Tab.CONVERT)
+                    }
                 }
                 var tourOpen by remember {
                     mutableStateOf(!TourPrefs.seen(applicationContext))

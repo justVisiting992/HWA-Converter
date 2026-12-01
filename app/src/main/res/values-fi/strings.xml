@@ -7,7 +7,7 @@
     <string name="tab_convert">Muunna</string>
     <string name="tab_queue">Jono</string>
     <string name="tab_hardware">Laitteistosi</string>
-    <string name="tab_settings">Ulkoasu</string>
+    <string name="tab_settings">Asetukset</string>
     <string name="tab_about">Tietoja</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Kaikki muunnoksesi ovat täällä. Voit seurata edistymistä ja nopeutta, nähdä tarkan ajetun komennon ja tallentaa työn vianmäärityslokin.</string>
     <string name="tour_hardware_title">Laitteistosi</string>
     <string name="tour_hardware_body">Tämä on puhelimesi sisällä oleva mediamoottori, tutkittu tällä laitteella. Esiasetuksesi rakennetaan siitä. Jos laitteistopolkua ei ole luettelossa, sirussasi ei ole sitä.</string>
-    <string name="tour_settings_title">Ulkoasu</string>
+    <string name="tour_settings_title">Asetukset</string>
     <string name="tour_settings_body">Teemat, värimallit, kieli ja yhdeksän käynnistysohjelman kuvaketta ovat täällä.</string>
     <string name="tour_done_title">Siinä kaikki</string>
     <string name="tour_done_body">Vielä yksi asia. Muunnokset ajetaan kokonaan puhelimessasi. Ainoa asia, jonka sovellus koskaan lataa, ovat sen omat päivitykset.</string>

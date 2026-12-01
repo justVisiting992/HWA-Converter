@@ -7,7 +7,7 @@
     <string name="tab_convert">Konwertuj</string>
     <string name="tab_queue">Kolejka</string>
     <string name="tab_hardware">Twój sprzęt</string>
-    <string name="tab_settings">Wygląd</string>
+    <string name="tab_settings">Ustawienia</string>
     <string name="tab_about">Informacje</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Tu znajdują się wszystkie Twoje konwersje. Możesz obserwować postęp i prędkość, zobaczyć dokładne polecenie, które zostało uruchomione, oraz zapisać dziennik debugowania zadania.</string>
     <string name="tour_hardware_title">Twój sprzęt</string>
     <string name="tour_hardware_body">To silnik multimedialny w Twoim telefonie, sprawdzony na tym urządzeniu. Na jego podstawie tworzone są Twoje presety. Jeśli ścieżki sprzętowej nie ma na liście, Twój układ jej nie ma.</string>
-    <string name="tour_settings_title">Wygląd</string>
+    <string name="tour_settings_title">Ustawienia</string>
     <string name="tour_settings_body">Tu znajdują się motywy, schematy kolorów, język i dziewięć ikon launchera.</string>
     <string name="tour_done_title">To wszystko</string>
     <string name="tour_done_body">Ostatnia rzecz. Konwersje działają w całości na Twoim telefonie. Jedyne, co aplikacja kiedykolwiek pobiera, to własne aktualizacje.</string>

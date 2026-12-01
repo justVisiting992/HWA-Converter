@@ -7,7 +7,7 @@
     <string name="tab_convert">Umbreyta</string>
     <string name="tab_queue">Biðröð</string>
     <string name="tab_hardware">Vélbúnaðurinn þinn</string>
-    <string name="tab_settings">Útlit</string>
+    <string name="tab_settings">Stillingar</string>
     <string name="tab_about">Um</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Allar umbreytingarnar þínar eru hér. Þú getur fylgst með framvindu og hraða, séð nákvæmlega þá skipun sem var keyrð og vistað villuleitarskrá verks.</string>
     <string name="tour_hardware_title">Vélbúnaðurinn þinn</string>
     <string name="tour_hardware_body">Þetta er miðlunarvélin inni í símanum þínum, könnuð á þessu tæki. Forstillingarnar þínar eru byggðar á henni. Ef vélbúnaðarleit er ekki á listanum hefur flagan þín hana ekki.</string>
-    <string name="tour_settings_title">Útlit</string>
+    <string name="tour_settings_title">Stillingar</string>
     <string name="tour_settings_body">Þemu, litastef, tungumál og níu ræsitákn eru hér.</string>
     <string name="tour_done_title">Það er allt</string>
     <string name="tour_done_body">Eitt að lokum. Umbreytingar keyra alfarið í símanum þínum. Það eina sem forritið sækir nokkurn tíma eru eigin uppfærslur þess.</string>

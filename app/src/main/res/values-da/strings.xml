@@ -7,7 +7,7 @@
     <string name="tab_convert">Konvertér</string>
     <string name="tab_queue">Kø</string>
     <string name="tab_hardware">Din hardware</string>
-    <string name="tab_settings">Udseende</string>
+    <string name="tab_settings">Indstillinger</string>
     <string name="tab_about">Om</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Alle dine konverteringer bor her. Du kan se fremskridt og hastighed, se den nøjagtige kommando, der kørte, og gemme et jobs fejlfindinglog.</string>
     <string name="tour_hardware_title">Din hardware</string>
     <string name="tour_hardware_body">Dette er mediemotoren i din telefon, undersøgt på denne enhed. Dine forudindstillinger er bygget ud fra den. Hvis en hardwaresti ikke er på listen, har din chip den ikke.</string>
-    <string name="tour_settings_title">Udseende</string>
+    <string name="tour_settings_title">Indstillinger</string>
     <string name="tour_settings_body">Temaer, farveskemaer, sprog og ni launcher-ikoner bor her.</string>
     <string name="tour_done_title">Det var det</string>
     <string name="tour_done_body">En sidste ting. Konverteringer kører helt på din telefon. Det eneste, appen nogensinde downloader, er dens egne opdateringer.</string>

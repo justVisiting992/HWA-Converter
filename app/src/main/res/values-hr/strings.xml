@@ -7,7 +7,7 @@
     <string name="tab_convert">Pretvori</string>
     <string name="tab_queue">Red čekanja</string>
     <string name="tab_hardware">Vaš hardver</string>
-    <string name="tab_settings">Izgled</string>
+    <string name="tab_settings">Postavke</string>
     <string name="tab_about">O aplikaciji</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Sve vaše pretvorbe nalaze se ovdje. Možete pratiti napredak i brzinu, vidjeti točnu naredbu koja je izvedena i spremiti zapisnik otklanjanja pogrešaka posla.</string>
     <string name="tour_hardware_title">Vaš hardver</string>
     <string name="tour_hardware_body">Ovo je medijski pogon u vašem telefonu, ispitan na ovom uređaju. Vaše su postavke izgrađene prema njemu. Ako hardverski put nije na popisu, vaš ga čip nema.</string>
-    <string name="tour_settings_title">Izgled</string>
+    <string name="tour_settings_title">Postavke</string>
     <string name="tour_settings_body">Teme, sheme boja, jezik i devet ikona pokretača nalaze se ovdje.</string>
     <string name="tour_done_title">To je sve</string>
     <string name="tour_done_body">Još jedna stvar. Pretvorbe se izvode u potpunosti na vašem telefonu. Jedino što aplikacija ikada preuzima jesu vlastita ažuriranja.</string>

@@ -7,7 +7,7 @@
     <string name="tab_convert">Μετατροπή</string>
     <string name="tab_queue">Ουρά</string>
     <string name="tab_hardware">Το υλικό σας</string>
-    <string name="tab_settings">Εμφάνιση</string>
+    <string name="tab_settings">Ρυθμίσεις</string>
     <string name="tab_about">Σχετικά</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Όλες οι μετατροπές σας ζουν εδώ. Μπορείτε να παρακολουθείτε πρόοδο και ταχύτητα, να βλέπετε την ακριβή εντολή που εκτελέστηκε και να αποθηκεύετε το αρχείο καταγραφής σφαλμάτων μιας εργασίας.</string>
     <string name="tour_hardware_title">Το υλικό σας</string>
     <string name="tour_hardware_body">Αυτή είναι η μηχανή πολυμέσων μέσα στο τηλέφωνό σας, ελεγμένη σε αυτή τη συσκευή. Οι προεπιλογές σας χτίζονται από αυτήν. Αν μια διαδρομή υλικού δεν αναφέρεται, το τσιπ σας δεν την έχει.</string>
-    <string name="tour_settings_title">Εμφάνιση</string>
+    <string name="tour_settings_title">Ρυθμίσεις</string>
     <string name="tour_settings_body">Θέματα, συνδυασμοί χρωμάτων, γλώσσα και εννέα εικονίδια εκκινητή βρίσκονται εδώ.</string>
     <string name="tour_done_title">Αυτό ήταν</string>
     <string name="tour_done_body">Ένα τελευταίο πράγμα. Οι μετατροπές εκτελούνται εξ ολοκλήρου στο τηλέφωνό σας. Το μόνο πράγμα που κατεβάζει ποτέ η εφαρμογή είναι οι δικές της ενημερώσεις.</string>

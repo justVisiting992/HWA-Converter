@@ -7,7 +7,7 @@
     <string name="tab_convert">Конвертовање</string>
     <string name="tab_queue">Ред чекања</string>
     <string name="tab_hardware">Ваш хардвер</string>
-    <string name="tab_settings">Изглед</string>
+    <string name="tab_settings">Подешавања</string>
     <string name="tab_about">О апликацији</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Све ваше конверзије су овде. Можете пратити напредак и брзину, видети тачну команду која је извршена и сачувати дневник за отклањање грешака неког посла.</string>
     <string name="tour_hardware_title">Ваш хардвер</string>
     <string name="tour_hardware_body">Ово је медијски мотор у вашем телефону, проверен на овом уређају. Ваши пресети су направљени на основу њега. Ако нека хардверска путања није наведена, ваш чип је нема.</string>
-    <string name="tour_settings_title">Изглед</string>
+    <string name="tour_settings_title">Подешавања</string>
     <string name="tour_settings_body">Теме, шеме боја, језик и девет икона покретача налазе се овде.</string>
     <string name="tour_done_title">То је све</string>
     <string name="tour_done_body">Још једна ствар. Конверзије се у потпуности изводе на вашем телефону. Једино што апликација преузима су њена сопствена ажурирања.</string>

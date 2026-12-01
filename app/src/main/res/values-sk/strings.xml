@@ -7,7 +7,7 @@
     <string name="tab_convert">Konvertovať</string>
     <string name="tab_queue">Fronta</string>
     <string name="tab_hardware">Váš hardvér</string>
-    <string name="tab_settings">Vzhľad</string>
+    <string name="tab_settings">Nastavenia</string>
     <string name="tab_about">O aplikácii</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Všetky vaše konverzie sú tu. Môžete sledovať priebeh a rýchlosť, vidieť presný príkaz, ktorý bežal, a uložiť protokol ladenia úlohy.</string>
     <string name="tour_hardware_title">Váš hardvér</string>
     <string name="tour_hardware_body">Toto je mediálny engine vo vašom telefóne, zistený na tomto zariadení. Vaše predvoľby sú z neho vytvorené. Ak hardvérová cesta nie je v zozname, váš čip ju nemá.</string>
-    <string name="tour_settings_title">Vzhľad</string>
+    <string name="tour_settings_title">Nastavenia</string>
     <string name="tour_settings_body">Tu sú témy, farebné schémy, jazyk a deväť ikon spúšťača.</string>
     <string name="tour_done_title">To je všetko</string>
     <string name="tour_done_body">Ešte jedna vec. Konverzie bežia celé vo vašom telefóne. Jediné, čo aplikácia kedy sťahuje, sú jej vlastné aktualizácie.</string>

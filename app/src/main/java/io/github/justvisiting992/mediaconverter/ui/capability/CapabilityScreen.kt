@@ -35,6 +35,7 @@ import io.github.justvisiting992.mediaconverter.core.capability.DecoderCapabilit
 import io.github.justvisiting992.mediaconverter.core.capability.DeviceCodecReport
 import io.github.justvisiting992.mediaconverter.core.capability.EncoderCapability
 import io.github.justvisiting992.mediaconverter.ui.components.HeroPanel
+import io.github.justvisiting992.mediaconverter.ui.components.OneLineShrinkText
 import io.github.justvisiting992.mediaconverter.ui.components.OnGradientTextShadow
 import io.github.justvisiting992.mediaconverter.ui.tour.TourKeys
 import io.github.justvisiting992.mediaconverter.ui.tour.tourTarget
@@ -262,9 +263,16 @@ private fun DecodeCard(report: DeviceCodecReport) {
 private fun DecoderSummaryRow(label: String, decoder: DecoderCapability?) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(label, style = MaterialTheme.typography.bodyMedium)
-        Text(
+        // One line, always: a long component name shrinks to fit
+        // the space beside its label instead of wrapping mid-word
+        // onto the next row (the .lowlatency name did exactly
+        // that). The weight bounds the value to what the label
+        // leaves, and fill = false keeps short names hugging the
+        // end edge as SpaceBetween placed them.
+        OneLineShrinkText(
             text = decoder?.componentName ?: stringResource(R.string.hw_software_only),
             style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f, fill = false),
             fontFamily = FontFamily.Monospace,
             color = if (decoder != null) {
                 MaterialTheme.colorScheme.onSurface
@@ -279,9 +287,10 @@ private fun DecoderSummaryRow(label: String, decoder: DecoderCapability?) {
 private fun SummaryRow(label: String, encoder: EncoderCapability?) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(label, style = MaterialTheme.typography.bodyMedium)
-        Text(
+        OneLineShrinkText(
             text = encoder?.componentName ?: stringResource(R.string.hw_software_only),
             style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f, fill = false),
             fontFamily = FontFamily.Monospace,
             color = if (encoder != null) {
                 MaterialTheme.colorScheme.onSurface
@@ -301,7 +310,7 @@ private fun DecoderCard(decoder: DecoderCapability) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
+                OneLineShrinkText(
                     decoder.componentName,
                     style = MaterialTheme.typography.bodyMedium,
                     fontFamily = FontFamily.Monospace,
@@ -356,7 +365,7 @@ private fun EncoderCard(encoder: EncoderCapability) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
+                OneLineShrinkText(
                     encoder.componentName,
                     style = MaterialTheme.typography.bodyMedium,
                     fontFamily = FontFamily.Monospace,

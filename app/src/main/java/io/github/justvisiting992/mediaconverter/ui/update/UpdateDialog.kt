@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.github.justvisiting992.mediaconverter.ui.components.OneLineShrinkText
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.update.UpdateController
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
@@ -150,14 +151,20 @@ fun UpdateDialog(controller: UpdateController) {
                         onClick = { controller.cancelDownload() },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text(stringResource(R.string.update_cancel_download))
+                        OneLineShrinkText(
+                            stringResource(R.string.update_cancel_download),
+                            MaterialTheme.typography.labelLarge,
+                        )
                     }
                 } else {
                     TextButton(
                         onClick = { controller.postpone() },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text(stringResource(R.string.update_later))
+                        OneLineShrinkText(
+                            stringResource(R.string.update_later),
+                            MaterialTheme.typography.labelLarge,
+                        )
                     }
                 }
                 Box(
@@ -196,7 +203,10 @@ private fun GradientButton(
             .padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
+        // One line, always: the label shrinks to fit the pill
+        // instead of wrapping inside it (the two-line "Download &
+        // Install" the user screenshotted).
+        OneLineShrinkText(
             text,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.SemiBold,

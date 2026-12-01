@@ -7,7 +7,7 @@
     <string name="tab_convert">Konvertera</string>
     <string name="tab_queue">Kö</string>
     <string name="tab_hardware">Din maskinvara</string>
-    <string name="tab_settings">Utseende</string>
+    <string name="tab_settings">Inställningar</string>
     <string name="tab_about">Om</string>
 
     <!-- Convert screen -->
@@ -255,7 +255,7 @@
     <string name="tour_queue_body">Alla dina konverteringar bor här. Du kan följa förlopp och hastighet, se det exakta kommandot som kördes och spara ett jobbs felsökningslogg.</string>
     <string name="tour_hardware_title">Din maskinvara</string>
     <string name="tour_hardware_body">Det här är mediemotorn inuti din telefon, undersökt på den här enheten. Dina förinställningar byggs från den. Om en maskinvaruväg inte finns med har ditt chip den inte.</string>
-    <string name="tour_settings_title">Utseende</string>
+    <string name="tour_settings_title">Inställningar</string>
     <string name="tour_settings_body">Teman, färgscheman, språk och nio startprogramsikoner bor här.</string>
     <string name="tour_done_title">Det var allt</string>
     <string name="tour_done_body">En sista sak. Konverteringar körs helt på din telefon. Det enda appen någonsin laddar ner är sina egna uppdateringar.</string>
