@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">不触动画面地剪出一段。剪切点落在关键帧上。</string>
     <string name="preset_gif_label">GIF · 动图</string>
     <string name="preset_gif_desc">将片段转换为动图 GIF（12 fps，宽 480 px）。仅适合短片。</string>
+    <string name="preset_speed_label">速度 · 更快或更慢</string>
+    <string name="preset_speed_desc">以新速度重新编码。声音保持音调。</string>
+    <string name="preset_reverse_label">倒放 · 反向播放</string>
+    <string name="preset_reverse_desc">将视频和声音反向重新编码。适用于最长10分钟的视频。</string>
     <string name="preset_custom_label">自定义 · 手动设置</string>
     <string name="preset_custom_desc">您自己的格式：容器、编解码器、码率、分辨率。</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">自定义：%1$s · 视频 %2$s · 音频 %3$s。解码：%4$s。</string>
     <string name="refusal_custom_path">自定义任务由手动选项构建，而不是通过预设路径。</string>
     <string name="refusal_trim_times">请先选择开始和结束时间。裁剪两者都需要。</string>
+    <string name="refusal_speed_missing">请先选择速度。</string>
+    <string name="refusal_reverse_long">倒放适用于最长10分钟的视频。这个视频更长。</string>
+    <string name="refusal_no_video">此文件没有视频。</string>
     <string name="refusal_no_hw_encoder">此手机没有硬件 %1$s 编码器，因此硬件预设无法运行。软件预设仍可在 CPU 上完成此转换。</string>
     <string name="refusal_no_hw_encoder_manual">此手机没有硬件 %1$s 编码器，因此此自定义设置无法运行。</string>
     <string name="refusal_legacy_vp9_av1">旧版引擎（FFmpeg 6.0）没有 VP9 和 AV1 硬件编码器。请选择软件选项，或 H.264 / HEVC 硬件。</string>

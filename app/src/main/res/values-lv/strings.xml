@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Izgriež daļu, nepieskaroties bildei. Griezumi trāpa uz atslēgkadriem.</string>
     <string name="preset_gif_label">GIF · animēta bilde</string>
     <string name="preset_gif_desc">Pārvērst klipu animētā GIF (12 fps, 480 px plats). Tikai īsiem klipiem.</string>
+    <string name="preset_speed_label">Ātrums · ātrāk vai lēnāk</string>
+    <string name="preset_speed_desc">Pārkodē ar jaunu ātrumu. Skaņa saglabā toņa augstumu.</string>
+    <string name="preset_reverse_label">Reverss · atskaņot atpakaļ</string>
+    <string name="preset_reverse_desc">Pārkodē ar apgrieztu video un skaņu. Darbojas video līdz 10 minūtēm.</string>
     <string name="preset_custom_label">Pielāgots · manuālie iestatījumi</string>
     <string name="preset_custom_desc">Jūsu formāts: konteiners, kodeki, bitu ātrums, izšķirtspēja.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Pielāgots: %1$s · video %2$s · audio %3$s. Dekodēšana: %4$s.</string>
     <string name="refusal_custom_path">Pielāgotie darbi tiek veidoti no manuālajām opcijām, nevis no priekšiestatījumu ceļa.</string>
     <string name="refusal_trim_times">Vispirms izvēlieties sākuma un beigu laiku. Apgriešanai vajadzīgi abi.</string>
+    <string name="refusal_speed_missing">Vispirms izvēlieties ātrumu.</string>
+    <string name="refusal_reverse_long">Reverss darbojas video līdz 10 minūtēm. Šis ir garāks.</string>
+    <string name="refusal_no_video">Šajā failā nav video.</string>
     <string name="refusal_no_hw_encoder">Šim tālrunim nav aparatūras %1$s kodētāja, tāpēc aparatūras priekšiestatījumu nevar palaist. Programmatūras priekšiestatījums tomēr var veikt šo konvertēšanu procesorā.</string>
     <string name="refusal_no_hw_encoder_manual">Šim tālrunim nav aparatūras %1$s kodētāja, tāpēc šo pielāgoto iestatījumu nevar palaist.</string>
     <string name="refusal_legacy_vp9_av1">Mantotajam dzinējam (FFmpeg 6.0) nav aparatūras VP9 vai AV1 kodētāja. Izvēlieties programmatūras opciju vai aparatūras H.264 / HEVC.</string>

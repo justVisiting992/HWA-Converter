@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Taie o secțiune fără să atingă imaginea. Tăieturile cad pe cadrele cheie.</string>
     <string name="preset_gif_label">GIF · imagine animată</string>
     <string name="preset_gif_desc">Transformă un clip într-un GIF animat (12 fps, 480 px lățime). Doar clipuri scurte.</string>
+    <string name="preset_speed_label">Viteză · mai rapid sau mai lent</string>
+    <string name="preset_speed_desc">Recodează la o viteză nouă. Sunetul își păstrează tonul.</string>
+    <string name="preset_reverse_label">Invers · redare inversă</string>
+    <string name="preset_reverse_desc">Recodează cu videoul și sunetul inversate. Funcționează la videouri de până la 10 minute.</string>
     <string name="preset_custom_label">Personalizat · setări manuale</string>
     <string name="preset_custom_desc">Formatul tău: container, codecuri, bitrate, rezoluție.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Personalizat: %1$s · video %2$s · audio %3$s. Decodare: %4$s.</string>
     <string name="refusal_custom_path">Lucrările personalizate sunt construite din opțiunile manuale, nu din calea presetărilor.</string>
     <string name="refusal_trim_times">Alege mai întâi un timp de început și unul de sfârșit. Tăierea are nevoie de ambele.</string>
+    <string name="refusal_speed_missing">Alege mai întâi o viteză.</string>
+    <string name="refusal_reverse_long">Inversarea funcționează la videouri de până la 10 minute. Acesta este mai lung.</string>
+    <string name="refusal_no_video">Acest fișier nu are video.</string>
     <string name="refusal_no_hw_encoder">Acest telefon nu are un codor hardware %1$s, așa că presetarea hardware nu poate rula. Presetarea software poate face totuși această conversie pe procesor.</string>
     <string name="refusal_no_hw_encoder_manual">Acest telefon nu are un codor hardware %1$s, așa că această setare personalizată nu poate rula.</string>
     <string name="refusal_legacy_vp9_av1">Motorul vechi (FFmpeg 6.0) nu are codor hardware VP9 sau AV1. Alege opțiunea software sau hardware H.264 / HEVC.</string>

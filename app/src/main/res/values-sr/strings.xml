@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Исеца део без дирања слике. Резови падају на кључне кадрове.</string>
     <string name="preset_gif_label">GIF · анимирана слика</string>
     <string name="preset_gif_desc">Претворите снимак у анимирани GIF (12 fps, ширина 480 px). Само кратки снимци.</string>
+    <string name="preset_speed_label">Брзина · брже или спорије</string>
+    <string name="preset_speed_desc">Поново кодира новом брзином. Звук задржава висину тона.</string>
+    <string name="preset_reverse_label">Обрнуто · пусти уназад</string>
+    <string name="preset_reverse_desc">Поново кодира са обрнутим видеом и звуком. Ради на видео снимцима до 10 минута.</string>
     <string name="preset_custom_label">Прилагођено · ручна подешавања</string>
     <string name="preset_custom_desc">Ваш формат: контејнер, кодеци, битрејт, резолуција.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Прилагођено: %1$s · видео %2$s · звук %3$s. Декодирање: %4$s.</string>
     <string name="refusal_custom_path">Прилагођени послови се праве од ручних опција, а не путем пресета.</string>
     <string name="refusal_trim_times">Прво изаберите време почетка и краја. За скраћивање је потребно обоје.</string>
+    <string name="refusal_speed_missing">Прво изаберите брзину.</string>
+    <string name="refusal_reverse_long">Обртање ради на видео снимцима до 10 минута. Овај је дужи.</string>
+    <string name="refusal_no_video">Ова датотека нема видео.</string>
     <string name="refusal_no_hw_encoder">Овај телефон нема хардверски енкодер %1$s, па хардверски пресет не може да се покрене. Софтверски пресет и даље може да обави ову конверзију на процесору.</string>
     <string name="refusal_no_hw_encoder_manual">Овај телефон нема хардверски енкодер %1$s, па ово прилагођено подешавање не може да се покрене.</string>
     <string name="refusal_legacy_vp9_av1">Застарели мотор (FFmpeg 6.0) нема хардверски енкодер за VP9 ни AV1. Изаберите софтверску опцију или хардверски H.264 / HEVC.</string>

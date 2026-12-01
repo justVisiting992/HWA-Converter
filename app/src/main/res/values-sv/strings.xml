@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Klipp ut ett avsnitt utan att röra bilden. Klipp hamnar på nyckelbilder.</string>
     <string name="preset_gif_label">GIF · animerad bild</string>
     <string name="preset_gif_desc">Gör ett klipp till en animerad GIF (12 fps, 480 px bred). Endast korta klipp.</string>
+    <string name="preset_speed_label">Hastighet · snabbare eller långsammare</string>
+    <string name="preset_speed_desc">Kodar om med ny hastighet. Ljudet behåller sin tonhöjd.</string>
+    <string name="preset_reverse_label">Baklänges · spela omvänt</string>
+    <string name="preset_reverse_desc">Kodar om med omvänd video och ljud. Fungerar på videor upp till 10 minuter.</string>
     <string name="preset_custom_label">Anpassad · manuella inställningar</string>
     <string name="preset_custom_desc">Ditt eget format: behållare, kodekar, bithastighet, upplösning.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Anpassad: %1$s · video %2$s · ljud %3$s. Avkodning: %4$s.</string>
     <string name="refusal_custom_path">Anpassade jobb byggs från de manuella alternativen, inte från förinställningsvägen.</string>
     <string name="refusal_trim_times">Välj en start- och sluttid först. Klippning behöver båda.</string>
+    <string name="refusal_speed_missing">Välj en hastighet först.</string>
+    <string name="refusal_reverse_long">Baklänges fungerar på videor upp till 10 minuter. Den här är längre.</string>
+    <string name="refusal_no_video">Den här filen har ingen video.</string>
     <string name="refusal_no_hw_encoder">Den här telefonen har ingen maskinvarukodare för %1$s, så maskinvaruförinställningen kan inte köras. Programvaruförinställningen kan fortfarande göra den här konverteringen på processorn.</string>
     <string name="refusal_no_hw_encoder_manual">Den här telefonen har ingen maskinvarukodare för %1$s, så den här anpassade inställningen kan inte köras.</string>
     <string name="refusal_legacy_vp9_av1">Den gamla motorn (FFmpeg 6.0) har ingen maskinvarukodare för VP9 eller AV1. Välj programvarualternativet, eller H.264 / HEVC-maskinvara.</string>

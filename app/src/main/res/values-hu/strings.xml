@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Kivág egy részt a kép érintése nélkül. A vágások kulcskockákra esnek.</string>
     <string name="preset_gif_label">GIF · animált kép</string>
     <string name="preset_gif_desc">Klip átalakítása animált GIF-fé (12 fps, 480 px széles). Csak rövid klipek.</string>
+    <string name="preset_speed_label">Sebesség · gyorsabb vagy lassabb</string>
+    <string name="preset_speed_desc">Újrakódol új sebességgel. A hang megtartja a hangmagasságát.</string>
+    <string name="preset_reverse_label">Megfordítás · visszafelé lejátszás</string>
+    <string name="preset_reverse_desc">Újrakódol megfordított videóval és hanggal. Legfeljebb 10 perces videóknál működik.</string>
     <string name="preset_custom_label">Egyéni · kézi beállítások</string>
     <string name="preset_custom_desc">A saját formátumod: konténer, kodekek, bitsebesség, felbontás.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Egyéni: %1$s · videó %2$s · hang %3$s. Dekódolás: %4$s.</string>
     <string name="refusal_custom_path">Az egyéni feladatok a kézi beállításokból épülnek, nem a preset útvonalból.</string>
     <string name="refusal_trim_times">Először válassz kezdési és befejezési időt. A vágáshoz mindkettő kell.</string>
+    <string name="refusal_speed_missing">Először válasszon sebességet.</string>
+    <string name="refusal_reverse_long">A megfordítás legfeljebb 10 perces videóknál működik. Ez hosszabb.</string>
+    <string name="refusal_no_video">Ennek a fájlnak nincs videója.</string>
     <string name="refusal_no_hw_encoder">Ennek a telefonnak nincs hardveres %1$s kódolója, ezért a hardveres preset nem futhat. A szoftveres preset a processzoron el tudja végezni ezt a konvertálást.</string>
     <string name="refusal_no_hw_encoder_manual">Ennek a telefonnak nincs hardveres %1$s kódolója, ezért ez az egyéni beállítás nem futhat.</string>
     <string name="refusal_legacy_vp9_av1">A régi motor (FFmpeg 6.0) nem rendelkezik VP9 vagy AV1 hardveres kódolóval. Válaszd a szoftveres lehetőséget, vagy a H.264 / HEVC hardvert.</string>

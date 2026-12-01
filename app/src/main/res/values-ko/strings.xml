@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">영상을 건드리지 않고 구간을 잘라냅니다. 자르는 위치는 키프레임에 맞춰집니다.</string>
     <string name="preset_gif_label">GIF · 움직이는 이미지</string>
     <string name="preset_gif_desc">클립을 움직이는 GIF(12 fps, 너비 480 px)로 만듭니다. 짧은 클립 전용.</string>
+    <string name="preset_speed_label">속도 · 빠르게 또는 느리게</string>
+    <string name="preset_speed_desc">새 속도로 다시 인코딩합니다. 소리의 음높이는 유지됩니다.</string>
+    <string name="preset_reverse_label">역재생 · 거꾸로 재생</string>
+    <string name="preset_reverse_desc">영상과 소리를 거꾸로 뒤집어 다시 인코딩합니다. 10분까지의 동영상에서 작동합니다.</string>
     <string name="preset_custom_label">사용자 지정 · 수동 설정</string>
     <string name="preset_custom_desc">직접 정하는 형식: 컨테이너, 코덱, 비트레이트, 해상도.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">사용자 지정: %1$s · 동영상 %2$s · 오디오 %3$s. 디코딩: %4$s.</string>
     <string name="refusal_custom_path">사용자 지정 작업은 프리셋이 아닌 수동 옵션으로 만들어집니다.</string>
     <string name="refusal_trim_times">먼저 시작 시간과 종료 시간을 선택하세요. 자르기에는 둘 다 필요합니다.</string>
+    <string name="refusal_speed_missing">먼저 속도를 선택하세요.</string>
+    <string name="refusal_reverse_long">역재생은 10분까지의 동영상에서 작동합니다. 이 동영상은 더 깁니다.</string>
+    <string name="refusal_no_video">이 파일에는 영상이 없습니다.</string>
     <string name="refusal_no_hw_encoder">이 휴대전화에는 하드웨어 %1$s 인코더가 없어서 하드웨어 프리셋을 실행할 수 없습니다. 소프트웨어 프리셋으로는 CPU에서 이 변환을 계속할 수 있습니다.</string>
     <string name="refusal_no_hw_encoder_manual">이 휴대전화에는 하드웨어 %1$s 인코더가 없어서 이 사용자 지정 설정을 실행할 수 없습니다.</string>
     <string name="refusal_legacy_vp9_av1">레거시 엔진(FFmpeg 6.0)에는 VP9 및 AV1 하드웨어 인코더가 없습니다. 소프트웨어 옵션을 선택하거나 H.264 / HEVC 하드웨어를 선택하세요.</string>

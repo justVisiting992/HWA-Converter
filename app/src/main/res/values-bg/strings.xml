@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Изрязва част, без да променя картината. Срязванията попадат върху ключови кадри.</string>
     <string name="preset_gif_label">GIF · анимирано изображение</string>
     <string name="preset_gif_desc">Превръща клип в анимиран GIF (12 fps, 480 px ширина). Само за кратки клипове.</string>
+    <string name="preset_speed_label">Скорост · по-бързо или по-бавно</string>
+    <string name="preset_speed_desc">Преобразува наново с нова скорост. Звукът запазва височината си.</string>
+    <string name="preset_reverse_label">Обратно · възпроизвеждане наобратно</string>
+    <string name="preset_reverse_desc">Преобразува наново с обърнати видео и звук. Работи при видеа до 10 минути.</string>
     <string name="preset_custom_label">По избор · ръчни настройки</string>
     <string name="preset_custom_desc">Ваш собствен формат: контейнер, кодеци, битрейт, разделителна способност.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">По избор: %1$s · видео %2$s · аудио %3$s. Декодиране: %4$s.</string>
     <string name="refusal_custom_path">Задачите по избор се изграждат от ръчните опции, а не от пътя на предварителните настройки.</string>
     <string name="refusal_trim_times">Първо изберете начален и краен час. За изрязването са нужни и двете.</string>
+    <string name="refusal_speed_missing">Първо изберете скорост.</string>
+    <string name="refusal_reverse_long">Обръщането работи при видеа до 10 минути. Това е по-дълго.</string>
+    <string name="refusal_no_video">Този файл няма видео.</string>
     <string name="refusal_no_hw_encoder">Този телефон няма хардуерен енкодер %1$s, затова хардуерната предварителна настройка не може да се изпълни. Софтуерната настройка все пак може да извърши това конвертиране на процесора.</string>
     <string name="refusal_no_hw_encoder_manual">Този телефон няма хардуерен енкодер %1$s, затова тази настройка по избор не може да се изпълни.</string>
     <string name="refusal_legacy_vp9_av1">Старата версия на модула (FFmpeg 6.0) няма хардуерен VP9 или AV1 енкодер. Изберете софтуерната опция или хардуерно H.264 / HEVC.</string>

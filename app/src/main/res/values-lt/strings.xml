@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Iškirpti dalį neliečiant vaizdo. Pjūviai tenka pagrindiniams kadrams.</string>
     <string name="preset_gif_label">GIF · animuotas vaizdas</string>
     <string name="preset_gif_desc">Paverskite įrašą animuotu GIF (12 fps, 480 px pločio). Tik trumpiems įrašams.</string>
+    <string name="preset_speed_label">Greitis · greičiau arba lėčiau</string>
+    <string name="preset_speed_desc">Iš naujo koduoja nauju greičiu. Garsas išlaiko tono aukštį.</string>
+    <string name="preset_reverse_label">Atvirkščiai · leisti atgal</string>
+    <string name="preset_reverse_desc">Iš naujo koduoja su apverstu vaizdu ir garsu. Veikia vaizdo įrašams iki 10 minučių.</string>
     <string name="preset_custom_label">Pasirinktinis · rankiniai nustatymai</string>
     <string name="preset_custom_desc">Jūsų formatas: konteineris, kodekai, bitų sparta, raiška.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Pasirinktinis: %1$s · vaizdas %2$s · garsas %3$s. Dekodavimas: %4$s.</string>
     <string name="refusal_custom_path">Pasirinktinės užduotys kuriamos iš rankinių parinkčių, o ne iš išankstinių nustatymų kelio.</string>
     <string name="refusal_trim_times">Pirmiausia pasirinkite pradžios ir pabaigos laiką. Apkarpymui reikia abiejų.</string>
+    <string name="refusal_speed_missing">Pirmiausia pasirinkite greitį.</string>
+    <string name="refusal_reverse_long">Apvertimas veikia vaizdo įrašams iki 10 minučių. Šis ilgesnis.</string>
+    <string name="refusal_no_video">Šiame faile nėra vaizdo.</string>
     <string name="refusal_no_hw_encoder">Šis telefonas neturi aparatinio %1$s koduotojo, todėl aparatinis išankstinis nustatymas negali veikti. Programinis nustatymas vis tiek gali atlikti šį konvertavimą procesoriuje.</string>
     <string name="refusal_no_hw_encoder_manual">Šis telefonas neturi aparatinio %1$s koduotojo, todėl šis pasirinktinis nustatymas negali veikti.</string>
     <string name="refusal_legacy_vp9_av1">Senasis variklis (FFmpeg 6.0) neturi aparatinio VP9 ar AV1 koduotojo. Pasirinkite programinę parinktį arba aparatinį H.264 / HEVC.</string>

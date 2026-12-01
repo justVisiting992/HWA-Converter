@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Wytnij fragment bez dotykania obrazu. Cięcia lądują na klatkach kluczowych.</string>
     <string name="preset_gif_label">GIF · animowany obraz</string>
     <string name="preset_gif_desc">Zamień klip w animowany GIF (12 fps, 480 px szerokości). Tylko krótkie klipy.</string>
+    <string name="preset_speed_label">Prędkość · szybciej lub wolniej</string>
+    <string name="preset_speed_desc">Koduje ponownie z nową prędkością. Dźwięk zachowuje wysokość.</string>
+    <string name="preset_reverse_label">Odwrotnie · odtwarzaj wstecz</string>
+    <string name="preset_reverse_desc">Koduje ponownie z odwróconym obrazem i dźwiękiem. Działa dla filmów do 10 minut.</string>
     <string name="preset_custom_label">Własne · ustawienia ręczne</string>
     <string name="preset_custom_desc">Twój własny format: kontener, kodeki, bitrate, rozdzielczość.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Własne: %1$s · wideo %2$s · audio %3$s. Dekodowanie: %4$s.</string>
     <string name="refusal_custom_path">Zadania własne są tworzone z opcji ręcznych, a nie ze ścieżki presetów.</string>
     <string name="refusal_trim_times">Najpierw wybierz czas początku i końca. Przycinanie wymaga obu.</string>
+    <string name="refusal_speed_missing">Najpierw wybierz prędkość.</string>
+    <string name="refusal_reverse_long">Odwracanie działa dla filmów do 10 minut. Ten jest dłuższy.</string>
+    <string name="refusal_no_video">Ten plik nie ma wideo.</string>
     <string name="refusal_no_hw_encoder">Ten telefon nie ma sprzętowego kodera %1$s, więc preset sprzętowy nie może działać. Preset programowy nadal może wykonać tę konwersję na CPU.</string>
     <string name="refusal_no_hw_encoder_manual">Ten telefon nie ma sprzętowego kodera %1$s, więc to ustawienie własne nie może działać.</string>
     <string name="refusal_legacy_vp9_av1">Starszy silnik (FFmpeg 6.0) nie ma sprzętowego kodera VP9 ani AV1. Wybierz opcję programową lub sprzętowe H.264 / HEVC.</string>

@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">映像に手を加えずに一部を切り出します。カットはキーフレームの位置になります。</string>
     <string name="preset_gif_label">GIF · アニメーション画像</string>
     <string name="preset_gif_desc">クリップをアニメーション GIF (12 fps、幅 480 px) に変換します。短いクリップ専用。</string>
+    <string name="preset_speed_label">速度 · 速くまたは遅く</string>
+    <string name="preset_speed_desc">新しい速度で再エンコードします。音声の音程は変わりません。</string>
+    <string name="preset_reverse_label">逆再生 · 逆向きに再生</string>
+    <string name="preset_reverse_desc">映像と音声を逆向きにして再エンコードします。10分までの動画で使えます。</string>
     <string name="preset_custom_label">カスタム · 手動設定</string>
     <string name="preset_custom_desc">独自の形式: コンテナ、コーデック、ビットレート、解像度。</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">カスタム: %1$s · 動画 %2$s · 音声 %3$s。デコード: %4$s。</string>
     <string name="refusal_custom_path">カスタムジョブはプリセットではなく手動オプションから構築されます。</string>
     <string name="refusal_trim_times">先に開始時刻と終了時刻を選んでください。トリミングには両方が必要です。</string>
+    <string name="refusal_speed_missing">まず速度を選んでください。</string>
+    <string name="refusal_reverse_long">逆再生は10分までの動画で使えます。これはもっと長い動画です。</string>
+    <string name="refusal_no_video">このファイルには映像がありません。</string>
     <string name="refusal_no_hw_encoder">このスマートフォンにはハードウェア %1$s エンコーダーがないため、ハードウェアプリセットは実行できません。ソフトウェアプリセットなら CPU でこの変換を行えます。</string>
     <string name="refusal_no_hw_encoder_manual">このスマートフォンにはハードウェア %1$s エンコーダーがないため、このカスタム設定は実行できません。</string>
     <string name="refusal_legacy_vp9_av1">レガシーエンジン (FFmpeg 6.0) には VP9 および AV1 のハードウェアエンコーダーがありません。ソフトウェアオプション、または H.264 / HEVC ハードウェアを選んでください。</string>

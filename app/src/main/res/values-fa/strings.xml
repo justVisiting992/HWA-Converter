@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">بریدن بخشی از ویدیو بدون دست‌کاری تصویر. برش‌ها روی فریم‌های کلیدی می‌نشینند.</string>
     <string name="preset_gif_label">GIF · تصویر متحرک</string>
     <string name="preset_gif_desc">تبدیل کلیپ به GIF متحرک (12 fps، با عرض 480 px). فقط برای کلیپ‌های کوتاه.</string>
+    <string name="preset_speed_label">سرعت · تندتر یا آهسته‌تر</string>
+    <string name="preset_speed_desc">با سرعت تازه بازرمزگذاری می‌کند. صدا زیر و بم خود را نگه می‌دارد.</string>
+    <string name="preset_reverse_label">معکوس · پخش وارونه</string>
+    <string name="preset_reverse_desc">با ویدیو و صدای وارونه بازرمزگذاری می‌کند. روی ویدیوهای تا ۱۰ دقیقه کار می‌کند.</string>
     <string name="preset_custom_label">سفارشی · تنظیمات دستی</string>
     <string name="preset_custom_desc">قالب خودتان: کانتینر، کدک‌ها، نرخ بیت، وضوح.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">سفارشی: %1$s · ویدیو %2$s · صدا %3$s. رمزگشایی: %4$s.</string>
     <string name="refusal_custom_path">کارهای سفارشی از گزینه‌های دستی ساخته می‌شوند، نه از مسیر پیش‌تنظیم.</string>
     <string name="refusal_trim_times">اول زمان شروع و پایان را انتخاب کنید. برش به هر دو نیاز دارد.</string>
+    <string name="refusal_speed_missing">اول یک سرعت برگزینید.</string>
+    <string name="refusal_reverse_long">معکوس روی ویدیوهای تا ۱۰ دقیقه کار می‌کند. این یکی طولانی‌تر است.</string>
+    <string name="refusal_no_video">این فایل ویدیو ندارد.</string>
     <string name="refusal_no_hw_encoder">این گوشی رمزگذار سخت‌افزاری %1$s ندارد، پس پیش‌تنظیم سخت‌افزاری نمی‌تواند اجرا شود. پیش‌تنظیم نرم‌افزاری همچنان می‌تواند این تبدیل را روی پردازنده انجام دهد.</string>
     <string name="refusal_no_hw_encoder_manual">این گوشی رمزگذار سخت‌افزاری %1$s ندارد، پس این تنظیم سفارشی نمی‌تواند اجرا شود.</string>
     <string name="refusal_legacy_vp9_av1">موتور قدیمی (FFmpeg 6.0) رمزگذار سخت‌افزاری VP9 و AV1 ندارد. گزینه نرم‌افزاری را انتخاب کنید، یا سخت‌افزاری H.264 / HEVC را.</string>

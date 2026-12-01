@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Вирізає фрагмент, не чіпаючи зображення. Зрізи припадають на ключові кадри.</string>
     <string name="preset_gif_label">GIF · анімоване зображення</string>
     <string name="preset_gif_desc">Перетворює кліп на анімований GIF (12 fps, 480 px завширшки). Лише короткі кліпи.</string>
+    <string name="preset_speed_label">Швидкість · швидше або повільніше</string>
+    <string name="preset_speed_desc">Перекодовує з новою швидкістю. Звук зберігає висоту тону.</string>
+    <string name="preset_reverse_label">Реверс · відтворення назад</string>
+    <string name="preset_reverse_desc">Перекодовує зі зворотними відео та звуком. Працює для відео до 10 хвилин.</string>
     <string name="preset_custom_label">Власне · ручні налаштування</string>
     <string name="preset_custom_desc">Ваш власний формат: контейнер, кодеки, бітрейт, роздільна здатність.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Власне: %1$s · відео %2$s · аудіо %3$s. Декодування: %4$s.</string>
     <string name="refusal_custom_path">Власні завдання створюються з ручних параметрів, а не через шлях пресетів.</string>
     <string name="refusal_trim_times">Спочатку виберіть час початку й кінця. Обрізці потрібні обидва.</string>
+    <string name="refusal_speed_missing">Спочатку виберіть швидкість.</string>
+    <string name="refusal_reverse_long">Реверс працює для відео до 10 хвилин. Це довше.</string>
+    <string name="refusal_no_video">У цьому файлі немає відео.</string>
     <string name="refusal_no_hw_encoder">Цей телефон не має апаратного кодера %1$s, тож апаратний пресет не може працювати. Програмний пресет усе одно може виконати цю конвертацію на CPU.</string>
     <string name="refusal_no_hw_encoder_manual">Цей телефон не має апаратного кодера %1$s, тож це власне налаштування не може працювати.</string>
     <string name="refusal_legacy_vp9_av1">Застарілий рушій (FFmpeg 6.0) не має апаратного кодера VP9 чи AV1. Виберіть програмний варіант або апаратні H.264 / HEVC.</string>

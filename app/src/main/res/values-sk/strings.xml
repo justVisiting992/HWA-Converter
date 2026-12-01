@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Vystrihnúť úsek bez zásahu do obrazu. Strihy padajú na kľúčové snímky.</string>
     <string name="preset_gif_label">GIF · animovaný obrázok</string>
     <string name="preset_gif_desc">Premeňte klip na animovaný GIF (12 fps, šírka 480 px). Iba krátke klipy.</string>
+    <string name="preset_speed_label">Rýchlosť · rýchlejšie alebo pomalšie</string>
+    <string name="preset_speed_desc">Prekóduje novou rýchlosťou. Zvuk si zachová výšku tónu.</string>
+    <string name="preset_reverse_label">Obrátene · prehrať pospiatky</string>
+    <string name="preset_reverse_desc">Prekóduje s obráteným videom a zvukom. Funguje pri videách do 10 minút.</string>
     <string name="preset_custom_label">Vlastné · manuálne nastavenia</string>
     <string name="preset_custom_desc">Váš vlastný formát: kontajner, kodeky, bitrate, rozlíšenie.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Vlastné: %1$s · video %2$s · zvuk %3$s. Dekódovanie: %4$s.</string>
     <string name="refusal_custom_path">Vlastné úlohy sa vytvárajú z manuálnych možností, nie z cesty predvolieb.</string>
     <string name="refusal_trim_times">Najprv vyberte čas začiatku a konca. Strih potrebuje oba.</string>
+    <string name="refusal_speed_missing">Najprv vyberte rýchlosť.</string>
+    <string name="refusal_reverse_long">Obrátenie funguje pri videách do 10 minút. Toto je dlhšie.</string>
+    <string name="refusal_no_video">Tento súbor nemá video.</string>
     <string name="refusal_no_hw_encoder">Tento telefón nemá hardvérový kodér %1$s, takže hardvérová predvoľba nemôže bežať. Softvérová predvoľba túto konverziu na CPU stále zvládne.</string>
     <string name="refusal_no_hw_encoder_manual">Tento telefón nemá hardvérový kodér %1$s, takže toto vlastné nastavenie nemôže bežať.</string>
     <string name="refusal_legacy_vp9_av1">Starší engine (FFmpeg 6.0) nemá hardvérový kodér VP9 ani AV1. Vyberte softvérovú možnosť alebo hardvér H.264 / HEVC.</string>

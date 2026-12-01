@@ -150,7 +150,8 @@ private fun categoriesFor(available: List<ConversionPreset>): List<PresetCategor
         ),
         group(
             R.string.category_create, Icons.Filled.AutoAwesome,
-            ConversionPreset.GIF, ConversionPreset.CUSTOM,
+            ConversionPreset.GIF, ConversionPreset.SPEED,
+            ConversionPreset.REVERSE, ConversionPreset.CUSTOM,
         ),
     ).filter { it.members.isNotEmpty() }
 }
@@ -269,6 +270,10 @@ fun ConvertScreen(
     var manualMaxHeight by remember { mutableStateOf<Int?>(null) }
     var manualHwDecode by remember { mutableStateOf(true) }
 
+    // The speed panel's factor: one for the whole batch, unlike
+    // the trimmer's per-file ranges.
+    var speedFactor by remember { mutableStateOf(1.5) }
+
     val picker = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenMultipleDocuments(),
     ) { uris ->
@@ -345,10 +350,10 @@ fun ConvertScreen(
         // cover the trim fields at the end of the list.
         contentPadding = PaddingValues(
             start = 16.dp, end = 16.dp, top = 16.dp,
-            bottom = if (batchPreset == ConversionPreset.TRIM_COPY) {
-                236.dp
-            } else {
-                120.dp
+            bottom = when (batchPreset) {
+                ConversionPreset.TRIM_COPY -> 236.dp
+                ConversionPreset.SPEED -> 208.dp
+                else -> 120.dp
             },
         ),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -497,6 +502,18 @@ fun ConvertScreen(
                     }
                 }
             }
+            item(key = "speed_panel") {
+                AnimatedVisibility(
+                    visible = batchPreset == ConversionPreset.SPEED,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    SpeedPanel(
+                        factor = speedFactor,
+                        onSelect = { speedFactor = it },
+                    )
+                }
+            }
             }
         }
     }
@@ -597,6 +614,16 @@ fun ConvertScreen(
                                 trimStartSeconds = null,
                                 trimEndSeconds = null,
                                 manual = manual,
+                                // The factor goes only with the
+                                // speed preset, the way trim times
+                                // go only with trim.
+                                speedFactor = if (
+                                    preset == ConversionPreset.SPEED
+                                ) {
+                                    speedFactor
+                                } else {
+                                    null
+                                },
                             )
                             queueViewModel.start(context)
                             // The batch is the queue's now: the tab
@@ -914,6 +941,53 @@ private fun PresetRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 2.dp),
                 )
+            }
+        }
+    }
+}
+
+/** The speed factors the panel offers, with their chip labels. */
+private val SPEED_FACTORS: List<Pair<Double, String>> = listOf(
+    0.25 to "0.25×",
+    0.5 to "0.5×",
+    0.75 to "0.75×",
+    1.25 to "1.25×",
+    1.5 to "1.5×",
+    2.0 to "2×",
+    4.0 to "4×",
+)
+
+/**
+ * The Speed panel: one factor for the whole batch, picked from
+ * chips the way the manual panel picks its options.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SpeedPanel(
+    factor: Double,
+    onSelect: (Double) -> Unit,
+) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(
+            Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                stringResource(R.string.preset_speed_label),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                SPEED_FACTORS.forEach { (value, label) ->
+                    FilterChip(
+                        selected = factor == value,
+                        onClick = { onSelect(value) },
+                        label = { Text(label) },
+                    )
+                }
             }
         }
     }

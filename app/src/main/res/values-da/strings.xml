@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Klip et afsnit ud uden at røre billedet. Klip lander på nøgleframes.</string>
     <string name="preset_gif_label">GIF · animeret billede</string>
     <string name="preset_gif_desc">Lav et klip om til en animeret GIF (12 fps, 480 px bred). Kun korte klip.</string>
+    <string name="preset_speed_label">Hastighed · hurtigere eller langsommere</string>
+    <string name="preset_speed_desc">Genkoder med ny hastighed. Lyden beholder sin tonehøjde.</string>
+    <string name="preset_reverse_label">Baglæns · afspil omvendt</string>
+    <string name="preset_reverse_desc">Genkoder med omvendt video og lyd. Virker på videoer op til 10 minutter.</string>
     <string name="preset_custom_label">Brugerdefineret · manuelle indstillinger</string>
     <string name="preset_custom_desc">Dit eget format: beholder, codecs, bithastighed, opløsning.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Brugerdefineret: %1$s · video %2$s · lyd %3$s. Afkodning: %4$s.</string>
     <string name="refusal_custom_path">Brugerdefinerede job bygges ud fra de manuelle indstillinger, ikke forudindstillingsstien.</string>
     <string name="refusal_trim_times">Vælg først et start- og sluttidspunkt. Beskæring kræver begge.</string>
+    <string name="refusal_speed_missing">Vælg en hastighed først.</string>
+    <string name="refusal_reverse_long">Baglæns virker på videoer op til 10 minutter. Denne er længere.</string>
+    <string name="refusal_no_video">Denne fil har ingen video.</string>
     <string name="refusal_no_hw_encoder">Denne telefon har ingen hardware-%1$s-koder, så hardwareforudindstillingen kan ikke køre. Softwareforudindstillingen kan stadig udføre denne konvertering på CPU\'en.</string>
     <string name="refusal_no_hw_encoder_manual">Denne telefon har ingen hardware-%1$s-koder, så denne brugerdefinerede indstilling kan ikke køre.</string>
     <string name="refusal_legacy_vp9_av1">Den ældre motor (FFmpeg 6.0) har ingen VP9- eller AV1-hardwarekoder. Vælg softwareindstillingen eller H.264 / HEVC-hardware.</string>

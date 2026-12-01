@@ -86,6 +86,11 @@ data class ConversionJob(
     val usedHardwareDecode: Boolean = false,
     /** The manual options for a CUSTOM job; null for preset jobs. */
     val manual: PresetCommands.ManualOptions? = null,
+    /**
+     * The speed factor for a SPEED job; kept on the job so the
+     * decode retry rebuilds the same command, not a factorless one.
+     */
+    val speedFactor: Double? = null,
     val status: JobStatus,
     /**
      * The finished job's debug log text, composed when the job ended
@@ -193,6 +198,7 @@ class ConversionQueue(private val appContext: Context) {
         trimStartSeconds: Double?,
         trimEndSeconds: Double?,
         manual: PresetCommands.ManualOptions? = null,
+        speedFactor: Double? = null,
     ) {
         codecReport = report
         pendingCreations++
@@ -203,6 +209,7 @@ class ConversionQueue(private val appContext: Context) {
                         createJob(
                             appContext, uri, preset, report,
                             trimStartSeconds, trimEndSeconds, manual,
+                            speedFactor,
                         )
                     }
                 }
@@ -335,6 +342,7 @@ class ConversionQueue(private val appContext: Context) {
         trimStartSeconds: Double?,
         trimEndSeconds: Double?,
         manual: PresetCommands.ManualOptions?,
+        speedFactor: Double?,
     ): ConversionJob {
         val id = nextId++
         val inputName = queryDisplayName(context, inputUri) ?: "input"
@@ -381,6 +389,7 @@ class ConversionQueue(private val appContext: Context) {
                     input = inputInfo,
                     trimStartSeconds = trimStartSeconds,
                     trimEndSeconds = trimEndSeconds,
+                    speedFactor = speedFactor,
                 )
             }
         ) {
@@ -402,6 +411,7 @@ class ConversionQueue(private val appContext: Context) {
                 inputInfo = inputInfo,
                 usedHardwareDecode = built.usedHardwareDecode,
                 manual = custom,
+                speedFactor = speedFactor,
                 status = JobStatus.Queued,
             )
         }
@@ -565,6 +575,7 @@ class ConversionQueue(private val appContext: Context) {
                             report = report,
                             input = current.inputInfo,
                             softwareDecode = true,
+                            speedFactor = current.speedFactor,
                         )
                     }
                 } else {
@@ -1085,10 +1096,12 @@ class ConversionQueueViewModel : ViewModel() {
         trimStartSeconds: Double?,
         trimEndSeconds: Double?,
         manual: PresetCommands.ManualOptions? = null,
+        speedFactor: Double? = null,
     ) {
         attach(context)
         queue?.addJobs(
             uris, preset, report, trimStartSeconds, trimEndSeconds, manual,
+            speedFactor,
         )
         ConversionService.start(context)
     }

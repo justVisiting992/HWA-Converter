@@ -1,6 +1,7 @@
 package io.github.justvisiting992.mediaconverter.core.engine
 
 import androidx.annotation.StringRes
+import kotlin.math.ceil
 import io.github.justvisiting992.mediaconverter.BuildConfig
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.capability.DeviceCodecReport
@@ -162,6 +163,22 @@ enum class ConversionPreset(
         kind = MediaKind.IMAGE,
         mimeType = "image/gif",
     ),
+    SPEED(
+        id = "speed",
+        labelRes = R.string.preset_speed_label,
+        descriptionRes = R.string.preset_speed_desc,
+        outputExtension = "mp4",
+        kind = MediaKind.VIDEO,
+        mimeType = "video/mp4",
+    ),
+    REVERSE(
+        id = "reverse",
+        labelRes = R.string.preset_reverse_label,
+        descriptionRes = R.string.preset_reverse_desc,
+        outputExtension = "mp4",
+        kind = MediaKind.VIDEO,
+        mimeType = "video/mp4",
+    ),
     CUSTOM(
         id = "custom",
         labelRes = R.string.preset_custom_label,
@@ -257,7 +274,8 @@ object PresetCommands {
      * it drives the decoder choice and the bitrate (see [hardwareBitrate]).
      * [softwareDecode] forces CPU decode, the queue sets it when it
      * retries a job whose hardware decoder failed fast. [trimStartSeconds]
-     * / [trimEndSeconds] are only read by [ConversionPreset.TRIM_COPY].
+     * / [trimEndSeconds] are only read by [ConversionPreset.TRIM_COPY],
+     * and [speedFactor] only by [ConversionPreset.SPEED].
      */
     fun build(
         preset: ConversionPreset,
@@ -269,6 +287,7 @@ object PresetCommands {
         videoBitrateBps: Long? = null,
         trimStartSeconds: Double? = null,
         trimEndSeconds: Double? = null,
+        speedFactor: Double? = null,
     ): PresetCommand = when (preset) {
         ConversionPreset.H264_HARDWARE -> hardwareVideo(
             mimeType = DeviceCodecReport.MIME_AVC,
@@ -477,6 +496,56 @@ object PresetCommands {
                 usedHardwareDecode = decode.hardware,
             )
         }
+        ConversionPreset.SPEED -> {
+            val factor = speedFactor
+            when {
+                factor == null || factor <= 0.0 ->
+                    PresetCommand.Unavailable(
+                        Strings.get(R.string.refusal_speed_missing),
+                    )
+                // A file the probe knows has sound but no picture
+                // has nothing to speed up as a video.
+                input != null && input.videoCodec == null &&
+                    input.audioCodec != null ->
+                    PresetCommand.Unavailable(
+                        Strings.get(R.string.refusal_no_video),
+                    )
+                else -> editVideo(
+                    inputPath = inputPath,
+                    outputPath = outputPath,
+                    report = report,
+                    input = input,
+                    softwareDecode = softwareDecode,
+                    filterArgs = listOf(
+                        "-vf", "setpts=PTS/${factorText(factor)}",
+                        "-af", atempoChain(factor),
+                    ),
+                )
+            }
+        }
+        ConversionPreset.REVERSE -> {
+            val durationMs = input?.durationMs
+            when {
+                input != null && input.videoCodec == null &&
+                    input.audioCodec != null ->
+                    PresetCommand.Unavailable(
+                        Strings.get(R.string.refusal_no_video),
+                    )
+                durationMs != null &&
+                    durationMs > REVERSE_MAX_DURATION_MS ->
+                    PresetCommand.Unavailable(
+                        Strings.get(R.string.refusal_reverse_long),
+                    )
+                else -> editVideo(
+                    inputPath = inputPath,
+                    outputPath = outputPath,
+                    report = report,
+                    input = input,
+                    softwareDecode = softwareDecode,
+                    filterArgs = reverseFilterArgs(input),
+                )
+            }
+        }
         ConversionPreset.TRIM_COPY -> {
             if (trimStartSeconds == null || trimEndSeconds == null ||
                 trimEndSeconds <= trimStartSeconds
@@ -544,6 +613,164 @@ object PresetCommands {
             ),
             usedHardwareDecode = decode.hardware,
         )
+    }
+
+    /** The longest input Reverse accepts. Its segment graph grows
+     *  with the runtime, and so does the conversion time. */
+    private const val REVERSE_MAX_DURATION_MS = 600_000L
+
+    /**
+     * The encode half shared by the two edit presets (Speed and
+     * Reverse): the caller's filter arguments go in, and the best
+     * encoder on the device does the encode: HEVC hardware, else
+     * H.264 hardware, else libx265 on the CPU. The job's note
+     * always says which one ran, so the CPU path is a stated
+     * outcome, never a silent fallback: these presets promise an
+     * operation, not an engine (the GIF preset works the same way).
+     */
+    private fun editVideo(
+        inputPath: String,
+        outputPath: String,
+        report: DeviceCodecReport,
+        input: InputInfo?,
+        softwareDecode: Boolean,
+        filterArgs: List<String>,
+    ): PresetCommand {
+        if (report.hasHardwareEncoder(DeviceCodecReport.MIME_HEVC)) {
+            return hardwareVideo(
+                mimeType = DeviceCodecReport.MIME_HEVC,
+                ffmpegEncoder = "hevc_mediacodec",
+                codecLabel = "HEVC",
+                inputPath = inputPath,
+                outputPath = outputPath,
+                report = report,
+                input = input,
+                softwareDecode = softwareDecode,
+                videoBitrateBps = null,
+                extraVideoArgs = filterArgs + listOf("-tag:v", "hvc1"),
+            )
+        }
+        if (report.hasHardwareEncoder(DeviceCodecReport.MIME_AVC)) {
+            return hardwareVideo(
+                mimeType = DeviceCodecReport.MIME_AVC,
+                ffmpegEncoder = "h264_mediacodec",
+                codecLabel = "H.264",
+                inputPath = inputPath,
+                outputPath = outputPath,
+                report = report,
+                input = input,
+                softwareDecode = softwareDecode,
+                videoBitrateBps = null,
+                extraVideoArgs = filterArgs,
+            )
+        }
+        val decode = decodeChoice(report, input, softwareDecode)
+        return PresetCommand.Ready(
+            command = listOf("-y") + decode.args + listOf(
+                "-i", inputPath,
+                "-threads", "0",
+            ) + filterArgs + listOf(
+                "-c:v", "libx265", "-preset", "medium", "-crf", "22",
+                "-pix_fmt", "yuv420p", "-tag:v", "hvc1",
+                "-c:a", "aac", "-b:a", "128k",
+                "-movflags", "+faststart",
+                outputPath,
+            ),
+            engine = EngineKind.SOFTWARE,
+            note = Strings.get(R.string.note_sw_x265, decode.label),
+            usedHardwareDecode = decode.hardware,
+        )
+    }
+
+    /** A speed factor as ffmpeg filter text: plain, no exponent. */
+    private fun factorText(factor: Double): String =
+        if (factor == factor.toLong().toDouble()) {
+            factor.toLong().toString()
+        } else {
+            factor.toString()
+        }
+
+    /**
+     * The audio half of a speed change: atempo keeps the pitch.
+     * One atempo spans 0.5 to 100, so only the slowest factor the
+     * panel offers (0.25) needs two in a chain.
+     */
+    private fun atempoChain(factor: Double): String =
+        if (factor < 0.5) {
+            "atempo=0.5,atempo=${factorText(factor / 0.5)}"
+        } else {
+            "atempo=${factorText(factor)}"
+        }
+
+    /**
+     * The filter arguments that reverse a video (and its sound).
+     *
+     * The plain reverse filter holds every frame in memory until
+     * the stream ends, which a phone cannot do for more than a
+     * few seconds. So an input of known length beyond one segment
+     * is reversed in segments inside a single filter graph:
+     * split, reverse each segment on its own (a few seconds of
+     * frames at a time, shorter segments at higher resolutions),
+     * then join the segments in reverse order. Short inputs, and
+     * inputs the probe could not describe, take the plain filters.
+     */
+    private fun reverseFilterArgs(input: InputInfo?): List<String> {
+        val durationMs = input?.durationMs
+        if (input == null || durationMs == null) {
+            return listOf("-vf", "reverse", "-af", "areverse")
+        }
+        val segmentSec = when {
+            (input.height ?: 0L) >= 2160L -> 2
+            (input.height ?: 0L) >= 1080L -> 4
+            else -> 8
+        }
+        val durationSec = durationMs / 1000.0
+        if (durationSec <= segmentSec) {
+            return listOf("-vf", "reverse", "-af", "areverse")
+        }
+        val segments = ceil(durationSec / segmentSec).toInt()
+        val graph = StringBuilder()
+        graph.append(
+            "[0:v]split=$segments" +
+                (0 until segments).joinToString("") { "[v$it]" } + ";",
+        )
+        for (i in 0 until segments) {
+            graph.append("[v$i]trim=start=${i * segmentSec}")
+            if (i < segments - 1) {
+                graph.append(":end=${(i + 1) * segmentSec}")
+            }
+            graph.append(",setpts=PTS-STARTPTS,reverse[r$i];")
+        }
+        graph.append(
+            (segments - 1 downTo 0).joinToString("") { "[r$it]" },
+        )
+        graph.append("concat=n=$segments:v=1:a=0[vout]")
+        val hasAudio = input.audioCodec != null
+        if (hasAudio) {
+            graph.append(
+                ";[0:a]asplit=$segments" +
+                    (0 until segments).joinToString("") { "[a$it]" } + ";",
+            )
+            for (i in 0 until segments) {
+                graph.append("[a$i]atrim=start=${i * segmentSec}")
+                if (i < segments - 1) {
+                    graph.append(":end=${(i + 1) * segmentSec}")
+                }
+                graph.append(",asetpts=PTS-STARTPTS,areverse[s$i];")
+            }
+            graph.append(
+                (segments - 1 downTo 0).joinToString("") { "[s$it]" },
+            )
+            graph.append("concat=n=$segments:v=0:a=1[aout]")
+        }
+        return if (hasAudio) {
+            listOf(
+                "-filter_complex", graph.toString(),
+                "-map", "[vout]", "-map", "[aout]",
+            )
+        } else {
+            listOf("-filter_complex", graph.toString(), "-map", "[vout]")
+        }
     }
 
     /** A chosen input decoder: ffmpeg input args plus how to describe it. */

@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Izrežite dio bez diranja slike. Rezovi padaju na ključne kadrove.</string>
     <string name="preset_gif_label">GIF · animirana slika</string>
     <string name="preset_gif_desc">Pretvorite isječak u animirani GIF (12 fps, širina 480 px). Samo kratki isječci.</string>
+    <string name="preset_speed_label">Brzina · brže ili sporije</string>
+    <string name="preset_speed_desc">Ponovno kodira novom brzinom. Zvuk zadržava visinu tona.</string>
+    <string name="preset_reverse_label">Obrnuto · reproduciraj unatrag</string>
+    <string name="preset_reverse_desc">Ponovno kodira s obrnutim videom i zvukom. Radi na videozapisima do 10 minuta.</string>
     <string name="preset_custom_label">Prilagođeno · ručne postavke</string>
     <string name="preset_custom_desc">Vaš vlastiti format: spremnik, kodeci, bitrate, razlučivost.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Prilagođeno: %1$s · video %2$s · zvuk %3$s. Dekodiranje: %4$s.</string>
     <string name="refusal_custom_path">Prilagođeni poslovi grade se iz ručnih mogućnosti, ne iz puta unaprijed postavljenih postavki.</string>
     <string name="refusal_trim_times">Najprije odaberite vrijeme početka i kraja. Skraćivanje treba oboje.</string>
+    <string name="refusal_speed_missing">Najprije odaberite brzinu.</string>
+    <string name="refusal_reverse_long">Obrtanje radi na videozapisima do 10 minuta. Ovaj je dulji.</string>
+    <string name="refusal_no_video">Ova datoteka nema video.</string>
     <string name="refusal_no_hw_encoder">Ovaj telefon nema hardverski %1$s koder, pa se hardverska postavka ne može pokrenuti. Softverska postavka i dalje može obaviti ovu pretvorbu na CPU-u.</string>
     <string name="refusal_no_hw_encoder_manual">Ovaj telefon nema hardverski %1$s koder, pa se ova prilagođena postavka ne može pokrenuti.</string>
     <string name="refusal_legacy_vp9_av1">Stariji pogon (FFmpeg 6.0) nema VP9 ni AV1 hardverski koder. Odaberite softversku mogućnost ili H.264 / HEVC hardver.</string>

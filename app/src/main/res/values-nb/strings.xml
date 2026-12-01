@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Klipp ut en del uten å røre bildet. Klipp lander på nøkkelrammer.</string>
     <string name="preset_gif_label">GIF · animert bilde</string>
     <string name="preset_gif_desc">Gjør et klipp om til en animert GIF (12 fps, 480 px bred). Bare korte klipp.</string>
+    <string name="preset_speed_label">Hastighet · raskere eller saktere</string>
+    <string name="preset_speed_desc">Koder på nytt med ny hastighet. Lyden beholder tonehøyden.</string>
+    <string name="preset_reverse_label">Baklengs · spill av omvendt</string>
+    <string name="preset_reverse_desc">Koder på nytt med omvendt video og lyd. Fungerer på videoer opptil 10 minutter.</string>
     <string name="preset_custom_label">Tilpasset · manuelle innstillinger</string>
     <string name="preset_custom_desc">Ditt eget format: beholder, kodeker, bitrate, oppløsning.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Tilpasset: %1$s · video %2$s · lyd %3$s. Dekoding: %4$s.</string>
     <string name="refusal_custom_path">Tilpassede jobber bygges fra de manuelle alternativene, ikke forhåndsinnstillingsstien.</string>
     <string name="refusal_trim_times">Velg start- og sluttid først. Trimming trenger begge.</string>
+    <string name="refusal_speed_missing">Velg en hastighet først.</string>
+    <string name="refusal_reverse_long">Baklengs fungerer på videoer opptil 10 minutter. Denne er lengre.</string>
+    <string name="refusal_no_video">Denne filen har ingen video.</string>
     <string name="refusal_no_hw_encoder">Denne telefonen har ingen maskinvare-%1$s-koder, så maskinvareforhåndsinnstillingen kan ikke kjøre. Programvareforhåndsinnstillingen kan fortsatt gjøre denne konverteringen på CPU-en.</string>
     <string name="refusal_no_hw_encoder_manual">Denne telefonen har ingen maskinvare-%1$s-koder, så denne tilpassede innstillingen kan ikke kjøre.</string>
     <string name="refusal_legacy_vp9_av1">Den eldre motoren (FFmpeg 6.0) har ingen VP9- eller AV1-maskinvarekoder. Velg programvarealternativet, eller H.264 / HEVC-maskinvare.</string>

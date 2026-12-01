@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Retalla una secció sense tocar la imatge. Els talls cauen en fotogrames clau.</string>
     <string name="preset_gif_label">GIF · imatge animada</string>
     <string name="preset_gif_desc">Converteix un clip en un GIF animat (12 fps, 480 px d\'ample). Només clips curts.</string>
+    <string name="preset_speed_label">Velocitat · més ràpid o més lent</string>
+    <string name="preset_speed_desc">Recodifica a una velocitat nova. El so manté el to.</string>
+    <string name="preset_reverse_label">Invers · reprodueix al revés</string>
+    <string name="preset_reverse_desc">Recodifica amb el vídeo i el so invertits. Funciona en vídeos de fins a 10 minuts.</string>
     <string name="preset_custom_label">Personalitzat · configuració manual</string>
     <string name="preset_custom_desc">El teu propi format: contenidor, còdecs, taxa de bits, resolució.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Personalitzat: %1$s · vídeo %2$s · àudio %3$s. Descodificació: %4$s.</string>
     <string name="refusal_custom_path">Les tasques personalitzades es creen a partir de les opcions manuals, no del camí de preconfiguracions.</string>
     <string name="refusal_trim_times">Tria primer una hora d\'inici i una de final. El retall necessita totes dues.</string>
+    <string name="refusal_speed_missing">Trieu primer una velocitat.</string>
+    <string name="refusal_reverse_long">La inversió funciona en vídeos de fins a 10 minuts. Aquest és més llarg.</string>
+    <string name="refusal_no_video">Aquest fitxer no té vídeo.</string>
     <string name="refusal_no_hw_encoder">Aquest telèfon no té cap codificador de maquinari %1$s, de manera que la preconfiguració de maquinari no es pot executar. La preconfiguració de programari encara pot fer aquesta conversió a la CPU.</string>
     <string name="refusal_no_hw_encoder_manual">Aquest telèfon no té cap codificador de maquinari %1$s, de manera que aquesta configuració personalitzada no es pot executar.</string>
     <string name="refusal_legacy_vp9_av1">El motor heretat (FFmpeg 6.0) no té cap codificador de maquinari VP9 ni AV1. Tria l\'opció de programari, o el maquinari H.264 / HEVC.</string>

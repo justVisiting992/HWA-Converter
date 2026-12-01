@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Κόβει ένα τμήμα χωρίς να αγγίζει την εικόνα. Οι κοπές πέφτουν σε καρέ-κλειδιά.</string>
     <string name="preset_gif_label">GIF · κινούμενη εικόνα</string>
     <string name="preset_gif_desc">Μετατρέπει ένα κλιπ σε κινούμενο GIF (12 fps, πλάτος 480 px). Μόνο σύντομα κλιπ.</string>
+    <string name="preset_speed_label">Ταχύτητα · πιο γρήγορα ή πιο αργά</string>
+    <string name="preset_speed_desc">Επανακωδικοποιεί με νέα ταχύτητα. Ο ήχος κρατά τον τόνο του.</string>
+    <string name="preset_reverse_label">Αντίστροφα · αναπαραγωγή προς τα πίσω</string>
+    <string name="preset_reverse_desc">Επανακωδικοποιεί με ανεστραμμένο βίντεο και ήχο. Λειτουργεί σε βίντεο έως 10 λεπτά.</string>
     <string name="preset_custom_label">Προσαρμοσμένο · χειροκίνητες ρυθμίσεις</string>
     <string name="preset_custom_desc">Η δική σας μορφή: δοχείο, κωδικοποιητές, ρυθμός bit, ανάλυση.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Προσαρμοσμένο: %1$s · βίντεο %2$s · ήχος %3$s. Αποκωδικοποίηση: %4$s.</string>
     <string name="refusal_custom_path">Οι προσαρμοσμένες εργασίες δημιουργούνται από τις χειροκίνητες επιλογές, όχι από τη διαδρομή προεπιλογών.</string>
     <string name="refusal_trim_times">Επιλέξτε πρώτα χρόνο έναρξης και λήξης. Η κοπή χρειάζεται και τους δύο.</string>
+    <string name="refusal_speed_missing">Πρώτα επιλέξτε ταχύτητα.</string>
+    <string name="refusal_reverse_long">Η αντιστροφή λειτουργεί σε βίντεο έως 10 λεπτά. Αυτό είναι μεγαλύτερο.</string>
+    <string name="refusal_no_video">Αυτό το αρχείο δεν έχει βίντεο.</string>
     <string name="refusal_no_hw_encoder">Αυτό το τηλέφωνο δεν έχει κωδικοποιητή υλικού %1$s, οπότε η προεπιλογή υλικού δεν μπορεί να εκτελεστεί. Η προεπιλογή λογισμικού μπορεί ακόμα να κάνει αυτή τη μετατροπή στον επεξεργαστή.</string>
     <string name="refusal_no_hw_encoder_manual">Αυτό το τηλέφωνο δεν έχει κωδικοποιητή υλικού %1$s, οπότε αυτή η προσαρμοσμένη ρύθμιση δεν μπορεί να εκτελεστεί.</string>
     <string name="refusal_legacy_vp9_av1">Η παλιά μηχανή (FFmpeg 6.0) δεν έχει κωδικοποιητή υλικού VP9 ή AV1. Επιλέξτε την επιλογή λογισμικού, ή υλικό H.264 / HEVC.</string>

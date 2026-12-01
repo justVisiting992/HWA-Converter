@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Klippir út hluta án þess að snerta myndina. Klippingar lenda á lykilrömmum.</string>
     <string name="preset_gif_label">GIF · hreyfimynd</string>
     <string name="preset_gif_desc">Gerir brot að hreyfðu GIF (12 fps, 480 px breitt). Aðeins stutt brot.</string>
+    <string name="preset_speed_label">Hraði · hraðar eða hægar</string>
+    <string name="preset_speed_desc">Endurkóðar á nýjum hraða. Hljóðið heldur tónhæð sinni.</string>
+    <string name="preset_reverse_label">Öfugt · spila afturábak</string>
+    <string name="preset_reverse_desc">Endurkóðar með öfugu myndbandi og hljóði. Virkar á myndböndum allt að 10 mínútum.</string>
     <string name="preset_custom_label">Sérsniðið · handvirkar stillingar</string>
     <string name="preset_custom_desc">Þitt eigið snið: ílát, kóðarar, bitahraði, upplausn.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Sérsniðið: %1$s · myndband %2$s · hljóð %3$s. Afkóðun: %4$s.</string>
     <string name="refusal_custom_path">Sérsniðin verk eru byggð úr handvirku valkostunum, ekki úr forstillingaleiðinni.</string>
     <string name="refusal_trim_times">Veldu upphafs- og lokatíma fyrst. Klippingin þarf hvort tveggja.</string>
+    <string name="refusal_speed_missing">Veldu hraða fyrst.</string>
+    <string name="refusal_reverse_long">Öfugun virkar á myndböndum allt að 10 mínútum. Þetta er lengra.</string>
+    <string name="refusal_no_video">Þessi skrá hefur ekkert myndband.</string>
     <string name="refusal_no_hw_encoder">Þessi sími hefur engan %1$s vélbúnaðarkóðara, svo vélbúnaðarforstillingin getur ekki keyrt. Hugbúnaðarforstillingin getur samt gert þessa umbreytingu á örgjörvanum.</string>
     <string name="refusal_no_hw_encoder_manual">Þessi sími hefur engan %1$s vélbúnaðarkóðara, svo þessi sérsniðna stilling getur ekki keyrt.</string>
     <string name="refusal_legacy_vp9_av1">Elda vélin (FFmpeg 6.0) hefur engan VP9 né AV1 vélbúnaðarkóðara. Veldu hugbúnaðarvalkostinn, eða H.264 / HEVC vélbúnað.</string>

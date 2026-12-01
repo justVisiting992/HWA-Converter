@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Extraire une partie sans toucher à l\'image. Les coupes tombent sur les images clés.</string>
     <string name="preset_gif_label">GIF · image animée</string>
     <string name="preset_gif_desc">Transformer un clip en GIF animé (12 fps, 480 px de large). Clips courts uniquement.</string>
+    <string name="preset_speed_label">Vitesse · plus vite ou plus lent</string>
+    <string name="preset_speed_desc">Réencode à une nouvelle vitesse. Le son garde sa hauteur.</string>
+    <string name="preset_reverse_label">Inverse · lecture à rebours</string>
+    <string name="preset_reverse_desc">Réencode avec la vidéo et le son inversés. Pour les vidéos de 10 minutes au plus.</string>
     <string name="preset_custom_label">Personnalisé · réglages manuels</string>
     <string name="preset_custom_desc">Votre propre format : conteneur, codecs, débit, résolution.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Personnalisé : %1$s · vidéo %2$s · audio %3$s. Décodage : %4$s.</string>
     <string name="refusal_custom_path">Les tâches personnalisées sont créées depuis les options manuelles, pas depuis les préréglages.</string>
     <string name="refusal_trim_times">Choisissez d\'abord un début et une fin. Le découpage a besoin des deux.</string>
+    <string name="refusal_speed_missing">Choisissez d’abord une vitesse.</string>
+    <string name="refusal_reverse_long">L’inversion va pour les vidéos de 10 minutes au plus. Celle-ci est plus longue.</string>
+    <string name="refusal_no_video">Ce fichier n’a pas de vidéo.</string>
     <string name="refusal_no_hw_encoder">Ce téléphone n\'a pas d\'encodeur matériel %1$s, le préréglage matériel ne peut donc pas fonctionner. Le préréglage logiciel peut faire cette conversion sur le processeur.</string>
     <string name="refusal_no_hw_encoder_manual">Ce téléphone n\'a pas d\'encodeur matériel %1$s, ce réglage personnalisé ne peut donc pas fonctionner.</string>
     <string name="refusal_legacy_vp9_av1">Le moteur hérité (FFmpeg 6.0) n\'a pas d\'encodeur matériel VP9 ou AV1. Choisissez l\'option logicielle, ou le matériel H.264 / HEVC.</string>

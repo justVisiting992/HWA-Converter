@@ -122,6 +122,10 @@
     <string name="preset_trim_desc">Cut a section out without touching the picture. Cuts land on keyframes.</string>
     <string name="preset_gif_label">GIF · animated image</string>
     <string name="preset_gif_desc">Turn a clip into an animated GIF (12 fps, 480 px wide). Short clips only.</string>
+    <string name="preset_speed_label">Speed · faster or slower</string>
+    <string name="preset_speed_desc">Re-encode at a new speed. The sound keeps its pitch.</string>
+    <string name="preset_reverse_label">Reverse · play backwards</string>
+    <string name="preset_reverse_desc">Re-encode with the video and sound reversed. Works on videos up to 10 minutes.</string>
     <string name="preset_custom_label">Custom · manual settings</string>
     <string name="preset_custom_desc">Your own format: container, codecs, bitrate, resolution.</string>
 
@@ -144,6 +148,9 @@
     <string name="note_custom_full">Custom: %1$s · video %2$s · audio %3$s. Decode: %4$s.</string>
     <string name="refusal_custom_path">Custom jobs are built from the manual options, not the preset path.</string>
     <string name="refusal_trim_times">Pick a start and end time first. Trim needs both.</string>
+    <string name="refusal_speed_missing">Pick a speed first.</string>
+    <string name="refusal_reverse_long">Reverse works on videos up to 10 minutes. This one is longer.</string>
+    <string name="refusal_no_video">This file has no video.</string>
     <string name="refusal_no_hw_encoder">This phone has no hardware %1$s encoder, so the hardware preset cannot run. The software preset can still do this conversion on the CPU.</string>
     <string name="refusal_no_hw_encoder_manual">This phone has no hardware %1$s encoder, so this custom setting cannot run.</string>
     <string name="refusal_legacy_vp9_av1">The legacy engine (FFmpeg 6.0) has no VP9 or AV1 hardware encoder. Pick the software option, or H.264 / HEVC hardware.</string>

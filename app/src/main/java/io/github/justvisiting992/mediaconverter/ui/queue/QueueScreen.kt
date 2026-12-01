@@ -1142,6 +1142,9 @@ private fun targetCodecShort(
     ConversionPreset.TRIM_COPY ->
         info?.videoCodec?.uppercase() ?: info?.audioCodec?.uppercase()
     ConversionPreset.GIF -> "GIF"
+    // The edit presets encode with the best encoder on the
+    // device, so the codec varies and the bubble names none.
+    ConversionPreset.SPEED, ConversionPreset.REVERSE,
     ConversionPreset.CUSTOM -> null
 }
 
@@ -1165,5 +1168,6 @@ private fun easyPresetTitleRes(preset: ConversionPreset): Int? = when (preset) {
     ConversionPreset.TRIM_COPY -> R.string.easy_trim_title
     ConversionPreset.GIF -> R.string.easy_gif_title
     ConversionPreset.REMUX_MP4, ConversionPreset.REMUX_MKV,
+    ConversionPreset.SPEED, ConversionPreset.REVERSE,
     ConversionPreset.CUSTOM -> null
 }

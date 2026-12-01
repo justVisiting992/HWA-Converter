@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Prit një pjesë pa prekur pamjen. Prerjet bien në kuadro kyçe.</string>
     <string name="preset_gif_label">GIF · imazh i animuar</string>
     <string name="preset_gif_desc">Kthe një klip në një GIF të animuar (12 fps, 480 px i gjerë). Vetëm klipe të shkurtra.</string>
+    <string name="preset_speed_label">Shpejtësia · më shpejt ose më ngadalë</string>
+    <string name="preset_speed_desc">Rikodon me një shpejtësi të re. Zëri ruan lartësinë e tonit.</string>
+    <string name="preset_reverse_label">Mbrapsht · luaj së prapthi</string>
+    <string name="preset_reverse_desc">Rikodon me video dhe zë të kthyer mbrapsht. Punon në video deri në 10 minuta.</string>
     <string name="preset_custom_label">I personalizuar · cilësime manuale</string>
     <string name="preset_custom_desc">Formati yt: kontejneri, kodekët, shkalla e biteve, rezolucioni.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">I personalizuar: %1$s · video %2$s · audio %3$s. Dekodimi: %4$s.</string>
     <string name="refusal_custom_path">Punët e personalizuara ndërtohen nga opsionet manuale, jo nga rruga e paracaktimeve.</string>
     <string name="refusal_trim_times">Zgjidh fillimisht një kohë fillimi dhe një kohë fundi. Prerja i kërkon të dyja.</string>
+    <string name="refusal_speed_missing">Zgjidhni së pari një shpejtësi.</string>
+    <string name="refusal_reverse_long">Kthimi mbrapsht punon në video deri në 10 minuta. Kjo është më e gjatë.</string>
+    <string name="refusal_no_video">Ky skedar nuk ka video.</string>
     <string name="refusal_no_hw_encoder">Ky telefon nuk ka kodues hardueri %1$s, kështu që paracaktimi i harduerit nuk mund të ekzekutohet. Paracaktimi i softuerit mund ta bëjë ende këtë konvertim në CPU.</string>
     <string name="refusal_no_hw_encoder_manual">Ky telefon nuk ka kodues hardueri %1$s, kështu që ky cilësim i personalizuar nuk mund të ekzekutohet.</string>
     <string name="refusal_legacy_vp9_av1">Motori i vjetër (FFmpeg 6.0) nuk ka kodues hardueri VP9 as AV1. Zgjidh opsionin e softuerit, ose harduerin H.264 / HEVC.</string>

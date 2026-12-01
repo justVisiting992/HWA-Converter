@@ -115,6 +115,10 @@
     <string name="preset_trim_desc">Taglia una sezione senza toccare l\'immagine. I tagli cadono sui fotogrammi chiave.</string>
     <string name="preset_gif_label">GIF · immagine animata</string>
     <string name="preset_gif_desc">Trasforma una clip in una GIF animata (12 fps, 480 px di larghezza). Solo clip brevi.</string>
+    <string name="preset_speed_label">Velocità · più veloce o più lento</string>
+    <string name="preset_speed_desc">Ricodifica a una nuova velocità. L’audio mantiene il tono.</string>
+    <string name="preset_reverse_label">Inverso · riproduci al contrario</string>
+    <string name="preset_reverse_desc">Ricodifica con video e audio invertiti. Funziona su video fino a 10 minuti.</string>
     <string name="preset_custom_label">Personalizzato · impostazioni manuali</string>
     <string name="preset_custom_desc">Il tuo formato: contenitore, codec, bitrate, risoluzione.</string>
 
@@ -137,6 +141,9 @@
     <string name="note_custom_full">Personalizzato: %1$s · video %2$s · audio %3$s. Decodifica: %4$s.</string>
     <string name="refusal_custom_path">I lavori personalizzati vengono creati dalle opzioni manuali, non dal percorso delle preimpostazioni.</string>
     <string name="refusal_trim_times">Scegli prima un orario di inizio e di fine. Il taglio ha bisogno di entrambi.</string>
+    <string name="refusal_speed_missing">Scegli prima una velocità.</string>
+    <string name="refusal_reverse_long">L’inversione funziona su video fino a 10 minuti. Questo è più lungo.</string>
+    <string name="refusal_no_video">Questo file non ha video.</string>
     <string name="refusal_no_hw_encoder">Questo telefono non ha un codificatore hardware %1$s, quindi la preimpostazione hardware non può essere eseguita. La preimpostazione software può comunque fare questa conversione sulla CPU.</string>
     <string name="refusal_no_hw_encoder_manual">Questo telefono non ha un codificatore hardware %1$s, quindi questa impostazione personalizzata non può essere eseguita.</string>
     <string name="refusal_legacy_vp9_av1">Il motore legacy (FFmpeg 6.0) non ha un codificatore hardware VP9 o AV1. Scegli l\'opzione software, oppure l\'hardware H.264 / HEVC.</string>
