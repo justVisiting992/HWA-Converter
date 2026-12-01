@@ -208,6 +208,7 @@ fun ConvertScreen(
     // pre-chosen, and Start creates the jobs.
     val stagedFiles by queueViewModel.stagedFiles.collectAsState()
     val batchPresetId by queueViewModel.batchPresetId.collectAsState()
+    val cascadePlayed by queueViewModel.cascadePlayed.collectAsState()
     // Easy Mode offers only its five plain choices. A conversion
     // chosen in Expert Mode that Easy does not offer (a codec
     // preset, remux, manual) is forgotten when the mode flips, so
@@ -231,6 +232,18 @@ fun ConvertScreen(
     }
     val batchPreset = presets.firstOrNull { it.id == batchPresetId }
     val staged = stagedFiles.isNotEmpty()
+    // The staged list's entrance cascade plays once per batch.
+    // When it has had time to run its longest stagger (the delay
+    // is capped at six steps of 60 ms, plus the 260 ms fade), the
+    // batch is marked played in the view model, and from then on
+    // every item of this batch simply renders, however often the
+    // list recycles it while scrolling.
+    LaunchedEffect(staged) {
+        if (staged && !queueViewModel.cascadePlayed.value) {
+            delay(700)
+            queueViewModel.markCascadePlayed()
+        }
+    }
     var expandedTitle by remember(categories) {
         mutableStateOf(categories.firstOrNull()?.titleRes)
     }
@@ -344,7 +357,10 @@ fun ConvertScreen(
             item { Text(stringResource(R.string.convert_probing)) }
         } else {
             item(key = "hero") {
-                StaggeredContent(index = 0, animatePlacement = false) {
+                StaggeredContent(
+                    index = 0, animatePlacement = false,
+                    cascade = !cascadePlayed,
+                ) {
                     if (expertMode) ConvertHero(report) else EasyHero()
                 }
             }
@@ -352,7 +368,10 @@ fun ConvertScreen(
                 stagedFiles,
                 key = { _, f -> f.uri.toString() },
             ) { index, file ->
-                StaggeredContent(index = 1 + index, animatePlacement = true) {
+                StaggeredContent(
+                    index = 1 + index, animatePlacement = true,
+                    cascade = !cascadePlayed,
+                ) {
                     StagedFileCard(
                         file,
                         onRemove = { queueViewModel.unstage(file.uri) },
@@ -364,6 +383,7 @@ fun ConvertScreen(
                 StaggeredContent(
                     index = 1 + stagedFiles.size,
                     animatePlacement = false,
+                    cascade = !cascadePlayed,
                 ) {
                     Text(
                         stringResource(R.string.convert_with),
@@ -396,6 +416,7 @@ fun ConvertScreen(
                 StaggeredContent(
                     index = 2 + stagedFiles.size + index,
                     animatePlacement = true,
+                    cascade = !cascadePlayed,
                 ) {
                     if (category == categories.first()) {
                         Box(Modifier.tourTarget(TourKeys.PRESETS)) { card() }
@@ -436,6 +457,7 @@ fun ConvertScreen(
                     StaggeredContent(
                         index = 2 + stagedFiles.size,
                         animatePlacement = true,
+                        cascade = !cascadePlayed,
                     ) {
                         // The tour's Pick anchor, same as the first
                         // expert category card carries.
@@ -1358,20 +1380,31 @@ private fun EasyOptionRow(
  * waits a beat longer than the one above it, then fades and
  * rises in, so picking files unfolds the whole list top to
  * bottom instead of snapping it in. The wait is capped, so a
- * long list never keeps the user waiting. Keyed items also
- * carry the lazy list's item animation, so a card removed with
- * the × fades out while the rest glide up to fill its place.
+ * long list never keeps the user waiting. The cascade is a
+ * once-per-batch welcome, not a property of the item: with
+ * [cascade] off, the item renders at once, fully there. The
+ * screen passes cascade off for the whole batch once its one
+ * cascade has played, because the lazy list destroys and
+ * recreates items as they leave and re-enter the screen, and an
+ * item that replays its arrival on every return makes the whole
+ * list flicker through the cascade again on every scroll. Keyed
+ * items also carry the lazy list's item animation, so a card
+ * removed with the × fades out while the rest glide up to fill
+ * its place.
  */
 @Composable
 private fun LazyItemScope.StaggeredContent(
     index: Int,
     animatePlacement: Boolean,
+    cascade: Boolean,
     content: @Composable () -> Unit,
 ) {
-    var visible by remember { mutableStateOf(false) }
+    var visible by remember { mutableStateOf(!cascade) }
     LaunchedEffect(Unit) {
-        delay(index.coerceAtMost(6) * 60L)
-        visible = true
+        if (cascade) {
+            delay(index.coerceAtMost(6) * 60L)
+            visible = true
+        }
     }
     AnimatedVisibility(
         visible = visible,

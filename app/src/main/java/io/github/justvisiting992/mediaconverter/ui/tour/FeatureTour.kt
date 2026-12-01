@@ -195,19 +195,21 @@ private val TOUR_STEPS_EASY = listOf(
  * a gradient in the current theme's colors at 80% transparency,
  * with a clear circular window over the target, twice the target's
  * size and centered on it, so the real element stays visible and
- * sharp. The backdrop fades in once when the tour starts and then
- * stays for the whole tour: it never drops out between steps. The
- * window is a true circle at every moment, animated as a center
- * and a radius: at the start of the tour, and on every step that
- * changes the tab, it closes in concentrically from a circle that
- * covers the whole screen until it wraps the target, and on steps
- * that stay on one screen it glides from target to target, staying
- * circular. At the start of the tour, and again whenever a step
- * changes the tab, the card and the window wait about 750 ms
- * before they commence, so the page change itself gets a moment
- * to be seen under the backdrop. The backdrop is drawn, never
- * captured: there is no snapshot anywhere in this design, so there
- * is nothing to race, go stale, or fail.
+ * sharp. The window is a true circle at every moment, animated
+ * as a center and a radius: at the start of the tour, and on
+ * every step that changes the tab, it closes in concentrically
+ * from a circle that covers the whole screen until it wraps the
+ * target, and on steps that stay on one screen it glides from
+ * target to target, staying circular. At the start of the tour,
+ * and again whenever a step changes the tab, the tour waits
+ * about 750 ms before it commences, so the user sees the app's
+ * own page plain for a brief moment, with nothing over it. The
+ * backdrop never snaps in or out around that pause: it fades out
+ * as the pause begins and fades back in as the step commences,
+ * because a wash that vanishes in one frame is a flash. The
+ * backdrop is drawn, never captured: there is no snapshot
+ * anywhere in this design, so there is nothing to race, go stale,
+ * or fail.
  */
 @Composable
 internal fun FeatureTour(
@@ -225,11 +227,11 @@ internal fun FeatureTour(
 
     // A step commences at once when it stays on the current tab.
     // At the start of the tour, and whenever a step changes the
-    // tab, the card and the window first let the page change be
-    // watched for about 750 ms under the backdrop, and only then
-    // commence. The backdrop itself stays up through the pause:
-    // dropping it and fading it back was half of a visible flash
-    // on every tab change.
+    // tab, the card and the window first let the page be watched
+    // plain for about 750 ms, and only then commence. The
+    // backdrop fades out as the pause begins and back in as the
+    // step commences (see scrimIn below): the page is bare for
+    // the pause, and neither edge of the pause is a snap.
     var stepReady by remember { mutableStateOf(false) }
     // Whether the current step's window closes in from the whole
     // screen (tour start and tab changes) or glides from the
@@ -297,11 +299,17 @@ internal fun FeatureTour(
         val radiusAnim = remember { Animatable(0f) }
         val scrimIn = remember { Animatable(0f) }
         val cardIn = remember { Animatable(0f) }
-        // The backdrop fades in once, when the tour starts, and
-        // never again: re-fading it on every tab change was the
-        // other half of the flash.
-        LaunchedEffect(Unit) {
-            scrimIn.animateTo(1f, tween(180))
+        // The backdrop's strength follows stepReady, fading in
+        // both directions and never snapping: out as a watching
+        // pause begins, so the page shows plain, and back in as
+        // the step commences, under the closing circle and the
+        // rising card. The old code cut the wash off in a single
+        // frame at the tap and faded it back over the new step,
+        // and that one-frame cut was a flash on every tab change.
+        LaunchedEffect(stepReady) {
+            scrimIn.animateTo(
+                if (stepReady) 1f else 0f, tween(220),
+            )
         }
         var commencedIndex by remember { mutableStateOf(-1) }
         LaunchedEffect(index, stepReady, spotCenter, spotRadius) {
@@ -372,9 +380,10 @@ internal fun FeatureTour(
         // The backdrop: the theme's colors as a gradient at 80%
         // strength, with the spotlight circle left out of the
         // fill so the target itself shows through, live and sharp.
-        // It is drawn for the whole tour, through the watching
-        // pauses too: while a step is in its pause no window is
-        // cut, so the page change plays out under the plain wash.
+        // The Canvas stays composed for the whole tour; its layer
+        // alpha is scrimIn, which is 0 through a watching pause,
+        // so then the page stands plain with nothing over it, and
+        // no window is cut until the step commences.
         val scheme = MaterialTheme.colorScheme
         Canvas(
             modifier = Modifier

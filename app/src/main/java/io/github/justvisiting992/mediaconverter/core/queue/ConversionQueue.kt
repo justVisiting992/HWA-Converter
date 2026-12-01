@@ -980,6 +980,23 @@ class ConversionQueueViewModel : ViewModel() {
     /** The conversion chosen for the staged batch, once chosen. */
     val batchPresetId: StateFlow<String?> = _batchPresetId
 
+    private val _cascadePlayed = MutableStateFlow(false)
+
+    /**
+     * Whether the staged list's entrance cascade has played for
+     * the current batch. It plays once, when a batch is staged,
+     * and never again for that batch: the menus are simply there,
+     * however the user scrolls. Held here with the rest of the
+     * staging state so neither scrolling nor a tab switch can
+     * replay it. A new batch resets it in [stage].
+     */
+    val cascadePlayed: StateFlow<Boolean> = _cascadePlayed
+
+    /** The Convert tab reports the batch's one cascade is done. */
+    fun markCascadePlayed() {
+        _cascadePlayed.value = true
+    }
+
     private var queue: ConversionQueue? = null
 
     /** Connect to the shared queue (idempotent). */
@@ -1016,6 +1033,16 @@ class ConversionQueueViewModel : ViewModel() {
                     )
                 }
             }
+            if (_stagedFiles.value.isEmpty()) {
+                // A batch staged onto an empty tab is a new
+                // batch: it starts unchosen (the previous batch's
+                // conversion was left in place when that batch
+                // emptied, so its menus could fade out as they
+                // were; it is forgotten here, before the new
+                // menus show) and its entrance cascade may play.
+                _batchPresetId.value = null
+                _cascadePlayed.value = false
+            }
             _stagedFiles.value = _stagedFiles.value + probed
         }
     }
@@ -1027,12 +1054,14 @@ class ConversionQueueViewModel : ViewModel() {
 
     /**
      * Take one file back out of the staged batch. Removing the
-     * last one also forgets the chosen conversion: the next batch
-     * starts unchosen, like the first.
+     * last one deliberately keeps the chosen conversion for now:
+     * the staged menus fade out as the block they were in, with
+     * nothing collapsing inside the fade, and the conversion is
+     * forgotten when the next batch is staged (see [stage]), so
+     * every batch still starts unchosen, like the first.
      */
     fun unstage(uri: Uri) {
         _stagedFiles.value = _stagedFiles.value.filterNot { it.uri == uri }
-        if (_stagedFiles.value.isEmpty()) _batchPresetId.value = null
     }
 
     /** Start took the batch: forget the staging. */
