@@ -748,13 +748,17 @@ private fun StagedFileCard(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(width = 96.dp, height = 54.dp)
-                        .clip(RoundedCornerShape(8.dp)),
+                        // The app's card radius, like every
+                        // other card and menu: the frame used to
+                        // sit at 8.dp and read as a different,
+                        // sharper app inside the card.
+                        .clip(RoundedCornerShape(24.dp)),
                 )
             } else {
                 Box(
                     modifier = Modifier
                         .size(width = 96.dp, height = 54.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(24.dp))
                         .background(
                             MaterialTheme.colorScheme.surfaceContainerHigh,
                         ),
