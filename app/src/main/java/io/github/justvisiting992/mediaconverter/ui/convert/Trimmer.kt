@@ -1,8 +1,12 @@
 package io.github.justvisiting992.mediaconverter.ui.convert
 
 import android.graphics.Bitmap
+import android.graphics.Matrix
+import android.graphics.SurfaceTexture
+import android.media.MediaPlayer
 import android.net.Uri
-import android.widget.VideoView
+import android.view.Surface
+import android.view.TextureView
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -80,18 +84,61 @@ private fun formatSec(v: Double): String =
 private fun roundToTenth(v: Double): Double = (v * 10).roundToInt() / 10.0
 
 /**
+ * Fits a video of [videoWidth] x [videoHeight] inside the
+ * preview's texture view without stretching it: the same
+ * letterbox the old video view drew, reached by scaling the
+ * texture itself.
+ */
+private fun fitPreview(
+    tv: TextureView,
+    videoWidth: Int,
+    videoHeight: Int,
+) {
+    if (videoWidth <= 0 || videoHeight <= 0) return
+    val viewWidth = tv.width
+    val viewHeight = tv.height
+    if (viewWidth <= 0 || viewHeight <= 0) return
+    val aspect = videoHeight.toDouble() / videoWidth
+    val newWidth: Int
+    val newHeight: Int
+    if (viewHeight > (viewWidth * aspect).toInt()) {
+        newWidth = viewWidth
+        newHeight = (viewWidth * aspect).toInt()
+    } else {
+        newWidth = (viewHeight / aspect).toInt()
+        newHeight = viewHeight
+    }
+    val matrix = Matrix()
+    matrix.setScale(
+        newWidth.toFloat() / viewWidth,
+        newHeight.toFloat() / viewHeight,
+    )
+    matrix.postTranslate(
+        (viewWidth - newWidth) / 2f,
+        (viewHeight - newHeight) / 2f,
+    )
+    tv.setTransform(matrix)
+}
+
+/**
  * The trimmer: one staged file at a time, with a live preview.
  *
  * The staged files sit in a selector row on top; the chosen one
- * plays in the platform's own video view, no player library, and
- * its filmstrip below carries a start and an end handle over the
- * frames the app's thumbnail grabber pulls from it. Dragging a
- * handle seeks the preview to that point, playing runs from the
- * start handle to the end handle and stops there, and the two
- * fields under the strip hold the same range as exact seconds
- * for long files, where a drag is worth several seconds. Every
- * file keeps its own range: switching files switches the range,
- * the preview and the strip with it.
+ * plays through the platform's own media player into a texture
+ * view, no player library, and its filmstrip below carries a
+ * start and an end handle over the frames the app's thumbnail
+ * grabber pulls from it. The texture view is deliberate: it
+ * renders as part of the page, so the preview scrolls with the
+ * list. A surface view's picture is composited apart from the
+ * page, and while the list moved it lagged behind the cards and
+ * flashed black, which read as a stutter on every scroll with
+ * the trimmer open. Dragging a handle seeks the preview to that
+ * point, playing runs from the start handle to the end handle
+ * and stops there, and the two fields under the strip hold the
+ * same range as exact seconds for long files, where a drag is
+ * worth several seconds. Every file keeps its own range:
+ * switching files switches the range, the preview and the strip
+ * with it.
  */
 @Composable
 fun TrimmerCard(
@@ -105,8 +152,10 @@ fun TrimmerCard(
     val durationMs = file.info?.durationMs ?: 0L
     val durationSec = durationMs / 1000.0
     val rangeState = rememberUpdatedState(range)
+    val fileUriState = rememberUpdatedState(file.uri)
 
-    var videoView by remember { mutableStateOf<VideoView?>(null) }
+    var player by remember { mutableStateOf<MediaPlayer?>(null) }
+    var textureView by remember { mutableStateOf<TextureView?>(null) }
     var loadedUri by remember { mutableStateOf<Uri?>(null) }
     var prepared by remember(file.uri) { mutableStateOf(false) }
     var playing by remember(file.uri) { mutableStateOf(false) }
@@ -126,26 +175,57 @@ fun TrimmerCard(
             frames = Thumbnails.strip(context, file.uri, durationMs)
         }
     }
-    // Leaving the trimmer, or switching files, stops the player:
-    // nothing keeps playing off screen or into the next file.
-    DisposableEffect(file.uri) {
-        onDispose { videoView?.stopPlayback() }
+    // Loads the chosen file into the player on the given
+    // surface: used when the texture first appears, and again
+    // from the view update when the chosen file changes under a
+    // live texture. Switching files stops the old one here, so
+    // nothing keeps playing into the next file.
+    fun loadCurrent(mp: MediaPlayer, surface: Surface) {
+        val uri = fileUriState.value
+        loadedUri = uri
+        prepared = false
+        playing = false
+        mp.reset()
+        mp.setSurface(surface)
+        runCatching {
+            mp.setDataSource(context, uri)
+            mp.prepareAsync()
+        }.onFailure { playing = false }
+    }
+
+    // Leaving the trimmer releases the player, off the main
+    // thread: releasing on it can block, and the card leaves in
+    // the middle of a scroll, where a block is a visible hitch.
+    DisposableEffect(Unit) {
+        onDispose {
+            val mp = player
+            player = null
+            if (mp != null) {
+                Thread { runCatching { mp.release() } }.start()
+            }
+        }
     }
     // The playhead follows the player, and the selection is what
     // plays: reaching the end handle pauses and rewinds to the
     // start handle, ready to play the same part again.
     LaunchedEffect(playing, file.uri) {
         if (!playing) return@LaunchedEffect
-        val vv = videoView ?: return@LaunchedEffect
+        val mp = player ?: return@LaunchedEffect
         while (true) {
-            val pos = vv.currentPosition
+            // The player can be released under this loop when
+            // the card leaves in the middle of play: stop then.
+            val pos = try {
+                mp.currentPosition
+            } catch (e: IllegalStateException) {
+                break
+            }
             positionMs = pos
             val endMs = (rangeState.value.endSec * 1000).toInt()
             if (endMs > 0 && pos >= endMs) {
-                vv.pause()
+                mp.pause()
                 playing = false
                 val startMs = (rangeState.value.startSec * 1000).toInt()
-                vv.seekTo(startMs)
+                mp.seekTo(startMs)
                 positionMs = startMs
                 break
             }
@@ -154,29 +234,30 @@ fun TrimmerCard(
     }
 
     fun seekPreview(sec: Double) {
-        val vv = videoView ?: return
+        val mp = player ?: return
         if (prepared) {
             val ms = (sec * 1000).toInt()
-            vv.seekTo(ms)
+            runCatching { mp.seekTo(ms) }
             positionMs = ms
         }
     }
 
     fun togglePlay() {
-        val vv = videoView ?: return
+        val mp = player ?: return
+        if (!prepared) return
         if (playing) {
-            vv.pause()
+            mp.pause()
             playing = false
         } else {
             val startMs = (rangeState.value.startSec * 1000).toInt()
             val endMs = (rangeState.value.endSec * 1000).toInt()
-            if (vv.currentPosition < startMs ||
-                (endMs > 0 && vv.currentPosition >= endMs)
+            if (mp.currentPosition < startMs ||
+                (endMs > 0 && mp.currentPosition >= endMs)
             ) {
-                vv.seekTo(startMs)
+                mp.seekTo(startMs)
                 positionMs = startMs
             }
-            vv.start()
+            mp.start()
             playing = true
         }
     }
@@ -246,25 +327,106 @@ fun TrimmerCard(
             ) {
                 AndroidView(
                     factory = { ctx ->
-                        VideoView(ctx).apply {
-                            videoView = this
-                            setOnPreparedListener { mp ->
-                                prepared = true
-                                mp.seekTo(
-                                    (rangeState.value.startSec * 1000)
-                                        .toInt(),
-                                )
-                            }
-                            setOnCompletionListener { playing = false }
+                        TextureView(ctx).also { tv ->
+                            textureView = tv
+                            tv.surfaceTextureListener =
+                                object :
+                                    TextureView.SurfaceTextureListener {
+                                    override fun onSurfaceTextureAvailable(
+                                        st: SurfaceTexture,
+                                        width: Int,
+                                        height: Int,
+                                    ) {
+                                        val mp = player ?: MediaPlayer()
+                                            .also { created ->
+                                                created.setOnPreparedListener { p ->
+                                                    prepared = true
+                                                    p.seekTo(
+                                                        (rangeState.value
+                                                            .startSec * 1000)
+                                                            .toInt(),
+                                                    )
+                                                }
+                                                created
+                                                    .setOnCompletionListener {
+                                                        playing = false
+                                                    }
+                                                created.setOnErrorListener {
+                                                        _, _, _ ->
+                                                    playing = false
+                                                    true
+                                                }
+                                                created
+                                                    .setOnVideoSizeChangedListener {
+                                                            _, vw, vh ->
+                                                        textureView?.let {
+                                                            fitPreview(
+                                                                it, vw, vh,
+                                                            )
+                                                        }
+                                                    }
+                                                player = created
+                                            }
+                                        if (loadedUri !=
+                                            fileUriState.value
+                                        ) {
+                                            loadCurrent(
+                                                mp, Surface(st),
+                                            )
+                                        } else {
+                                            // The texture went away
+                                            // and came back (the card
+                                            // scrolled out and in):
+                                            // same file, just give
+                                            // the player its surface
+                                            // again.
+                                            mp.setSurface(Surface(st))
+                                        }
+                                    }
+
+                                    override fun onSurfaceTextureSizeChanged(
+                                        st: SurfaceTexture,
+                                        width: Int,
+                                        height: Int,
+                                    ) {
+                                        val mp = player ?: return
+                                        if (mp.videoWidth > 0) {
+                                            textureView?.let {
+                                                fitPreview(
+                                                    it,
+                                                    mp.videoWidth,
+                                                    mp.videoHeight,
+                                                )
+                                            }
+                                        }
+                                    }
+
+                                    override fun onSurfaceTextureDestroyed(
+                                        st: SurfaceTexture,
+                                    ): Boolean {
+                                        player?.setSurface(null)
+                                        return true
+                                    }
+
+                                    override fun onSurfaceTextureUpdated(
+                                        st: SurfaceTexture,
+                                    ) = Unit
+                                }
                         }
                     },
-                    update = { vv ->
-                        if (loadedUri != file.uri) {
-                            loadedUri = file.uri
-                            prepared = false
-                            playing = false
-                            vv.stopPlayback()
-                            vv.setVideoURI(file.uri)
+                    update = { tv ->
+                        val mp = player
+                        if (mp != null && tv.isAvailable &&
+                            loadedUri != file.uri
+                        ) {
+                            tv.surfaceTexture?.let { st ->
+                                loadCurrent(mp, Surface(st))
+                            }
+                        }
+                        if (mp != null && mp.videoWidth > 0) {
+                            fitPreview(
+                                tv, mp.videoWidth, mp.videoHeight,
+                            )
                         }
                     },
                     modifier = Modifier.fillMaxSize(),

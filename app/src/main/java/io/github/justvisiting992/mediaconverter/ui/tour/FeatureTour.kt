@@ -28,6 +28,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -35,6 +36,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
@@ -69,14 +71,25 @@ object TourKeys {
  * Where tour targets are on screen, in window coordinates, reported by
  * the targets themselves as they are composed. Snapshot state: the
  * tour recomposes the moment a target appears after a tab switch.
+ * An entry lives only while its element does: leaving the
+ * composition removes it, so the map can never point the tour at
+ * something that is no longer on the page. A target that existed
+ * in an earlier state of the screen (the conversion menus of a
+ * batch that is gone, a Start button that was never rebuilt) once
+ * kept its last position here forever, and the tour dutifully
+ * placed its card and its circle on that ghost, up at the top of
+ * the screen where the element had last been seen scrolling away.
  */
 object TourBounds {
     val map = mutableStateMapOf<String, Rect>()
 }
 
 /** Mark this element as a tour target under [key]. */
-fun Modifier.tourTarget(key: String): Modifier = onGloballyPositioned {
-    TourBounds.map[key] = it.boundsInWindow()
+fun Modifier.tourTarget(key: String): Modifier = composed {
+    DisposableEffect(key) {
+        onDispose { TourBounds.map.remove(key) }
+    }
+    onGloballyPositioned { TourBounds.map[key] = it.boundsInWindow() }
 }
 
 /** Remembers whether the first-run tour has been completed. */
@@ -286,9 +299,19 @@ internal fun FeatureTour(
         // concentrically on steps that changed the tab, gliding
         // from wherever it is now on steps that stay on the
         // screen, even mid-flight when Next is tapped early.
+        // A target counts only while its center is inside the
+        // window. An element can be composed yet sit outside it
+        // (a list item held in the scroll cache above the visible
+        // rows, a page mid-swipe), and pointing the circle and the
+        // card at a place the user cannot see is worse than the
+        // step's plain centered card, which is what a step with
+        // no target on screen gets.
+        val target = hole?.takeIf {
+            it.center.x in 0f..screenW && it.center.y in 0f..screenH
+        }
         val spotMarginPx = with(density) { 24.dp.toPx() }
-        val spotCenter = hole?.center
-        val spotRadius = hole?.let {
+        val spotCenter = target?.center
+        val spotRadius = target?.let {
             sqrt(it.width * it.width + it.height * it.height) / 2f +
                 spotMarginPx
         }
@@ -369,12 +392,12 @@ internal fun FeatureTour(
         // Card placement: right against the target, just below it
         // when it sits in the top half of the screen, just above it
         // otherwise; centered when the step has no target.
-        val placeBelow = hole != null && hole.center.y < screenH * 0.5f
+        val placeBelow = target != null && target.center.y < screenH * 0.5f
         val cardH = cardRect?.height ?: 0f
         val cardY: Float = when {
-            hole == null -> (screenH - cardH) / 2f
-            placeBelow -> hole.bottom + padPx + gapPx
-            else -> hole.top - padPx - gapPx - cardH
+            target == null -> (screenH - cardH) / 2f
+            placeBelow -> target.bottom + padPx + gapPx
+            else -> target.top - padPx - gapPx - cardH
         }.coerceIn(marginPx, (screenH - cardH - marginPx).coerceAtLeast(marginPx))
 
         // The backdrop: the theme's colors as a gradient at 80%
