@@ -20,8 +20,8 @@ android {
         applicationId = "io.github.justvisiting992.mediaconverter"
         minSdk = 24
         targetSdk = 35
-        versionCode = 37
-        versionName = "1.4.5"
+        versionCode = 38
+        versionName = "1.4.6"
         buildConfigField("boolean", "LEGACY_ENGINE", legacyBuild.toString())
     }
 

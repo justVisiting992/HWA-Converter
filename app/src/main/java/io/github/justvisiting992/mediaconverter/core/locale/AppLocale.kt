@@ -2,6 +2,7 @@ package io.github.justvisiting992.mediaconverter.core.locale
 
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.LocaleList
 import java.util.Locale
 
@@ -96,7 +97,17 @@ object AppLocale {
     /** The locale the app should run in for [tag] (or the stored one). */
     fun localeFor(context: Context, tag: String = selectedTag(context)): Locale =
         if (tag == SYSTEM) {
-            val system = context.resources.configuration.locales
+            // The device's own locale, from the system resources:
+            // never from a passed context, whose configuration may
+            // already be wrapped in the previously chosen language.
+            // The activity's always is (attachBaseContext wraps it
+            // in the stored tag), so reading the system locale
+            // there resolved "System language" to Persian for as
+            // long as Persian had been picked once, while the
+            // direction and font helpers read the application
+            // context and followed the real system: Persian
+            // strings laid out left to right in the OS font.
+            val system = Resources.getSystem().configuration.locales
             if (system.isEmpty) Locale.ENGLISH else system[0]
         } else {
             Locale.forLanguageTag(tag)
