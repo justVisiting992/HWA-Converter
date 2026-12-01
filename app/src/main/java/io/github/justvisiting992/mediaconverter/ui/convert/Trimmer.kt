@@ -39,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -561,9 +562,8 @@ private fun TrimStrip(
     val rangeState = rememberUpdatedState(range)
     var widthPx by remember { mutableStateOf(0) }
     val density = LocalDensity.current
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
-    val gesture = Modifier.pointerInput(durationSec, isRtl) {
+    val gesture = Modifier.pointerInput(durationSec) {
         awaitEachGesture {
             val down = awaitFirstDown(
                 requireUnconsumed = false,
@@ -571,23 +571,14 @@ private fun TrimStrip(
             )
             val width = widthPx.toFloat()
             if (width <= 0f) return@awaitEachGesture
-            // Pointer x is always physical, measured from the
-            // left, while the strip's own layout mirrors in RTL:
-            // the frames run right to left and the dim boxes sit
-            // at the layout ends. The gesture therefore reads
-            // every touch in time coordinates, mirrored when the
-            // layout is, so the handle under the finger is the
-            // one that moves in both directions. Without this,
-            // a Persian drag moved the opposite handle.
-            fun timeX(x: Float): Float = if (isRtl) width - x else x
             fun secAt(x: Float): Double =
-                (timeX(x) / width * durationSec).coerceIn(0.0, durationSec)
+                (x / width * durationSec).coerceIn(0.0, durationSec)
             val startX =
                 (rangeState.value.startSec / durationSec * width).toFloat()
             val endX =
                 (rangeState.value.endSec / durationSec * width).toFloat()
-            val downX = timeX(down.position.x)
-            val dragStart = abs(downX - startX) <= abs(downX - endX)
+            val dragStart = abs(down.position.x - startX) <=
+                abs(down.position.x - endX)
             var decided = false
             var dragging = false
             while (true) {
@@ -637,6 +628,16 @@ private fun TrimStrip(
         }
     }
 
+    // The strip is a timeline, and a timeline reads left to
+    // right in every language (the user's ruling): the whole
+    // strip is an LTR island, so in Persian the frames, the dim
+    // regions, the handles, and the playhead all keep the start
+    // at the left, and the physical pointer math above needs no
+    // mirroring at all. Mirroring the strip with the layout was
+    // tried first and read as swapped sliders.
+    CompositionLocalProvider(
+        LocalLayoutDirection provides LayoutDirection.Ltr,
+    ) {
     Box(
         Modifier
             .fillMaxWidth()
@@ -663,12 +664,6 @@ private fun TrimStrip(
         if (widthPx > 0) {
             val startX = (range.startSec / durationSec * widthPx).toFloat()
             val endX = (range.endSec / durationSec * widthPx).toFloat()
-            // Drawn offsets are physical too, so in RTL the
-            // handles and the playhead sit at the mirrored
-            // position, over the dim edges the layout already
-            // mirrors.
-            fun physX(timePx: Float): Float =
-                if (isRtl) widthPx - timePx else timePx
             Box(
                 Modifier
                     .width(with(density) { startX.toDp() })
@@ -687,15 +682,16 @@ private fun TrimStrip(
                     (positionMs / 1000.0 / durationSec * widthPx).toFloat()
                 Box(
                     Modifier
-                        .offset { IntOffset(physX(playX).toInt() - 1, 0) }
+                        .offset { IntOffset(playX.toInt() - 1, 0) }
                         .width(2.dp)
                         .fillMaxHeight()
                         .background(Color.White),
                 )
             }
-            TrimHandle(xPx = physX(startX), density = density)
-            TrimHandle(xPx = physX(endX), density = density)
+            TrimHandle(xPx = startX, density = density)
+            TrimHandle(xPx = endX, density = density)
         }
+    }
     }
 }
 
