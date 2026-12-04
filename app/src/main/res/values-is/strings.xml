@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Veldu upphaf og endi. Klippingin heldur nákvæmlega upprunalegum gæðum.</string>
     <string name="easy_gif_title">Búðu til GIF</string>
     <string name="easy_gif_body">Breytir myndbandinu í stutta hreyfimynd sem endurtekur sig.</string>
+    <string name="easy_shrink_title">Gerðu hana minni</string>
+    <string name="easy_shrink_body">Minnkar myndbandið í valda stærð, til að senda hvert sem er.</string>
+    <string name="easy_photo_title">Minnka mynd</string>
+    <string name="easy_photo_body">Minna afrit af myndinni sem lítur eins út.</string>
     <string name="easy_job_failed">Ekki var hægt að umbreyta þessari skrá.</string>
     <string name="tour_pick_body_easy">Þegar þú hefur valið skrár skaltu velja hvernig þær verða: hraðar, bestu gæði, aðeins hljóð, klipping eða GIF.</string>
     <string name="category_hardware">Vélbúnaðarkóðun</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Endurkóðar á nýjum hraða. Hljóðið heldur tónhæð sinni.</string>
     <string name="preset_reverse_label">Öfugt · spila afturábak</string>
     <string name="preset_reverse_desc">Endurkóðar með öfugu myndbandi og hljóði. Virkar á myndböndum allt að 10 mínútum.</string>
+    <string name="preset_fit_size_label">Aðlaga að stærð</string>
+    <string name="preset_fit_size_desc">Endurkóðar myndbandið svo það komist undir valda stærð.</string>
+    <string name="preset_image_shrink_label">Minnka mynd</string>
+    <string name="preset_image_shrink_desc">Minna afrit af myndinni, sama snið, upplýsingar fjarlægðar.</string>
+    <string name="preset_image_convert_label">Umbreyta mynd</string>
+    <string name="preset_image_convert_desc">Umbreytir mynd í annað snið, með stýringum fyrir stærð, gæði og upplýsingar.</string>
+    <string name="category_images">Myndir</string>
+    <string name="fit_pick_size">Veldu stærð</string>
+    <string name="img_format">Snið</string>
+    <string name="img_keep_original">Upprunalegt</string>
+    <string name="img_max_side">Lengsta hlið</string>
+    <string name="img_quality">Gæði</string>
+    <string name="img_quality_high">Há</string>
+    <string name="img_quality_good">Góð</string>
+    <string name="img_quality_small">Lítil skrá</string>
+    <string name="img_exif">Upplýsingar myndar (EXIF)</string>
+    <string name="img_exif_remove">Fjarlægja</string>
+    <string name="img_exif_keep">Halda</string>
     <string name="preset_custom_label">Sérsniðið · handvirkar stillingar</string>
     <string name="preset_custom_desc">Þitt eigið snið: ílát, kóðarar, bitahraði, upplausn.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Endurpakkað í MKV: straumar afritaðir, ekkert endurkóðað.</string>
     <string name="note_gif">Hreyft GIF við 12 fps, 480 px breitt. Afkóðun: %1$s.</string>
     <string name="note_trim">Afrit af straumi, engin endurkóðun. Klippingar lenda á lykilrömmum, svo brúnirnar geta færst um nokkra ramma.</string>
+    <string name="note_fit_already">Þegar undir %1$d MB. Afritað án endurkóðunar.</string>
+    <string name="note_fit_size">Kemst undir %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Minnkuð mynd (%1$s, upplýsingar fjarlægðar).</string>
+    <string name="note_image_convert">Umbreytt mynd (%1$s).</string>
     <string name="note_hw_encode">Vélbúnaðarkóðun (%1$s) á %2$s við %3$s Mbps. Afkóðun: %4$s.</string>
     <string name="note_custom_audio">Sérsniðið: aðeins hljóð (%1$s %2$dk).</string>
     <string name="note_custom_full">Sérsniðið: %1$s · myndband %2$s · hljóð %3$s. Afkóðun: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Veldu hraða fyrst.</string>
     <string name="refusal_reverse_long">Öfugun virkar á myndböndum allt að 10 mínútum. Þetta er lengra.</string>
     <string name="refusal_no_video">Þessi skrá hefur ekkert myndband.</string>
+    <string name="refusal_is_image">Þessi skrá er mynd. Veldu myndumbreytingu fyrir hana.</string>
+    <string name="refusal_not_image">Þessi skrá er ekki mynd.</string>
+    <string name="refusal_fit_missing">Engin markstærð var valin.</string>
+    <string name="refusal_fit_unknown">Lengd þessa myndbands er óþekkt, svo ekki er hægt að aðlaga stærð.</string>
+    <string name="refusal_fit_unreachable">Ekki er hægt að gera þetta myndband svona lítið. Veldu stærri stærð.</string>
     <string name="refusal_no_hw_encoder">Þessi sími hefur engan %1$s vélbúnaðarkóðara, svo vélbúnaðarforstillingin getur ekki keyrt. Hugbúnaðarforstillingin getur samt gert þessa umbreytingu á örgjörvanum.</string>
     <string name="refusal_no_hw_encoder_manual">Þessi sími hefur engan %1$s vélbúnaðarkóðara, svo þessi sérsniðna stilling getur ekki keyrt.</string>
     <string name="refusal_legacy_vp9_av1">Elda vélin (FFmpeg 6.0) hefur engan VP9 né AV1 vélbúnaðarkóðara. Veldu hugbúnaðarvalkostinn, eða H.264 / HEVC vélbúnað.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ %1$d s eftir</string>
     <string name="eta_min_left">≈ %1$d mín eftir</string>
     <string name="eta_h_min_left">≈ %1$d klst %2$d mín eftir</string>
+    <string name="share_no_files">Engum skrám var deilt.</string>
+    <string name="share_unsupported">Sumar deildar skrár eru ekki myndbönd, hljóð eða myndir og var ekki bætt við.</string>
 </resources>

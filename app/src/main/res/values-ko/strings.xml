@@ -38,6 +38,10 @@
     <string name="easy_trim_body">시작과 끝을 선택하세요. 잘라낸 부분은 원래 품질을 그대로 유지합니다.</string>
     <string name="easy_gif_title">GIF 만들기</string>
     <string name="easy_gif_body">동영상을 반복 재생되는 짧은 애니메이션 이미지로 바꿉니다.</string>
+    <string name="easy_shrink_title">더 작게 만들기</string>
+    <string name="easy_shrink_body">동영상을 선택한 크기로 줄여 어디로든 보낼 수 있습니다.</string>
+    <string name="easy_photo_title">사진 줄이기</string>
+    <string name="easy_photo_body">똑같이 보이는 더 작은 사진 사본.</string>
     <string name="easy_job_failed">이 파일을 변환할 수 없었습니다.</string>
     <string name="tour_pick_body_easy">파일을 선택한 뒤 결과 방식을 고르세요. 빠름, 최고 품질, 소리만, 자르기, GIF 중에서 선택할 수 있습니다.</string>
     <string name="category_hardware">하드웨어 인코딩</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">새 속도로 다시 인코딩합니다. 소리의 음높이는 유지됩니다.</string>
     <string name="preset_reverse_label">역재생 · 거꾸로 재생</string>
     <string name="preset_reverse_desc">영상과 소리를 거꾸로 뒤집어 다시 인코딩합니다. 10분까지의 동영상에서 작동합니다.</string>
+    <string name="preset_fit_size_label">크기에 맞추기</string>
+    <string name="preset_fit_size_desc">선택한 크기 아래로 들어가도록 동영상을 다시 인코딩합니다.</string>
+    <string name="preset_image_shrink_label">사진 줄이기</string>
+    <string name="preset_image_shrink_desc">사진의 더 작은 사본, 같은 형식, 세부 정보 제거됨.</string>
+    <string name="preset_image_convert_label">사진 변환</string>
+    <string name="preset_image_convert_desc">크기, 품질, 세부 정보 제어를 이용해 사진을 다른 형식으로 변환합니다.</string>
+    <string name="category_images">이미지</string>
+    <string name="fit_pick_size">크기 선택</string>
+    <string name="img_format">형식</string>
+    <string name="img_keep_original">원본</string>
+    <string name="img_max_side">가장 긴 변</string>
+    <string name="img_quality">품질</string>
+    <string name="img_quality_high">높음</string>
+    <string name="img_quality_good">좋음</string>
+    <string name="img_quality_small">작은 파일</string>
+    <string name="img_exif">사진 세부 정보(EXIF)</string>
+    <string name="img_exif_remove">제거</string>
+    <string name="img_exif_keep">유지</string>
     <string name="preset_custom_label">사용자 지정 · 수동 설정</string>
     <string name="preset_custom_desc">직접 정하는 형식: 컨테이너, 코덱, 비트레이트, 해상도.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">MKV로 리먹스: 스트림을 복사하고 다시 인코딩하지 않습니다.</string>
     <string name="note_gif">12 fps, 너비 480 px의 움직이는 GIF. 디코딩: %1$s.</string>
     <string name="note_trim">스트림 복사, 다시 인코딩 안 함. 자르는 위치가 키프레임에 맞춰져서 가장자리가 몇 프레임 이동할 수 있습니다.</string>
+    <string name="note_fit_already">이미 %1$d MB 아래입니다. 다시 인코딩하지 않고 복사했습니다.</string>
+    <string name="note_fit_size">%1$d MB 아래로 들어갑니다(%2$s).</string>
+    <string name="note_image_shrink">줄인 사진(%1$s, 세부 정보 제거됨).</string>
+    <string name="note_image_convert">변환한 사진(%1$s).</string>
     <string name="note_hw_encode">%2$s에서 하드웨어 인코딩(%1$s), %3$s Mbps. 디코딩: %4$s.</string>
     <string name="note_custom_audio">사용자 지정: 오디오만(%1$s %2$dk).</string>
     <string name="note_custom_full">사용자 지정: %1$s · 동영상 %2$s · 오디오 %3$s. 디코딩: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">먼저 속도를 선택하세요.</string>
     <string name="refusal_reverse_long">역재생은 10분까지의 동영상에서 작동합니다. 이 동영상은 더 깁니다.</string>
     <string name="refusal_no_video">이 파일에는 영상이 없습니다.</string>
+    <string name="refusal_is_image">이 파일은 사진입니다. 이미지 변환을 선택하세요.</string>
+    <string name="refusal_not_image">이 파일은 사진이 아닙니다.</string>
+    <string name="refusal_fit_missing">목표 크기가 선택되지 않았습니다.</string>
+    <string name="refusal_fit_unknown">이 동영상의 길이를 알 수 없어 크기를 맞출 수 없습니다.</string>
+    <string name="refusal_fit_unreachable">이 동영상을 그렇게 작게 만들 수 없습니다. 더 큰 크기를 선택하세요.</string>
     <string name="refusal_no_hw_encoder">이 휴대전화에는 하드웨어 %1$s 인코더가 없어서 하드웨어 프리셋을 실행할 수 없습니다. 소프트웨어 프리셋으로는 CPU에서 이 변환을 계속할 수 있습니다.</string>
     <string name="refusal_no_hw_encoder_manual">이 휴대전화에는 하드웨어 %1$s 인코더가 없어서 이 사용자 지정 설정을 실행할 수 없습니다.</string>
     <string name="refusal_legacy_vp9_av1">레거시 엔진(FFmpeg 6.0)에는 VP9 및 AV1 하드웨어 인코더가 없습니다. 소프트웨어 옵션을 선택하거나 H.264 / HEVC 하드웨어를 선택하세요.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ %1$d초 남음</string>
     <string name="eta_min_left">≈ %1$d분 남음</string>
     <string name="eta_h_min_left">≈ %1$d시간 %2$d분 남음</string>
+    <string name="share_no_files">공유된 파일이 없습니다.</string>
+    <string name="share_unsupported">공유된 파일 중 일부는 동영상, 소리, 사진이 아니어서 추가되지 않았습니다.</string>
 </resources>

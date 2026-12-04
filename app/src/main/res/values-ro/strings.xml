@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Alege un început și un sfârșit. Tăietura păstrează exact calitatea originală.</string>
     <string name="easy_gif_title">Creează un GIF</string>
     <string name="easy_gif_body">Transformă videoclipul într-o imagine animată scurtă care se repetă.</string>
+    <string name="easy_shrink_title">Fă-l mai mic</string>
+    <string name="easy_shrink_body">Micșorează videoclipul la o dimensiune aleasă, pentru trimitere oriunde.</string>
+    <string name="easy_photo_title">Micșorează o fotografie</string>
+    <string name="easy_photo_body">O copie mai mică a fotografiei, care arată la fel.</string>
     <string name="easy_job_failed">Acest fișier nu a putut fi convertit.</string>
     <string name="tour_pick_body_easy">După ce alegi fișierele, alege cum să iasă: rapid, cea mai bună calitate, doar sunet, o tăietură sau un GIF.</string>
     <string name="category_hardware">Codare hardware</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Recodează la o viteză nouă. Sunetul își păstrează tonul.</string>
     <string name="preset_reverse_label">Invers · redare inversă</string>
     <string name="preset_reverse_desc">Recodează cu videoul și sunetul inversate. Funcționează la videouri de până la 10 minute.</string>
+    <string name="preset_fit_size_label">Potrivire la dimensiune</string>
+    <string name="preset_fit_size_desc">Recodează videoclipul pentru a încăpea sub o dimensiune aleasă.</string>
+    <string name="preset_image_shrink_label">Micșorează fotografia</string>
+    <string name="preset_image_shrink_desc">O copie mai mică a fotografiei, același format, detalii eliminate.</string>
+    <string name="preset_image_convert_label">Convertește fotografia</string>
+    <string name="preset_image_convert_desc">Convertește o fotografie în alt format, cu controale pentru dimensiune, calitate și detalii.</string>
+    <string name="category_images">Imagini</string>
+    <string name="fit_pick_size">Alegeți o dimensiune</string>
+    <string name="img_format">Format</string>
+    <string name="img_keep_original">Original</string>
+    <string name="img_max_side">Latura cea mai lungă</string>
+    <string name="img_quality">Calitate</string>
+    <string name="img_quality_high">Înaltă</string>
+    <string name="img_quality_good">Bună</string>
+    <string name="img_quality_small">Fișier mic</string>
+    <string name="img_exif">Detalii fotografie (EXIF)</string>
+    <string name="img_exif_remove">Elimină</string>
+    <string name="img_exif_keep">Păstrează</string>
     <string name="preset_custom_label">Personalizat · setări manuale</string>
     <string name="preset_custom_desc">Formatul tău: container, codecuri, bitrate, rezoluție.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Remux în MKV: fluxuri copiate, nimic recodat.</string>
     <string name="note_gif">GIF animat la 12 fps, 480 px lățime. Decodare: %1$s.</string>
     <string name="note_trim">Copiere a fluxului, fără recodare. Tăieturile cad pe cadrele cheie, așa că marginile se pot deplasa cu câteva cadre.</string>
+    <string name="note_fit_already">Deja sub %1$d MB. Copiat fără recodare.</string>
+    <string name="note_fit_size">Încape sub %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Fotografie micșorată (%1$s, detalii eliminate).</string>
+    <string name="note_image_convert">Fotografie convertită (%1$s).</string>
     <string name="note_hw_encode">Codare hardware (%1$s) pe %2$s la %3$s Mbps. Decodare: %4$s.</string>
     <string name="note_custom_audio">Personalizat: doar audio (%1$s %2$dk).</string>
     <string name="note_custom_full">Personalizat: %1$s · video %2$s · audio %3$s. Decodare: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Alege mai întâi o viteză.</string>
     <string name="refusal_reverse_long">Inversarea funcționează la videouri de până la 10 minute. Acesta este mai lung.</string>
     <string name="refusal_no_video">Acest fișier nu are video.</string>
+    <string name="refusal_is_image">Acest fișier este o fotografie. Alegeți o conversie de imagine pentru el.</string>
+    <string name="refusal_not_image">Acest fișier nu este o fotografie.</string>
+    <string name="refusal_fit_missing">Nu a fost aleasă nicio dimensiune țintă.</string>
+    <string name="refusal_fit_unknown">Lungimea acestui videoclip nu este cunoscută, deci dimensiunea nu poate fi potrivită.</string>
+    <string name="refusal_fit_unreachable">Acest videoclip nu poate fi făcut atât de mic. Alegeți o dimensiune mai mare.</string>
     <string name="refusal_no_hw_encoder">Acest telefon nu are un codor hardware %1$s, așa că presetarea hardware nu poate rula. Presetarea software poate face totuși această conversie pe procesor.</string>
     <string name="refusal_no_hw_encoder_manual">Acest telefon nu are un codor hardware %1$s, așa că această setare personalizată nu poate rula.</string>
     <string name="refusal_legacy_vp9_av1">Motorul vechi (FFmpeg 6.0) nu are codor hardware VP9 sau AV1. Alege opțiunea software sau hardware H.264 / HEVC.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ %1$d s rămase</string>
     <string name="eta_min_left">≈ %1$d min rămase</string>
     <string name="eta_h_min_left">≈ %1$d h %2$d min rămase</string>
+    <string name="share_no_files">Nu au fost partajate fișiere.</string>
+    <string name="share_unsupported">Unele fișiere partajate nu sunt videoclipuri, sunete sau fotografii și nu au fost adăugate.</string>
 </resources>

@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Wybierz początek i koniec. Wycięty fragment zachowuje dokładnie oryginalną jakość.</string>
     <string name="easy_gif_title">Utwórz GIF</string>
     <string name="easy_gif_body">Zamienia wideo w krótki animowany obraz, który się zapętla.</string>
+    <string name="easy_shrink_title">Zmniejsz to</string>
+    <string name="easy_shrink_body">Zmniejsza wideo do wybranego rozmiaru, do wysłania w dowolne miejsce.</string>
+    <string name="easy_photo_title">Zmniejsz zdjęcie</string>
+    <string name="easy_photo_body">Mniejsza kopia zdjęcia, która wygląda tak samo.</string>
     <string name="easy_job_failed">Tego pliku nie udało się przekonwertować.</string>
     <string name="tour_pick_body_easy">Po wybraniu plików wybierz, jakie mają się stać: szybkie, w najlepszej jakości, tylko dźwięk, przycięcie lub GIF.</string>
     <string name="category_hardware">Kodowanie sprzętowe</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Koduje ponownie z nową prędkością. Dźwięk zachowuje wysokość.</string>
     <string name="preset_reverse_label">Odwrotnie · odtwarzaj wstecz</string>
     <string name="preset_reverse_desc">Koduje ponownie z odwróconym obrazem i dźwiękiem. Działa dla filmów do 10 minut.</string>
+    <string name="preset_fit_size_label">Dopasuj do rozmiaru</string>
+    <string name="preset_fit_size_desc">Ponownie koduje wideo, aby zmieściło się w wybranym rozmiarze.</string>
+    <string name="preset_image_shrink_label">Zmniejsz zdjęcie</string>
+    <string name="preset_image_shrink_desc">Mniejsza kopia zdjęcia, ten sam format, szczegóły usunięte.</string>
+    <string name="preset_image_convert_label">Konwertuj zdjęcie</string>
+    <string name="preset_image_convert_desc">Konwertuje zdjęcie na inny format, z kontrolą rozmiaru, jakości i szczegółów.</string>
+    <string name="category_images">Obrazy</string>
+    <string name="fit_pick_size">Wybierz rozmiar</string>
+    <string name="img_format">Format</string>
+    <string name="img_keep_original">Oryginał</string>
+    <string name="img_max_side">Najdłuższy bok</string>
+    <string name="img_quality">Jakość</string>
+    <string name="img_quality_high">Wysoka</string>
+    <string name="img_quality_good">Dobra</string>
+    <string name="img_quality_small">Mały plik</string>
+    <string name="img_exif">Szczegóły zdjęcia (EXIF)</string>
+    <string name="img_exif_remove">Usuń</string>
+    <string name="img_exif_keep">Zachowaj</string>
     <string name="preset_custom_label">Własne · ustawienia ręczne</string>
     <string name="preset_custom_desc">Twój własny format: kontener, kodeki, bitrate, rozdzielczość.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Remux do MKV: strumienie skopiowane, nic nie kodowane ponownie.</string>
     <string name="note_gif">Animowany GIF przy 12 fps, 480 px szerokości. Dekodowanie: %1$s.</string>
     <string name="note_trim">Kopia strumienia, bez ponownego kodowania. Cięcia lądują na klatkach kluczowych, więc krawędzie mogą przesunąć się o kilka klatek.</string>
+    <string name="note_fit_already">Już poniżej %1$d MB. Skopiowano bez ponownego kodowania.</string>
+    <string name="note_fit_size">Mieści się w %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Zmniejszone zdjęcie (%1$s, szczegóły usunięte).</string>
+    <string name="note_image_convert">Przekonwertowane zdjęcie (%1$s).</string>
     <string name="note_hw_encode">Kodowanie sprzętowe (%1$s) na %2$s przy %3$s Mbps. Dekodowanie: %4$s.</string>
     <string name="note_custom_audio">Własne: tylko audio (%1$s %2$dk).</string>
     <string name="note_custom_full">Własne: %1$s · wideo %2$s · audio %3$s. Dekodowanie: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Najpierw wybierz prędkość.</string>
     <string name="refusal_reverse_long">Odwracanie działa dla filmów do 10 minut. Ten jest dłuższy.</string>
     <string name="refusal_no_video">Ten plik nie ma wideo.</string>
+    <string name="refusal_is_image">Ten plik jest zdjęciem. Wybierz dla niego konwersję obrazu.</string>
+    <string name="refusal_not_image">Ten plik nie jest zdjęciem.</string>
+    <string name="refusal_fit_missing">Nie wybrano rozmiaru docelowego.</string>
+    <string name="refusal_fit_unknown">Długość tego wideo nie jest znana, więc nie można dopasować rozmiaru.</string>
+    <string name="refusal_fit_unreachable">Tego wideo nie da się tak zmniejszyć. Wybierz większy rozmiar.</string>
     <string name="refusal_no_hw_encoder">Ten telefon nie ma sprzętowego kodera %1$s, więc preset sprzętowy nie może działać. Preset programowy nadal może wykonać tę konwersję na CPU.</string>
     <string name="refusal_no_hw_encoder_manual">Ten telefon nie ma sprzętowego kodera %1$s, więc to ustawienie własne nie może działać.</string>
     <string name="refusal_legacy_vp9_av1">Starszy silnik (FFmpeg 6.0) nie ma sprzętowego kodera VP9 ani AV1. Wybierz opcję programową lub sprzętowe H.264 / HEVC.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ zostało %1$d s</string>
     <string name="eta_min_left">≈ zostało %1$d min</string>
     <string name="eta_h_min_left">≈ zostało %1$d godz. %2$d min</string>
+    <string name="share_no_files">Nie udostępniono żadnych plików.</string>
+    <string name="share_unsupported">Niektóre udostępnione pliki nie są wideo, dźwiękami ani zdjęciami i nie zostały dodane.</string>
 </resources>

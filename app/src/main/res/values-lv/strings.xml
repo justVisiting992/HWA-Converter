@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Izvēlieties sākumu un beigas. Izgriezums saglabā tieši sākotnējo kvalitāti.</string>
     <string name="easy_gif_title">Izveidot GIF</string>
     <string name="easy_gif_body">Pārvērš video īsā animētā attēlā, kas atkārtojas.</string>
+    <string name="easy_shrink_title">Padarīt to mazāku</string>
+    <string name="easy_shrink_body">Samazina video līdz izvēlētajam izmēram, sūtīšanai jebkur.</string>
+    <string name="easy_photo_title">Samazināt fotoattēlu</string>
+    <string name="easy_photo_body">Mazāka fotoattēla kopija, kas izskatās tāpat.</string>
     <string name="easy_job_failed">Šo failu nevarēja pārveidot.</string>
     <string name="tour_pick_body_easy">Kad faili ir izvēlēti, izvēlieties, kādiem tiem būt: ātriem, labākajā kvalitātē, tikai skaņai, izgriezumam vai GIF.</string>
     <string name="category_hardware">Aparatūras kodēšana</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Pārkodē ar jaunu ātrumu. Skaņa saglabā toņa augstumu.</string>
     <string name="preset_reverse_label">Reverss · atskaņot atpakaļ</string>
     <string name="preset_reverse_desc">Pārkodē ar apgrieztu video un skaņu. Darbojas video līdz 10 minūtēm.</string>
+    <string name="preset_fit_size_label">Pielāgot izmēram</string>
+    <string name="preset_fit_size_desc">Pārkodē video, lai tas ietilptu zem izvēlētā izmēra.</string>
+    <string name="preset_image_shrink_label">Samazināt fotoattēlu</string>
+    <string name="preset_image_shrink_desc">Mazāka fotoattēla kopija, tas pats formāts, detaļas noņemtas.</string>
+    <string name="preset_image_convert_label">Pārveidot fotoattēlu</string>
+    <string name="preset_image_convert_desc">Pārveido fotoattēlu citā formātā ar izmēra, kvalitātes un detaļu vadīklām.</string>
+    <string name="category_images">Attēli</string>
+    <string name="fit_pick_size">Izvēlieties izmēru</string>
+    <string name="img_format">Formāts</string>
+    <string name="img_keep_original">Oriģināls</string>
+    <string name="img_max_side">Garākā mala</string>
+    <string name="img_quality">Kvalitāte</string>
+    <string name="img_quality_high">Augsta</string>
+    <string name="img_quality_good">Laba</string>
+    <string name="img_quality_small">Mazs fails</string>
+    <string name="img_exif">Fotoattēla detaļas (EXIF)</string>
+    <string name="img_exif_remove">Noņemt</string>
+    <string name="img_exif_keep">Saglabāt</string>
     <string name="preset_custom_label">Pielāgots · manuālie iestatījumi</string>
     <string name="preset_custom_desc">Jūsu formāts: konteiners, kodeki, bitu ātrums, izšķirtspēja.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Pārsaiņošana uz MKV: straumes tiek kopētas, nekas netiek pārkodēts.</string>
     <string name="note_gif">Animēts GIF ar 12 fps, 480 px plats. Dekodēšana: %1$s.</string>
     <string name="note_trim">Straumju kopēšana, bez pārkodēšanas. Griezumi trāpa uz atslēgkadriem, tāpēc malas var nobīdīties par dažiem kadriem.</string>
+    <string name="note_fit_already">Jau zem %1$d MB. Kopēts bez pārkodēšanas.</string>
+    <string name="note_fit_size">Ietilpst zem %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Samazināts fotoattēls (%1$s, detaļas noņemtas).</string>
+    <string name="note_image_convert">Pārveidots fotoattēls (%1$s).</string>
     <string name="note_hw_encode">Aparatūras kodēšana (%1$s) uz %2$s ar %3$s Mbps. Dekodēšana: %4$s.</string>
     <string name="note_custom_audio">Pielāgots: tikai audio (%1$s %2$dk).</string>
     <string name="note_custom_full">Pielāgots: %1$s · video %2$s · audio %3$s. Dekodēšana: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Vispirms izvēlieties ātrumu.</string>
     <string name="refusal_reverse_long">Reverss darbojas video līdz 10 minūtēm. Šis ir garāks.</string>
     <string name="refusal_no_video">Šajā failā nav video.</string>
+    <string name="refusal_is_image">Šis fails ir fotoattēls. Izvēlieties tam attēla pārveidošanu.</string>
+    <string name="refusal_not_image">Šis fails nav fotoattēls.</string>
+    <string name="refusal_fit_missing">Mērķa izmērs netika izvēlēts.</string>
+    <string name="refusal_fit_unknown">Šī video garums nav zināms, tāpēc izmēru nevar pielāgot.</string>
+    <string name="refusal_fit_unreachable">Šo video nevar padarīt tik mazu. Izvēlieties lielāku izmēru.</string>
     <string name="refusal_no_hw_encoder">Šim tālrunim nav aparatūras %1$s kodētāja, tāpēc aparatūras priekšiestatījumu nevar palaist. Programmatūras priekšiestatījums tomēr var veikt šo konvertēšanu procesorā.</string>
     <string name="refusal_no_hw_encoder_manual">Šim tālrunim nav aparatūras %1$s kodētāja, tāpēc šo pielāgoto iestatījumu nevar palaist.</string>
     <string name="refusal_legacy_vp9_av1">Mantotajam dzinējam (FFmpeg 6.0) nav aparatūras VP9 vai AV1 kodētāja. Izvēlieties programmatūras opciju vai aparatūras H.264 / HEVC.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ atlikušas %1$d s</string>
     <string name="eta_min_left">≈ atlikušas %1$d min</string>
     <string name="eta_h_min_left">≈ atlikušas %1$d h %2$d min</string>
+    <string name="share_no_files">Netika kopīgots neviens fails.</string>
+    <string name="share_unsupported">Daži kopīgotie faili nav video, skaņas vai fotoattēli un netika pievienoti.</string>
 </resources>

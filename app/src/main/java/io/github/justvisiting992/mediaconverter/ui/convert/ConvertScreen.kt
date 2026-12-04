@@ -46,9 +46,11 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.Compress
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.Gif
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PermMedia
@@ -153,6 +155,10 @@ private fun categoriesFor(available: List<ConversionPreset>): List<PresetCategor
             ConversionPreset.GIF, ConversionPreset.SPEED,
             ConversionPreset.REVERSE, ConversionPreset.CUSTOM,
         ),
+        group(
+            R.string.category_images, Icons.Filled.Image,
+            ConversionPreset.IMAGE_CONVERT,
+        ),
     ).filter { it.members.isNotEmpty() }
 }
 
@@ -222,6 +228,8 @@ fun ConvertScreen(
             ConversionPreset.AUDIO_MP3.id,
             ConversionPreset.TRIM_COPY.id,
             ConversionPreset.GIF.id,
+            ConversionPreset.FIT_SIZE.id,
+            ConversionPreset.IMAGE_SHRINK.id,
         )
     }
     LaunchedEffect(expertMode, batchPresetId) {
@@ -273,6 +281,20 @@ fun ConvertScreen(
     // The speed panel's factor: one for the whole batch, unlike
     // the trimmer's per-file ranges.
     var speedFactor by remember { mutableStateOf(1.5) }
+
+    // The fit size panel's target: one size for the whole batch,
+    // the same one-choice-per-batch shape as the speed factor.
+    var targetSizeMb by remember { mutableStateOf(25) }
+
+    // The image panel's choices, one set for the whole batch.
+    var imageFormat by remember {
+        mutableStateOf(PresetCommands.ImageFormat.ORIGINAL)
+    }
+    var imageMaxSide by remember { mutableStateOf<Int?>(null) }
+    var imageQuality by remember {
+        mutableStateOf(PresetCommands.ImageQuality.GOOD)
+    }
+    var imageKeepExif by remember { mutableStateOf(false) }
 
     val picker = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenMultipleDocuments(),
@@ -353,6 +375,8 @@ fun ConvertScreen(
             bottom = when (batchPreset) {
                 ConversionPreset.TRIM_COPY -> 236.dp
                 ConversionPreset.SPEED -> 208.dp
+                ConversionPreset.FIT_SIZE -> 208.dp
+                ConversionPreset.IMAGE_CONVERT -> 400.dp
                 else -> 120.dp
             },
         ),
@@ -470,6 +494,19 @@ fun ConvertScreen(
                             EasyMenuCard(
                                 presets = presets,
                                 selectedId = batchPresetId,
+                                // The plain menu follows the batch:
+                                // Fit to size is offered when a
+                                // video or sound file is staged,
+                                // Shrink a photo when a photo is.
+                                // A file whose probe failed counts
+                                // as a video, the long-standing
+                                // assumption everywhere else.
+                                hasVideo = stagedFiles.any {
+                                    it.info?.isImage != true
+                                },
+                                hasImage = stagedFiles.any {
+                                    it.info?.isImage == true
+                                },
                                 onSelect = { preset ->
                                     queueViewModel.setBatchPreset(preset.id)
                                 },
@@ -514,6 +551,36 @@ fun ConvertScreen(
                     )
                 }
             }
+            item(key = "fit_size_panel") {
+                AnimatedVisibility(
+                    visible = batchPreset == ConversionPreset.FIT_SIZE,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    FitSizePanel(
+                        targetMb = targetSizeMb,
+                        onSelect = { targetSizeMb = it },
+                    )
+                }
+            }
+            item(key = "image_panel") {
+                AnimatedVisibility(
+                    visible = batchPreset == ConversionPreset.IMAGE_CONVERT,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    ImagePanel(
+                        format = imageFormat,
+                        onFormat = { imageFormat = it },
+                        maxSide = imageMaxSide,
+                        onMaxSide = { imageMaxSide = it },
+                        quality = imageQuality,
+                        onQuality = { imageQuality = it },
+                        keepExif = imageKeepExif,
+                        onKeepExif = { imageKeepExif = it },
+                    )
+                }
+            }
             }
         }
     }
@@ -538,7 +605,9 @@ fun ConvertScreen(
             horizontalAlignment = Alignment.End,
         ) {
             ExtendedFloatingActionButton(
-                onClick = { picker.launch(arrayOf("video/*", "audio/*")) },
+                onClick = {
+                    picker.launch(arrayOf("video/*", "audio/*", "image/*"))
+                },
                 icon = { Icon(Icons.Filled.Add, contentDescription = null) },
                 text = { Text(stringResource(R.string.add_files)) },
                 modifier = Modifier.tourTarget(TourKeys.ADD_FILES),
@@ -621,6 +690,30 @@ fun ConvertScreen(
                                     preset == ConversionPreset.SPEED
                                 ) {
                                     speedFactor
+                                } else {
+                                    null
+                                },
+                                // The same discipline for the two
+                                // new per-batch choices: the size
+                                // only with Fit to size, the image
+                                // options only with an image
+                                // conversion.
+                                targetSizeMb = if (
+                                    preset == ConversionPreset.FIT_SIZE
+                                ) {
+                                    targetSizeMb
+                                } else {
+                                    null
+                                },
+                                image = if (
+                                    preset == ConversionPreset.IMAGE_CONVERT
+                                ) {
+                                    PresetCommands.ImageOptions(
+                                        format = imageFormat,
+                                        maxSide = imageMaxSide,
+                                        quality = imageQuality,
+                                        keepExif = imageKeepExif,
+                                    )
                                 } else {
                                     null
                                 },
@@ -993,6 +1086,215 @@ private fun SpeedPanel(
     }
 }
 
+/** The sizes the Fit to size panel offers, in megabytes. */
+private val FIT_SIZES_MB: List<Int> = listOf(8, 16, 25, 50, 100)
+
+/**
+ * The Fit to size panel (Easy Mode's Make it smaller): one target
+ * size for the whole batch, picked from chips the way the speed
+ * panel picks its factor. The engine choice stays automatic, so
+ * the panel holds nothing but the size itself.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FitSizePanel(
+    targetMb: Int,
+    onSelect: (Int) -> Unit,
+) {
+    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+        Column(
+            Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                stringResource(R.string.fit_pick_size),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FIT_SIZES_MB.forEach { mb ->
+                    FilterChip(
+                        selected = targetMb == mb,
+                        onClick = { onSelect(mb) },
+                        label = { Text("$mb MB") },
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** The longest-side caps the image panel offers, with labels. */
+private val IMAGE_SIDES: List<Pair<Int?, String>> = listOf(
+    null to "",
+    2160 to "2160",
+    1440 to "1440",
+    1080 to "1080",
+    720 to "720",
+)
+
+/**
+ * The image panel (Expert Mode): output format, longest-side cap,
+ * quality for the lossy formats, and whether the photo's EXIF
+ * details are copied onto the output or left off it. One set of
+ * choices for the whole batch.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ImagePanel(
+    format: PresetCommands.ImageFormat,
+    onFormat: (PresetCommands.ImageFormat) -> Unit,
+    maxSide: Int?,
+    onMaxSide: (Int?) -> Unit,
+    quality: PresetCommands.ImageQuality,
+    onQuality: (PresetCommands.ImageQuality) -> Unit,
+    keepExif: Boolean,
+    onKeepExif: (Boolean) -> Unit,
+) {
+    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+        Column(
+            Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                stringResource(R.string.img_format),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FilterChip(
+                    selected = format ==
+                        PresetCommands.ImageFormat.ORIGINAL,
+                    onClick = {
+                        onFormat(PresetCommands.ImageFormat.ORIGINAL)
+                    },
+                    label = {
+                        Text(stringResource(R.string.img_keep_original))
+                    },
+                )
+                FilterChip(
+                    selected = format == PresetCommands.ImageFormat.JPEG,
+                    onClick = {
+                        onFormat(PresetCommands.ImageFormat.JPEG)
+                    },
+                    label = { Text("JPEG") },
+                )
+                FilterChip(
+                    selected = format == PresetCommands.ImageFormat.PNG,
+                    onClick = {
+                        onFormat(PresetCommands.ImageFormat.PNG)
+                    },
+                    label = { Text("PNG") },
+                )
+                FilterChip(
+                    selected = format == PresetCommands.ImageFormat.GIF,
+                    onClick = {
+                        onFormat(PresetCommands.ImageFormat.GIF)
+                    },
+                    label = { Text("GIF") },
+                )
+            }
+            Text(
+                stringResource(R.string.img_max_side),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                IMAGE_SIDES.forEach { (side, label) ->
+                    FilterChip(
+                        selected = maxSide == side,
+                        onClick = { onMaxSide(side) },
+                        label = {
+                            Text(
+                                if (side == null) {
+                                    stringResource(
+                                        R.string.img_keep_original,
+                                    )
+                                } else {
+                                    label
+                                },
+                            )
+                        },
+                    )
+                }
+            }
+            Text(
+                stringResource(R.string.img_quality),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FilterChip(
+                    selected = quality ==
+                        PresetCommands.ImageQuality.HIGH,
+                    onClick = {
+                        onQuality(PresetCommands.ImageQuality.HIGH)
+                    },
+                    label = {
+                        Text(stringResource(R.string.img_quality_high))
+                    },
+                )
+                FilterChip(
+                    selected = quality ==
+                        PresetCommands.ImageQuality.GOOD,
+                    onClick = {
+                        onQuality(PresetCommands.ImageQuality.GOOD)
+                    },
+                    label = {
+                        Text(stringResource(R.string.img_quality_good))
+                    },
+                )
+                FilterChip(
+                    selected = quality ==
+                        PresetCommands.ImageQuality.SMALL,
+                    onClick = {
+                        onQuality(PresetCommands.ImageQuality.SMALL)
+                    },
+                    label = {
+                        Text(stringResource(R.string.img_quality_small))
+                    },
+                )
+            }
+            Text(
+                stringResource(R.string.img_exif),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FilterChip(
+                    selected = !keepExif,
+                    onClick = { onKeepExif(false) },
+                    label = {
+                        Text(stringResource(R.string.img_exif_remove))
+                    },
+                )
+                FilterChip(
+                    selected = keepExif,
+                    onClick = { onKeepExif(true) },
+                    label = {
+                        Text(stringResource(R.string.img_exif_keep))
+                    },
+                )
+            }
+        }
+    }
+}
+
 /** The Custom panel: every manual choice, grouped and labelled. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -1331,6 +1633,8 @@ private data class EasyOption(
 private fun EasyMenuCard(
     presets: List<ConversionPreset>,
     selectedId: String?,
+    hasVideo: Boolean,
+    hasImage: Boolean,
     onSelect: (ConversionPreset) -> Unit,
 ) {
     val fast = presets.firstOrNull { it == ConversionPreset.HEVC_HARDWARE }
@@ -1376,6 +1680,22 @@ private fun EasyMenuCard(
                 ),
             )
         }
+        if (hasVideo && ConversionPreset.FIT_SIZE in presets) {
+            add(
+                EasyOption(
+                    ConversionPreset.FIT_SIZE, Icons.Filled.Compress,
+                    R.string.easy_shrink_title, R.string.easy_shrink_body,
+                ),
+            )
+        }
+        if (hasImage && ConversionPreset.IMAGE_SHRINK in presets) {
+            add(
+                EasyOption(
+                    ConversionPreset.IMAGE_SHRINK, Icons.Filled.Image,
+                    R.string.easy_photo_title, R.string.easy_photo_body,
+                ),
+            )
+        }
     }
     Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column(Modifier.padding(vertical = 8.dp)) {
@@ -1405,7 +1725,11 @@ private fun EasyOptionRow(
             scheme.tertiaryContainer to scheme.onTertiaryContainer
         ConversionPreset.AUDIO_MP3 ->
             scheme.secondaryContainer to scheme.onSecondaryContainer
+        ConversionPreset.FIT_SIZE ->
+            scheme.secondaryContainer to scheme.onSecondaryContainer
         ConversionPreset.TRIM_COPY ->
+            scheme.tertiaryContainer to scheme.onTertiaryContainer
+        ConversionPreset.IMAGE_SHRINK ->
             scheme.tertiaryContainer to scheme.onTertiaryContainer
         else -> scheme.primaryContainer to scheme.onPrimaryContainer
     }

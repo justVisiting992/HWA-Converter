@@ -179,6 +179,36 @@ enum class ConversionPreset(
         kind = MediaKind.VIDEO,
         mimeType = "video/mp4",
     ),
+    FIT_SIZE(
+        id = "fit-size",
+        labelRes = R.string.preset_fit_size_label,
+        descriptionRes = R.string.preset_fit_size_desc,
+        outputExtension = "mp4",
+        kind = MediaKind.VIDEO,
+        mimeType = "video/mp4",
+    ),
+    IMAGE_SHRINK(
+        // The extension and mime type here are placeholders: a
+        // shrink keeps the input's own format, so the queue asks
+        // imageOutputSpec for the real ones, per file, the way a
+        // custom job's shape comes from its manual options.
+        id = "image-shrink",
+        labelRes = R.string.preset_image_shrink_label,
+        descriptionRes = R.string.preset_image_shrink_desc,
+        outputExtension = "jpg",
+        kind = MediaKind.IMAGE,
+        mimeType = "image/jpeg",
+    ),
+    IMAGE_CONVERT(
+        // Same placeholder story as IMAGE_SHRINK: the chosen
+        // format decides the real extension and mime type.
+        id = "image-convert",
+        labelRes = R.string.preset_image_convert_label,
+        descriptionRes = R.string.preset_image_convert_desc,
+        outputExtension = "jpg",
+        kind = MediaKind.IMAGE,
+        mimeType = "image/jpeg",
+    ),
     CUSTOM(
         id = "custom",
         labelRes = R.string.preset_custom_label,
@@ -275,7 +305,9 @@ object PresetCommands {
      * [softwareDecode] forces CPU decode, the queue sets it when it
      * retries a job whose hardware decoder failed fast. [trimStartSeconds]
      * / [trimEndSeconds] are only read by [ConversionPreset.TRIM_COPY],
-     * and [speedFactor] only by [ConversionPreset.SPEED].
+     * [speedFactor] only by [ConversionPreset.SPEED], [targetSizeMb]
+     * only by [ConversionPreset.FIT_SIZE], and [imageOptions] only
+     * by [ConversionPreset.IMAGE_CONVERT].
      */
     fun build(
         preset: ConversionPreset,
@@ -288,7 +320,33 @@ object PresetCommands {
         trimStartSeconds: Double? = null,
         trimEndSeconds: Double? = null,
         speedFactor: Double? = null,
-    ): PresetCommand = when (preset) {
+        targetSizeMb: Int? = null,
+        imageOptions: ImageOptions? = null,
+    ): PresetCommand {
+        // A photo is not a video and a video is not a photo. The
+        // image presets are the only ones that run on a photo
+        // (plus Make a GIF, which turns a still into a one-frame
+        // GIF just fine), and they refuse everything else, so a
+        // mixed batch fails per file in plain words instead of
+        // producing junk files.
+        if (input != null && input.isImage &&
+            preset != ConversionPreset.IMAGE_SHRINK &&
+            preset != ConversionPreset.IMAGE_CONVERT &&
+            preset != ConversionPreset.GIF
+        ) {
+            return PresetCommand.Unavailable(
+                Strings.get(R.string.refusal_is_image),
+            )
+        }
+        if (input != null && !input.isImage &&
+            (preset == ConversionPreset.IMAGE_SHRINK ||
+                preset == ConversionPreset.IMAGE_CONVERT)
+        ) {
+            return PresetCommand.Unavailable(
+                Strings.get(R.string.refusal_not_image),
+            )
+        }
+        return when (preset) {
         ConversionPreset.H264_HARDWARE -> hardwareVideo(
             mimeType = DeviceCodecReport.MIME_AVC,
             ffmpegEncoder = "h264_mediacodec",
@@ -569,6 +627,27 @@ object PresetCommands {
                 )
             }
         }
+        ConversionPreset.FIT_SIZE -> fitSize(
+            inputPath = inputPath,
+            outputPath = outputPath,
+            report = report,
+            input = input,
+            softwareDecode = softwareDecode,
+            targetSizeMb = targetSizeMb,
+        )
+        ConversionPreset.IMAGE_SHRINK -> imageCommand(
+            inputPath = inputPath,
+            outputPath = outputPath,
+            input = input,
+            options = null,
+        )
+        ConversionPreset.IMAGE_CONVERT -> imageCommand(
+            inputPath = inputPath,
+            outputPath = outputPath,
+            input = input,
+            options = imageOptions ?: ImageOptions(),
+        )
+        }
     }
 
     private fun hardwareVideo(
@@ -584,6 +663,7 @@ object PresetCommands {
         extraVideoArgs: List<String>,
         audioArgs: List<String> = listOf("-c:a", "aac", "-b:a", "128k"),
         containerArgs: List<String> = listOf("-movflags", "+faststart"),
+        noteOverride: String? = null,
     ): PresetCommand {
         val encoder = report.bestHardwareEncoder(mimeType)
             ?: return PresetCommand.Unavailable(
@@ -604,7 +684,7 @@ object PresetCommands {
                 "-pix_fmt", "yuv420p",
             ) + extraVideoArgs + audioArgs + containerArgs + listOf(outputPath),
             engine = EngineKind.HARDWARE,
-            note = Strings.get(
+            note = noteOverride ?: Strings.get(
                 R.string.note_hw_encode,
                 codecLabel,
                 encoder.componentName,
@@ -943,6 +1023,318 @@ object PresetCommands {
         } else {
             Triple(options.container.extension, options.container.mimeType, MediaKind.VIDEO)
         }
+
+    /** The formats an image job can write. ORIGINAL keeps the
+     *  input's own format, the Easy Mode shrink's whole point.
+     *  WebP is absent on purpose: the vendored engine decodes it
+     *  but has no WebP encoder (its build flags carry no libwebp,
+     *  checked in the shipped library), so offering it would
+     *  promise files the engine cannot make. */
+    enum class ImageFormat { ORIGINAL, JPEG, PNG, GIF }
+
+    /** The quality steps the image panel offers for the lossy
+     *  formats. PNG ignores them: it is lossless at every step. */
+    enum class ImageQuality { HIGH, GOOD, SMALL }
+
+    /** The image panel's choices for one batch, stored on the job
+     *  the way the manual options and the speed factor are. */
+    data class ImageOptions(
+        val format: ImageFormat = ImageFormat.ORIGINAL,
+        /** Cap the longest side in pixels; null = original size. */
+        val maxSide: Int? = null,
+        val quality: ImageQuality = ImageQuality.GOOD,
+        /** True = copy the photo's EXIF details onto the output
+         *  after the encode; false = the output carries none. */
+        val keepExif: Boolean = false,
+    )
+
+    /** The resolved shape of one image output: file extension,
+     *  MIME type, and the encoder arguments that produce it. */
+    private data class ImageSpec(
+        val extension: String,
+        val mimeType: String,
+        val encoderArgs: List<String>,
+        val formatLabel: String,
+    )
+
+    /**
+     * Resolve the output format of an image job. ORIGINAL (and a
+     * shrink, which passes no options) keeps the input's format;
+     * a format the app cannot write back (BMP, TIFF, and WebP,
+     * which this engine only decodes) lands on JPEG, or PNG when
+     * the picture has transparency to lose.
+     */
+    private fun imageSpecFor(
+        options: ImageOptions?,
+        input: InputInfo?,
+    ): ImageSpec {
+        val quality = options?.quality ?: ImageQuality.HIGH
+        val format = when (options?.format ?: ImageFormat.ORIGINAL) {
+            ImageFormat.ORIGINAL -> when (input?.videoCodec?.lowercase()) {
+                "mjpeg" -> ImageFormat.JPEG
+                "png" -> ImageFormat.PNG
+                "gif" -> ImageFormat.GIF
+                else -> if (input?.hasAlpha == true) {
+                    ImageFormat.PNG
+                } else {
+                    ImageFormat.JPEG
+                }
+            }
+            else -> options?.format ?: ImageFormat.JPEG
+        }
+        return when (format) {
+            ImageFormat.JPEG -> ImageSpec(
+                extension = "jpg",
+                mimeType = "image/jpeg",
+                encoderArgs = listOf(
+                    "-c:v", "mjpeg", "-q:v", when (quality) {
+                        ImageQuality.HIGH -> "3"
+                        ImageQuality.GOOD -> "5"
+                        ImageQuality.SMALL -> "8"
+                    },
+                ),
+                formatLabel = "JPEG",
+            )
+            ImageFormat.PNG -> ImageSpec(
+                extension = "png",
+                mimeType = "image/png",
+                encoderArgs = listOf(
+                    "-c:v", "png", "-compression_level", "9",
+                ),
+                formatLabel = "PNG",
+            )
+            ImageFormat.GIF -> ImageSpec(
+                extension = "gif",
+                mimeType = "image/gif",
+                encoderArgs = listOf("-c:v", "gif"),
+                formatLabel = "GIF",
+            )
+            ImageFormat.ORIGINAL -> error("resolved above")
+        }
+    }
+
+    /** The output file an image job produces: extension, MIME,
+     *  collection. The queue asks before it creates the output,
+     *  the way it asks for a custom job's shape. */
+    fun imageOutputSpec(
+        options: ImageOptions?,
+        input: InputInfo?,
+    ): Triple<String, String, MediaKind> {
+        val spec = imageSpecFor(options, input)
+        return Triple(spec.extension, spec.mimeType, MediaKind.IMAGE)
+    }
+
+    /**
+     * The image command, shared by the Easy shrink (no options:
+     * same format out as in, longest side capped at 2048,
+     * metadata stripped) and the Expert conversion (the panel's
+     * options). Metadata is stripped at the encoder unless the
+     * panel says keep it; keeping is completed after the run by
+     * the queue, which copies the EXIF tags FFmpeg cannot carry.
+     */
+    private fun imageCommand(
+        inputPath: String,
+        outputPath: String,
+        input: InputInfo?,
+        options: ImageOptions?,
+    ): PresetCommand {
+        val spec = imageSpecFor(options, input)
+        val cap = options?.maxSide ?: SHRINK_MAX_SIDE
+        val width = input?.width ?: 0
+        val height = input?.height ?: 0
+        val scaleArgs = if (maxOf(width, height) > cap) {
+            listOf(
+                "-vf",
+                "scale=$cap:$cap:force_original_aspect_ratio=decrease" +
+                    ":flags=lanczos",
+            )
+        } else {
+            emptyList()
+        }
+        val metadataArgs = if (options?.keepExif == true) {
+            emptyList()
+        } else {
+            listOf("-map_metadata", "-1")
+        }
+        return PresetCommand.Ready(
+            command = listOf("-y", "-i", inputPath) + metadataArgs +
+                scaleArgs + spec.encoderArgs + listOf(outputPath),
+            engine = EngineKind.SOFTWARE,
+            note = Strings.get(
+                if (options == null) {
+                    R.string.note_image_shrink
+                } else {
+                    R.string.note_image_convert
+                },
+                spec.formatLabel,
+            ),
+        )
+    }
+
+    /** The longest side an Easy Mode photo shrink allows. Beyond
+     *  any screen the photo will be viewed on, so the cap costs
+     *  nothing visible and takes the waste out of the file. */
+    private const val SHRINK_MAX_SIDE = 2048
+
+    /**
+     * Fit a video under a target file size. The budget is the
+     * target minus a safety margin, split between sound and
+     * picture by duration; the picture also never gets a higher
+     * bitrate than the source carries, and its resolution steps
+     * down when the budget is too small to hold it honestly. A
+     * file that already fits is copied, never re-encoded. The
+     * encode itself takes the app's usual ladder: best hardware
+     * encoder first, x265 on the CPU after that.
+     */
+    private fun fitSize(
+        inputPath: String,
+        outputPath: String,
+        report: DeviceCodecReport,
+        input: InputInfo?,
+        softwareDecode: Boolean,
+        targetSizeMb: Int?,
+    ): PresetCommand {
+        val targetMb = targetSizeMb ?: return PresetCommand.Unavailable(
+            Strings.get(R.string.refusal_fit_missing),
+        )
+        if (input != null && input.videoCodec == null &&
+            input.audioCodec != null
+        ) {
+            return PresetCommand.Unavailable(
+                Strings.get(R.string.refusal_no_video),
+            )
+        }
+        val info = input ?: return PresetCommand.Unavailable(
+            Strings.get(R.string.refusal_fit_unknown),
+        )
+        val durationMs = info.durationMs
+            ?: return PresetCommand.Unavailable(
+                Strings.get(R.string.refusal_fit_unknown),
+            )
+        val targetBytes = targetMb * 1_000_000L
+        val sizeBytes = info.sizeBytes
+        if (sizeBytes != null && sizeBytes <= targetBytes) {
+            return PresetCommand.Ready(
+                command = listOf(
+                    "-y", "-i", inputPath,
+                    "-c", "copy", "-movflags", "+faststart",
+                    outputPath,
+                ),
+                engine = EngineKind.COPY,
+                note = Strings.get(R.string.note_fit_already, targetMb),
+            )
+        }
+        val durationSec = durationMs / 1000.0
+        val totalKbps = targetBytes * 8.0 * 0.95 / durationSec / 1000.0
+        val hasAudio = info.audioCodec != null
+        val audioKbps = if (!hasAudio) {
+            0
+        } else if (totalKbps >= 900) {
+            128
+        } else if (totalKbps >= 450) {
+            96
+        } else if (totalKbps >= 250) {
+            64
+        } else {
+            32
+        }
+        var videoKbps = totalKbps - audioKbps - 16
+        info.videoBitrateBps?.let { source ->
+            videoKbps = minOf(videoKbps, source / 1000.0 + 32)
+        }
+        if (videoKbps < 60) {
+            return PresetCommand.Unavailable(
+                Strings.get(R.string.refusal_fit_unreachable),
+            )
+        }
+        // The tallest picture this budget can hold without
+        // smearing: the ladder steps down from the source height,
+        // never up.
+        val inHeight = info.height?.toInt() ?: 0
+        val fitHeight = when {
+            inHeight <= 0 -> 0
+            inHeight <= 360 -> inHeight
+            else -> listOf(2160, 1440, 1080, 720, 480, 360)
+                .firstOrNull { h ->
+                    h <= inHeight && videoKbps >= when (h) {
+                        2160 -> 4200
+                        1440 -> 2500
+                        1080 -> 1250
+                        720 -> 680
+                        480 -> 340
+                        else -> 180
+                    }
+                } ?: 360
+        }
+        val scaleArgs = if (fitHeight in 1 until inHeight) {
+            listOf("-vf", "scale=-2:$fitHeight")
+        } else {
+            emptyList()
+        }
+        val audioArgs = if (hasAudio) {
+            listOf("-c:a", "aac", "-b:a", "${audioKbps}k")
+        } else {
+            listOf("-an")
+        }
+        if (report.hasHardwareEncoder(DeviceCodecReport.MIME_HEVC)) {
+            return hardwareVideo(
+                mimeType = DeviceCodecReport.MIME_HEVC,
+                ffmpegEncoder = "hevc_mediacodec",
+                codecLabel = "HEVC",
+                inputPath = inputPath,
+                outputPath = outputPath,
+                report = report,
+                input = input,
+                softwareDecode = softwareDecode,
+                videoBitrateBps = (videoKbps * 1000).toLong(),
+                extraVideoArgs = scaleArgs + listOf("-tag:v", "hvc1"),
+                audioArgs = audioArgs,
+                noteOverride = Strings.get(
+                    R.string.note_fit_size, targetMb, "HEVC",
+                ),
+            )
+        }
+        if (report.hasHardwareEncoder(DeviceCodecReport.MIME_AVC)) {
+            return hardwareVideo(
+                mimeType = DeviceCodecReport.MIME_AVC,
+                ffmpegEncoder = "h264_mediacodec",
+                codecLabel = "H.264",
+                inputPath = inputPath,
+                outputPath = outputPath,
+                report = report,
+                input = input,
+                softwareDecode = softwareDecode,
+                videoBitrateBps = (videoKbps * 1000).toLong(),
+                extraVideoArgs = scaleArgs,
+                audioArgs = audioArgs,
+                noteOverride = Strings.get(
+                    R.string.note_fit_size, targetMb, "H.264",
+                ),
+            )
+        }
+        val decode = decodeChoice(report, input, softwareDecode)
+        val videoKbpsInt = videoKbps.toInt()
+        return PresetCommand.Ready(
+            command = listOf("-y") + decode.args + listOf(
+                "-i", inputPath,
+                "-threads", "0",
+            ) + scaleArgs + listOf(
+                "-c:v", "libx265", "-preset", "medium",
+                "-b:v", "${videoKbpsInt}k",
+                "-maxrate", "${videoKbpsInt}k",
+                "-bufsize", "${videoKbpsInt * 2}k",
+                "-pix_fmt", "yuv420p", "-tag:v", "hvc1",
+            ) + audioArgs + listOf(
+                "-movflags", "+faststart",
+                outputPath,
+            ),
+            engine = EngineKind.SOFTWARE,
+            note = Strings.get(
+                R.string.note_fit_size, targetMb, "x265",
+            ),
+            usedHardwareDecode = decode.hardware,
+        )
+    }
 
     /**
      * Build the ffmpeg command for a manual conversion. Refuses, in

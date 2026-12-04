@@ -33,7 +33,42 @@ data class InputInfo(
     val height: Long?,
     val videoBitrateBps: Long?,
     val audioCodec: String?,
-)
+    val pixFmt: String? = null,
+) {
+    /**
+     * True when the file is a still image, not a video: an image
+     * codec on the picture stream, no sound, and an image container
+     * or one of the image codecs that only ever means a still. A
+     * video with an attached picture never qualifies, because the
+     * picture stream there rides along with real audio or video.
+     */
+    val isImage: Boolean
+        get() {
+            val codec = videoCodec?.lowercase() ?: return false
+            if (audioCodec != null) return false
+            val fmt = format?.lowercase().orEmpty()
+            return codec in IMAGE_CODECS || "image2" in fmt ||
+                fmt == "gif" || "webp" in fmt
+        }
+
+    /** True when the picture stream carries an alpha channel. */
+    val hasAlpha: Boolean
+        get() {
+            val fmt = pixFmt?.lowercase() ?: return false
+            return fmt in ALPHA_PIX_FMTS || fmt.startsWith("yuva") ||
+                fmt.startsWith("gbrap")
+        }
+
+    companion object {
+        private val IMAGE_CODECS = setOf(
+            "mjpeg", "png", "webp", "gif", "bmp", "tiff",
+            "jpegls", "ppm", "pgm", "pbm", "pam",
+        )
+        private val ALPHA_PIX_FMTS = setOf(
+            "rgba", "argb", "abgr", "bgra", "pal8", "ya8", "ya16",
+        )
+    }
+}
 
 /**
  * Collects one ffmpeg run's log lines for the debug log file. A long
@@ -108,6 +143,9 @@ object ConversionEngine {
             height = video?.height,
             videoBitrateBps = video?.bitrate?.toLongOrNull(),
             audioCodec = audio?.codec,
+            pixFmt = runCatching {
+                video?.getStringProperty("pix_fmt")
+            }.getOrNull(),
         )
     }
 

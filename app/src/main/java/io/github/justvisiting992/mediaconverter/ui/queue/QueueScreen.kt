@@ -1144,8 +1144,12 @@ private fun targetCodecShort(
     ConversionPreset.GIF -> "GIF"
     // The edit presets encode with the best encoder on the
     // device, so the codec varies and the bubble names none.
+    // Fit to size varies the same way, and an image job's format
+    // comes from its input or its panel, so it names none either.
     ConversionPreset.SPEED, ConversionPreset.REVERSE,
-    ConversionPreset.CUSTOM -> null
+    ConversionPreset.CUSTOM, ConversionPreset.FIT_SIZE,
+    ConversionPreset.IMAGE_SHRINK, ConversionPreset.IMAGE_CONVERT ->
+        null
 }
 
 /**
@@ -1167,7 +1171,9 @@ private fun easyPresetTitleRes(preset: ConversionPreset): Int? = when (preset) {
     ConversionPreset.AUDIO_WAV -> R.string.easy_audio_title
     ConversionPreset.TRIM_COPY -> R.string.easy_trim_title
     ConversionPreset.GIF -> R.string.easy_gif_title
+    ConversionPreset.FIT_SIZE -> R.string.easy_shrink_title
+    ConversionPreset.IMAGE_SHRINK -> R.string.easy_photo_title
     ConversionPreset.REMUX_MP4, ConversionPreset.REMUX_MKV,
     ConversionPreset.SPEED, ConversionPreset.REVERSE,
-    ConversionPreset.CUSTOM -> null
+    ConversionPreset.CUSTOM, ConversionPreset.IMAGE_CONVERT -> null
 }

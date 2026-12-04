@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Vælg en start og en slutning. Klippet beholder nøjagtig den originale kvalitet.</string>
     <string name="easy_gif_title">Lav en GIF</string>
     <string name="easy_gif_body">Gør videoen til et kort animeret billede, der kører i sløjfe.</string>
+    <string name="easy_shrink_title">Gør den mindre</string>
+    <string name="easy_shrink_body">Formindsker videoen til en valgt størrelse, til at sende hvor som helst.</string>
+    <string name="easy_photo_title">Formindsk et foto</string>
+    <string name="easy_photo_body">En mindre kopi af fotoet, der ser ens ud.</string>
     <string name="easy_job_failed">Denne fil kunne ikke konverteres.</string>
     <string name="tour_pick_body_easy">Når du har valgt filer, vælg hvordan de skal blive: hurtig, bedste kvalitet, kun lyd, et klip eller en GIF.</string>
     <string name="category_hardware">Hardwarekodning</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Genkoder med ny hastighed. Lyden beholder sin tonehøjde.</string>
     <string name="preset_reverse_label">Baglæns · afspil omvendt</string>
     <string name="preset_reverse_desc">Genkoder med omvendt video og lyd. Virker på videoer op til 10 minutter.</string>
+    <string name="preset_fit_size_label">Tilpas til størrelse</string>
+    <string name="preset_fit_size_desc">Genkoder videoen, så den kan være under en valgt størrelse.</string>
+    <string name="preset_image_shrink_label">Formindsk foto</string>
+    <string name="preset_image_shrink_desc">En mindre kopi af fotoet, samme format, detaljer fjernet.</string>
+    <string name="preset_image_convert_label">Konvertér foto</string>
+    <string name="preset_image_convert_desc">Konverterer et foto til et andet format med kontrol over størrelse, kvalitet og detaljer.</string>
+    <string name="category_images">Billeder</string>
+    <string name="fit_pick_size">Vælg en størrelse</string>
+    <string name="img_format">Format</string>
+    <string name="img_keep_original">Original</string>
+    <string name="img_max_side">Længste side</string>
+    <string name="img_quality">Kvalitet</string>
+    <string name="img_quality_high">Høj</string>
+    <string name="img_quality_good">God</string>
+    <string name="img_quality_small">Lille fil</string>
+    <string name="img_exif">Fotodetaljer (EXIF)</string>
+    <string name="img_exif_remove">Fjern</string>
+    <string name="img_exif_keep">Behold</string>
     <string name="preset_custom_label">Brugerdefineret · manuelle indstillinger</string>
     <string name="preset_custom_desc">Dit eget format: beholder, codecs, bithastighed, opløsning.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Remux til MKV: strømme kopieret, intet genkodet.</string>
     <string name="note_gif">Animeret GIF ved 12 fps, 480 px bred. Afkodning: %1$s.</string>
     <string name="note_trim">Strømkopi, ingen genkodning. Klip lander på nøgleframes, så kanterne kan forskydes et par billeder.</string>
+    <string name="note_fit_already">Allerede under %1$d MB. Kopieret uden genkodning.</string>
+    <string name="note_fit_size">Kan være under %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Formindsket foto (%1$s, detaljer fjernet).</string>
+    <string name="note_image_convert">Konverteret foto (%1$s).</string>
     <string name="note_hw_encode">Hardwarekodning (%1$s) på %2$s ved %3$s Mbps. Afkodning: %4$s.</string>
     <string name="note_custom_audio">Brugerdefineret: kun lyd (%1$s %2$dk).</string>
     <string name="note_custom_full">Brugerdefineret: %1$s · video %2$s · lyd %3$s. Afkodning: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Vælg en hastighed først.</string>
     <string name="refusal_reverse_long">Baglæns virker på videoer op til 10 minutter. Denne er længere.</string>
     <string name="refusal_no_video">Denne fil har ingen video.</string>
+    <string name="refusal_is_image">Denne fil er et foto. Vælg en billedkonvertering til den.</string>
+    <string name="refusal_not_image">Denne fil er ikke et foto.</string>
+    <string name="refusal_fit_missing">Ingen målstørrelse blev valgt.</string>
+    <string name="refusal_fit_unknown">Længden af denne video kendes ikke, så en størrelse kan ikke tilpasses.</string>
+    <string name="refusal_fit_unreachable">Denne video kan ikke gøres så lille. Vælg en større størrelse.</string>
     <string name="refusal_no_hw_encoder">Denne telefon har ingen hardware-%1$s-koder, så hardwareforudindstillingen kan ikke køre. Softwareforudindstillingen kan stadig udføre denne konvertering på CPU\'en.</string>
     <string name="refusal_no_hw_encoder_manual">Denne telefon har ingen hardware-%1$s-koder, så denne brugerdefinerede indstilling kan ikke køre.</string>
     <string name="refusal_legacy_vp9_av1">Den ældre motor (FFmpeg 6.0) har ingen VP9- eller AV1-hardwarekoder. Vælg softwareindstillingen eller H.264 / HEVC-hardware.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ %1$d s tilbage</string>
     <string name="eta_min_left">≈ %1$d min tilbage</string>
     <string name="eta_h_min_left">≈ %1$d t %2$d min tilbage</string>
+    <string name="share_no_files">Ingen filer blev delt.</string>
+    <string name="share_unsupported">Nogle delte filer er ikke videoer, lyde eller fotos og blev ikke tilføjet.</string>
 </resources>

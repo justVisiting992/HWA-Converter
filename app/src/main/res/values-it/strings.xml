@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Scegli un inizio e una fine. Il taglio mantiene esattamente la qualità originale.</string>
     <string name="easy_gif_title">Crea un GIF</string>
     <string name="easy_gif_body">Trasforma il video in una breve immagine animata che si ripete.</string>
+    <string name="easy_shrink_title">Rendilo più piccolo</string>
+    <string name="easy_shrink_body">Riduce il video a una dimensione scelta, da inviare ovunque.</string>
+    <string name="easy_photo_title">Riduci una foto</string>
+    <string name="easy_photo_body">Una copia più piccola della foto, dall\'aspetto identico.</string>
     <string name="easy_job_failed">Questo file non ha potuto essere convertito.</string>
     <string name="tour_pick_body_easy">Dopo aver scelto i file, scegli come devono diventare: veloci, qualità migliore, solo audio, un taglio o un GIF.</string>
     <string name="category_hardware">Codifica hardware</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Ricodifica a una nuova velocità. L’audio mantiene il tono.</string>
     <string name="preset_reverse_label">Inverso · riproduci al contrario</string>
     <string name="preset_reverse_desc">Ricodifica con video e audio invertiti. Funziona su video fino a 10 minuti.</string>
+    <string name="preset_fit_size_label">Adatta a una dimensione</string>
+    <string name="preset_fit_size_desc">Ricodifica il video per stare sotto una dimensione scelta.</string>
+    <string name="preset_image_shrink_label">Riduci la foto</string>
+    <string name="preset_image_shrink_desc">Una copia più piccola della foto, stesso formato, dettagli rimossi.</string>
+    <string name="preset_image_convert_label">Converti foto</string>
+    <string name="preset_image_convert_desc">Converte una foto in un altro formato, con controlli per dimensione, qualità e dettagli.</string>
+    <string name="category_images">Immagini</string>
+    <string name="fit_pick_size">Scegli una dimensione</string>
+    <string name="img_format">Formato</string>
+    <string name="img_keep_original">Originale</string>
+    <string name="img_max_side">Lato più lungo</string>
+    <string name="img_quality">Qualità</string>
+    <string name="img_quality_high">Alta</string>
+    <string name="img_quality_good">Buona</string>
+    <string name="img_quality_small">File piccolo</string>
+    <string name="img_exif">Dettagli della foto (EXIF)</string>
+    <string name="img_exif_remove">Rimuovi</string>
+    <string name="img_exif_keep">Mantieni</string>
     <string name="preset_custom_label">Personalizzato · impostazioni manuali</string>
     <string name="preset_custom_desc">Il tuo formato: contenitore, codec, bitrate, risoluzione.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Remux in MKV: flussi copiati, niente ricodificato.</string>
     <string name="note_gif">GIF animata a 12 fps, 480 px di larghezza. Decodifica: %1$s.</string>
     <string name="note_trim">Copia del flusso, nessuna ricodifica. I tagli cadono sui fotogrammi chiave, quindi i bordi possono spostarsi di qualche fotogramma.</string>
+    <string name="note_fit_already">Già sotto %1$d MB. Copiato senza ricodifica.</string>
+    <string name="note_fit_size">Sta sotto %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Foto ridotta (%1$s, dettagli rimossi).</string>
+    <string name="note_image_convert">Foto convertita (%1$s).</string>
     <string name="note_hw_encode">Codifica hardware (%1$s) su %2$s a %3$s Mbps. Decodifica: %4$s.</string>
     <string name="note_custom_audio">Personalizzato: solo audio (%1$s %2$dk).</string>
     <string name="note_custom_full">Personalizzato: %1$s · video %2$s · audio %3$s. Decodifica: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Scegli prima una velocità.</string>
     <string name="refusal_reverse_long">L’inversione funziona su video fino a 10 minuti. Questo è più lungo.</string>
     <string name="refusal_no_video">Questo file non ha video.</string>
+    <string name="refusal_is_image">Questo file è una foto. Scegli una conversione immagine per esso.</string>
+    <string name="refusal_not_image">Questo file non è una foto.</string>
+    <string name="refusal_fit_missing">Nessuna dimensione di destinazione scelta.</string>
+    <string name="refusal_fit_unknown">La durata di questo video non è nota, quindi non è possibile adattare una dimensione.</string>
+    <string name="refusal_fit_unreachable">Questo video non può diventare così piccolo. Scegli una dimensione maggiore.</string>
     <string name="refusal_no_hw_encoder">Questo telefono non ha un codificatore hardware %1$s, quindi la preimpostazione hardware non può essere eseguita. La preimpostazione software può comunque fare questa conversione sulla CPU.</string>
     <string name="refusal_no_hw_encoder_manual">Questo telefono non ha un codificatore hardware %1$s, quindi questa impostazione personalizzata non può essere eseguita.</string>
     <string name="refusal_legacy_vp9_av1">Il motore legacy (FFmpeg 6.0) non ha un codificatore hardware VP9 o AV1. Scegli l\'opzione software, oppure l\'hardware H.264 / HEVC.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ %1$d s rimasti</string>
     <string name="eta_min_left">≈ %1$d min rimasti</string>
     <string name="eta_h_min_left">≈ %1$d h %2$d min rimasti</string>
+    <string name="share_no_files">Nessun file è stato condiviso.</string>
+    <string name="share_unsupported">Alcuni file condivisi non sono video, suoni o foto e non sono stati aggiunti.</string>
 </resources>

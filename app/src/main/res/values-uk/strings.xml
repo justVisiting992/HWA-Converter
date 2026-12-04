@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Виберіть початок і кінець. Вирізаний фрагмент зберігає точно початкову якість.</string>
     <string name="easy_gif_title">Створити GIF</string>
     <string name="easy_gif_body">Перетворює відео на коротке анімоване зображення, що повторюється.</string>
+    <string name="easy_shrink_title">Зробити меншим</string>
+    <string name="easy_shrink_body">Зменшує відео до вибраного розміру, щоб надіслати будь-куди.</string>
+    <string name="easy_photo_title">Зменшити фото</string>
+    <string name="easy_photo_body">Менша копія фото, яка виглядає так само.</string>
     <string name="easy_job_failed">Цей файл не вдалося перетворити.</string>
     <string name="tour_pick_body_easy">Вибравши файли, виберіть, якими вони стануть: швидкими, найкращої якості, лише звуком, вирізаним фрагментом чи GIF.</string>
     <string name="category_hardware">Апаратне кодування</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Перекодовує з новою швидкістю. Звук зберігає висоту тону.</string>
     <string name="preset_reverse_label">Реверс · відтворення назад</string>
     <string name="preset_reverse_desc">Перекодовує зі зворотними відео та звуком. Працює для відео до 10 хвилин.</string>
+    <string name="preset_fit_size_label">Підігнати під розмір</string>
+    <string name="preset_fit_size_desc">Перекодовує відео, щоб воно помістилося в обраний розмір.</string>
+    <string name="preset_image_shrink_label">Зменшити фото</string>
+    <string name="preset_image_shrink_desc">Менша копія фото, той самий формат, деталі видалено.</string>
+    <string name="preset_image_convert_label">Перетворити фото</string>
+    <string name="preset_image_convert_desc">Перетворює фото в інший формат, з керуванням розміром, якістю та деталями.</string>
+    <string name="category_images">Зображення</string>
+    <string name="fit_pick_size">Виберіть розмір</string>
+    <string name="img_format">Формат</string>
+    <string name="img_keep_original">Оригінал</string>
+    <string name="img_max_side">Найдовший бік</string>
+    <string name="img_quality">Якість</string>
+    <string name="img_quality_high">Висока</string>
+    <string name="img_quality_good">Добра</string>
+    <string name="img_quality_small">Малий файл</string>
+    <string name="img_exif">Деталі фото (EXIF)</string>
+    <string name="img_exif_remove">Видалити</string>
+    <string name="img_exif_keep">Зберегти</string>
     <string name="preset_custom_label">Власне · ручні налаштування</string>
     <string name="preset_custom_desc">Ваш власний формат: контейнер, кодеки, бітрейт, роздільна здатність.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Ремукс у MKV: потоки скопійовано, нічого не перекодовано.</string>
     <string name="note_gif">Анімований GIF при 12 fps, 480 px завширшки. Декодування: %1$s.</string>
     <string name="note_trim">Копіювання потоку, без перекодування. Зрізи припадають на ключові кадри, тож краї можуть зсунутися на кілька кадрів.</string>
+    <string name="note_fit_already">Уже менше %1$d МБ. Скопійовано без перекодування.</string>
+    <string name="note_fit_size">Поміщається в %1$d МБ (%2$s).</string>
+    <string name="note_image_shrink">Зменшене фото (%1$s, деталі видалено).</string>
+    <string name="note_image_convert">Перетворене фото (%1$s).</string>
     <string name="note_hw_encode">Апаратне кодування (%1$s) на %2$s при %3$s Mbps. Декодування: %4$s.</string>
     <string name="note_custom_audio">Власне: лише аудіо (%1$s %2$dk).</string>
     <string name="note_custom_full">Власне: %1$s · відео %2$s · аудіо %3$s. Декодування: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Спочатку виберіть швидкість.</string>
     <string name="refusal_reverse_long">Реверс працює для відео до 10 хвилин. Це довше.</string>
     <string name="refusal_no_video">У цьому файлі немає відео.</string>
+    <string name="refusal_is_image">Цей файл є фотографією. Виберіть для нього перетворення зображення.</string>
+    <string name="refusal_not_image">Цей файл не є фотографією.</string>
+    <string name="refusal_fit_missing">Цільовий розмір не вибрано.</string>
+    <string name="refusal_fit_unknown">Тривалість цього відео невідома, тому розмір підігнати неможливо.</string>
+    <string name="refusal_fit_unreachable">Це відео не можна зробити таким маленьким. Виберіть більший розмір.</string>
     <string name="refusal_no_hw_encoder">Цей телефон не має апаратного кодера %1$s, тож апаратний пресет не може працювати. Програмний пресет усе одно може виконати цю конвертацію на CPU.</string>
     <string name="refusal_no_hw_encoder_manual">Цей телефон не має апаратного кодера %1$s, тож це власне налаштування не може працювати.</string>
     <string name="refusal_legacy_vp9_av1">Застарілий рушій (FFmpeg 6.0) не має апаратного кодера VP9 чи AV1. Виберіть програмний варіант або апаратні H.264 / HEVC.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ лишилося %1$d с</string>
     <string name="eta_min_left">≈ лишилося %1$d хв</string>
     <string name="eta_h_min_left">≈ лишилося %1$d год %2$d хв</string>
+    <string name="share_no_files">Жодних файлів не надіслано.</string>
+    <string name="share_unsupported">Деякі надіслані файли не є відео, звуками чи фотографіями, і їх не додано.</string>
 </resources>

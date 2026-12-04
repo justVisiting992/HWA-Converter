@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Διαλέξτε αρχή και τέλος. Η κοπή κρατά ακριβώς την αρχική ποιότητα.</string>
     <string name="easy_gif_title">Δημιουργία GIF</string>
     <string name="easy_gif_body">Μετατρέπει το βίντεο σε μια σύντομη κινούμενη εικόνα που επαναλαμβάνεται.</string>
+    <string name="easy_shrink_title">Κάντε το μικρότερο</string>
+    <string name="easy_shrink_body">Σμικραίνει το βίντεο σε ένα μέγεθος που επιλέγετε, για αποστολή οπουδήποτε.</string>
+    <string name="easy_photo_title">Σμίκρυνση φωτογραφίας</string>
+    <string name="easy_photo_body">Ένα μικρότερο αντίγραφο της φωτογραφίας που φαίνεται ίδιο.</string>
     <string name="easy_job_failed">Αυτό το αρχείο δεν ήταν δυνατό να μετατραπεί.</string>
     <string name="tour_pick_body_easy">Μόλις διαλέξετε αρχεία, επιλέξτε πώς θα βγουν: γρήγορα, με την καλύτερη ποιότητα, μόνο ήχος, μια κοπή ή ένα GIF.</string>
     <string name="category_hardware">Κωδικοποίηση υλικού</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Επανακωδικοποιεί με νέα ταχύτητα. Ο ήχος κρατά τον τόνο του.</string>
     <string name="preset_reverse_label">Αντίστροφα · αναπαραγωγή προς τα πίσω</string>
     <string name="preset_reverse_desc">Επανακωδικοποιεί με ανεστραμμένο βίντεο και ήχο. Λειτουργεί σε βίντεο έως 10 λεπτά.</string>
+    <string name="preset_fit_size_label">Προσαρμογή σε μέγεθος</string>
+    <string name="preset_fit_size_desc">Επανακωδικοποιεί το βίντεο για να χωρέσει κάτω από ένα μέγεθος που επιλέγετε.</string>
+    <string name="preset_image_shrink_label">Σμίκρυνση φωτογραφίας</string>
+    <string name="preset_image_shrink_desc">Ένα μικρότερο αντίγραφο της φωτογραφίας, ίδια μορφή, λεπτομέρειες αφαιρέθηκαν.</string>
+    <string name="preset_image_convert_label">Μετατροπή φωτογραφίας</string>
+    <string name="preset_image_convert_desc">Μετατρέπει μια φωτογραφία σε άλλη μορφή, με στοιχεία ελέγχου μεγέθους, ποιότητας και λεπτομερειών.</string>
+    <string name="category_images">Εικόνες</string>
+    <string name="fit_pick_size">Επιλέξτε μέγεθος</string>
+    <string name="img_format">Μορφή</string>
+    <string name="img_keep_original">Αρχική</string>
+    <string name="img_max_side">Μεγαλύτερη πλευρά</string>
+    <string name="img_quality">Ποιότητα</string>
+    <string name="img_quality_high">Υψηλή</string>
+    <string name="img_quality_good">Καλή</string>
+    <string name="img_quality_small">Μικρό αρχείο</string>
+    <string name="img_exif">Λεπτομέρειες φωτογραφίας (EXIF)</string>
+    <string name="img_exif_remove">Αφαίρεση</string>
+    <string name="img_exif_keep">Διατήρηση</string>
     <string name="preset_custom_label">Προσαρμοσμένο · χειροκίνητες ρυθμίσεις</string>
     <string name="preset_custom_desc">Η δική σας μορφή: δοχείο, κωδικοποιητές, ρυθμός bit, ανάλυση.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Remux σε MKV: οι ροές αντιγράφηκαν, τίποτα δεν επανακωδικοποιήθηκε.</string>
     <string name="note_gif">Κινούμενο GIF στα 12 fps, πλάτος 480 px. Αποκωδικοποίηση: %1$s.</string>
     <string name="note_trim">Αντιγραφή ροής, χωρίς επανακωδικοποίηση. Οι κοπές πέφτουν σε καρέ-κλειδιά, οπότε οι άκρες μπορεί να μετακινηθούν μερικά καρέ.</string>
+    <string name="note_fit_already">Ήδη κάτω από %1$d MB. Αντιγράφηκε χωρίς επανακωδικοποίηση.</string>
+    <string name="note_fit_size">Χωράει κάτω από %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Σμικρυμένη φωτογραφία (%1$s, λεπτομέρειες αφαιρέθηκαν).</string>
+    <string name="note_image_convert">Μετατράπηκε φωτογραφία (%1$s).</string>
     <string name="note_hw_encode">Κωδικοποίηση υλικού (%1$s) σε %2$s στα %3$s Mbps. Αποκωδικοποίηση: %4$s.</string>
     <string name="note_custom_audio">Προσαρμοσμένο: μόνο ήχος (%1$s %2$dk).</string>
     <string name="note_custom_full">Προσαρμοσμένο: %1$s · βίντεο %2$s · ήχος %3$s. Αποκωδικοποίηση: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Πρώτα επιλέξτε ταχύτητα.</string>
     <string name="refusal_reverse_long">Η αντιστροφή λειτουργεί σε βίντεο έως 10 λεπτά. Αυτό είναι μεγαλύτερο.</string>
     <string name="refusal_no_video">Αυτό το αρχείο δεν έχει βίντεο.</string>
+    <string name="refusal_is_image">Αυτό το αρχείο είναι φωτογραφία. Επιλέξτε μια μετατροπή εικόνας για αυτό.</string>
+    <string name="refusal_not_image">Αυτό το αρχείο δεν είναι φωτογραφία.</string>
+    <string name="refusal_fit_missing">Δεν επιλέχθηκε μέγεθος στόχος.</string>
+    <string name="refusal_fit_unknown">Η διάρκεια αυτού του βίντεο δεν είναι γνωστή, οπότε δεν μπορεί να προσαρμοστεί μέγεθος.</string>
+    <string name="refusal_fit_unreachable">Αυτό το βίντεο δεν μπορεί να γίνει τόσο μικρό. Επιλέξτε μεγαλύτερο μέγεθος.</string>
     <string name="refusal_no_hw_encoder">Αυτό το τηλέφωνο δεν έχει κωδικοποιητή υλικού %1$s, οπότε η προεπιλογή υλικού δεν μπορεί να εκτελεστεί. Η προεπιλογή λογισμικού μπορεί ακόμα να κάνει αυτή τη μετατροπή στον επεξεργαστή.</string>
     <string name="refusal_no_hw_encoder_manual">Αυτό το τηλέφωνο δεν έχει κωδικοποιητή υλικού %1$s, οπότε αυτή η προσαρμοσμένη ρύθμιση δεν μπορεί να εκτελεστεί.</string>
     <string name="refusal_legacy_vp9_av1">Η παλιά μηχανή (FFmpeg 6.0) δεν έχει κωδικοποιητή υλικού VP9 ή AV1. Επιλέξτε την επιλογή λογισμικού, ή υλικό H.264 / HEVC.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ απομένουν %1$d δευτ.</string>
     <string name="eta_min_left">≈ απομένουν %1$d λεπτά</string>
     <string name="eta_h_min_left">≈ απομένουν %1$d ώ %2$d λεπτά</string>
+    <string name="share_no_files">Δεν κοινοποιήθηκαν αρχεία.</string>
+    <string name="share_unsupported">Ορισμένα κοινοποιημένα αρχεία δεν είναι βίντεο, ήχοι ή φωτογραφίες και δεν προστέθηκαν.</string>
 </resources>

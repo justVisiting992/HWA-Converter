@@ -38,6 +38,10 @@
     <string name="easy_trim_body">یک شروع و یک پایان انتخاب کنید. برش دقیقاً کیفیت اصلی را حفظ می‌کند.</string>
     <string name="easy_gif_title">ساخت گیف</string>
     <string name="easy_gif_body">ویدیو را به یک تصویر متحرک کوتاه تبدیل می‌کند که پشت سر هم تکرار می‌شود.</string>
+    <string name="easy_shrink_title">کوچک‌ترش کن</string>
+    <string name="easy_shrink_body">ویدیو را تا اندازه‌ای که انتخاب می‌کنی کوچک می‌کند، برای فرستادن به هر جا.</string>
+    <string name="easy_photo_title">کوچک کردن یک عکس</string>
+    <string name="easy_photo_body">نسخه‌ای کوچک‌تر از عکس که همان‌طور دیده می‌شود.</string>
     <string name="easy_job_failed">این فایل تبدیل نشد.</string>
     <string name="tour_pick_body_easy">وقتی فایل‌ها را انتخاب کردید، انتخاب کنید چطور دربیایند: سریع، بهترین کیفیت، فقط صدا، یک برش یا یک گیف.</string>
     <string name="category_hardware">رمزگذاری سخت‌افزاری</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">با سرعت تازه بازرمزگذاری می‌کند. صدا زیر و بم خود را نگه می‌دارد.</string>
     <string name="preset_reverse_label">معکوس · پخش وارونه</string>
     <string name="preset_reverse_desc">با ویدیو و صدای وارونه بازرمزگذاری می‌کند. روی ویدیوهای تا ۱۰ دقیقه کار می‌کند.</string>
+    <string name="preset_fit_size_label">جا دادن در یک اندازه</string>
+    <string name="preset_fit_size_desc">ویدیو را دوباره کدگذاری می‌کند تا زیر اندازه‌ای که انتخاب می‌کنی جا شود.</string>
+    <string name="preset_image_shrink_label">کوچک کردن عکس</string>
+    <string name="preset_image_shrink_desc">نسخه‌ای کوچک‌تر از عکس، با همان قالب، بدون جزئیات اضافی.</string>
+    <string name="preset_image_convert_label">تبدیل عکس</string>
+    <string name="preset_image_convert_desc">عکس را به قالب دیگری تبدیل می‌کند، با کنترل اندازه، کیفیت و جزئیات.</string>
+    <string name="category_images">تصاویر</string>
+    <string name="fit_pick_size">یک اندازه انتخاب کن</string>
+    <string name="img_format">قالب</string>
+    <string name="img_keep_original">اصلی</string>
+    <string name="img_max_side">بزرگ‌ترین ضلع</string>
+    <string name="img_quality">کیفیت</string>
+    <string name="img_quality_high">بالا</string>
+    <string name="img_quality_good">خوب</string>
+    <string name="img_quality_small">فایل کوچک</string>
+    <string name="img_exif">جزئیات عکس (EXIF)</string>
+    <string name="img_exif_remove">حذف</string>
+    <string name="img_exif_keep">نگه داشتن</string>
     <string name="preset_custom_label">سفارشی · تنظیمات دستی</string>
     <string name="preset_custom_desc">قالب خودتان: کانتینر، کدک‌ها، نرخ بیت، وضوح.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">ریمکس به MKV: جریان‌ها کپی می‌شوند و هیچ‌چیز دوباره رمزگذاری نمی‌شود.</string>
     <string name="note_gif">GIF متحرک با 12 fps و عرض 480 px. رمزگشایی: %1$s.</string>
     <string name="note_trim">کپی جریان، بدون رمزگذاری دوباره. برش‌ها روی فریم‌های کلیدی می‌نشینند، پس لبه‌ها ممکن است چند فریم جابه‌جا شوند.</string>
+    <string name="note_fit_already">همین حالا زیر %1$d مگابایت است. بدون کدگذاری دوباره کپی شد.</string>
+    <string name="note_fit_size">زیر %1$d مگابایت جا می‌شود (%2$s).</string>
+    <string name="note_image_shrink">عکس کوچک‌شده (%1$s، جزئیات حذف شد).</string>
+    <string name="note_image_convert">عکس تبدیل‌شده (%1$s).</string>
     <string name="note_hw_encode">رمزگذاری سخت‌افزاری (%1$s) روی %2$s با %3$s Mbps. رمزگشایی: %4$s.</string>
     <string name="note_custom_audio">سفارشی: فقط صدا (%1$s %2$dk).</string>
     <string name="note_custom_full">سفارشی: %1$s · ویدیو %2$s · صدا %3$s. رمزگشایی: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">اول یک سرعت برگزینید.</string>
     <string name="refusal_reverse_long">معکوس روی ویدیوهای تا ۱۰ دقیقه کار می‌کند. این یکی طولانی‌تر است.</string>
     <string name="refusal_no_video">این فایل ویدیو ندارد.</string>
+    <string name="refusal_is_image">این فایل یک عکس است. برای آن یک تبدیل تصویر انتخاب کن.</string>
+    <string name="refusal_not_image">این فایل عکس نیست.</string>
+    <string name="refusal_fit_missing">هیچ اندازه هدفی انتخاب نشد.</string>
+    <string name="refusal_fit_unknown">طول این ویدیو معلوم نیست، پس نمی‌شود اندازه‌ای برای آن تنظیم کرد.</string>
+    <string name="refusal_fit_unreachable">این ویدیو را نمی‌شود این‌قدر کوچک کرد. اندازه بزرگ‌تری انتخاب کن.</string>
     <string name="refusal_no_hw_encoder">این گوشی رمزگذار سخت‌افزاری %1$s ندارد، پس پیش‌تنظیم سخت‌افزاری نمی‌تواند اجرا شود. پیش‌تنظیم نرم‌افزاری همچنان می‌تواند این تبدیل را روی پردازنده انجام دهد.</string>
     <string name="refusal_no_hw_encoder_manual">این گوشی رمزگذار سخت‌افزاری %1$s ندارد، پس این تنظیم سفارشی نمی‌تواند اجرا شود.</string>
     <string name="refusal_legacy_vp9_av1">موتور قدیمی (FFmpeg 6.0) رمزگذار سخت‌افزاری VP9 و AV1 ندارد. گزینه نرم‌افزاری را انتخاب کنید، یا سخت‌افزاری H.264 / HEVC را.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ %1$d ثانیه مانده</string>
     <string name="eta_min_left">≈ %1$d دقیقه مانده</string>
     <string name="eta_h_min_left">≈ %1$d ساعت و %2$d دقیقه مانده</string>
+    <string name="share_no_files">هیچ فایلی به اشتراک گذاشته نشد.</string>
+    <string name="share_unsupported">بعضی از فایل‌های به اشتراک گذاشته‌شده ویدیو، صدا یا عکس نیستند و اضافه نشدند.</string>
 </resources>

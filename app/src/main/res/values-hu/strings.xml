@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Válasszon kezdést és véget. A vágás pontosan az eredeti minőséget őrzi.</string>
     <string name="easy_gif_title">GIF készítése</string>
     <string name="easy_gif_body">A videót rövid, ismétlődő animált képpé alakítja.</string>
+    <string name="easy_shrink_title">Legyen kisebb</string>
+    <string name="easy_shrink_body">A videót a választott méretre kicsinyíti, bárhová elküldhető.</string>
+    <string name="easy_photo_title">Fotó kicsinyítése</string>
+    <string name="easy_photo_body">A fotó kisebb másolata, amely ugyanúgy néz ki.</string>
     <string name="easy_job_failed">Ezt a fájlt nem sikerült konvertálni.</string>
     <string name="tour_pick_body_easy">Miután kiválasztotta a fájlokat, válassza ki, milyenek legyenek: gyors, legjobb minőségű, csak hang, vágás vagy GIF.</string>
     <string name="category_hardware">Hardveres kódolás</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Újrakódol új sebességgel. A hang megtartja a hangmagasságát.</string>
     <string name="preset_reverse_label">Megfordítás · visszafelé lejátszás</string>
     <string name="preset_reverse_desc">Újrakódol megfordított videóval és hanggal. Legfeljebb 10 perces videóknál működik.</string>
+    <string name="preset_fit_size_label">Mérethez igazítás</string>
+    <string name="preset_fit_size_desc">Újrakódolja a videót, hogy a választott méret alá férjen.</string>
+    <string name="preset_image_shrink_label">Fotó kicsinyítése</string>
+    <string name="preset_image_shrink_desc">A fotó kisebb másolata, azonos formátum, részletek eltávolítva.</string>
+    <string name="preset_image_convert_label">Fotó átalakítása</string>
+    <string name="preset_image_convert_desc">Átalakít egy fotót más formátumba, méret-, minőség- és részletbeállításokkal.</string>
+    <string name="category_images">Képek</string>
+    <string name="fit_pick_size">Válasszon méretet</string>
+    <string name="img_format">Formátum</string>
+    <string name="img_keep_original">Eredeti</string>
+    <string name="img_max_side">Leghosszabb oldal</string>
+    <string name="img_quality">Minőség</string>
+    <string name="img_quality_high">Magas</string>
+    <string name="img_quality_good">Jó</string>
+    <string name="img_quality_small">Kis fájl</string>
+    <string name="img_exif">Fotó részletei (EXIF)</string>
+    <string name="img_exif_remove">Eltávolítás</string>
+    <string name="img_exif_keep">Megtartás</string>
     <string name="preset_custom_label">Egyéni · kézi beállítások</string>
     <string name="preset_custom_desc">A saját formátumod: konténer, kodekek, bitsebesség, felbontás.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Remux MKV-ba: a streamek másolva, semmi újrakódolva.</string>
     <string name="note_gif">Animált GIF 12 fps-sel, 480 px szélesen. Dekódolás: %1$s.</string>
     <string name="note_trim">Streammásolás, újrakódolás nélkül. A vágások kulcskockákra esnek, ezért a szélek néhány kockával eltolódhatnak.</string>
+    <string name="note_fit_already">Már %1$d MB alatt van. Újrakódolás nélkül másolva.</string>
+    <string name="note_fit_size">%1$d MB alá fér (%2$s).</string>
+    <string name="note_image_shrink">Kicsinyített fotó (%1$s, részletek eltávolítva).</string>
+    <string name="note_image_convert">Átalakított fotó (%1$s).</string>
     <string name="note_hw_encode">Hardveres kódolás (%1$s) ezen: %2$s, %3$s Mbps sebességgel. Dekódolás: %4$s.</string>
     <string name="note_custom_audio">Egyéni: csak hang (%1$s %2$dk).</string>
     <string name="note_custom_full">Egyéni: %1$s · videó %2$s · hang %3$s. Dekódolás: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Először válasszon sebességet.</string>
     <string name="refusal_reverse_long">A megfordítás legfeljebb 10 perces videóknál működik. Ez hosszabb.</string>
     <string name="refusal_no_video">Ennek a fájlnak nincs videója.</string>
+    <string name="refusal_is_image">Ez a fájl egy fotó. Válasszon képátalakítást hozzá.</string>
+    <string name="refusal_not_image">Ez a fájl nem fotó.</string>
+    <string name="refusal_fit_missing">Nincs kiválasztva célméret.</string>
+    <string name="refusal_fit_unknown">Ennek a videónak a hossza nem ismert, így a méret nem igazítható.</string>
+    <string name="refusal_fit_unreachable">Ez a videó nem készíthető el ilyen kicsiben. Válasszon nagyobb méretet.</string>
     <string name="refusal_no_hw_encoder">Ennek a telefonnak nincs hardveres %1$s kódolója, ezért a hardveres preset nem futhat. A szoftveres preset a processzoron el tudja végezni ezt a konvertálást.</string>
     <string name="refusal_no_hw_encoder_manual">Ennek a telefonnak nincs hardveres %1$s kódolója, ezért ez az egyéni beállítás nem futhat.</string>
     <string name="refusal_legacy_vp9_av1">A régi motor (FFmpeg 6.0) nem rendelkezik VP9 vagy AV1 hardveres kódolóval. Válaszd a szoftveres lehetőséget, vagy a H.264 / HEVC hardvert.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ %1$d mp van hátra</string>
     <string name="eta_min_left">≈ %1$d perc van hátra</string>
     <string name="eta_h_min_left">≈ %1$d ó %2$d perc van hátra</string>
+    <string name="share_no_files">Nem történt fájlmegosztás.</string>
+    <string name="share_unsupported">Néhány megosztott fájl nem videó, hang vagy fotó, és nem lett hozzáadva.</string>
 </resources>

@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Izberite začetek in konec. Izrez ohrani natanko izvirno kakovost.</string>
     <string name="easy_gif_title">Ustvari GIF</string>
     <string name="easy_gif_body">Video spremeni v kratko animirano sliko, ki se ponavlja.</string>
+    <string name="easy_shrink_title">Pomanjšaj</string>
+    <string name="easy_shrink_body">Pomanjša video na izbrano velikost za pošiljanje kamor koli.</string>
+    <string name="easy_photo_title">Pomanjšaj fotografijo</string>
+    <string name="easy_photo_body">Manjša kopija fotografije, ki je videti enako.</string>
     <string name="easy_job_failed">Te datoteke ni bilo mogoče pretvoriti.</string>
     <string name="tour_pick_body_easy">Ko izberete datoteke, izberite, kakšne naj postanejo: hitre, najboljše kakovosti, samo zvok, izrez ali GIF.</string>
     <string name="category_hardware">Strojno kodiranje</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Znova kodira z novo hitrostjo. Zvuk ohrani višino tona.</string>
     <string name="preset_reverse_label">Obrnjeno · predvajaj vzvratno</string>
     <string name="preset_reverse_desc">Znova kodira z obrnjenim videom in zvokom. Deluje pri videih do 10 minut.</string>
+    <string name="preset_fit_size_label">Prilagodi velikosti</string>
+    <string name="preset_fit_size_desc">Znova kodira video, da se prilega izbrani velikosti.</string>
+    <string name="preset_image_shrink_label">Pomanjšaj fotografijo</string>
+    <string name="preset_image_shrink_desc">Manjša kopija fotografije, enaka oblika, podrobnosti odstranjene.</string>
+    <string name="preset_image_convert_label">Pretvori fotografijo</string>
+    <string name="preset_image_convert_desc">Pretvori fotografijo v drugo obliko z nadzorom velikosti, kakovosti in podrobnosti.</string>
+    <string name="category_images">Slike</string>
+    <string name="fit_pick_size">Izberite velikost</string>
+    <string name="img_format">Oblika</string>
+    <string name="img_keep_original">Izvirna</string>
+    <string name="img_max_side">Najdaljša stranica</string>
+    <string name="img_quality">Kakovost</string>
+    <string name="img_quality_high">Visoka</string>
+    <string name="img_quality_good">Dobra</string>
+    <string name="img_quality_small">Majhna datoteka</string>
+    <string name="img_exif">Podrobnosti fotografije (EXIF)</string>
+    <string name="img_exif_remove">Odstrani</string>
+    <string name="img_exif_keep">Obdrži</string>
     <string name="preset_custom_label">Po meri · ročne nastavitve</string>
     <string name="preset_custom_desc">Vaša oblika: vsebnik, kodeki, bitna hitrost, ločljivost.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Prepakiranje v MKV: tokova se kopirata, nič se ne kodira znova.</string>
     <string name="note_gif">Animirani GIF pri 12 fps, 480 px širok. Dekodiranje: %1$s.</string>
     <string name="note_trim">Kopiranje tokov, brez ponovnega kodiranja. Rezi pristanejo na ključnih sličicah, zato se robovi lahko premaknejo za nekaj sličic.</string>
+    <string name="note_fit_already">Že pod %1$d MB. Kopirano brez ponovnega kodiranja.</string>
+    <string name="note_fit_size">Se prilega pod %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Pomanjšana fotografija (%1$s, podrobnosti odstranjene).</string>
+    <string name="note_image_convert">Pretvorjena fotografija (%1$s).</string>
     <string name="note_hw_encode">Strojno kodiranje (%1$s) na %2$s pri %3$s Mbps. Dekodiranje: %4$s.</string>
     <string name="note_custom_audio">Po meri: samo zvok (%1$s %2$dk).</string>
     <string name="note_custom_full">Po meri: %1$s · video %2$s · zvok %3$s. Dekodiranje: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Najprej izberite hitrost.</string>
     <string name="refusal_reverse_long">Obračanje deluje pri videih do 10 minut. Ta je daljši.</string>
     <string name="refusal_no_video">Ta datoteka nima videa.</string>
+    <string name="refusal_is_image">Ta datoteka je fotografija. Zanjo izberite pretvorbo slike.</string>
+    <string name="refusal_not_image">Ta datoteka ni fotografija.</string>
+    <string name="refusal_fit_missing">Ciljna velikost ni bila izbrana.</string>
+    <string name="refusal_fit_unknown">Dolžina tega videa ni znana, zato velikosti ni mogoče prilagoditi.</string>
+    <string name="refusal_fit_unreachable">Tega videa ni mogoče narediti tako majhnega. Izberite večjo velikost.</string>
     <string name="refusal_no_hw_encoder">Ta telefon nima strojnega kodirnika %1$s, zato strojne prednastavitve ni mogoče zagnati. Programska prednastavitev lahko to pretvorbo vseeno opravi na procesorju.</string>
     <string name="refusal_no_hw_encoder_manual">Ta telefon nima strojnega kodirnika %1$s, zato te nastavitve po meri ni mogoče zagnati.</string>
     <string name="refusal_legacy_vp9_av1">Podedovani pogon (FFmpeg 6.0) nima strojnega kodirnika VP9 ali AV1. Izberite programsko možnost ali strojni H.264 / HEVC.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ še %1$d s</string>
     <string name="eta_min_left">≈ še %1$d min</string>
     <string name="eta_h_min_left">≈ še %1$d h %2$d min</string>
+    <string name="share_no_files">Ni bilo deljenih datotek.</string>
+    <string name="share_unsupported">Nekatere deljene datoteke niso videi, zvoki ali fotografije in niso bile dodane.</string>
 </resources>

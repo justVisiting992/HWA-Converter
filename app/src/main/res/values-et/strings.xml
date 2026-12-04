@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Valige algus ja lõpp. Lõige säilitab täpselt algse kvaliteedi.</string>
     <string name="easy_gif_title">Tee GIF</string>
     <string name="easy_gif_body">Muudab video lühikeseks animeeritud pildiks, mis kordub.</string>
+    <string name="easy_shrink_title">Tee see väiksemaks</string>
+    <string name="easy_shrink_body">Vähendab video valitud suuruseni, saatmiseks ükskõik kuhu.</string>
+    <string name="easy_photo_title">Vähenda fotot</string>
+    <string name="easy_photo_body">Foto väiksem koopia, mis näeb välja samasugune.</string>
     <string name="easy_job_failed">Seda faili ei saanud teisendada.</string>
     <string name="tour_pick_body_easy">Kui failid on valitud, valige, millised need saavad: kiired, parima kvaliteediga, ainult heli, lõige või GIF.</string>
     <string name="category_hardware">Riistvaraline kodeerimine</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Kodeerib uue kiirusega ümber. Heli säilitab kõrguse.</string>
     <string name="preset_reverse_label">Tagurpidi · esita vastupidi</string>
     <string name="preset_reverse_desc">Kodeerib ümber pööratud video ja heliga. Toimib kuni 10 minuti pikkustel videotel.</string>
+    <string name="preset_fit_size_label">Sobita suurusega</string>
+    <string name="preset_fit_size_desc">Kodeerib video uuesti, et see mahuks valitud suuruse alla.</string>
+    <string name="preset_image_shrink_label">Vähenda fotot</string>
+    <string name="preset_image_shrink_desc">Foto väiksem koopia, sama vorming, üksikasjad eemaldatud.</string>
+    <string name="preset_image_convert_label">Teisenda foto</string>
+    <string name="preset_image_convert_desc">Teisendab foto teise vormingusse, suuruse, kvaliteedi ja üksikasjade juhtelementidega.</string>
+    <string name="category_images">Pildid</string>
+    <string name="fit_pick_size">Valige suurus</string>
+    <string name="img_format">Vorming</string>
+    <string name="img_keep_original">Algne</string>
+    <string name="img_max_side">Pikim külg</string>
+    <string name="img_quality">Kvaliteet</string>
+    <string name="img_quality_high">Kõrge</string>
+    <string name="img_quality_good">Hea</string>
+    <string name="img_quality_small">Väike fail</string>
+    <string name="img_exif">Foto üksikasjad (EXIF)</string>
+    <string name="img_exif_remove">Eemalda</string>
+    <string name="img_exif_keep">Säilita</string>
     <string name="preset_custom_label">Kohandatud · käsitsi seaded</string>
     <string name="preset_custom_desc">Sinu oma vorming: konteiner, koodekid, bitikiirus, eraldusvõime.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Ümberpakendamine MKV-sse: vood kopeeritakse, midagi ei kodeerita ümber.</string>
     <string name="note_gif">Animeeritud GIF 12 fps, 480 px lai. Dekodeering: %1$s.</string>
     <string name="note_trim">Voo koopia, ilma ümberkodeerimiseta. Lõiked langevad võtmekaadritele, seega võivad servad mõne kaadri võrra nihkuda.</string>
+    <string name="note_fit_already">Juba alla %1$d MB. Kopeeritud ilma uuesti kodeerimata.</string>
+    <string name="note_fit_size">Mahub alla %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Vähendatud foto (%1$s, üksikasjad eemaldatud).</string>
+    <string name="note_image_convert">Teisendatud foto (%1$s).</string>
     <string name="note_hw_encode">Riistvaraline kodeering (%1$s) seadmel %2$s kiirusel %3$s Mbps. Dekodeering: %4$s.</string>
     <string name="note_custom_audio">Kohandatud: ainult heli (%1$s %2$dk).</string>
     <string name="note_custom_full">Kohandatud: %1$s · video %2$s · heli %3$s. Dekodeering: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Valige esmalt kiirus.</string>
     <string name="refusal_reverse_long">Pööramine toimib kuni 10 minuti pikkustel videotel. See on pikem.</string>
     <string name="refusal_no_video">Sellel failil pole videot.</string>
+    <string name="refusal_is_image">See fail on foto. Valige selle jaoks pildi teisendamine.</string>
+    <string name="refusal_not_image">See fail ei ole foto.</string>
+    <string name="refusal_fit_missing">Sihtsuurust ei valitud.</string>
+    <string name="refusal_fit_unknown">Selle video pikkus pole teada, nii et suurust ei saa sobitada.</string>
+    <string name="refusal_fit_unreachable">Seda videot ei saa nii väikeseks teha. Valige suurem suurus.</string>
     <string name="refusal_no_hw_encoder">Sellel telefonil pole riistvaralist %1$s kodeerijat, seega riistvara eelseade ei saa töötada. Tarkvara eelseade saab selle teisenduse siiski protsessoril teha.</string>
     <string name="refusal_no_hw_encoder_manual">Sellel telefonil pole riistvaralist %1$s kodeerijat, seega see kohandatud seade ei saa töötada.</string>
     <string name="refusal_legacy_vp9_av1">Pärandmootoril (FFmpeg 6.0) pole VP9 ega AV1 riistvaralist kodeerijat. Vali tarkvaraline valik või H.264 / HEVC riistvara.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ %1$d s jäänud</string>
     <string name="eta_min_left">≈ %1$d min jäänud</string>
     <string name="eta_h_min_left">≈ %1$d h %2$d min jäänud</string>
+    <string name="share_no_files">Ühtegi faili ei jagatud.</string>
+    <string name="share_unsupported">Mõned jagatud failid ei ole videod, helid ega fotod ning neid ei lisatud.</string>
 </resources>

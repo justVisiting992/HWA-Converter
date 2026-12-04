@@ -9,6 +9,7 @@ import android.os.Environment
 import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.provider.OpenableColumns
+import androidx.exifinterface.media.ExifInterface
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.justvisiting992.mediaconverter.core.capability.DeviceCodecReport
@@ -91,6 +92,10 @@ data class ConversionJob(
      * decode retry rebuilds the same command, not a factorless one.
      */
     val speedFactor: Double? = null,
+    /** The target size for a FIT_SIZE job; kept for the same reason. */
+    val targetSizeMb: Int? = null,
+    /** The image panel's options for an IMAGE_CONVERT job. */
+    val image: PresetCommands.ImageOptions? = null,
     val status: JobStatus,
     /**
      * The finished job's debug log text, composed when the job ended
@@ -119,6 +124,55 @@ data class ConversionJob(
  * shows up in the user's gallery.
  */
 class ConversionQueue(private val appContext: Context) {
+
+    companion object {
+        /** The EXIF tags an image conversion copies when the panel
+         *  says keep the details: camera, exposure, lens and place.
+         *  Dimensions and orientation are deliberately absent (see
+         *  [copyExifTags]). */
+        private val EXIF_COPY_TAGS = listOf(
+            ExifInterface.TAG_DATETIME,
+            ExifInterface.TAG_DATETIME_ORIGINAL,
+            ExifInterface.TAG_DATETIME_DIGITIZED,
+            ExifInterface.TAG_MAKE,
+            ExifInterface.TAG_MODEL,
+            ExifInterface.TAG_SOFTWARE,
+            ExifInterface.TAG_ARTIST,
+            ExifInterface.TAG_COPYRIGHT,
+            ExifInterface.TAG_IMAGE_DESCRIPTION,
+            ExifInterface.TAG_EXPOSURE_TIME,
+            ExifInterface.TAG_F_NUMBER,
+            ExifInterface.TAG_EXPOSURE_PROGRAM,
+            ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY,
+            ExifInterface.TAG_SHUTTER_SPEED_VALUE,
+            ExifInterface.TAG_APERTURE_VALUE,
+            ExifInterface.TAG_BRIGHTNESS_VALUE,
+            ExifInterface.TAG_EXPOSURE_BIAS_VALUE,
+            ExifInterface.TAG_MAX_APERTURE_VALUE,
+            ExifInterface.TAG_METERING_MODE,
+            ExifInterface.TAG_FLASH,
+            ExifInterface.TAG_FOCAL_LENGTH,
+            ExifInterface.TAG_FOCAL_LENGTH_IN_35MM_FILM,
+            ExifInterface.TAG_WHITE_BALANCE,
+            ExifInterface.TAG_SENSING_METHOD,
+            ExifInterface.TAG_SCENE_CAPTURE_TYPE,
+            ExifInterface.TAG_CONTRAST,
+            ExifInterface.TAG_SATURATION,
+            ExifInterface.TAG_SHARPNESS,
+            ExifInterface.TAG_COLOR_SPACE,
+            ExifInterface.TAG_LENS_MAKE,
+            ExifInterface.TAG_LENS_MODEL,
+            ExifInterface.TAG_GPS_LATITUDE,
+            ExifInterface.TAG_GPS_LATITUDE_REF,
+            ExifInterface.TAG_GPS_LONGITUDE,
+            ExifInterface.TAG_GPS_LONGITUDE_REF,
+            ExifInterface.TAG_GPS_ALTITUDE,
+            ExifInterface.TAG_GPS_ALTITUDE_REF,
+            ExifInterface.TAG_GPS_TIMESTAMP,
+            ExifInterface.TAG_GPS_DATESTAMP,
+            ExifInterface.TAG_GPS_PROCESSING_METHOD,
+        )
+    }
 
     // The queue owns its scope: conversions keep running while the app
     // is in the background (the foreground service keeps the process
@@ -199,6 +253,8 @@ class ConversionQueue(private val appContext: Context) {
         trimEndSeconds: Double?,
         manual: PresetCommands.ManualOptions? = null,
         speedFactor: Double? = null,
+        targetSizeMb: Int? = null,
+        image: PresetCommands.ImageOptions? = null,
     ) {
         codecReport = report
         pendingCreations++
@@ -209,7 +265,7 @@ class ConversionQueue(private val appContext: Context) {
                         createJob(
                             appContext, uri, preset, report,
                             trimStartSeconds, trimEndSeconds, manual,
-                            speedFactor,
+                            speedFactor, targetSizeMb, image,
                         )
                     }
                 }
@@ -343,22 +399,33 @@ class ConversionQueue(private val appContext: Context) {
         trimEndSeconds: Double?,
         manual: PresetCommands.ManualOptions?,
         speedFactor: Double?,
+        targetSizeMb: Int? = null,
+        image: PresetCommands.ImageOptions? = null,
     ): ConversionJob {
         val id = nextId++
         val inputName = queryDisplayName(context, inputUri) ?: "input"
         val base = inputName.substringBeforeLast('.', inputName)
+        // Probe first: the command is built from what the file actually
+        // is (codec, resolution, bitrate), not from guesses. The probe
+        // also decides an image job's output shape, so it runs before
+        // the output is named, not after.
+        val inputInfo = ConversionEngine.probeInput(context, inputUri)
         // A custom job's file shape comes from the manual options, not
-        // the placeholder values on the CUSTOM preset entry.
+        // the placeholder values on the CUSTOM preset entry. An image
+        // job's shape comes from its own spec: the input's format for
+        // a shrink, the panel's chosen format for a conversion.
         val custom = if (preset == ConversionPreset.CUSTOM) manual else null
         val (outExt, outMime, outKind) = if (custom != null) {
             PresetCommands.manualOutputSpec(custom)
+        } else if (
+            preset == ConversionPreset.IMAGE_SHRINK ||
+            preset == ConversionPreset.IMAGE_CONVERT
+        ) {
+            PresetCommands.imageOutputSpec(image, inputInfo)
         } else {
             Triple(preset.outputExtension, preset.mimeType, preset.kind)
         }
         val outputName = "${base}_${preset.id}.$outExt"
-        // Probe first: the command is built from what the file actually
-        // is (codec, resolution, bitrate), not from guesses.
-        val inputInfo = ConversionEngine.probeInput(context, inputUri)
         val outputUri = MediaStoreOutput.create(
             context, outputName, outKind, outMime,
         )
@@ -390,6 +457,8 @@ class ConversionQueue(private val appContext: Context) {
                     trimStartSeconds = trimStartSeconds,
                     trimEndSeconds = trimEndSeconds,
                     speedFactor = speedFactor,
+                    targetSizeMb = targetSizeMb,
+                    imageOptions = image,
                 )
             }
         ) {
@@ -412,6 +481,8 @@ class ConversionQueue(private val appContext: Context) {
                 usedHardwareDecode = built.usedHardwareDecode,
                 manual = custom,
                 speedFactor = speedFactor,
+                targetSizeMb = targetSizeMb,
+                image = image,
                 status = JobStatus.Queued,
             )
         }
@@ -576,6 +647,8 @@ class ConversionQueue(private val appContext: Context) {
                             input = current.inputInfo,
                             softwareDecode = true,
                             speedFactor = current.speedFactor,
+                            targetSizeMb = current.targetSizeMb,
+                            imageOptions = current.image,
                         )
                     }
                 } else {
@@ -609,6 +682,25 @@ class ConversionQueue(private val appContext: Context) {
                     if (stillRunning) {
                         finishedJob.outputUri?.let {
                             MediaStoreOutput.publish(context, it)
+                        }
+                        // An image conversion that was told to
+                        // keep the photo's details gets them copied
+                        // from the original now that the output is
+                        // final: FFmpeg cannot carry the full EXIF
+                        // block, so the platform's own reader does
+                        // it. A failure here never fails the job:
+                        // the picture itself is already made.
+                        if (finishedJob.image?.keepExif == true) {
+                            val copied = runCatching {
+                                copyExifTags(finishedJob)
+                            }.isSuccess
+                            collector.append(
+                                if (copied) {
+                                    "--- EXIF tags copied from the original ---"
+                                } else {
+                                    "--- EXIF copy failed; output keeps no details ---"
+                                },
+                            )
                         }
                         // Capture the output's real size for the
                         // card's size verdict, while the entry is fresh.
@@ -671,6 +763,37 @@ class ConversionQueue(private val appContext: Context) {
         val text = buildDebugLog(job, info, collector, resultLine, elapsedSec)
         _jobs.update { jobs ->
             jobs.map { if (it.id == job.id) it.copy(debugLog = text) else it }
+        }
+    }
+
+    /**
+     * Copy the original photo's EXIF tags onto a finished image
+     * job's output. Only the descriptive tags travel: the pixel
+     * dimensions and the orientation stay behind, because the
+     * output's own values are the true ones (its size may have
+     * changed, and its pixels are already stored the way they
+     * should display). Works for JPEG and PNG outputs, the
+     * formats the platform reader can write.
+     */
+    private fun copyExifTags(job: ConversionJob) {
+        val outUri = job.outputUri ?: return
+        val name = job.outputName.lowercase()
+        if (!name.endsWith(".jpg") && !name.endsWith(".png")) {
+            return
+        }
+        val source = appContext.contentResolver
+            .openInputStream(job.inputUri)
+            ?.use { ExifInterface(it) } ?: return
+        val pfd = appContext.contentResolver
+            .openFileDescriptor(outUri, "rw") ?: return
+        pfd.use {
+            val target = ExifInterface(it.fileDescriptor)
+            for (tag in EXIF_COPY_TAGS) {
+                source.getAttribute(tag)?.let { value ->
+                    target.setAttribute(tag, value)
+                }
+            }
+            target.saveAttributes()
         }
     }
 
@@ -1034,8 +1157,16 @@ class ConversionQueueViewModel : ViewModel() {
         val app = context.applicationContext
         val shared = queue
         viewModelScope.launch {
+            // One entry per file: a file that is already staged
+            // (picked twice, or shared while it sits in the batch)
+            // is not staged again, and neither is a repeat inside
+            // this one pick.
+            val fresh = uris.distinctBy { it.toString() }.filter { uri ->
+                _stagedFiles.value.none { it.uri.toString() == uri.toString() }
+            }
+            if (fresh.isEmpty()) return@launch
             val probed = withContext(Dispatchers.IO) {
-                uris.map { uri ->
+                fresh.map { uri ->
                     StagedFile(
                         uri = uri,
                         name = shared?.displayName(uri)
@@ -1097,11 +1228,13 @@ class ConversionQueueViewModel : ViewModel() {
         trimEndSeconds: Double?,
         manual: PresetCommands.ManualOptions? = null,
         speedFactor: Double? = null,
+        targetSizeMb: Int? = null,
+        image: PresetCommands.ImageOptions? = null,
     ) {
         attach(context)
         queue?.addJobs(
             uris, preset, report, trimStartSeconds, trimEndSeconds, manual,
-            speedFactor,
+            speedFactor, targetSizeMb, image,
         )
         ConversionService.start(context)
     }

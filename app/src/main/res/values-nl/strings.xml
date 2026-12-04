@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Kies een begin en een einde. De knip behoudt precies de originele kwaliteit.</string>
     <string name="easy_gif_title">Maak een GIF</string>
     <string name="easy_gif_body">Verandert de video in een korte bewegende afbeelding die zich herhaalt.</string>
+    <string name="easy_shrink_title">Kleiner maken</string>
+    <string name="easy_shrink_body">Verkleint de video tot een gekozen grootte, om overal naartoe te sturen.</string>
+    <string name="easy_photo_title">Een foto verkleinen</string>
+    <string name="easy_photo_body">Een kleinere kopie van de foto die er hetzelfde uitziet.</string>
     <string name="easy_job_failed">Dit bestand kon niet worden geconverteerd.</string>
     <string name="tour_pick_body_easy">Kies nadat je bestanden hebt gekozen hoe ze moeten worden: snel, beste kwaliteit, alleen geluid, een knip of een GIF.</string>
     <string name="category_hardware">Hardwarecodering</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Codeert opnieuw met een nieuwe snelheid. Het geluid houdt zijn toonhoogte.</string>
     <string name="preset_reverse_label">Omgekeerd · achterstevoren afspelen</string>
     <string name="preset_reverse_desc">Codeert opnieuw met omgekeerde video en geluid. Werkt bij video\'s tot 10 minuten.</string>
+    <string name="preset_fit_size_label">Passend maken op maat</string>
+    <string name="preset_fit_size_desc">Codeert de video opnieuw zodat hij onder een gekozen grootte past.</string>
+    <string name="preset_image_shrink_label">Foto verkleinen</string>
+    <string name="preset_image_shrink_desc">Een kleinere kopie van de foto, zelfde formaat, details verwijderd.</string>
+    <string name="preset_image_convert_label">Foto converteren</string>
+    <string name="preset_image_convert_desc">Converteert een foto naar een ander formaat, met regelaars voor grootte, kwaliteit en details.</string>
+    <string name="category_images">Afbeeldingen</string>
+    <string name="fit_pick_size">Kies een grootte</string>
+    <string name="img_format">Formaat</string>
+    <string name="img_keep_original">Origineel</string>
+    <string name="img_max_side">Langste zijde</string>
+    <string name="img_quality">Kwaliteit</string>
+    <string name="img_quality_high">Hoog</string>
+    <string name="img_quality_good">Goed</string>
+    <string name="img_quality_small">Klein bestand</string>
+    <string name="img_exif">Fotogegevens (EXIF)</string>
+    <string name="img_exif_remove">Verwijderen</string>
+    <string name="img_exif_keep">Behouden</string>
     <string name="preset_custom_label">Aangepast · handmatige instellingen</string>
     <string name="preset_custom_desc">Je eigen formaat: container, codecs, bitrate, resolutie.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Remux naar MKV: streams gekopieerd, niets opnieuw gecodeerd.</string>
     <string name="note_gif">Bewegende GIF met 12 fps, 480 px breed. Decodering: %1$s.</string>
     <string name="note_trim">Streamkopie, niet opnieuw coderen. Knipsels vallen op keyframes, dus de randen kunnen een paar frames verschuiven.</string>
+    <string name="note_fit_already">Al onder %1$d MB. Gekopieerd zonder opnieuw te coderen.</string>
+    <string name="note_fit_size">Past onder %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Verkleinde foto (%1$s, details verwijderd).</string>
+    <string name="note_image_convert">Geconverteerde foto (%1$s).</string>
     <string name="note_hw_encode">Hardwarecodering (%1$s) op %2$s met %3$s Mbps. Decodering: %4$s.</string>
     <string name="note_custom_audio">Aangepast: alleen audio (%1$s %2$dk).</string>
     <string name="note_custom_full">Aangepast: %1$s · video %2$s · audio %3$s. Decodering: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Kies eerst een snelheid.</string>
     <string name="refusal_reverse_long">Omkeren werkt bij video\'s tot 10 minuten. Deze is langer.</string>
     <string name="refusal_no_video">Dit bestand heeft geen video.</string>
+    <string name="refusal_is_image">Dit bestand is een foto. Kies er een afbeeldingsconversie voor.</string>
+    <string name="refusal_not_image">Dit bestand is geen foto.</string>
+    <string name="refusal_fit_missing">Er is geen doelgrootte gekozen.</string>
+    <string name="refusal_fit_unknown">De lengte van deze video is niet bekend, dus er kan geen grootte worden aangepast.</string>
+    <string name="refusal_fit_unreachable">Deze video kan niet zo klein worden gemaakt. Kies een grotere grootte.</string>
     <string name="refusal_no_hw_encoder">Deze telefoon heeft geen hardware-%1$s-encoder, dus de hardwarepreset kan niet draaien. De softwarepreset kan deze conversie nog wel op de CPU doen.</string>
     <string name="refusal_no_hw_encoder_manual">Deze telefoon heeft geen hardware-%1$s-encoder, dus deze aangepaste instelling kan niet draaien.</string>
     <string name="refusal_legacy_vp9_av1">De oude engine (FFmpeg 6.0) heeft geen VP9- of AV1-hardware-encoder. Kies de softwareoptie, of H.264 / HEVC-hardware.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ nog %1$d s</string>
     <string name="eta_min_left">≈ nog %1$d min</string>
     <string name="eta_h_min_left">≈ nog %1$d u %2$d min</string>
+    <string name="share_no_files">Er zijn geen bestanden gedeeld.</string>
+    <string name="share_unsupported">Sommige gedeelde bestanden zijn geen video\'s, geluiden of foto\'s en zijn niet toegevoegd.</string>
 </resources>

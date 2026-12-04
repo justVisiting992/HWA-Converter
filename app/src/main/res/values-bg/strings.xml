@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Изберете начало и край. Изрязаното запазва точно оригиналното качество.</string>
     <string name="easy_gif_title">Създаване на GIF</string>
     <string name="easy_gif_body">Превръща видеото в кратка анимирана картина, която се повтаря.</string>
+    <string name="easy_shrink_title">Намали го</string>
+    <string name="easy_shrink_body">Намалява видеото до избран размер, за изпращане навсякъде.</string>
+    <string name="easy_photo_title">Намали снимка</string>
+    <string name="easy_photo_body">По-малко копие на снимката, което изглежда по същия начин.</string>
     <string name="easy_job_failed">Този файл не можа да бъде конвертиран.</string>
     <string name="tour_pick_body_easy">След като изберете файлове, изберете как да станат: бързо, най-добро качество, само звук, изрязване или GIF.</string>
     <string name="category_hardware">Хардуерно кодиране</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Преобразува наново с нова скорост. Звукът запазва височината си.</string>
     <string name="preset_reverse_label">Обратно · възпроизвеждане наобратно</string>
     <string name="preset_reverse_desc">Преобразува наново с обърнати видео и звук. Работи при видеа до 10 минути.</string>
+    <string name="preset_fit_size_label">Побиране в размер</string>
+    <string name="preset_fit_size_desc">Преобразува видеото, за да се побере под избран размер.</string>
+    <string name="preset_image_shrink_label">Намали снимката</string>
+    <string name="preset_image_shrink_desc">По-малко копие на снимката, същ формат, премахнати подробности.</string>
+    <string name="preset_image_convert_label">Преобразувай снимката</string>
+    <string name="preset_image_convert_desc">Преобразува снимка в друг формат, с контрол на размера, качеството и подробностите.</string>
+    <string name="category_images">Изображения</string>
+    <string name="fit_pick_size">Изберете размер</string>
+    <string name="img_format">Формат</string>
+    <string name="img_keep_original">Оригинал</string>
+    <string name="img_max_side">Най-дълга страна</string>
+    <string name="img_quality">Качество</string>
+    <string name="img_quality_high">Високо</string>
+    <string name="img_quality_good">Добро</string>
+    <string name="img_quality_small">Малък файл</string>
+    <string name="img_exif">Подробности за снимката (EXIF)</string>
+    <string name="img_exif_remove">Премахни</string>
+    <string name="img_exif_keep">Запази</string>
     <string name="preset_custom_label">По избор · ръчни настройки</string>
     <string name="preset_custom_desc">Ваш собствен формат: контейнер, кодеци, битрейт, разделителна способност.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Препакетиране в MKV: потоците се копират, нищо не се прекодира.</string>
     <string name="note_gif">Анимиран GIF при 12 fps, 480 px ширина. Декодиране: %1$s.</string>
     <string name="note_trim">Копиране на потоците, без прекодиране. Срязванията попадат върху ключови кадри, затова краищата може да се изместят с няколко кадъра.</string>
+    <string name="note_fit_already">Вече под %1$d MB. Копирано без повторно кодиране.</string>
+    <string name="note_fit_size">Побира се под %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Намалена снимка (%1$s, подробностите са премахнати).</string>
+    <string name="note_image_convert">Преобразувана снимка (%1$s).</string>
     <string name="note_hw_encode">Хардуерно кодиране (%1$s) на %2$s при %3$s Mbps. Декодиране: %4$s.</string>
     <string name="note_custom_audio">По избор: само аудио (%1$s %2$dk).</string>
     <string name="note_custom_full">По избор: %1$s · видео %2$s · аудио %3$s. Декодиране: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Първо изберете скорост.</string>
     <string name="refusal_reverse_long">Обръщането работи при видеа до 10 минути. Това е по-дълго.</string>
     <string name="refusal_no_video">Този файл няма видео.</string>
+    <string name="refusal_is_image">Този файл е снимка. Изберете преобразуване на изображение за него.</string>
+    <string name="refusal_not_image">Този файл не е снимка.</string>
+    <string name="refusal_fit_missing">Не е избран целеви размер.</string>
+    <string name="refusal_fit_unknown">Дължината на това видео не е известна, така че размерът не може да се побере.</string>
+    <string name="refusal_fit_unreachable">Това видео не може да стане толкова малко. Изберете по-голям размер.</string>
     <string name="refusal_no_hw_encoder">Този телефон няма хардуерен енкодер %1$s, затова хардуерната предварителна настройка не може да се изпълни. Софтуерната настройка все пак може да извърши това конвертиране на процесора.</string>
     <string name="refusal_no_hw_encoder_manual">Този телефон няма хардуерен енкодер %1$s, затова тази настройка по избор не може да се изпълни.</string>
     <string name="refusal_legacy_vp9_av1">Старата версия на модула (FFmpeg 6.0) няма хардуерен VP9 или AV1 енкодер. Изберете софтуерната опция или хардуерно H.264 / HEVC.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ остават %1$d с</string>
     <string name="eta_min_left">≈ остават %1$d мин</string>
     <string name="eta_h_min_left">≈ остават %1$d ч %2$d мин</string>
+    <string name="share_no_files">Не бяха споделени файлове.</string>
+    <string name="share_unsupported">Някои споделени файлове не са видеоклипове, звуци или снимки и не бяха добавени.</string>
 </resources>

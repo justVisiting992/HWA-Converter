@@ -1,13 +1,17 @@
 package io.github.justvisiting992.mediaconverter
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.Display
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
@@ -65,6 +69,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.justvisiting992.mediaconverter.core.capability.DeviceCodecReport
 import io.github.justvisiting992.mediaconverter.core.capability.HardwareCodecProbe
+import io.github.justvisiting992.mediaconverter.core.queue.ConversionQueueViewModel
 import io.github.justvisiting992.mediaconverter.core.locale.AppLocale
 import io.github.justvisiting992.mediaconverter.core.locale.Strings
 import io.github.justvisiting992.mediaconverter.core.update.UpdateController
@@ -100,6 +105,21 @@ internal enum class Tab(@StringRes val titleRes: Int, val icon: ImageVector) {
 class MainActivity : ComponentActivity() {
 
     /**
+     * The queue's view model, held at the activity so a share can
+     * stage its files before the first frame. The screens' own
+     * viewModel() calls resolve to this same instance: one store,
+     * one staged batch.
+     */
+    private val queueViewModel: ConversionQueueViewModel by viewModels()
+
+    /**
+     * Bumped every time a share stages files, so the composition
+     * can bring the Convert tab forward. Snapshot state, because
+     * onNewIntent writes it outside the composition.
+     */
+    private var shareTick by mutableStateOf(0)
+
+    /**
      * The stored language wraps the activity before the first frame,
      * so the app opens in the chosen language, never flashing the
      * system one first. The same wrap is reapplied live, through
@@ -112,6 +132,13 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Strings.bind(applicationContext)
+        // A share is staged once, on the fresh create that carries
+        // it. A recreation (rotation, a theme change) gets a saved
+        // state and must not stage the same files a second time
+        // over a batch the view model kept.
+        if (savedInstanceState == null) {
+            handleShareIntent(intent)
+        }
         enableEdgeToEdge()
         requestHighestRefreshRate()
         setContent {
@@ -250,6 +277,11 @@ class MainActivity : ComponentActivity() {
                         goTo(Tab.CONVERT)
                     }
                 }
+                // A share stages its files on the Convert tab:
+                // bring the user to the batch it just made.
+                LaunchedEffect(shareTick) {
+                    if (shareTick > 0) goTo(Tab.CONVERT)
+                }
                 var tourOpen by remember {
                     mutableStateOf(!TourPrefs.seen(applicationContext))
                 }
@@ -329,6 +361,88 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    /** A share arriving while the app runs (singleTask) lands
+     *  here instead of in a second instance. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleShareIntent(intent)
+    }
+
+    /**
+     * The share target's whole job: stage the shared files into
+     * the batch, exactly as if they had been picked, and nothing
+     * more. No conversion is chosen, nothing starts, nothing is
+     * shared back. Files that are not video, sound or photos are
+     * refused in plain words; a share with no files at all is
+     * answered the same way.
+     */
+    private fun handleShareIntent(intent: Intent?) {
+        val action = intent?.action ?: return
+        if (action != Intent.ACTION_SEND &&
+            action != Intent.ACTION_SEND_MULTIPLE
+        ) {
+            return
+        }
+        val uris = if (action == Intent.ACTION_SEND) {
+            listOfNotNull(shareStreamUri(intent))
+        } else {
+            shareStreamUris(intent).orEmpty()
+        }
+        // The extras are consumed either way, so nothing in this
+        // intent can stage the same files twice.
+        intent.removeExtra(Intent.EXTRA_STREAM)
+        if (uris.isEmpty()) {
+            Toast.makeText(
+                this, R.string.share_no_files, Toast.LENGTH_LONG,
+            ).show()
+            return
+        }
+        val accepted = mutableListOf<Uri>()
+        var refused = false
+        for (uri in uris) {
+            val type = runCatching {
+                contentResolver.getType(uri)
+            }.getOrNull() ?: intent.type
+            if (type != null &&
+                (type.startsWith("video/") ||
+                    type.startsWith("audio/") ||
+                    type.startsWith("image/"))
+            ) {
+                accepted.add(uri)
+            } else {
+                refused = true
+            }
+        }
+        if (accepted.isNotEmpty()) {
+            queueViewModel.stage(this, accepted)
+            shareTick++
+        }
+        if (refused) {
+            Toast.makeText(
+                this, R.string.share_unsupported, Toast.LENGTH_LONG,
+            ).show()
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun shareStreamUri(intent: Intent): Uri? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+        } else {
+            intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
+        }
+
+    @Suppress("DEPRECATION")
+    private fun shareStreamUris(intent: Intent): List<Uri>? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent.getParcelableArrayListExtra(
+                Intent.EXTRA_STREAM, Uri::class.java,
+            )
+        } else {
+            intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)
+        }
 
     /**
      * Ask the display for its fastest mode at the current resolution.

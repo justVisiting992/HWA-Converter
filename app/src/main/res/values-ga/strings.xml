@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Roghnaigh tús agus deireadh. Coinníonn an gearradh an caighdeán bunaidh go díreach.</string>
     <string name="easy_gif_title">Déan GIF</string>
     <string name="easy_gif_body">Déanann sé pictiúr beoite gearr den fhíseán a sheinntear arís agus arís.</string>
+    <string name="easy_shrink_title">Déan níos lú é</string>
+    <string name="easy_shrink_body">Laghdaíonn sé an físeán go méid a roghnaíonn tú, le seoladh áit ar bith.</string>
+    <string name="easy_photo_title">Laghdaigh grianghraf</string>
+    <string name="easy_photo_body">Cóip níos lú den ghrianghraf a bhfuil an chuma chéanna air.</string>
     <string name="easy_job_failed">Níorbh fhéidir an comhad seo a thiontú.</string>
     <string name="tour_pick_body_easy">Nuair a bheidh comhaid roghnaithe agat, roghnaigh conas a bheidh siad: tapa, an caighdeán is fearr, fuaim amháin, gearradh, nó GIF.</string>
     <string name="category_hardware">Ionchódú crua-earraí</string>
@@ -117,6 +121,24 @@
     <string name="preset_speed_desc">Ath-ionchódaíonn sé ar luas nua. Coinníonn an fhuaim a hairde.</string>
     <string name="preset_reverse_label">Droim ar ais · seinn ar gcúl</string>
     <string name="preset_reverse_desc">Ath-ionchódaíonn sé le físeán agus fuaim droim ar ais. Oibríonn sé ar fhíseáin suas le 10 nóiméad.</string>
+    <string name="preset_fit_size_label">Feistigh do mhéid</string>
+    <string name="preset_fit_size_desc">Ath-ionchódaíonn sé an físeán chun luí faoi mhéid a roghnaíonn tú.</string>
+    <string name="preset_image_shrink_label">Laghdaigh grianghraf</string>
+    <string name="preset_image_shrink_desc">Cóip níos lú den ghrianghraf, an fhormáid chéanna, sonraí bainte.</string>
+    <string name="preset_image_convert_label">Tiontaigh grianghraf</string>
+    <string name="preset_image_convert_desc">Tiontaíonn sé grianghraf go formáid eile, le rialuithe méide, cáilíochta agus sonraí.</string>
+    <string name="category_images">Íomhánna</string>
+    <string name="fit_pick_size">Roghnaigh méid</string>
+    <string name="img_format">Formáid</string>
+    <string name="img_keep_original">Bunaidh</string>
+    <string name="img_max_side">An taobh is faide</string>
+    <string name="img_quality">Cáilíocht</string>
+    <string name="img_quality_high">Ard</string>
+    <string name="img_quality_good">Maith</string>
+    <string name="img_quality_small">Comhad beag</string>
+    <string name="img_exif">Sonraí an ghrianghraif (EXIF)</string>
+    <string name="img_exif_remove">Bain</string>
+    <string name="img_exif_keep">Coinnigh</string>
     <string name="preset_custom_label">Saincheaptha · socruithe de láimh</string>
     <string name="preset_custom_desc">Do fhormáid féin: coimeádán, códecs, giotaráta, taifeach.</string>
 
@@ -134,6 +156,10 @@
     <string name="note_remux_mkv">Athphacáil go MKV: sruthanna cóipeáilte, rud ar bith ath-ionchódaithe.</string>
     <string name="note_gif">GIF beoite ag 12 fps, 480 px ar leithead. Díchódú: %1$s.</string>
     <string name="note_trim">Cóip srutha, gan ath-ionchódú. Titeann ciorruithe ar phríomhfhrámaí, mar sin d\'fhéadfadh na himill bogadh cúpla fráma.</string>
+    <string name="note_fit_already">Faoi %1$d MB cheana. Cóipeáladh gan ath-ionchódú.</string>
+    <string name="note_fit_size">Luíonn sé faoi %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Grianghraf laghdaithe (%1$s, sonraí bainte).</string>
+    <string name="note_image_convert">Grianghraf tiontaithe (%1$s).</string>
     <string name="note_hw_encode">Ionchódú crua-earraí (%1$s) ar %2$s ag %3$s Mbps. Díchódú: %4$s.</string>
     <string name="note_custom_audio">Saincheaptha: fuaim amháin (%1$s %2$dk).</string>
     <string name="note_custom_full">Saincheaptha: %1$s · físeán %2$s · fuaim %3$s. Díchódú: %4$s.</string>
@@ -142,6 +168,11 @@
     <string name="refusal_speed_missing">Roghnaigh luas ar dtús.</string>
     <string name="refusal_reverse_long">Oibríonn droim ar ais ar fhíseáin suas le 10 nóiméad. Tá an ceann seo níos faide.</string>
     <string name="refusal_no_video">Níl físeán sa chomhad seo.</string>
+    <string name="refusal_is_image">Is grianghraf é an comhad seo. Roghnaigh tiontú íomhá dó.</string>
+    <string name="refusal_not_image">Ní grianghraf é an comhad seo.</string>
+    <string name="refusal_fit_missing">Níor roghnaíodh aon spriocmhéid.</string>
+    <string name="refusal_fit_unknown">Níl fad an fhíseáin seo ar eolas, mar sin ní féidir méid a fheistiú.</string>
+    <string name="refusal_fit_unreachable">Ní féidir an físeán seo a dhéanamh chomh beag sin. Roghnaigh méid níos mó.</string>
     <string name="refusal_no_hw_encoder">Níl aon ionchódóir crua-earraí %1$s ag an bhfón seo, mar sin ní féidir leis an réamhshocrú crua-earraí rith. Is féidir leis an réamhshocrú bogearraí an tiontú seo a dhéanamh ar an CPU fós.</string>
     <string name="refusal_no_hw_encoder_manual">Níl aon ionchódóir crua-earraí %1$s ag an bhfón seo, mar sin ní féidir leis an socrú saincheaptha seo rith.</string>
     <string name="refusal_legacy_vp9_av1">Níl aon ionchódóir crua-earraí VP9 ná AV1 ag an inneall oidhreachta (FFmpeg 6.0). Roghnaigh an rogha bogearraí, nó crua-earraí H.264 / HEVC.</string>
@@ -304,4 +335,6 @@
     <string name="eta_sec_left">≈ %1$d s fágtha</string>
     <string name="eta_min_left">≈ %1$d min fágtha</string>
     <string name="eta_h_min_left">≈ %1$d h %2$d min fágtha</string>
+    <string name="share_no_files">Níor roinneadh aon chomhaid.</string>
+    <string name="share_unsupported">Ní físeáin, fuaimeanna ná grianghraif iad roinnt comhad roinnte, agus níor cuireadh leis iad.</string>
 </resources>

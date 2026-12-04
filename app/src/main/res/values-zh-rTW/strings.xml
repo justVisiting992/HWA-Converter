@@ -38,6 +38,10 @@
     <string name="easy_trim_body">選擇起點和終點。剪下後保持與原檔案完全相同的品質。</string>
     <string name="easy_gif_title">製作 GIF</string>
     <string name="easy_gif_body">將影片變成一幅循環播放的短動畫圖片。</string>
+    <string name="easy_shrink_title">讓它變小</string>
+    <string name="easy_shrink_body">將影片縮小到你選擇的大小，可傳送到任何地方。</string>
+    <string name="easy_photo_title">縮小照片</string>
+    <string name="easy_photo_body">看起來一樣的更小照片副本。</string>
     <string name="easy_job_failed">此檔案無法轉換。</string>
     <string name="tour_pick_body_easy">選好檔案後，選擇想要的結果：快速、最佳品質、僅聲音、剪下一段或 GIF。</string>
     <string name="category_hardware">硬體編碼</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">以新速度重新編碼。聲音保持音調。</string>
     <string name="preset_reverse_label">倒放 · 反向播放</string>
     <string name="preset_reverse_desc">將影片和聲音反向重新編碼。適用於最長10分鐘的影片。</string>
+    <string name="preset_fit_size_label">適配大小</string>
+    <string name="preset_fit_size_desc">重新編碼影片，使其小於你選擇的大小。</string>
+    <string name="preset_image_shrink_label">縮小照片</string>
+    <string name="preset_image_shrink_desc">照片的更小副本，格式相同，詳細資訊已刪除。</string>
+    <string name="preset_image_convert_label">轉換照片</string>
+    <string name="preset_image_convert_desc">將照片轉換為其他格式，可控制大小、品質和詳細資訊。</string>
+    <string name="category_images">影像</string>
+    <string name="fit_pick_size">選擇大小</string>
+    <string name="img_format">格式</string>
+    <string name="img_keep_original">原始</string>
+    <string name="img_max_side">最長邊</string>
+    <string name="img_quality">品質</string>
+    <string name="img_quality_high">高</string>
+    <string name="img_quality_good">好</string>
+    <string name="img_quality_small">小檔案</string>
+    <string name="img_exif">照片詳細資訊 (EXIF)</string>
+    <string name="img_exif_remove">刪除</string>
+    <string name="img_exif_keep">保留</string>
     <string name="preset_custom_label">自訂 · 手動設定</string>
     <string name="preset_custom_desc">您自己的格式：容器、編解碼器、位元率、解析度。</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">重新封裝為 MKV：複製串流，不重新編碼。</string>
     <string name="note_gif">12 fps、寬 480 px 的動圖 GIF。解碼：%1$s。</string>
     <string name="note_trim">串流複製，不重新編碼。剪切點落在關鍵影格上，因此邊緣可能會偏移幾格。</string>
+    <string name="note_fit_already">已經小於 %1$d MB。已在不重新編碼的情況下複製。</string>
+    <string name="note_fit_size">可控制在 %1$d MB 以下（%2$s）。</string>
+    <string name="note_image_shrink">已縮小的照片（%1$s，詳細資訊已刪除）。</string>
+    <string name="note_image_convert">已轉換的照片（%1$s）。</string>
     <string name="note_hw_encode">在 %2$s 上進行硬體編碼（%1$s），%3$s Mbps。解碼：%4$s。</string>
     <string name="note_custom_audio">自訂：僅音訊（%1$s %2$dk）。</string>
     <string name="note_custom_full">自訂：%1$s · 影片 %2$s · 音訊 %3$s。解碼：%4$s。</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">請先選擇速度。</string>
     <string name="refusal_reverse_long">倒放適用於最長10分鐘的影片。這個影片更長。</string>
     <string name="refusal_no_video">此檔案沒有影片。</string>
+    <string name="refusal_is_image">此檔案是照片。請為它選擇影像轉換。</string>
+    <string name="refusal_not_image">此檔案不是照片。</string>
+    <string name="refusal_fit_missing">未選擇目標大小。</string>
+    <string name="refusal_fit_unknown">此影片的長度未知，因此無法適配大小。</string>
+    <string name="refusal_fit_unreachable">此影片無法變得這麼小。請選擇更大的大小。</string>
     <string name="refusal_no_hw_encoder">此手機沒有硬體 %1$s 編碼器，因此硬體預設無法執行。軟體預設仍可在 CPU 上完成此轉換。</string>
     <string name="refusal_no_hw_encoder_manual">此手機沒有硬體 %1$s 編碼器，因此此自訂設定無法執行。</string>
     <string name="refusal_legacy_vp9_av1">舊版引擎（FFmpeg 6.0）沒有 VP9 和 AV1 硬體編碼器。請選擇軟體選項，或 H.264 / HEVC 硬體。</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ 剩餘 %1$d 秒</string>
     <string name="eta_min_left">≈ 剩餘 %1$d 分鐘</string>
     <string name="eta_h_min_left">≈ 剩餘 %1$d 小時 %2$d 分鐘</string>
+    <string name="share_no_files">沒有共享任何檔案。</string>
+    <string name="share_unsupported">一些共享檔案不是影片、聲音或照片，未新增。</string>
 </resources>

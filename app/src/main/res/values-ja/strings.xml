@@ -38,6 +38,10 @@
     <string name="easy_trim_body">開始と終了を選んでください。切り取り後も元の画質そのままです。</string>
     <string name="easy_gif_title">GIFを作成</string>
     <string name="easy_gif_body">動画を、繰り返し再生される短いアニメーション画像に変えます。</string>
+    <string name="easy_shrink_title">小さくする</string>
+    <string name="easy_shrink_body">選んだサイズに動画を縮小します。どこへでも送れます。</string>
+    <string name="easy_photo_title">写真を縮小する</string>
+    <string name="easy_photo_body">見た目は同じで小さい写真のコピー。</string>
     <string name="easy_job_failed">このファイルは変換できませんでした。</string>
     <string name="tour_pick_body_easy">ファイルを選んだら、仕上がりを選びます。高速、最高画質、音声のみ、切り取り、GIFです。</string>
     <string name="category_hardware">ハードウェアエンコード</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">新しい速度で再エンコードします。音声の音程は変わりません。</string>
     <string name="preset_reverse_label">逆再生 · 逆向きに再生</string>
     <string name="preset_reverse_desc">映像と音声を逆向きにして再エンコードします。10分までの動画で使えます。</string>
+    <string name="preset_fit_size_label">サイズに合わせる</string>
+    <string name="preset_fit_size_desc">選んだサイズ以下に収まるよう動画を再エンコードします。</string>
+    <string name="preset_image_shrink_label">写真を縮小</string>
+    <string name="preset_image_shrink_desc">写真の小さいコピー。形式は同じで、詳細情報は削除されます。</string>
+    <string name="preset_image_convert_label">写真を変換</string>
+    <string name="preset_image_convert_desc">サイズ、画質、詳細情報のコントロール付きで写真を別の形式に変換します。</string>
+    <string name="category_images">画像</string>
+    <string name="fit_pick_size">サイズを選ぶ</string>
+    <string name="img_format">形式</string>
+    <string name="img_keep_original">元のまま</string>
+    <string name="img_max_side">最も長い辺</string>
+    <string name="img_quality">画質</string>
+    <string name="img_quality_high">高</string>
+    <string name="img_quality_good">良</string>
+    <string name="img_quality_small">小さいファイル</string>
+    <string name="img_exif">写真の詳細情報 (EXIF)</string>
+    <string name="img_exif_remove">削除</string>
+    <string name="img_exif_keep">保持</string>
     <string name="preset_custom_label">カスタム · 手動設定</string>
     <string name="preset_custom_desc">独自の形式: コンテナ、コーデック、ビットレート、解像度。</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">MKV へのリマックス: ストリームをコピーし、再エンコードしません。</string>
     <string name="note_gif">12 fps、幅 480 px のアニメーション GIF。デコード: %1$s。</string>
     <string name="note_trim">ストリームコピー、再エンコードなし。カットはキーフレームの位置になるため、端が数フレームずれることがあります。</string>
+    <string name="note_fit_already">すでに %1$d MB 以下です。再エンコードせずコピーしました。</string>
+    <string name="note_fit_size">%1$d MB 以下に収まります（%2$s）。</string>
+    <string name="note_image_shrink">縮小した写真（%1$s、詳細情報は削除）。</string>
+    <string name="note_image_convert">変換した写真（%1$s）。</string>
     <string name="note_hw_encode">%2$s 上でのハードウェアエンコード (%1$s)、%3$s Mbps。デコード: %4$s。</string>
     <string name="note_custom_audio">カスタム: 音声のみ (%1$s %2$dk)。</string>
     <string name="note_custom_full">カスタム: %1$s · 動画 %2$s · 音声 %3$s。デコード: %4$s。</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">まず速度を選んでください。</string>
     <string name="refusal_reverse_long">逆再生は10分までの動画で使えます。これはもっと長い動画です。</string>
     <string name="refusal_no_video">このファイルには映像がありません。</string>
+    <string name="refusal_is_image">このファイルは写真です。画像変換を選んでください。</string>
+    <string name="refusal_not_image">このファイルは写真ではありません。</string>
+    <string name="refusal_fit_missing">目標サイズが選ばれていません。</string>
+    <string name="refusal_fit_unknown">この動画の長さが分からないため、サイズを合わせられません。</string>
+    <string name="refusal_fit_unreachable">この動画はそこまで小さくできません。もっと大きいサイズを選んでください。</string>
     <string name="refusal_no_hw_encoder">このスマートフォンにはハードウェア %1$s エンコーダーがないため、ハードウェアプリセットは実行できません。ソフトウェアプリセットなら CPU でこの変換を行えます。</string>
     <string name="refusal_no_hw_encoder_manual">このスマートフォンにはハードウェア %1$s エンコーダーがないため、このカスタム設定は実行できません。</string>
     <string name="refusal_legacy_vp9_av1">レガシーエンジン (FFmpeg 6.0) には VP9 および AV1 のハードウェアエンコーダーがありません。ソフトウェアオプション、または H.264 / HEVC ハードウェアを選んでください。</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ 残り %1$d 秒</string>
     <string name="eta_min_left">≈ 残り %1$d 分</string>
     <string name="eta_h_min_left">≈ 残り %1$d 時間 %2$d 分</string>
+    <string name="share_no_files">ファイルは共有されませんでした。</string>
+    <string name="share_unsupported">共有されたファイルの一部は動画、音声、写真ではなく、追加されませんでした。</string>
 </resources>

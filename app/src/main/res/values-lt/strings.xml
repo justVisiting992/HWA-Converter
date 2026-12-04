@@ -38,6 +38,10 @@
     <string name="easy_trim_body">Pasirinkite pradžią ir pabaigą. Iškirpta dalis išlaiko tiksliai pradinę kokybę.</string>
     <string name="easy_gif_title">Sukurti GIF</string>
     <string name="easy_gif_body">Vaizdo įrašą paverčia trumpu animuotu paveikslėliu, kuris kartojasi.</string>
+    <string name="easy_shrink_title">Padaryti mažesnį</string>
+    <string name="easy_shrink_body">Sumažina vaizdo įrašą iki pasirinkto dydžio, siųsti bet kur.</string>
+    <string name="easy_photo_title">Sumažinti nuotrauką</string>
+    <string name="easy_photo_body">Mažesnė nuotraukos kopija, kuri atrodo taip pat.</string>
     <string name="easy_job_failed">Šio failo nepavyko konvertuoti.</string>
     <string name="tour_pick_body_easy">Pasirinkę failus, pasirinkite, kokie jie bus: greiti, geriausios kokybės, tik garsas, iškirpta dalis ar GIF.</string>
     <string name="category_hardware">Aparatinis kodavimas</string>
@@ -119,6 +123,24 @@
     <string name="preset_speed_desc">Iš naujo koduoja nauju greičiu. Garsas išlaiko tono aukštį.</string>
     <string name="preset_reverse_label">Atvirkščiai · leisti atgal</string>
     <string name="preset_reverse_desc">Iš naujo koduoja su apverstu vaizdu ir garsu. Veikia vaizdo įrašams iki 10 minučių.</string>
+    <string name="preset_fit_size_label">Pritaikyti dydžiui</string>
+    <string name="preset_fit_size_desc">Iš naujo koduoja vaizdo įrašą, kad tilptų į pasirinktą dydį.</string>
+    <string name="preset_image_shrink_label">Sumažinti nuotrauką</string>
+    <string name="preset_image_shrink_desc">Mažesnė nuotraukos kopija, tas pats formatas, išsamūs duomenys pašalinti.</string>
+    <string name="preset_image_convert_label">Konvertuoti nuotrauką</string>
+    <string name="preset_image_convert_desc">Konvertuoja nuotrauką į kitą formatą su dydžio, kokybės ir duomenų valdikliais.</string>
+    <string name="category_images">Vaizdai</string>
+    <string name="fit_pick_size">Pasirinkite dydį</string>
+    <string name="img_format">Formatas</string>
+    <string name="img_keep_original">Originalus</string>
+    <string name="img_max_side">Ilgiausia kraštinė</string>
+    <string name="img_quality">Kokybė</string>
+    <string name="img_quality_high">Aukšta</string>
+    <string name="img_quality_good">Gera</string>
+    <string name="img_quality_small">Mažas failas</string>
+    <string name="img_exif">Nuotraukos duomenys (EXIF)</string>
+    <string name="img_exif_remove">Pašalinti</string>
+    <string name="img_exif_keep">Palikti</string>
     <string name="preset_custom_label">Pasirinktinis · rankiniai nustatymai</string>
     <string name="preset_custom_desc">Jūsų formatas: konteineris, kodekai, bitų sparta, raiška.</string>
 
@@ -136,6 +158,10 @@
     <string name="note_remux_mkv">Perpakavimas į MKV: srautai kopijuojami, niekas neperkoduojama.</string>
     <string name="note_gif">Animuotas GIF esant 12 fps, 480 px pločio. Dekodavimas: %1$s.</string>
     <string name="note_trim">Srautų kopijavimas, be perkodavimo. Pjūviai tenka pagrindiniams kadrams, todėl kraštai gali pasislinkti keliais kadrais.</string>
+    <string name="note_fit_already">Jau mažiau nei %1$d MB. Nukopijuota be pakartotinio kodavimo.</string>
+    <string name="note_fit_size">Telpa į %1$d MB (%2$s).</string>
+    <string name="note_image_shrink">Sumažinta nuotrauka (%1$s, duomenys pašalinti).</string>
+    <string name="note_image_convert">Konvertuota nuotrauka (%1$s).</string>
     <string name="note_hw_encode">Aparatinis kodavimas (%1$s) įrenginyje %2$s esant %3$s Mbps. Dekodavimas: %4$s.</string>
     <string name="note_custom_audio">Pasirinktinis: tik garsas (%1$s %2$dk).</string>
     <string name="note_custom_full">Pasirinktinis: %1$s · vaizdas %2$s · garsas %3$s. Dekodavimas: %4$s.</string>
@@ -144,6 +170,11 @@
     <string name="refusal_speed_missing">Pirmiausia pasirinkite greitį.</string>
     <string name="refusal_reverse_long">Apvertimas veikia vaizdo įrašams iki 10 minučių. Šis ilgesnis.</string>
     <string name="refusal_no_video">Šiame faile nėra vaizdo.</string>
+    <string name="refusal_is_image">Šis failas yra nuotrauka. Pasirinkite jam vaizdo konvertavimą.</string>
+    <string name="refusal_not_image">Šis failas nėra nuotrauka.</string>
+    <string name="refusal_fit_missing">Nebuvo pasirinktas tikslinis dydis.</string>
+    <string name="refusal_fit_unknown">Šio vaizdo įrašo trukmė nežinoma, todėl dydžio pritaikyti negalima.</string>
+    <string name="refusal_fit_unreachable">Šio vaizdo įrašo negalima padaryti tokio mažo. Pasirinkite didesnį dydį.</string>
     <string name="refusal_no_hw_encoder">Šis telefonas neturi aparatinio %1$s koduotojo, todėl aparatinis išankstinis nustatymas negali veikti. Programinis nustatymas vis tiek gali atlikti šį konvertavimą procesoriuje.</string>
     <string name="refusal_no_hw_encoder_manual">Šis telefonas neturi aparatinio %1$s koduotojo, todėl šis pasirinktinis nustatymas negali veikti.</string>
     <string name="refusal_legacy_vp9_av1">Senasis variklis (FFmpeg 6.0) neturi aparatinio VP9 ar AV1 koduotojo. Pasirinkite programinę parinktį arba aparatinį H.264 / HEVC.</string>
@@ -306,4 +337,6 @@
     <string name="eta_sec_left">≈ liko %1$d s</string>
     <string name="eta_min_left">≈ liko %1$d min</string>
     <string name="eta_h_min_left">≈ liko %1$d val. %2$d min</string>
+    <string name="share_no_files">Nebuvo bendrinama jokių failų.</string>
+    <string name="share_unsupported">Kai kurie bendrinti failai nėra vaizdo įrašai, garsai ar nuotraukos ir nebuvo pridėti.</string>
 </resources>
