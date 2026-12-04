@@ -1026,11 +1026,17 @@ object PresetCommands {
 
     /** The formats an image job can write. ORIGINAL keeps the
      *  input's own format, the Easy Mode shrink's whole point.
-     *  WebP is absent on purpose: the vendored engine decodes it
-     *  but has no WebP encoder (its build flags carry no libwebp,
-     *  checked in the shipped library), so offering it would
-     *  promise files the engine cannot make. */
-    enum class ImageFormat { ORIGINAL, JPEG, PNG, GIF }
+     *  Most are written by the vendored FFmpeg engine itself.
+     *  Two take other roads: WebP comes from the platform's own
+     *  encoder (the engine's build carries no libwebp, checked
+     *  in the shipped library), staged through a PNG the queue
+     *  re-encodes as it copies the picture out; and AVIF rides
+     *  the libaom encoder inside the modern engine, which the
+     *  legacy engine's build does not carry, so the legacy
+     *  edition never offers it. */
+    enum class ImageFormat {
+        ORIGINAL, JPEG, PNG, GIF, AVIF, WEBP, BMP, TIFF, QOI,
+    }
 
     /** The quality steps the image panel offers for the lossy
      *  formats. PNG ignores them: it is lossless at every step. */
@@ -1059,10 +1065,14 @@ object PresetCommands {
 
     /**
      * Resolve the output format of an image job. ORIGINAL (and a
-     * shrink, which passes no options) keeps the input's format;
-     * a format the app cannot write back (BMP, TIFF, and WebP,
-     * which this engine only decodes) lands on JPEG, or PNG when
-     * the picture has transparency to lose.
+     * shrink, which passes no options) keeps the input's format
+     * where the app can write it back; a format it cannot write
+     * (HEIC above all) lands on JPEG, or PNG when the picture has
+     * transparency to lose. A shrink keeps only the formats that
+     * end smaller: AVIF encoding is slow, and BMP, TIFF and QOI
+     * are lossless formats that can outweigh the photo they came
+     * from, so those inputs take the fallback in a shrink and
+     * keep their format only in a conversion the user asked for.
      */
     private fun imageSpecFor(
         options: ImageOptions?,
@@ -1070,11 +1080,31 @@ object PresetCommands {
     ): ImageSpec {
         val quality = options?.quality ?: ImageQuality.HIGH
         val format = when (options?.format ?: ImageFormat.ORIGINAL) {
-            ImageFormat.ORIGINAL -> when (input?.videoCodec?.lowercase()) {
-                "mjpeg" -> ImageFormat.JPEG
-                "png" -> ImageFormat.PNG
-                "gif" -> ImageFormat.GIF
-                else -> if (input?.hasAlpha == true) {
+            ImageFormat.ORIGINAL -> {
+                val codec = input?.videoCodec?.lowercase()
+                val kept = when (codec) {
+                    "mjpeg" -> ImageFormat.JPEG
+                    "png" -> ImageFormat.PNG
+                    "gif" -> ImageFormat.GIF
+                    "webp" -> ImageFormat.WEBP
+                    else -> null
+                }
+                val converted = if (options != null) {
+                    when (codec) {
+                        "av1" -> if (BuildConfig.LEGACY_ENGINE) {
+                            null
+                        } else {
+                            ImageFormat.AVIF
+                        }
+                        "bmp" -> ImageFormat.BMP
+                        "tiff" -> ImageFormat.TIFF
+                        "qoi" -> ImageFormat.QOI
+                        else -> null
+                    }
+                } else {
+                    null
+                }
+                kept ?: converted ?: if (input?.hasAlpha == true) {
                     ImageFormat.PNG
                 } else {
                     ImageFormat.JPEG
@@ -1112,6 +1142,68 @@ object PresetCommands {
                 mimeType = "image/gif",
                 encoderArgs = listOf("-c:v", "gif"),
                 formatLabel = "GIF",
+            )
+            ImageFormat.AVIF -> ImageSpec(
+                extension = "avif",
+                mimeType = "image/avif",
+                encoderArgs = listOf(
+                    "-c:v", "libaom-av1",
+                    // One still picture at the quality steps the
+                    // panel offers, with the encoder's speed
+                    // setting raised so a large photo does not
+                    // take minutes. Transparency is not carried:
+                    // the same trade the JPEG encoder makes.
+                    "-crf", when (quality) {
+                        ImageQuality.HIGH -> "24"
+                        ImageQuality.GOOD -> "32"
+                        ImageQuality.SMALL -> "42"
+                    },
+                    "-cpu-used", "4",
+                    "-still-picture", "1",
+                    "-frames:v", "1",
+                ),
+                formatLabel = "AVIF",
+            )
+            ImageFormat.WEBP -> ImageSpec(
+                extension = "webp",
+                mimeType = "image/webp",
+                // Not the finished file's encoder: the engine
+                // writes a PNG into the job's cache file, and the
+                // queue re-encodes it with the platform's WebP
+                // encoder while copying the picture out. The
+                // extension above is the finished file's.
+                encoderArgs = listOf(
+                    "-c:v", "png", "-compression_level", "9",
+                    "-frames:v", "1",
+                ),
+                formatLabel = "WebP",
+            )
+            ImageFormat.BMP -> ImageSpec(
+                extension = "bmp",
+                mimeType = "image/bmp",
+                encoderArgs = listOf(
+                    "-c:v", "bmp",
+                    "-frames:v", "1",
+                ),
+                formatLabel = "BMP",
+            )
+            ImageFormat.TIFF -> ImageSpec(
+                extension = "tiff",
+                mimeType = "image/tiff",
+                encoderArgs = listOf(
+                    "-c:v", "tiff", "-compression_algo", "lzw",
+                    "-frames:v", "1",
+                ),
+                formatLabel = "TIFF",
+            )
+            ImageFormat.QOI -> ImageSpec(
+                extension = "qoi",
+                mimeType = "image/qoi",
+                encoderArgs = listOf(
+                    "-c:v", "qoi",
+                    "-frames:v", "1",
+                ),
+                formatLabel = "QOI",
             )
             ImageFormat.ORIGINAL -> error("resolved above")
         }

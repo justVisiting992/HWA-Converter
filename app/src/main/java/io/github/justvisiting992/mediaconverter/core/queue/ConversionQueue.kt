@@ -3,6 +3,8 @@ package io.github.justvisiting992.mediaconverter.core.queue
 import android.app.RecoverableSecurityException
 import android.content.ContentValues
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
@@ -457,7 +459,11 @@ class ConversionQueue(private val appContext: Context) {
             preset == ConversionPreset.IMAGE_CONVERT
         ) {
             val dir = File(context.cacheDir, "image_out").apply { mkdirs() }
-            File(dir, "job-$id.$outExt").absolutePath
+            // A WebP job's cache file holds a PNG: the engine
+            // cannot write WebP, so it stages a PNG and the copy
+            // step re-encodes it with the platform's encoder.
+            val tempExt = if (outExt == "webp") "png" else outExt
+            File(dir, "job-$id.$tempExt").absolutePath
         } else {
             null
         }
@@ -827,13 +833,15 @@ class ConversionQueue(private val appContext: Context) {
      * dimensions and the orientation stay behind, because the
      * output's own values are the true ones (its size may have
      * changed, and its pixels are already stored the way they
-     * should display). Works for JPEG and PNG outputs, the
+     * should display). Works for JPEG, PNG and WebP outputs, the
      * formats the platform reader can write.
      */
     private fun copyExifTags(job: ConversionJob) {
         val outUri = job.outputUri ?: return
         val name = job.outputName.lowercase()
-        if (!name.endsWith(".jpg") && !name.endsWith(".png")) {
+        if (!name.endsWith(".jpg") && !name.endsWith(".png") &&
+            !name.endsWith(".webp")
+        ) {
             return
         }
         val source = appContext.contentResolver
@@ -1001,16 +1009,64 @@ class ConversionQueue(private val appContext: Context) {
     private fun copyImageOutput(job: ConversionJob): Boolean {
         val temp = job.imageTempPath?.let { File(it) } ?: return false
         val outUri = job.outputUri ?: return false
-        val ok = runCatching {
-            val stream = appContext.contentResolver
-                .openOutputStream(outUri, "w")
-                ?: error("no output stream")
-            stream.use { out ->
-                temp.inputStream().use { it.copyTo(out) }
-            }
-        }.isSuccess
+        val ok = if (job.outputName.lowercase().endsWith(".webp")) {
+            writeWebpOutput(job, temp, outUri)
+        } else {
+            runCatching {
+                val stream = appContext.contentResolver
+                    .openOutputStream(outUri, "w")
+                    ?: error("no output stream")
+                stream.use { out ->
+                    temp.inputStream().use { it.copyTo(out) }
+                }
+            }.isSuccess
+        }
         if (ok) temp.delete()
         return ok
+    }
+
+    /**
+     * Finish a WebP image job. Its cache file holds a PNG, the
+     * engine having no WebP encoder, so the picture is decoded
+     * and written into its entry with the platform's WebP
+     * encoder instead of being copied byte for byte. The
+     * panel's quality steps become the encoder's 0 to 100
+     * quality; a shrink stores no options and takes the highest
+     * step, the one its own spec already used for the PNG stage.
+     * A picture too large to hold decoded lands as an ordinary
+     * failed copy: the job fails, its entry is discarded, and
+     * the app does not.
+     */
+    private fun writeWebpOutput(
+        job: ConversionJob,
+        temp: File,
+        outUri: Uri,
+    ): Boolean {
+        return try {
+            val bitmap = BitmapFactory.decodeFile(temp.absolutePath)
+                ?: return false
+            try {
+                val stream = appContext.contentResolver
+                    .openOutputStream(outUri, "w") ?: return false
+                val format = if (
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                ) {
+                    Bitmap.CompressFormat.WEBP_LOSSY
+                } else {
+                    @Suppress("DEPRECATION") Bitmap.CompressFormat.WEBP
+                }
+                val quality = when (job.image?.quality) {
+                    PresetCommands.ImageQuality.GOOD -> 85
+                    PresetCommands.ImageQuality.SMALL -> 75
+                    else -> 92
+                }
+                stream.use { out -> bitmap.compress(format, quality, out) }
+            } finally {
+                bitmap.recycle()
+            }
+        } catch (t: Throwable) {
+            false
+        }
     }
 
     /** The display name of a picked file, for the staging UI. */

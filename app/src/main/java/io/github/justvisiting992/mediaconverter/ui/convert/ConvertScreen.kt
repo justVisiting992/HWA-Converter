@@ -95,6 +95,7 @@ import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.justvisiting992.mediaconverter.BuildConfig
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.capability.DeviceCodecReport
 import io.github.justvisiting992.mediaconverter.core.engine.ConversionPreset
@@ -1310,6 +1311,47 @@ private fun ImagePanel(
                         onFormat(PresetCommands.ImageFormat.GIF)
                     },
                     label = { Text("GIF") },
+                )
+                // AVIF rides the libaom encoder inside the modern
+                // engine; the legacy engine's build has none, so
+                // the chip is not offered there.
+                if (!BuildConfig.LEGACY_ENGINE) {
+                    FilterChip(
+                        selected = format ==
+                            PresetCommands.ImageFormat.AVIF,
+                        onClick = {
+                            onFormat(PresetCommands.ImageFormat.AVIF)
+                        },
+                        label = { Text("AVIF") },
+                    )
+                }
+                FilterChip(
+                    selected = format == PresetCommands.ImageFormat.WEBP,
+                    onClick = {
+                        onFormat(PresetCommands.ImageFormat.WEBP)
+                    },
+                    label = { Text("WebP") },
+                )
+                FilterChip(
+                    selected = format == PresetCommands.ImageFormat.BMP,
+                    onClick = {
+                        onFormat(PresetCommands.ImageFormat.BMP)
+                    },
+                    label = { Text("BMP") },
+                )
+                FilterChip(
+                    selected = format == PresetCommands.ImageFormat.TIFF,
+                    onClick = {
+                        onFormat(PresetCommands.ImageFormat.TIFF)
+                    },
+                    label = { Text("TIFF") },
+                )
+                FilterChip(
+                    selected = format == PresetCommands.ImageFormat.QOI,
+                    onClick = {
+                        onFormat(PresetCommands.ImageFormat.QOI)
+                    },
+                    label = { Text("QOI") },
                 )
             }
             Text(
