@@ -34,6 +34,8 @@ data class InputInfo(
     val videoBitrateBps: Long?,
     val audioCodec: String?,
     val pixFmt: String? = null,
+    /** Frames in the picture stream, when the probe reports a count. */
+    val frameCount: Long? = null,
 ) {
     /**
      * True when the file is a still image, not a video: an image
@@ -41,6 +43,10 @@ data class InputInfo(
      * or one of the image codecs that only ever means a still. A
      * video with an attached picture never qualifies, because the
      * picture stream there rides along with real audio or video.
+     * HEIF and AVIF stills carry their picture on a video codec
+     * (HEVC, AV1) inside a movie container, so no codec or format
+     * string gives them away; a single frame and no real duration
+     * do, which is what the last clause reads.
      */
     val isImage: Boolean
         get() {
@@ -48,7 +54,9 @@ data class InputInfo(
             if (audioCodec != null) return false
             val fmt = format?.lowercase().orEmpty()
             return codec in IMAGE_CODECS || "image2" in fmt ||
-                fmt == "gif" || "webp" in fmt
+                fmt == "gif" || "webp" in fmt ||
+                (frameCount == 1L &&
+                    (durationMs == null || durationMs <= 1000))
         }
 
     /** True when the picture stream carries an alpha channel. */
@@ -119,7 +127,7 @@ object ConversionEngine {
 
     /**
      * Probe the media at [inputUri]: duration, container, size, bitrates
-     * and the first video/audio stream's codec and dimensions. Returns
+     * and the picture and sound streams' codec and dimensions. Returns
      * null only when ffprobe produces nothing at all; individual fields
      * are null when ffprobe does not report them. Blocking; call off the
      * main thread.
@@ -130,8 +138,29 @@ object ConversionEngine {
             ?: return null
         val info = session.mediaInformation ?: return null
         val streams = info.streams.orEmpty()
-        val video = streams.firstOrNull { it.type == "video" }
         val audio = streams.firstOrNull { it.type == "audio" }
+        // A HEIF still arrives as several picture streams of one
+        // codec: the tiles, a thumbnail, sometimes a depth map.
+        // The picture itself is the largest of them, so among the
+        // streams sharing the first picture stream's codec the
+        // largest area wins. A video's cover art rides on a
+        // different codec than the film, so it never takes over.
+        val pictureStreams = streams.filter { it.type == "video" }
+        val firstPicture = pictureStreams.firstOrNull()
+        val video = if (firstPicture == null) {
+            null
+        } else {
+            val sameCodec = pictureStreams.filter {
+                it.codec == firstPicture.codec
+            }
+            if (sameCodec.size > 1) {
+                sameCodec.maxByOrNull {
+                    (it.width ?: 0L) * (it.height ?: 0L)
+                } ?: firstPicture
+            } else {
+                firstPicture
+            }
+        }
         return InputInfo(
             durationMs = info.duration?.toDoubleOrNull()
                 ?.let { (it * 1000).toLong() }?.takeIf { it > 0 },
@@ -145,6 +174,9 @@ object ConversionEngine {
             audioCodec = audio?.codec,
             pixFmt = runCatching {
                 video?.getStringProperty("pix_fmt")
+            }.getOrNull(),
+            frameCount = runCatching {
+                video?.getNumberProperty("nb_frames")
             }.getOrNull(),
         )
     }

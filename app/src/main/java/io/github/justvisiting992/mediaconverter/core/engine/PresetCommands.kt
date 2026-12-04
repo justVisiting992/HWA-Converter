@@ -1146,14 +1146,30 @@ object PresetCommands {
         val cap = options?.maxSide ?: SHRINK_MAX_SIDE
         val width = input?.width ?: 0
         val height = input?.height ?: 0
-        val scaleArgs = if (maxOf(width, height) > cap) {
+        // The cap is applied inside ffmpeg, against the frame it
+        // actually decodes: a tiled HEIF probes as one small tile,
+        // so the probed size cannot be trusted to decide whether
+        // scaling is needed. min() against the real frame size
+        // caps an oversized picture and leaves a smaller one
+        // untouched, and never upscales. An animated GIF is the
+        // exception: its probed size is its real size, and its
+        // frames keep the plain conditional scale.
+        val scaleArgs = if (spec.extension == "gif") {
+            if (maxOf(width, height) > cap) {
+                listOf(
+                    "-vf",
+                    "scale=$cap:$cap:force_original_aspect_ratio=decrease" +
+                        ":flags=lanczos",
+                )
+            } else {
+                emptyList()
+            }
+        } else {
             listOf(
                 "-vf",
-                "scale=$cap:$cap:force_original_aspect_ratio=decrease" +
-                    ":flags=lanczos",
+                "scale=min($cap\\,iw):min($cap\\,ih)" +
+                    ":force_original_aspect_ratio=decrease:flags=lanczos",
             )
-        } else {
-            emptyList()
         }
         val metadataArgs = if (options?.keepExif == true) {
             emptyList()
