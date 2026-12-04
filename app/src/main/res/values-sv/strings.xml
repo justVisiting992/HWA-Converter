@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Starta %1$d konverteringar</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Manuella inställningar</string>
+    <string name="manual_title">Avancerade inställningar</string>
+    <string name="manual_close">Stäng</string>
     <string name="manual_video">Video</string>
     <string name="manual_container">Behållare</string>
     <string name="manual_bitrate_label">Videobithastighet (kbps). Tomt betyder automatiskt</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Ljudbithastighet (kbps)</string>
     <string name="manual_hw_decode">Maskinvaruavkodning</string>
     <string name="manual_hw_decode_body">Avkoda på mediemotorn när telefonen har en avkodare för filens kodek.</string>
+    <string name="manual_frame_rate">Bildfrekvens</string>
+    <string name="manual_encoder_speed">Kodarens hastighet</string>
+    <string name="manual_speed_fast">Snabb</string>
+    <string name="manual_speed_balanced">Balanserad</string>
+    <string name="manual_speed_slow">Långsam</string>
+    <string name="manual_effects_video">Videoeffekter</string>
+    <string name="manual_rotate">Rotera</string>
+    <string name="manual_mirror">Spegla</string>
+    <string name="manual_mirror_horizontal">Vågrätt</string>
+    <string name="manual_mirror_vertical">Lodrätt</string>
+    <string name="manual_fade_in">Tona in</string>
+    <string name="manual_fade_out">Tona ut</string>
+    <string name="manual_frame">Ram</string>
+    <string name="manual_frame_keep">Behåll</string>
+    <string name="manual_motion_blur">Rörelseoskärpa</string>
+    <string name="manual_off">Av</string>
+    <string name="manual_light">Svag</string>
+    <string name="manual_strong">Stark</string>
+    <string name="manual_effects_audio">Ljudeffekter</string>
+    <string name="manual_volume">Volym</string>
+    <string name="manual_echo">Eko</string>
+    <string name="manual_denoise">Brusreducering</string>
+    <string name="manual_reverse_sound">Omvänt ljud</string>
+    <string name="manual_sample_rate">Samplingsfrekvens</string>
+    <string name="manual_channels">Kanaler</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automatisk</string>
+    <string name="refusal_manual_effects_copy">Kopiering skickar strömmen orörd vidare, så effekter och ljudändringar kan inte tillämpas på den. Välj en kodare i stället.</string>
+    <string name="note_custom_audio_auto">Avancerat: endast ljud (%1$s, kodarens standardbithastighet).</string>
     <string name="mc_copy">Kopiera (ingen omkodning)</string>
     <string name="mc_h264_hw">H.264 · maskinvara</string>
     <string name="mc_hevc_hw">H.265 · maskinvara</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Fotodetaljer (EXIF)</string>
     <string name="img_exif_remove">Ta bort</string>
     <string name="img_exif_keep">Behåll</string>
-    <string name="preset_custom_label">Anpassad · manuella inställningar</string>
+    <string name="preset_custom_label">Avancerat · alla inställningar</string>
     <string name="preset_custom_desc">Ditt eget format: behållare, kodekar, bithastighet, upplösning.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Förminskat foto (%1$s, detaljer borttagna).</string>
     <string name="note_image_convert">Konverterat foto (%1$s).</string>
     <string name="note_hw_encode">Maskinvarukodning (%1$s) på %2$s med %3$s Mbps. Avkodning: %4$s.</string>
-    <string name="note_custom_audio">Anpassad: endast ljud (%1$s %2$dk).</string>
-    <string name="note_custom_full">Anpassad: %1$s · video %2$s · ljud %3$s. Avkodning: %4$s.</string>
-    <string name="refusal_custom_path">Anpassade jobb byggs från de manuella alternativen, inte från förinställningsvägen.</string>
+    <string name="note_custom_audio">Avancerat: endast ljud (%1$s %2$dk).</string>
+    <string name="note_custom_full">Avancerat: %1$s · video %2$s · ljud %3$s. Avkodning: %4$s.</string>
+    <string name="refusal_custom_path">Avancerade jobb byggs från de avancerade alternativen, inte från förinställningsvägen.</string>
     <string name="refusal_trim_times">Välj en start- och sluttid först. Klippning behöver båda.</string>
     <string name="refusal_speed_missing">Välj en hastighet först.</string>
     <string name="refusal_reverse_long">Baklänges fungerar på videor upp till 10 minuter. Den här är längre.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Längden på den här videon är okänd, så en storlek kan inte anpassas.</string>
     <string name="refusal_fit_unreachable">Den här videon kan inte göras så liten. Välj en större storlek.</string>
     <string name="refusal_no_hw_encoder">Den här telefonen har ingen maskinvarukodare för %1$s, så maskinvaruförinställningen kan inte köras. Programvaruförinställningen kan fortfarande göra den här konverteringen på processorn.</string>
-    <string name="refusal_no_hw_encoder_manual">Den här telefonen har ingen maskinvarukodare för %1$s, så den här anpassade inställningen kan inte köras.</string>
+    <string name="refusal_no_hw_encoder_manual">Den här telefonen har ingen hårdvarukodare för %1$s, så den här avancerade inställningen kan inte köras.</string>
     <string name="refusal_legacy_vp9_av1">Den gamla motorn (FFmpeg 6.0) har ingen maskinvarukodare för VP9 eller AV1. Välj programvarualternativet, eller H.264 / HEVC-maskinvara.</string>
     <string name="refusal_audio_only_codec">Utdata med endast ljud behöver en ljudkodek. Välj AAC, MP3 eller Opus.</string>
     <string name="refusal_pick_audio">Välj en ljudkodek.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">WebM-ljud måste vara Opus, kopierat eller inget. AAC och MP3 får inte plats i WebM.</string>
     <string name="decode_hw">maskinvara (%1$s på %2$s)</string>
     <string name="decode_cpu_retry">Processor (försökte igen efter att maskinvaruavkodaren misslyckades)</string>
-    <string name="decode_cpu_choice">Processor (ditt val i Anpassade inställningar)</string>
+    <string name="decode_cpu_choice">CPU (ditt val i Avancerade inställningar)</string>
     <string name="decode_cpu_no_path">Processor (ingen maskinvaruavkodningsväg för %1$s)</string>
     <string name="decode_this_input">den här inmatningen</string>
     <string name="decode_cpu_no_decoder">Processor (den här telefonen har ingen maskinvaruavkodare för %1$s)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Felsökningslogg. Tryck på loggen för att spara den i Download/HWA Converter</string>
     <string name="job_debug_log_saved">Felsökningslogg. Sparad i Download/HWA Converter</string>
     <string name="job_share_log">Dela logg</string>
+    <string name="settings_diagnostics">Diagnostik</string>
+    <string name="settings_app_log">Applogg</string>
+    <string name="settings_app_log_body">En löpande översikt över vad appen gör, lagrad endast på den här telefonen. Om något går fel, dela den med rapporten.</string>
+    <string name="settings_crash_reports">Kraschrapporter</string>
+    <string name="settings_crash_none">Inga sparade. När appen kraschar sparas rapporten här och i Hämtade filer.</string>
+    <string name="settings_share_crash_title">Dela kraschrapport</string>
     <string name="share_debug_log_title">Dela felsökningslogg</string>
     <string name="share_file_title">Dela konverterad fil</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Ljust</string>
     <string name="theme_dark">Mörkt</string>
+    <string name="settings_pure_black">Rent svart mörkt läge</string>
+    <string name="settings_pure_black_hint">I mörkt läge blir bakgrunder helt svarta, för AMOLED-skärmar. Färger och övergångar förblir.</string>
     <string name="theme_following_dark">Följer din telefon. Den är i mörkt läge just nu.</string>
     <string name="theme_following_light">Följer din telefon. Den är i ljust läge just nu.</string>
     <string name="settings_color_scheme">Färgschema</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Lägg till filer</string>
     <string name="tour_add_body">Tryck på den här knappen och välj dina filer. Inget startar ännu. De väntar tills du trycker på Start.</string>
     <string name="tour_pick_title">Välj en konvertering</string>
-    <string name="tour_pick_body">När du har valt filer visas konverteringsmenyn. Maskinvaruförinställningar är snabba och snälla mot batteriet. Programvaruförinställningar är långsammare men ger bästa kvalitet. Anpassad låter dig ställa in allt själv.</string>
+    <string name="tour_pick_body">När du har valt filer visas konverteringsmenyn. Hårdvaruförinställningar är snabba och skonsamma mot batteriet. Mjukvaruförinställningar är långsammare men ger bäst kvalitet. Avancerat låter dig ställa in allt själv.</string>
     <string name="tour_start_title">Starta när du är redo</string>
     <string name="tour_start_body">När du har valt filer och en konvertering visas en Start-knapp under Lägg till filer. Tryck på den för att börja. Fram till dess körs inget.</string>
     <string name="tour_queue_title">Fliken Kö</string>

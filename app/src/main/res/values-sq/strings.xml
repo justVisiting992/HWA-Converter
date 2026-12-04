@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Fillo %1$d konvertimet</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Cilësime manuale</string>
+    <string name="manual_title">Cilësimet e përparuara</string>
+    <string name="manual_close">Mbyll</string>
     <string name="manual_video">Video</string>
     <string name="manual_container">Kontejneri</string>
     <string name="manual_bitrate_label">Shkalla e biteve të videos (kbps). Bosh do të thotë automatike</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Shkalla e biteve të audios (kbps)</string>
     <string name="manual_hw_decode">Dekodim me harduer</string>
     <string name="manual_hw_decode_body">Dekodon në motorin e medias kur ky telefon ka një dekodues për kodekun e skedarit.</string>
+    <string name="manual_frame_rate">Shpejtësia e kuadrove</string>
+    <string name="manual_encoder_speed">Shpejtësia e koduesit</string>
+    <string name="manual_speed_fast">E shpejtë</string>
+    <string name="manual_speed_balanced">E balancuar</string>
+    <string name="manual_speed_slow">E ngadaltë</string>
+    <string name="manual_effects_video">Efekte videoje</string>
+    <string name="manual_rotate">Rrotullo</string>
+    <string name="manual_mirror">Pasqyrë</string>
+    <string name="manual_mirror_horizontal">Horizontale</string>
+    <string name="manual_mirror_vertical">Vertikale</string>
+    <string name="manual_fade_in">Shfaqje graduale</string>
+    <string name="manual_fade_out">Zhdukje graduale</string>
+    <string name="manual_frame">Kuadër</string>
+    <string name="manual_frame_keep">Mbaj</string>
+    <string name="manual_motion_blur">Turbullim lëvizjeje</string>
+    <string name="manual_off">Joaktiv</string>
+    <string name="manual_light">I lehtë</string>
+    <string name="manual_strong">I fortë</string>
+    <string name="manual_effects_audio">Efekte audioje</string>
+    <string name="manual_volume">Volumi</string>
+    <string name="manual_echo">Jehonë</string>
+    <string name="manual_denoise">Ulja e zhurmës</string>
+    <string name="manual_reverse_sound">Tingull i kthyer</string>
+    <string name="manual_sample_rate">Frekuenca e kampionimit</string>
+    <string name="manual_channels">Kanale</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automatike</string>
+    <string name="refusal_manual_effects_copy">Kopjimi e kalon rrjedhën të paprekur, ndaj efektet dhe ndryshimet e tingullit nuk mund të zbatohen mbi të. Zgjidhni një kodues në vend të kësaj.</string>
+    <string name="note_custom_audio_auto">Të përparuara: vetëm audio (%1$s, shpejtësia e parazgjedhur e biteve e koduesit).</string>
     <string name="mc_copy">Kopjo (pa rikodim)</string>
     <string name="mc_h264_hw">H.264 · harduer</string>
     <string name="mc_hevc_hw">H.265 · harduer</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Detajet e fotos (EXIF)</string>
     <string name="img_exif_remove">Hiq</string>
     <string name="img_exif_keep">Mbaj</string>
-    <string name="preset_custom_label">I personalizuar · cilësime manuale</string>
+    <string name="preset_custom_label">Të përparuara · të gjitha cilësimet</string>
     <string name="preset_custom_desc">Formati yt: kontejneri, kodekët, shkalla e biteve, rezolucioni.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Foto e zvogëluar (%1$s, detajet u hoqën).</string>
     <string name="note_image_convert">Foto e konvertuar (%1$s).</string>
     <string name="note_hw_encode">Kodim me harduer (%1$s) në %2$s me %3$s Mbps. Dekodimi: %4$s.</string>
-    <string name="note_custom_audio">I personalizuar: vetëm audio (%1$s %2$dk).</string>
-    <string name="note_custom_full">I personalizuar: %1$s · video %2$s · audio %3$s. Dekodimi: %4$s.</string>
-    <string name="refusal_custom_path">Punët e personalizuara ndërtohen nga opsionet manuale, jo nga rruga e paracaktimeve.</string>
+    <string name="note_custom_audio">Të përparuara: vetëm audio (%1$s %2$dk).</string>
+    <string name="note_custom_full">Të përparuara: %1$s · video %2$s · audio %3$s. Dekodimi: %4$s.</string>
+    <string name="refusal_custom_path">Punët e përparuara ndërtohen nga opsionet e përparuara, jo nga rruga e paravendosjeve.</string>
     <string name="refusal_trim_times">Zgjidh fillimisht një kohë fillimi dhe një kohë fundi. Prerja i kërkon të dyja.</string>
     <string name="refusal_speed_missing">Zgjidhni së pari një shpejtësi.</string>
     <string name="refusal_reverse_long">Kthimi mbrapsht punon në video deri në 10 minuta. Kjo është më e gjatë.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Gjatësia e kësaj videoje nuk dihet, ndaj nuk mund të përshtatet një madhësi.</string>
     <string name="refusal_fit_unreachable">Kjo video nuk mund të bëhet kaq e vogël. Zgjidh një madhësi më të madhe.</string>
     <string name="refusal_no_hw_encoder">Ky telefon nuk ka kodues hardueri %1$s, kështu që paracaktimi i harduerit nuk mund të ekzekutohet. Paracaktimi i softuerit mund ta bëjë ende këtë konvertim në CPU.</string>
-    <string name="refusal_no_hw_encoder_manual">Ky telefon nuk ka kodues hardueri %1$s, kështu që ky cilësim i personalizuar nuk mund të ekzekutohet.</string>
+    <string name="refusal_no_hw_encoder_manual">Ky telefon nuk ka kodues hardueri %1$s, ndaj ky cilësim i përparuar nuk mund të funksionojë.</string>
     <string name="refusal_legacy_vp9_av1">Motori i vjetër (FFmpeg 6.0) nuk ka kodues hardueri VP9 as AV1. Zgjidh opsionin e softuerit, ose harduerin H.264 / HEVC.</string>
     <string name="refusal_audio_only_codec">Dalja vetëm audio kërkon një kodek audioje. Zgjidh AAC, MP3 ose Opus.</string>
     <string name="refusal_pick_audio">Zgjidh një kodek audioje.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">Audioja e WebM duhet të jetë Opus, e kopjuar, ose asnjë. AAC dhe MP3 nuk futen në WebM.</string>
     <string name="decode_hw">harduer (%1$s në %2$s)</string>
     <string name="decode_cpu_retry">CPU (u riprovua pasi dekoduesi i harduerit dështoi)</string>
-    <string name="decode_cpu_choice">CPU (zgjedhja jote te cilësimet e personalizuara)</string>
+    <string name="decode_cpu_choice">CPU (zgjedhja juaj në cilësimet e përparuara)</string>
     <string name="decode_cpu_no_path">CPU (asnjë rrugë dekoduesi hardueri për %1$s)</string>
     <string name="decode_this_input">kjo hyrje</string>
     <string name="decode_cpu_no_decoder">CPU (ky telefon nuk ka dekodues hardueri %1$s)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Regjistri i korrigjimit. Prek regjistrin për ta ruajtur te Download/HWA Converter</string>
     <string name="job_debug_log_saved">Regjistri i korrigjimit. U ruajt te Download/HWA Converter</string>
     <string name="job_share_log">Ndaj regjistrin</string>
+    <string name="settings_diagnostics">Diagnostika</string>
+    <string name="settings_app_log">Regjistri i aplikacionit</string>
+    <string name="settings_app_log_body">Një regjistrim i vazhdueshëm i veprimeve të aplikacionit, i ruajtur vetëm në këtë telefon. Nëse diçka shkon keq, ndajeni atë me raportin.</string>
+    <string name="settings_crash_reports">Raportet e rrëzimit</string>
+    <string name="settings_crash_none">Asnjë i ruajtur. Kur aplikacioni rrëzohet, raporti i tij ruhet këtu dhe te Shkarkimet.</string>
+    <string name="settings_share_crash_title">Ndaj raportin e rrëzimit</string>
     <string name="share_debug_log_title">Ndaj regjistrin e korrigjimit</string>
     <string name="share_file_title">Ndaj skedarin e konvertuar</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Sistemi</string>
     <string name="theme_light">E çelët</string>
     <string name="theme_dark">E errët</string>
+    <string name="settings_pure_black">Regjimi i errët me të zezë të pastër</string>
+    <string name="settings_pure_black_hint">Në regjimin e errët, sfondet bëhen të zeza të pastra, për ekranet AMOLED. Ngjyrat dhe gradientët mbeten.</string>
     <string name="theme_following_dark">Ndjek telefonin tënd. Tani është në modalitetin e errët.</string>
     <string name="theme_following_light">Ndjek telefonin tënd. Tani është në modalitetin e çelët.</string>
     <string name="settings_color_scheme">Skema e ngjyrave</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Shto skedarë</string>
     <string name="tour_add_body">Prek këtë buton dhe zgjidh skedarët e tu. Asgjë nuk fillon ende. Ata presin derisa të prekësh Fillo.</string>
     <string name="tour_pick_title">Zgjidh një konvertim</string>
-    <string name="tour_pick_body">Kur zgjedh skedarë, shfaqet menyja e konvertimit. Paracaktimet e harduerit janë të shpejta dhe kursejnë baterinë. Paracaktimet e softuerit janë më të ngadalta por japin cilësinë më të mirë. I personalizuari të lë t\'i caktosh vetë të gjitha.</string>
+    <string name="tour_pick_body">Pasi zgjidhni skedarë, shfaqet menyja e konvertimit. Paravendosjet e harduerit janë të shpejta dhe kursejnë baterinë. Paravendosjet e softuerit janë më të ngadalta, por japin cilësinë më të mirë. Të përparuara ju lejon t\'i vendosni të gjitha vetë.</string>
     <string name="tour_start_title">Fillo kur të jesh gati</string>
     <string name="tour_start_body">Pasi të zgjedhësh skedarë dhe një konvertim, një buton Fillo shfaqet poshtë Shto skedarë. Preke për të filluar. Deri atëherë, asgjë nuk ekzekutohet.</string>
     <string name="tour_queue_title">Skeda Radha</string>

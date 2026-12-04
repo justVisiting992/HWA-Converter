@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Почати конвертацій: %1$d</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Ручні налаштування</string>
+    <string name="manual_title">Розширені налаштування</string>
+    <string name="manual_close">Закрити</string>
     <string name="manual_video">Відео</string>
     <string name="manual_container">Контейнер</string>
     <string name="manual_bitrate_label">Бітрейт відео (кбіт/с). Порожнє означає автоматично</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Бітрейт аудіо (кбіт/с)</string>
     <string name="manual_hw_decode">Апаратне декодування</string>
     <string name="manual_hw_decode_body">Декодує на медіарушії, коли цей телефон має декодер для кодека файлу.</string>
+    <string name="manual_frame_rate">Частота кадрів</string>
+    <string name="manual_encoder_speed">Швидкість кодувальника</string>
+    <string name="manual_speed_fast">Швидка</string>
+    <string name="manual_speed_balanced">Збалансована</string>
+    <string name="manual_speed_slow">Повільна</string>
+    <string name="manual_effects_video">Відеоефекти</string>
+    <string name="manual_rotate">Повернути</string>
+    <string name="manual_mirror">Дзеркально</string>
+    <string name="manual_mirror_horizontal">По горизонталі</string>
+    <string name="manual_mirror_vertical">По вертикалі</string>
+    <string name="manual_fade_in">Плавна поява</string>
+    <string name="manual_fade_out">Плавне зникнення</string>
+    <string name="manual_frame">Кадр</string>
+    <string name="manual_frame_keep">Зберегти</string>
+    <string name="manual_motion_blur">Розмиття руху</string>
+    <string name="manual_off">Вимк.</string>
+    <string name="manual_light">Слабке</string>
+    <string name="manual_strong">Сильне</string>
+    <string name="manual_effects_audio">Аудіоефекти</string>
+    <string name="manual_volume">Гучність</string>
+    <string name="manual_echo">Відлуння</string>
+    <string name="manual_denoise">Шумозаглушення</string>
+    <string name="manual_reverse_sound">Зворотний звук</string>
+    <string name="manual_sample_rate">Частота дискретизації</string>
+    <string name="manual_channels">Канали</string>
+    <string name="manual_channels_stereo">Стерео</string>
+    <string name="manual_channels_mono">Моно</string>
+    <string name="manual_auto">Автоматично</string>
+    <string name="refusal_manual_effects_copy">Копіювання передає потік без змін, тому ефекти та зміни звуку до нього застосувати не можна. Виберіть натомість кодувальник.</string>
+    <string name="note_custom_audio_auto">Розширені: лише аудіо (%1$s, бітрейт кодувальника за замовчуванням).</string>
     <string name="mc_copy">Копіювати (без перекодування)</string>
     <string name="mc_h264_hw">H.264 · апаратне</string>
     <string name="mc_hevc_hw">H.265 · апаратне</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Деталі фото (EXIF)</string>
     <string name="img_exif_remove">Видалити</string>
     <string name="img_exif_keep">Зберегти</string>
-    <string name="preset_custom_label">Власне · ручні налаштування</string>
+    <string name="preset_custom_label">Розширені · усі налаштування</string>
     <string name="preset_custom_desc">Ваш власний формат: контейнер, кодеки, бітрейт, роздільна здатність.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Зменшене фото (%1$s, деталі видалено).</string>
     <string name="note_image_convert">Перетворене фото (%1$s).</string>
     <string name="note_hw_encode">Апаратне кодування (%1$s) на %2$s при %3$s Mbps. Декодування: %4$s.</string>
-    <string name="note_custom_audio">Власне: лише аудіо (%1$s %2$dk).</string>
-    <string name="note_custom_full">Власне: %1$s · відео %2$s · аудіо %3$s. Декодування: %4$s.</string>
-    <string name="refusal_custom_path">Власні завдання створюються з ручних параметрів, а не через шлях пресетів.</string>
+    <string name="note_custom_audio">Розширені: лише аудіо (%1$s %2$dk).</string>
+    <string name="note_custom_full">Розширені: %1$s · відео %2$s · аудіо %3$s. Декодування: %4$s.</string>
+    <string name="refusal_custom_path">Розширені завдання створюються з розширених параметрів, а не зі шляху передустановок.</string>
     <string name="refusal_trim_times">Спочатку виберіть час початку й кінця. Обрізці потрібні обидва.</string>
     <string name="refusal_speed_missing">Спочатку виберіть швидкість.</string>
     <string name="refusal_reverse_long">Реверс працює для відео до 10 хвилин. Це довше.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Тривалість цього відео невідома, тому розмір підігнати неможливо.</string>
     <string name="refusal_fit_unreachable">Це відео не можна зробити таким маленьким. Виберіть більший розмір.</string>
     <string name="refusal_no_hw_encoder">Цей телефон не має апаратного кодера %1$s, тож апаратний пресет не може працювати. Програмний пресет усе одно може виконати цю конвертацію на CPU.</string>
-    <string name="refusal_no_hw_encoder_manual">Цей телефон не має апаратного кодера %1$s, тож це власне налаштування не може працювати.</string>
+    <string name="refusal_no_hw_encoder_manual">У цьому телефоні немає апаратного кодувальника %1$s, тому цей розширений параметр не може працювати.</string>
     <string name="refusal_legacy_vp9_av1">Застарілий рушій (FFmpeg 6.0) не має апаратного кодера VP9 чи AV1. Виберіть програмний варіант або апаратні H.264 / HEVC.</string>
     <string name="refusal_audio_only_codec">Вивід лише аудіо потребує аудіокодека. Виберіть AAC, MP3 або Opus.</string>
     <string name="refusal_pick_audio">Виберіть аудіокодек.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">Аудіо у WebM має бути Opus, скопійованим або відсутнім. AAC і MP3 не підходять для WebM.</string>
     <string name="decode_hw">апаратне (%1$s на %2$s)</string>
     <string name="decode_cpu_retry">CPU (повтор після збою апаратного декодера)</string>
-    <string name="decode_cpu_choice">CPU (ваш вибір у власних налаштуваннях)</string>
+    <string name="decode_cpu_choice">Процесор (ваш вибір у розширених налаштуваннях)</string>
     <string name="decode_cpu_no_path">CPU (немає шляху апаратного декодера для %1$s)</string>
     <string name="decode_this_input">цього вхідного файлу</string>
     <string name="decode_cpu_no_decoder">CPU (цей телефон не має апаратного декодера %1$s)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Журнал налагодження. Торкніться журналу, щоб зберегти його в Download/HWA Converter</string>
     <string name="job_debug_log_saved">Журнал налагодження. Збережено в Download/HWA Converter</string>
     <string name="job_share_log">Поділитися журналом</string>
+    <string name="settings_diagnostics">Діагностика</string>
+    <string name="settings_app_log">Журнал застосунку</string>
+    <string name="settings_app_log_body">Поточний запис дій застосунку, зберігається лише на цьому телефоні. Якщо щось піде не так, поділіться ним разом зі звітом.</string>
+    <string name="settings_crash_reports">Звіти про збої</string>
+    <string name="settings_crash_none">Немає збережених. Коли застосунок падає, його звіт зберігається тут і в «Завантаженнях».</string>
+    <string name="settings_share_crash_title">Поділитися звітом про збій</string>
     <string name="share_debug_log_title">Поділитися журналом налагодження</string>
     <string name="share_file_title">Поділитися конвертованим файлом</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Системна</string>
     <string name="theme_light">Світла</string>
     <string name="theme_dark">Темна</string>
+    <string name="settings_pure_black">Чисто чорний темний режим</string>
+    <string name="settings_pure_black_hint">У темному режимі фони стають чисто чорними, для AMOLED-екранів. Кольори та градієнти залишаються.</string>
     <string name="theme_following_dark">Відповідає вашому телефону. Зараз він у темному режимі.</string>
     <string name="theme_following_light">Відповідає вашому телефону. Зараз він у світлому режимі.</string>
     <string name="settings_color_scheme">Колірна схема</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Додати файли</string>
     <string name="tour_add_body">Натисніть цю кнопку й виберіть файли. Ще нічого не починається. Вони чекатимуть, доки ви натиснете «Почати».</string>
     <string name="tour_pick_title">Виберіть конвертацію</string>
-    <string name="tour_pick_body">Коли ви виберете файли, з’явиться меню конверсії. Апаратні пресети швидкі та економлять заряд. Програмні пресети повільніші, але дають найкращу якість. «Власне» дозволяє налаштувати все самостійно.</string>
+    <string name="tour_pick_body">Коли ви виберете файли, з\'явиться меню перетворення. Апаратні передустановки швидкі та бережуть батарею. Програмні передустановки повільніші, але дають найкращу якість. Розширені дозволяють налаштувати все самостійно.</string>
     <string name="tour_start_title">Починайте, коли будете готові</string>
     <string name="tour_start_body">Після вибору файлів і конверсії під кнопкою «Додати файли» з’явиться кнопка «Почати». Натисніть її, щоб розпочати. До того нічого не працює.</string>
     <string name="tour_queue_title">Вкладка «Черга»</string>

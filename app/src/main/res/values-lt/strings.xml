@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Pradėti %1$d konvertavimus</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Rankiniai nustatymai</string>
+    <string name="manual_title">Išplėstiniai nustatymai</string>
+    <string name="manual_close">Uždaryti</string>
     <string name="manual_video">Vaizdas</string>
     <string name="manual_container">Konteineris</string>
     <string name="manual_bitrate_label">Vaizdo bitų sparta (kbps). Tuščia reiškia automatiškai</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Garso bitų sparta (kbps)</string>
     <string name="manual_hw_decode">Aparatinis dekodavimas</string>
     <string name="manual_hw_decode_body">Dekoduoti medijos varikliu, kai telefonas turi failo kodeko dekoderį.</string>
+    <string name="manual_frame_rate">Kadrų dažnis</string>
+    <string name="manual_encoder_speed">Kodavimo greitis</string>
+    <string name="manual_speed_fast">Greita</string>
+    <string name="manual_speed_balanced">Subalansuota</string>
+    <string name="manual_speed_slow">Lėta</string>
+    <string name="manual_effects_video">Vaizdo efektai</string>
+    <string name="manual_rotate">Pasukti</string>
+    <string name="manual_mirror">Veidrodis</string>
+    <string name="manual_mirror_horizontal">Horizontaliai</string>
+    <string name="manual_mirror_vertical">Vertikaliai</string>
+    <string name="manual_fade_in">Palaipsnis atsiradimas</string>
+    <string name="manual_fade_out">Palaipsnis išnykimas</string>
+    <string name="manual_frame">Kadras</string>
+    <string name="manual_frame_keep">Palikti</string>
+    <string name="manual_motion_blur">Judesio suliejimas</string>
+    <string name="manual_off">Išjungta</string>
+    <string name="manual_light">Silpna</string>
+    <string name="manual_strong">Stipri</string>
+    <string name="manual_effects_audio">Garso efektai</string>
+    <string name="manual_volume">Garsumas</string>
+    <string name="manual_echo">Aidas</string>
+    <string name="manual_denoise">Triukšmo mažinimas</string>
+    <string name="manual_reverse_sound">Atvirkštinis garsas</string>
+    <string name="manual_sample_rate">Diskretizavimo dažnis</string>
+    <string name="manual_channels">Kanalai</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automatinis</string>
+    <string name="refusal_manual_effects_copy">Kopijavimas perduoda srautą nepakeistą, todėl jam negalima pritaikyti efektų ir garso pakeitimų. Vietoj to pasirinkite koduotuvą.</string>
+    <string name="note_custom_audio_auto">Išplėstiniai: tik garsas (%1$s, numatytoji koduotuvo sparta).</string>
     <string name="mc_copy">Kopijuoti (be perkodavimo)</string>
     <string name="mc_h264_hw">H.264 · aparatinis</string>
     <string name="mc_hevc_hw">H.265 · aparatinis</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Nuotraukos duomenys (EXIF)</string>
     <string name="img_exif_remove">Pašalinti</string>
     <string name="img_exif_keep">Palikti</string>
-    <string name="preset_custom_label">Pasirinktinis · rankiniai nustatymai</string>
+    <string name="preset_custom_label">Išplėstiniai · visi nustatymai</string>
     <string name="preset_custom_desc">Jūsų formatas: konteineris, kodekai, bitų sparta, raiška.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Sumažinta nuotrauka (%1$s, duomenys pašalinti).</string>
     <string name="note_image_convert">Konvertuota nuotrauka (%1$s).</string>
     <string name="note_hw_encode">Aparatinis kodavimas (%1$s) įrenginyje %2$s esant %3$s Mbps. Dekodavimas: %4$s.</string>
-    <string name="note_custom_audio">Pasirinktinis: tik garsas (%1$s %2$dk).</string>
-    <string name="note_custom_full">Pasirinktinis: %1$s · vaizdas %2$s · garsas %3$s. Dekodavimas: %4$s.</string>
-    <string name="refusal_custom_path">Pasirinktinės užduotys kuriamos iš rankinių parinkčių, o ne iš išankstinių nustatymų kelio.</string>
+    <string name="note_custom_audio">Išplėstiniai: tik garsas (%1$s %2$dk).</string>
+    <string name="note_custom_full">Išplėstiniai: %1$s · vaizdas %2$s · garsas %3$s. Dekodavimas: %4$s.</string>
+    <string name="refusal_custom_path">Išplėstinės užduotys sudaromos iš išplėstinių parinkčių, o ne iš ankstinių nustatymų kelio.</string>
     <string name="refusal_trim_times">Pirmiausia pasirinkite pradžios ir pabaigos laiką. Apkarpymui reikia abiejų.</string>
     <string name="refusal_speed_missing">Pirmiausia pasirinkite greitį.</string>
     <string name="refusal_reverse_long">Apvertimas veikia vaizdo įrašams iki 10 minučių. Šis ilgesnis.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Šio vaizdo įrašo trukmė nežinoma, todėl dydžio pritaikyti negalima.</string>
     <string name="refusal_fit_unreachable">Šio vaizdo įrašo negalima padaryti tokio mažo. Pasirinkite didesnį dydį.</string>
     <string name="refusal_no_hw_encoder">Šis telefonas neturi aparatinio %1$s koduotojo, todėl aparatinis išankstinis nustatymas negali veikti. Programinis nustatymas vis tiek gali atlikti šį konvertavimą procesoriuje.</string>
-    <string name="refusal_no_hw_encoder_manual">Šis telefonas neturi aparatinio %1$s koduotojo, todėl šis pasirinktinis nustatymas negali veikti.</string>
+    <string name="refusal_no_hw_encoder_manual">Šis telefonas neturi aparatinio %1$s koduotuvo, todėl šis išplėstinis nustatymas negali veikti.</string>
     <string name="refusal_legacy_vp9_av1">Senasis variklis (FFmpeg 6.0) neturi aparatinio VP9 ar AV1 koduotojo. Pasirinkite programinę parinktį arba aparatinį H.264 / HEVC.</string>
     <string name="refusal_audio_only_codec">Tik garso išvestis reikalauja garso kodeko. Pasirinkite AAC, MP3 arba Opus.</string>
     <string name="refusal_pick_audio">Pasirinkite garso kodeką.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">WebM garsas turi būti Opus, kopijuotas arba jokio. AAC ir MP3 netinka WebM.</string>
     <string name="decode_hw">aparatinis (%1$s įrenginyje %2$s)</string>
     <string name="decode_cpu_retry">Procesorius (pakartota po aparatinio dekoderio gedimo)</string>
-    <string name="decode_cpu_choice">Procesorius (jūsų pasirinkimas pasirinktiniuose nustatymuose)</string>
+    <string name="decode_cpu_choice">Procesorius (jūsų pasirinkimas išplėstiniuose nustatymuose)</string>
     <string name="decode_cpu_no_path">Procesorius (nėra aparatinio dekoderio kelio %1$s)</string>
     <string name="decode_this_input">šiai įvesčiai</string>
     <string name="decode_cpu_no_decoder">Procesorius (šis telefonas neturi aparatinio %1$s dekoderio)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Derinimo žurnalas. Palieskite žurnalą, kad įrašytumėte jį į Download/HWA Converter</string>
     <string name="job_debug_log_saved">Derinimo žurnalas. Įrašytas į Download/HWA Converter</string>
     <string name="job_share_log">Bendrinti žurnalą</string>
+    <string name="settings_diagnostics">Diagnostika</string>
+    <string name="settings_app_log">Programėlės žurnalas</string>
+    <string name="settings_app_log_body">Nuolatinis įrašas, ką programėlė daro, saugomas tik šiame telefone. Jei kas nors nepavyks, bendrinkite jį kartu su ataskaita.</string>
+    <string name="settings_crash_reports">Strigimo ataskaitos</string>
+    <string name="settings_crash_none">Nėra išsaugotų. Kai programėlė striga, jos ataskaita išsaugoma čia ir Atsisiuntimuose.</string>
+    <string name="settings_share_crash_title">Bendrinti strigimo ataskaitą</string>
     <string name="share_debug_log_title">Bendrinti derinimo žurnalą</string>
     <string name="share_file_title">Bendrinti konvertuotą failą</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Sisteminė</string>
     <string name="theme_light">Šviesi</string>
     <string name="theme_dark">Tamsi</string>
+    <string name="settings_pure_black">Gryna juoda tamsioji veiksena</string>
+    <string name="settings_pure_black_hint">Tamsiojoje veiksenoje fonai tampa grynai juodi, AMOLED ekranams. Spalvos ir gradientai lieka.</string>
     <string name="theme_following_dark">Seka jūsų telefoną. Šiuo metu jis veikia tamsiuoju režimu.</string>
     <string name="theme_following_light">Seka jūsų telefoną. Šiuo metu jis veikia šviesiuoju režimu.</string>
     <string name="settings_color_scheme">Spalvų schema</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Pridėti failus</string>
     <string name="tour_add_body">Palieskite šį mygtuką ir pasirinkite failus. Dar niekas neprasideda. Jie laukia, kol paliesite „Pradėti“.</string>
     <string name="tour_pick_title">Pasirinkite konvertavimą</string>
-    <string name="tour_pick_body">Pasirinkus failus, pasirodo konvertavimo meniu. Aparatiniai nustatymai yra greiti ir tausoja akumuliatorių. Programiniai nustatymai lėtesni, bet suteikia geriausią kokybę. „Pasirinktinis“ leidžia viską nustatyti patiems.</string>
+    <string name="tour_pick_body">Kai pasirenkate failus, pasirodo konvertavimo meniu. Aparatinės įrangos išankstiniai nustatymai yra greiti ir tausoja akumuliatorių. Programinės įrangos nustatymai lėtesni, bet duoda geriausią kokybę. Išplėstiniai leidžia viską nustatyti pačiam.</string>
     <string name="tour_start_title">Pradėkite, kai būsite pasirengę</string>
     <string name="tour_start_body">Pasirinkus failus ir konvertavimą, po „Pridėti failus“ atsiranda mygtukas „Pradėti“. Palieskite jį, kad pradėtumėte. Iki tol niekas nevyksta.</string>
     <string name="tour_queue_title">Skirtukas „Eilė“</string>

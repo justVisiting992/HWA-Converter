@@ -64,7 +64,8 @@
     <string name="start_conversions_n">Start %1$d conversions</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Manual settings</string>
+    <string name="manual_title">Advanced settings</string>
+    <string name="manual_close">Close</string>
     <string name="manual_video">Video</string>
     <string name="manual_container">Container</string>
     <string name="manual_bitrate_label">Video bitrate (kbps). Blank means auto</string>
@@ -75,6 +76,36 @@
     <string name="manual_audio_bitrate">Audio bitrate (kbps)</string>
     <string name="manual_hw_decode">Hardware decode</string>
     <string name="manual_hw_decode_body">Decode on the media engine when this phone has a decoder for the file\'s codec.</string>
+    <string name="manual_frame_rate">Frame rate</string>
+    <string name="manual_encoder_speed">Encoder speed</string>
+    <string name="manual_speed_fast">Fast</string>
+    <string name="manual_speed_balanced">Balanced</string>
+    <string name="manual_speed_slow">Slow</string>
+    <string name="manual_effects_video">Video effects</string>
+    <string name="manual_rotate">Rotate</string>
+    <string name="manual_mirror">Mirror</string>
+    <string name="manual_mirror_horizontal">Horizontal</string>
+    <string name="manual_mirror_vertical">Vertical</string>
+    <string name="manual_fade_in">Fade in</string>
+    <string name="manual_fade_out">Fade out</string>
+    <string name="manual_frame">Frame</string>
+    <string name="manual_frame_keep">Keep</string>
+    <string name="manual_motion_blur">Motion blur</string>
+    <string name="manual_off">Off</string>
+    <string name="manual_light">Light</string>
+    <string name="manual_strong">Strong</string>
+    <string name="manual_effects_audio">Audio effects</string>
+    <string name="manual_volume">Volume</string>
+    <string name="manual_echo">Echo</string>
+    <string name="manual_denoise">Noise reduction</string>
+    <string name="manual_reverse_sound">Reverse sound</string>
+    <string name="manual_sample_rate">Sample rate</string>
+    <string name="manual_channels">Channels</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Auto</string>
+    <string name="refusal_manual_effects_copy">Copy passes a stream through untouched, so the effects and sound changes cannot be applied to it. Choose an encoder instead.</string>
+    <string name="note_custom_audio_auto">Advanced: audio only (%1$s, the encoder\'s default bitrate).</string>
     <string name="mc_copy">Copy (no re-encode)</string>
     <string name="mc_h264_hw">H.264 · hardware</string>
     <string name="mc_hevc_hw">H.265 · hardware</string>
@@ -148,7 +179,7 @@
     <string name="img_exif">Photo details (EXIF)</string>
     <string name="img_exif_remove">Remove</string>
     <string name="img_exif_keep">Keep</string>
-    <string name="preset_custom_label">Custom · manual settings</string>
+    <string name="preset_custom_label">Advanced · all settings</string>
     <string name="preset_custom_desc">Your own format: container, codecs, bitrate, resolution.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -170,9 +201,9 @@
     <string name="note_image_shrink">Shrunk photo (%1$s, details removed).</string>
     <string name="note_image_convert">Converted photo (%1$s).</string>
     <string name="note_hw_encode">Hardware encode (%1$s) on %2$s at %3$s Mbps. Decode: %4$s.</string>
-    <string name="note_custom_audio">Custom: audio only (%1$s %2$dk).</string>
-    <string name="note_custom_full">Custom: %1$s · video %2$s · audio %3$s. Decode: %4$s.</string>
-    <string name="refusal_custom_path">Custom jobs are built from the manual options, not the preset path.</string>
+    <string name="note_custom_audio">Advanced: audio only (%1$s %2$dk).</string>
+    <string name="note_custom_full">Advanced: %1$s · video %2$s · audio %3$s. Decode: %4$s.</string>
+    <string name="refusal_custom_path">Advanced jobs are built from the advanced options, not the preset path.</string>
     <string name="refusal_trim_times">Pick a start and end time first. Trim needs both.</string>
     <string name="refusal_speed_missing">Pick a speed first.</string>
     <string name="refusal_reverse_long">Reverse works on videos up to 10 minutes. This one is longer.</string>
@@ -183,7 +214,7 @@
     <string name="refusal_fit_unknown">The length of this video is not known, so a size cannot be fitted.</string>
     <string name="refusal_fit_unreachable">This video cannot be made that small. Pick a larger size.</string>
     <string name="refusal_no_hw_encoder">This phone has no hardware %1$s encoder, so the hardware preset cannot run. The software preset can still do this conversion on the CPU.</string>
-    <string name="refusal_no_hw_encoder_manual">This phone has no hardware %1$s encoder, so this custom setting cannot run.</string>
+    <string name="refusal_no_hw_encoder_manual">This phone has no hardware %1$s encoder, so this advanced setting cannot run.</string>
     <string name="refusal_legacy_vp9_av1">The legacy engine (FFmpeg 6.0) has no VP9 or AV1 hardware encoder. Pick the software option, or H.264 / HEVC hardware.</string>
     <string name="refusal_audio_only_codec">Audio-only output needs an audio codec. Pick AAC, MP3 or Opus.</string>
     <string name="refusal_pick_audio">Pick an audio codec.</string>
@@ -191,7 +222,7 @@
     <string name="refusal_webm_audio">WebM audio must be Opus, copied, or none. AAC and MP3 do not fit WebM.</string>
     <string name="decode_hw">hardware (%1$s on %2$s)</string>
     <string name="decode_cpu_retry">CPU (retried after the hardware decoder failed)</string>
-    <string name="decode_cpu_choice">CPU (your choice in Custom settings)</string>
+    <string name="decode_cpu_choice">CPU (your choice in Advanced settings)</string>
     <string name="decode_cpu_no_path">CPU (no hardware decoder path for %1$s)</string>
     <string name="decode_this_input">this input</string>
     <string name="decode_cpu_no_decoder">CPU (this phone has no hardware %1$s decoder)</string>
@@ -226,6 +257,12 @@
     <string name="job_debug_log_save">Debug log. Tap the log to save it to Download/HWA Converter</string>
     <string name="job_debug_log_saved">Debug log. Saved to Download/HWA Converter</string>
     <string name="job_share_log">Share log</string>
+    <string name="settings_diagnostics">Diagnostics</string>
+    <string name="settings_app_log">App log</string>
+    <string name="settings_app_log_body">A running record of what the app does, kept only on this phone. If something goes wrong, share it with the report.</string>
+    <string name="settings_crash_reports">Crash reports</string>
+    <string name="settings_crash_none">None saved. When the app crashes, its report is saved here and in Downloads.</string>
+    <string name="settings_share_crash_title">Share crash report</string>
     <string name="share_debug_log_title">Share debug log</string>
     <string name="share_file_title">Share converted file</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -260,6 +297,8 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="settings_pure_black">Pure black dark mode</string>
+    <string name="settings_pure_black_hint">In dark mode, backgrounds become pure black, for AMOLED screens. Colors and gradients stay.</string>
     <string name="theme_following_dark">Following your phone. It is in dark mode right now.</string>
     <string name="theme_following_light">Following your phone. It is in light mode right now.</string>
     <string name="settings_color_scheme">Color scheme</string>
@@ -293,7 +332,7 @@
     <string name="tour_add_title">Add files</string>
     <string name="tour_add_body">Tap this button and pick your files. Nothing starts yet. They wait until you tap Start.</string>
     <string name="tour_pick_title">Pick a conversion</string>
-    <string name="tour_pick_body">Once you pick files, the conversion menu appears. Hardware presets are fast and easy on the battery. Software presets are slower but give the best quality. Custom lets you set everything yourself.</string>
+    <string name="tour_pick_body">Once you pick files, the conversion menu appears. Hardware presets are fast and easy on the battery. Software presets are slower but give the best quality. Advanced lets you set everything yourself.</string>
     <string name="tour_start_title">Start when you\'re ready</string>
     <string name="tour_start_body">After you pick files and choose a conversion, a Start button appears under Add files. Tap it to begin. Until then, nothing runs.</string>
     <string name="tour_queue_title">The Queue tab</string>

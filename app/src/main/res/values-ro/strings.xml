@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Pornește %1$d conversii</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Setări manuale</string>
+    <string name="manual_title">Setări avansate</string>
+    <string name="manual_close">Închide</string>
     <string name="manual_video">Video</string>
     <string name="manual_container">Container</string>
     <string name="manual_bitrate_label">Bitrate video (kbps). Gol înseamnă automat</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Bitrate audio (kbps)</string>
     <string name="manual_hw_decode">Decodare hardware</string>
     <string name="manual_hw_decode_body">Decodare pe motorul media atunci când telefonul are un decodor pentru codecul fișierului.</string>
+    <string name="manual_frame_rate">Rată de cadre</string>
+    <string name="manual_encoder_speed">Viteza codificatorului</string>
+    <string name="manual_speed_fast">Rapidă</string>
+    <string name="manual_speed_balanced">Echilibrată</string>
+    <string name="manual_speed_slow">Lentă</string>
+    <string name="manual_effects_video">Efecte video</string>
+    <string name="manual_rotate">Rotește</string>
+    <string name="manual_mirror">Oglindă</string>
+    <string name="manual_mirror_horizontal">Orizontal</string>
+    <string name="manual_mirror_vertical">Vertical</string>
+    <string name="manual_fade_in">Apariție treptată</string>
+    <string name="manual_fade_out">Dispariție treptată</string>
+    <string name="manual_frame">Cadru</string>
+    <string name="manual_frame_keep">Păstrează</string>
+    <string name="manual_motion_blur">Neclaritate de mișcare</string>
+    <string name="manual_off">Dezactivat</string>
+    <string name="manual_light">Ușor</string>
+    <string name="manual_strong">Puternic</string>
+    <string name="manual_effects_audio">Efecte audio</string>
+    <string name="manual_volume">Volum</string>
+    <string name="manual_echo">Ecou</string>
+    <string name="manual_denoise">Reducerea zgomotului</string>
+    <string name="manual_reverse_sound">Sunet inversat</string>
+    <string name="manual_sample_rate">Frecvență de eșantionare</string>
+    <string name="manual_channels">Canale</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automat</string>
+    <string name="refusal_manual_effects_copy">Copierea transferă fluxul neatins, așa că efectele și modificările de sunet nu i se pot aplica. Alegeți un codificator în schimb.</string>
+    <string name="note_custom_audio_auto">Avansat: doar audio (%1$s, rata de biți implicită a codificatorului).</string>
     <string name="mc_copy">Copiere (fără recodare)</string>
     <string name="mc_h264_hw">H.264 · hardware</string>
     <string name="mc_hevc_hw">H.265 · hardware</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Detalii fotografie (EXIF)</string>
     <string name="img_exif_remove">Elimină</string>
     <string name="img_exif_keep">Păstrează</string>
-    <string name="preset_custom_label">Personalizat · setări manuale</string>
+    <string name="preset_custom_label">Avansat · toate setările</string>
     <string name="preset_custom_desc">Formatul tău: container, codecuri, bitrate, rezoluție.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Fotografie micșorată (%1$s, detalii eliminate).</string>
     <string name="note_image_convert">Fotografie convertită (%1$s).</string>
     <string name="note_hw_encode">Codare hardware (%1$s) pe %2$s la %3$s Mbps. Decodare: %4$s.</string>
-    <string name="note_custom_audio">Personalizat: doar audio (%1$s %2$dk).</string>
-    <string name="note_custom_full">Personalizat: %1$s · video %2$s · audio %3$s. Decodare: %4$s.</string>
-    <string name="refusal_custom_path">Lucrările personalizate sunt construite din opțiunile manuale, nu din calea presetărilor.</string>
+    <string name="note_custom_audio">Avansat: doar audio (%1$s %2$dk).</string>
+    <string name="note_custom_full">Avansat: %1$s · video %2$s · audio %3$s. Decodare: %4$s.</string>
+    <string name="refusal_custom_path">Sarcinile avansate sunt create din opțiunile avansate, nu din calea presetărilor.</string>
     <string name="refusal_trim_times">Alege mai întâi un timp de început și unul de sfârșit. Tăierea are nevoie de ambele.</string>
     <string name="refusal_speed_missing">Alege mai întâi o viteză.</string>
     <string name="refusal_reverse_long">Inversarea funcționează la videouri de până la 10 minute. Acesta este mai lung.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Lungimea acestui videoclip nu este cunoscută, deci dimensiunea nu poate fi potrivită.</string>
     <string name="refusal_fit_unreachable">Acest videoclip nu poate fi făcut atât de mic. Alegeți o dimensiune mai mare.</string>
     <string name="refusal_no_hw_encoder">Acest telefon nu are un codor hardware %1$s, așa că presetarea hardware nu poate rula. Presetarea software poate face totuși această conversie pe procesor.</string>
-    <string name="refusal_no_hw_encoder_manual">Acest telefon nu are un codor hardware %1$s, așa că această setare personalizată nu poate rula.</string>
+    <string name="refusal_no_hw_encoder_manual">Acest telefon nu are un codificator hardware %1$s, așa că această setare avansată nu poate rula.</string>
     <string name="refusal_legacy_vp9_av1">Motorul vechi (FFmpeg 6.0) nu are codor hardware VP9 sau AV1. Alege opțiunea software sau hardware H.264 / HEVC.</string>
     <string name="refusal_audio_only_codec">Ieșirea doar audio are nevoie de un codec audio. Alege AAC, MP3 sau Opus.</string>
     <string name="refusal_pick_audio">Alege un codec audio.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">Audio WebM trebuie să fie Opus, copiat sau niciunul. AAC și MP3 nu încap în WebM.</string>
     <string name="decode_hw">hardware (%1$s pe %2$s)</string>
     <string name="decode_cpu_retry">Procesor (reîncercat după ce decodorul hardware a eșuat)</string>
-    <string name="decode_cpu_choice">Procesor (alegerea ta în setările personalizate)</string>
+    <string name="decode_cpu_choice">CPU (alegerea ta în setările avansate)</string>
     <string name="decode_cpu_no_path">Procesor (nicio cale de decodare hardware pentru %1$s)</string>
     <string name="decode_this_input">această intrare</string>
     <string name="decode_cpu_no_decoder">Procesor (acest telefon nu are decodor hardware %1$s)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Jurnal de depanare. Atinge jurnalul ca să-l salvezi în Download/HWA Converter</string>
     <string name="job_debug_log_saved">Jurnal de depanare. Salvat în Download/HWA Converter</string>
     <string name="job_share_log">Partajează jurnalul</string>
+    <string name="settings_diagnostics">Diagnosticare</string>
+    <string name="settings_app_log">Jurnalul aplicației</string>
+    <string name="settings_app_log_body">O înregistrare continuă a ceea ce face aplicația, păstrată doar pe acest telefon. Dacă ceva merge prost, partajeaz-o împreună cu raportul.</string>
+    <string name="settings_crash_reports">Rapoarte de blocare</string>
+    <string name="settings_crash_none">Niciunul salvat. Când aplicația se blochează, raportul ei este salvat aici și în Descărcări.</string>
+    <string name="settings_share_crash_title">Partajează raportul de blocare</string>
     <string name="share_debug_log_title">Partajează jurnalul de depanare</string>
     <string name="share_file_title">Partajează fișierul convertit</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Luminos</string>
     <string name="theme_dark">Întunecat</string>
+    <string name="settings_pure_black">Mod întunecat negru pur</string>
+    <string name="settings_pure_black_hint">În modul întunecat, fundalurile devin negru pur, pentru ecrane AMOLED. Culorile și gradientele rămân.</string>
     <string name="theme_following_dark">Urmează telefonul. Acum este în modul întunecat.</string>
     <string name="theme_following_light">Urmează telefonul. Acum este în modul luminos.</string>
     <string name="settings_color_scheme">Schemă de culori</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Adaugă fișiere</string>
     <string name="tour_add_body">Apasă acest buton și alege fișierele. Nimic nu pornește încă. Așteaptă până apeși Start.</string>
     <string name="tour_pick_title">Alege o conversie</string>
-    <string name="tour_pick_body">După ce alegi fișiere, apare meniul de conversie. Presetările hardware sunt rapide și blânde cu bateria. Presetările software sunt mai lente, dar oferă cea mai bună calitate. Personalizat îți permite să setezi totul singur.</string>
+    <string name="tour_pick_body">După ce alegi fișiere, apare meniul de conversie. Presetările hardware sunt rapide și blânde cu bateria. Presetările software sunt mai lente, dar oferă cea mai bună calitate. Avansat îți permite să setezi totul singur.</string>
     <string name="tour_start_title">Pornește când ești gata</string>
     <string name="tour_start_body">După ce alegi fișiere și o conversie, un buton Start apare sub Adaugă fișiere. Apasă-l ca să începi. Până atunci, nimic nu rulează.</string>
     <string name="tour_queue_title">Fila Coadă</string>

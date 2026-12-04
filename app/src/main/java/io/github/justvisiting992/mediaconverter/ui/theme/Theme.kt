@@ -3,11 +3,13 @@ package io.github.justvisiting992.mediaconverter.ui.theme
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -25,6 +27,7 @@ object ThemePrefs {
     private const val FILE = "appearance"
     private const val KEY_TEMPLATE = "color_template"
     private const val KEY_MODE = "theme_mode"
+    private const val KEY_PURE_BLACK = "pure_black"
 
     fun load(context: Context): Pair<ThemeTemplate, ThemeMode> {
         val prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -41,7 +44,37 @@ object ThemePrefs {
             .putString(KEY_MODE, mode.name)
             .apply()
     }
+
+    /** The pure black switch: dark backgrounds become true black. */
+    fun loadPureBlack(context: Context): Boolean =
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+            .getBoolean(KEY_PURE_BLACK, false)
+
+    fun savePureBlack(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
+            .putBoolean(KEY_PURE_BLACK, enabled)
+            .apply()
+    }
 }
+
+/**
+ * The same scheme with every background surface turned to true
+ * black, for AMOLED screens: the colors, containers and gradients
+ * are untouched, only the surfaces a screen rests on go black, so
+ * those pixels switch off entirely.
+ */
+private fun ColorScheme.toPureBlack(): ColorScheme = copy(
+    background = Color.Black,
+    surface = Color.Black,
+    surfaceDim = Color.Black,
+    surfaceBright = Color.Black,
+    surfaceContainerLowest = Color.Black,
+    surfaceContainerLow = Color.Black,
+    surfaceContainer = Color.Black,
+    surfaceContainerHigh = Color.Black,
+    surfaceContainerHighest = Color.Black,
+    surfaceVariant = Color.Black,
+)
 
 /**
  * Whether the PHONE is currently in dark mode, read from the
@@ -90,6 +123,7 @@ fun appTypography(fontFamily: FontFamily): Typography = Typography(
 fun MediaConverterTheme(
     template: ThemeTemplate = ThemeTemplate.DYNAMIC,
     mode: ThemeMode = ThemeMode.SYSTEM,
+    pureBlack: Boolean = false,
     fontFamily: FontFamily = FontFamily.Default,
     content: @Composable () -> Unit,
 ) {
@@ -99,7 +133,7 @@ fun MediaConverterTheme(
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    val colorScheme = template.scheme(darkTheme) ?: when {
+    val baseScheme = template.scheme(darkTheme) ?: when {
         // DYNAMIC: Material You from the wallpaper (API 31+). Below
         // that, fall back to Ocean, the app's original palette.
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
@@ -108,6 +142,13 @@ fun MediaConverterTheme(
         }
         darkTheme -> ThemeTemplate.OCEAN.scheme(dark = true)!!
         else -> ThemeTemplate.OCEAN.scheme(dark = false)!!
+    }
+    // Pure black only ever touches the dark scheme; in light mode
+    // the switch changes nothing.
+    val colorScheme = if (pureBlack && darkTheme) {
+        baseScheme.toPureBlack()
+    } else {
+        baseScheme
     }
     MaterialTheme(
         colorScheme = colorScheme,

@@ -55,7 +55,8 @@
     <string name="add_files">Cuir comhaid leis</string>
     <string name="start_conversion">Tosaigh an tiontú</string>
     <string name="start_conversions_n">Tosaigh %1$d tiontú</string>
-    <string name="manual_title">Socruithe de láimh</string>
+    <string name="manual_title">Ardsocruithe</string>
+    <string name="manual_close">Dún</string>
     <string name="manual_video">Físeán</string>
     <string name="manual_container">Coimeádán</string>
     <string name="manual_bitrate_label">Giotaráta físe (kbps). Ciallaíonn bán uathoibríoch</string>
@@ -66,6 +67,36 @@
     <string name="manual_audio_bitrate">Giotaráta fuaime (kbps)</string>
     <string name="manual_hw_decode">Díchódú crua-earraí</string>
     <string name="manual_hw_decode_body">Díchódaigh ar an inneall meán nuair a bhíonn díchódóir ag an bhfón seo do chódec an chomhaid.</string>
+    <string name="manual_frame_rate">Ráta frámaí</string>
+    <string name="manual_encoder_speed">Luas an ionchódóra</string>
+    <string name="manual_speed_fast">Tapa</string>
+    <string name="manual_speed_balanced">Cothrom</string>
+    <string name="manual_speed_slow">Mall</string>
+    <string name="manual_effects_video">Éifeachtaí físe</string>
+    <string name="manual_rotate">Rothlaigh</string>
+    <string name="manual_mirror">Scáthán</string>
+    <string name="manual_mirror_horizontal">Cothrománach</string>
+    <string name="manual_mirror_vertical">Ingearach</string>
+    <string name="manual_fade_in">Céimniú isteach</string>
+    <string name="manual_fade_out">Céimniú amach</string>
+    <string name="manual_frame">Fráma</string>
+    <string name="manual_frame_keep">Coinnigh</string>
+    <string name="manual_motion_blur">Doiléire gluaiseachta</string>
+    <string name="manual_off">As</string>
+    <string name="manual_light">Éadrom</string>
+    <string name="manual_strong">Láidir</string>
+    <string name="manual_effects_audio">Éifeachtaí fuaime</string>
+    <string name="manual_volume">Toirt</string>
+    <string name="manual_echo">Macalla</string>
+    <string name="manual_denoise">Laghdú torainn</string>
+    <string name="manual_reverse_sound">Fuaim aisiompaithe</string>
+    <string name="manual_sample_rate">Ráta samplála</string>
+    <string name="manual_channels">Cainéil</string>
+    <string name="manual_channels_stereo">Steirió</string>
+    <string name="manual_channels_mono">Monó</string>
+    <string name="manual_auto">Uathoibríoch</string>
+    <string name="refusal_manual_effects_copy">Cuireann cóip an sruth ar aghaidh gan athrú, mar sin ní féidir éifeachtaí ná athruithe fuaime a chur i bhfeidhm air. Roghnaigh ionchódóir ina áit.</string>
+    <string name="note_custom_audio_auto">Ardsocruithe: fuaim amháin (%1$s, ráta giotán réamhshocraithe an ionchódóra).</string>
     <string name="mc_copy">Cóipeáil (gan ath-ionchódú)</string>
     <string name="mc_h264_hw">H.264 · crua-earraí</string>
     <string name="mc_hevc_hw">H.265 · crua-earraí</string>
@@ -139,7 +170,7 @@
     <string name="img_exif">Sonraí an ghrianghraif (EXIF)</string>
     <string name="img_exif_remove">Bain</string>
     <string name="img_exif_keep">Coinnigh</string>
-    <string name="preset_custom_label">Saincheaptha · socruithe de láimh</string>
+    <string name="preset_custom_label">Ardsocruithe · gach socrú</string>
     <string name="preset_custom_desc">Do fhormáid féin: coimeádán, códecs, giotaráta, taifeach.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -161,9 +192,9 @@
     <string name="note_image_shrink">Grianghraf laghdaithe (%1$s, sonraí bainte).</string>
     <string name="note_image_convert">Grianghraf tiontaithe (%1$s).</string>
     <string name="note_hw_encode">Ionchódú crua-earraí (%1$s) ar %2$s ag %3$s Mbps. Díchódú: %4$s.</string>
-    <string name="note_custom_audio">Saincheaptha: fuaim amháin (%1$s %2$dk).</string>
-    <string name="note_custom_full">Saincheaptha: %1$s · físeán %2$s · fuaim %3$s. Díchódú: %4$s.</string>
-    <string name="refusal_custom_path">Tógtar jabanna saincheaptha ó na roghanna de láimh, ní ón gcosán réamhshocruithe.</string>
+    <string name="note_custom_audio">Ardsocruithe: fuaim amháin (%1$s %2$dk).</string>
+    <string name="note_custom_full">Ardsocruithe: %1$s · físeán %2$s · fuaim %3$s. Díchódú: %4$s.</string>
+    <string name="refusal_custom_path">Tógtar poist ardsocruithe ó na hardroghanna, ní ó chonair na réamhshocruithe.</string>
     <string name="refusal_trim_times">Roghnaigh am tosaithe agus am deiridh ar dtús. Teastaíonn an dá cheann ón mbearradh.</string>
     <string name="refusal_speed_missing">Roghnaigh luas ar dtús.</string>
     <string name="refusal_reverse_long">Oibríonn droim ar ais ar fhíseáin suas le 10 nóiméad. Tá an ceann seo níos faide.</string>
@@ -174,7 +205,7 @@
     <string name="refusal_fit_unknown">Níl fad an fhíseáin seo ar eolas, mar sin ní féidir méid a fheistiú.</string>
     <string name="refusal_fit_unreachable">Ní féidir an físeán seo a dhéanamh chomh beag sin. Roghnaigh méid níos mó.</string>
     <string name="refusal_no_hw_encoder">Níl aon ionchódóir crua-earraí %1$s ag an bhfón seo, mar sin ní féidir leis an réamhshocrú crua-earraí rith. Is féidir leis an réamhshocrú bogearraí an tiontú seo a dhéanamh ar an CPU fós.</string>
-    <string name="refusal_no_hw_encoder_manual">Níl aon ionchódóir crua-earraí %1$s ag an bhfón seo, mar sin ní féidir leis an socrú saincheaptha seo rith.</string>
+    <string name="refusal_no_hw_encoder_manual">Níl ionchódóir crua-earraí %1$s ag an bhfón seo, mar sin ní féidir leis an ardsocrú seo rith.</string>
     <string name="refusal_legacy_vp9_av1">Níl aon ionchódóir crua-earraí VP9 ná AV1 ag an inneall oidhreachta (FFmpeg 6.0). Roghnaigh an rogha bogearraí, nó crua-earraí H.264 / HEVC.</string>
     <string name="refusal_audio_only_codec">Teastaíonn códec fuaime ó aschur fuaime amháin. Roghnaigh AAC, MP3 nó Opus.</string>
     <string name="refusal_pick_audio">Roghnaigh códec fuaime.</string>
@@ -182,7 +213,7 @@
     <string name="refusal_webm_audio">Caithfidh fuaim WebM a bheith Opus, cóipeáilte, nó gan fuaim. Ní oireann AAC agus MP3 do WebM.</string>
     <string name="decode_hw">crua-earraí (%1$s ar %2$s)</string>
     <string name="decode_cpu_retry">CPU (athiarracht tar éis gur theip ar an díchódóir crua-earraí)</string>
-    <string name="decode_cpu_choice">CPU (do rogha sna socruithe Saincheaptha)</string>
+    <string name="decode_cpu_choice">LAP (do rogha sna hArdsocruithe)</string>
     <string name="decode_cpu_no_path">CPU (gan chosán díchódóra crua-earraí do %1$s)</string>
     <string name="decode_this_input">an t-ionchur seo</string>
     <string name="decode_cpu_no_decoder">CPU (níl aon díchódóir crua-earraí %1$s ag an bhfón seo)</string>
@@ -217,6 +248,12 @@
     <string name="job_debug_log_save">Loga dífhabhtaithe. Tapáil an loga chun é a shábháil go Download/HWA Converter</string>
     <string name="job_debug_log_saved">Loga dífhabhtaithe. Sábháilte go Download/HWA Converter</string>
     <string name="job_share_log">Roinn an loga</string>
+    <string name="settings_diagnostics">Diagnóisic</string>
+    <string name="settings_app_log">Loga na haipe</string>
+    <string name="settings_app_log_body">Taifead leanúnach ar a ndéanann an aip, coinnithe ar an bhfón seo amháin. Má théann rud éigin mícheart, roinn é leis an tuarascáil.</string>
+    <string name="settings_crash_reports">Tuarascálacha tuairteála</string>
+    <string name="settings_crash_none">Ceann ar bith sábháilte. Nuair a thuairteann an aip, sábháiltear a tuarascáil anseo agus in Íoslódálacha.</string>
+    <string name="settings_share_crash_title">Roinn tuarascáil tuairteála</string>
     <string name="share_debug_log_title">Roinn an loga dífhabhtaithe</string>
     <string name="share_file_title">Roinn an comhad tiontaithe</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -251,6 +288,8 @@
     <string name="theme_system">Córas</string>
     <string name="theme_light">Éadrom</string>
     <string name="theme_dark">Dorcha</string>
+    <string name="settings_pure_black">Mód dorcha dubh íon</string>
+    <string name="settings_pure_black_hint">I mód dorcha, éiríonn cúlraí dubh íon, do scáileáin AMOLED. Fanann dathanna agus grádáin.</string>
     <string name="theme_following_dark">Ag leanúint do fhóin. Tá sé sa mhód dorcha anois.</string>
     <string name="theme_following_light">Ag leanúint do fhóin. Tá sé sa mhód éadrom anois.</string>
     <string name="settings_color_scheme">Scéim dathanna</string>
@@ -284,7 +323,7 @@
     <string name="tour_add_title">Cuir comhaid leis</string>
     <string name="tour_add_body">Tapáil an cnaipe seo agus roghnaigh do chomhaid. Ní thosaíonn aon rud fós. Fanann siad go dtí go dtapálann tú Tosaigh.</string>
     <string name="tour_pick_title">Roghnaigh tiontú</string>
-    <string name="tour_pick_body">Nuair a roghnaíonn tú comhaid, feictear an roghchlár tiontaithe. Tá réamhshocruithe crua-earraí tapa agus éadrom ar an gceallra. Tá réamhshocruithe bogearraí níos moille ach tugann siad an cháilíocht is fearr. Ligeann Saincheaptha duit gach rud a shocrú tú féin.</string>
+    <string name="tour_pick_body">Nuair a roghnaíonn tú comhaid, feictear an roghchlár tiontaithe. Tá réamhshocruithe crua-earraí tapa agus éadrom ar an gceallra. Tá réamhshocruithe bogearraí níos moille ach tugann siad an caighdeán is fearr. Ligeann Ardsocruithe duit gach rud a shocrú tú féin.</string>
     <string name="tour_start_title">Tosaigh nuair atá tú réidh</string>
     <string name="tour_start_body">Tar éis duit comhaid agus tiontú a roghnú, feictear cnaipe Tosaigh faoi Cuir comhaid leis. Tapáil é chun tosú. Go dtí sin, ní ritheann aon rud.</string>
     <string name="tour_queue_title">An táb Ciú</string>

@@ -57,7 +57,8 @@
     <string name="start_conversions_n">%1$d konvertálás indítása</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Kézi beállítások</string>
+    <string name="manual_title">Speciális beállítások</string>
+    <string name="manual_close">Bezárás</string>
     <string name="manual_video">Videó</string>
     <string name="manual_container">Konténer</string>
     <string name="manual_bitrate_label">Videó bitsebessége (kbps). Üresen hagyva automatikus</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Hang bitsebessége (kbps)</string>
     <string name="manual_hw_decode">Hardveres dekódolás</string>
     <string name="manual_hw_decode_body">Dekódolás a médiamotoron, ha a telefon rendelkezik dekóderrel a fájl kodekjéhez.</string>
+    <string name="manual_frame_rate">Képkockasebesség</string>
+    <string name="manual_encoder_speed">Kódoló sebessége</string>
+    <string name="manual_speed_fast">Gyors</string>
+    <string name="manual_speed_balanced">Kiegyensúlyozott</string>
+    <string name="manual_speed_slow">Lassú</string>
+    <string name="manual_effects_video">Videóeffektek</string>
+    <string name="manual_rotate">Forgatás</string>
+    <string name="manual_mirror">Tükrözés</string>
+    <string name="manual_mirror_horizontal">Vízszintes</string>
+    <string name="manual_mirror_vertical">Függőleges</string>
+    <string name="manual_fade_in">Beúsztatás</string>
+    <string name="manual_fade_out">Kiúsztatás</string>
+    <string name="manual_frame">Keret</string>
+    <string name="manual_frame_keep">Megtartás</string>
+    <string name="manual_motion_blur">Mozgáselmosódás</string>
+    <string name="manual_off">Ki</string>
+    <string name="manual_light">Enyhe</string>
+    <string name="manual_strong">Erős</string>
+    <string name="manual_effects_audio">Hangeffektek</string>
+    <string name="manual_volume">Hangerő</string>
+    <string name="manual_echo">Visszhang</string>
+    <string name="manual_denoise">Zajcsökkentés</string>
+    <string name="manual_reverse_sound">Fordított hang</string>
+    <string name="manual_sample_rate">Mintavételi frekvencia</string>
+    <string name="manual_channels">Csatornák</string>
+    <string name="manual_channels_stereo">Sztereó</string>
+    <string name="manual_channels_mono">Monó</string>
+    <string name="manual_auto">Automatikus</string>
+    <string name="refusal_manual_effects_copy">A másolás érintetlenül továbbítja az adatfolyamot, ezért az effektek és a hangmódosítások nem alkalmazhatók rá. Válasszon helyette kódolót.</string>
+    <string name="note_custom_audio_auto">Speciális: csak hang (%1$s, a kódoló alapértelmezett bitrátája).</string>
     <string name="mc_copy">Másolás (újrakódolás nélkül)</string>
     <string name="mc_h264_hw">H.264 · hardver</string>
     <string name="mc_hevc_hw">H.265 · hardver</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Fotó részletei (EXIF)</string>
     <string name="img_exif_remove">Eltávolítás</string>
     <string name="img_exif_keep">Megtartás</string>
-    <string name="preset_custom_label">Egyéni · kézi beállítások</string>
+    <string name="preset_custom_label">Speciális · minden beállítás</string>
     <string name="preset_custom_desc">A saját formátumod: konténer, kodekek, bitsebesség, felbontás.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Kicsinyített fotó (%1$s, részletek eltávolítva).</string>
     <string name="note_image_convert">Átalakított fotó (%1$s).</string>
     <string name="note_hw_encode">Hardveres kódolás (%1$s) ezen: %2$s, %3$s Mbps sebességgel. Dekódolás: %4$s.</string>
-    <string name="note_custom_audio">Egyéni: csak hang (%1$s %2$dk).</string>
-    <string name="note_custom_full">Egyéni: %1$s · videó %2$s · hang %3$s. Dekódolás: %4$s.</string>
-    <string name="refusal_custom_path">Az egyéni feladatok a kézi beállításokból épülnek, nem a preset útvonalból.</string>
+    <string name="note_custom_audio">Speciális: csak hang (%1$s %2$dk).</string>
+    <string name="note_custom_full">Speciális: %1$s · videó %2$s · hang %3$s. Dekódolás: %4$s.</string>
+    <string name="refusal_custom_path">A speciális feladatok a speciális lehetőségekből épülnek, nem az előbeállítások útján.</string>
     <string name="refusal_trim_times">Először válassz kezdési és befejezési időt. A vágáshoz mindkettő kell.</string>
     <string name="refusal_speed_missing">Először válasszon sebességet.</string>
     <string name="refusal_reverse_long">A megfordítás legfeljebb 10 perces videóknál működik. Ez hosszabb.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Ennek a videónak a hossza nem ismert, így a méret nem igazítható.</string>
     <string name="refusal_fit_unreachable">Ez a videó nem készíthető el ilyen kicsiben. Válasszon nagyobb méretet.</string>
     <string name="refusal_no_hw_encoder">Ennek a telefonnak nincs hardveres %1$s kódolója, ezért a hardveres preset nem futhat. A szoftveres preset a processzoron el tudja végezni ezt a konvertálást.</string>
-    <string name="refusal_no_hw_encoder_manual">Ennek a telefonnak nincs hardveres %1$s kódolója, ezért ez az egyéni beállítás nem futhat.</string>
+    <string name="refusal_no_hw_encoder_manual">Ebben a telefonban nincs hardveres %1$s kódoló, ezért ez a speciális beállítás nem futhat.</string>
     <string name="refusal_legacy_vp9_av1">A régi motor (FFmpeg 6.0) nem rendelkezik VP9 vagy AV1 hardveres kódolóval. Válaszd a szoftveres lehetőséget, vagy a H.264 / HEVC hardvert.</string>
     <string name="refusal_audio_only_codec">A csak hang kimenethez hangkodek kell. Válassz AAC-t, MP3-at vagy Opust.</string>
     <string name="refusal_pick_audio">Válassz hangkodeket.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">A WebM hangnak Opusnak, másoltnak vagy semmilyennek kell lennie. Az AAC és az MP3 nem fér bele a WebM-be.</string>
     <string name="decode_hw">hardver (%1$s ezen: %2$s)</string>
     <string name="decode_cpu_retry">Processzor (újrapróbálva a hardveres dekóder hibája után)</string>
-    <string name="decode_cpu_choice">Processzor (a te választásod az egyéni beállításokban)</string>
+    <string name="decode_cpu_choice">Processzor (az ön választása a speciális beállításokban)</string>
     <string name="decode_cpu_no_path">Processzor (nincs hardveres dekódolási útvonal ehhez: %1$s)</string>
     <string name="decode_this_input">ez a bemenet</string>
     <string name="decode_cpu_no_decoder">Processzor (ennek a telefonnak nincs hardveres %1$s dekódere)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Hibakeresési napló. Koppints a naplóra a mentéshez ide: Download/HWA Converter</string>
     <string name="job_debug_log_saved">Hibakeresési napló. Mentve ide: Download/HWA Converter</string>
     <string name="job_share_log">Napló megosztása</string>
+    <string name="settings_diagnostics">Diagnosztika</string>
+    <string name="settings_app_log">Alkalmazásnapló</string>
+    <string name="settings_app_log_body">Folyamatos feljegyzés az alkalmazás tevékenységéről, csak ezen a telefonon tárolva. Ha valami elromlik, ossza meg a jelentéssel együtt.</string>
+    <string name="settings_crash_reports">Összeomlási jelentések</string>
+    <string name="settings_crash_none">Egy sincs mentve. Amikor az alkalmazás összeomlik, a jelentése ide és a Letöltések mappába kerül.</string>
+    <string name="settings_share_crash_title">Összeomlási jelentés megosztása</string>
     <string name="share_debug_log_title">Hibakeresési napló megosztása</string>
     <string name="share_file_title">Konvertált fájl megosztása</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Rendszer</string>
     <string name="theme_light">Világos</string>
     <string name="theme_dark">Sötét</string>
+    <string name="settings_pure_black">Tiszta fekete sötét mód</string>
+    <string name="settings_pure_black_hint">Sötét módban a hátterek tiszta feketévé válnak, AMOLED képernyőkhöz. A színek és a színátmenetek maradnak.</string>
     <string name="theme_following_dark">A telefonodat követi. Jelenleg sötét módban van.</string>
     <string name="theme_following_light">A telefonodat követi. Jelenleg világos módban van.</string>
     <string name="settings_color_scheme">Színséma</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Fájlok hozzáadása</string>
     <string name="tour_add_body">Koppints erre a gombra, és válaszd ki a fájljaidat. Még semmi nem indul. Megvárják, amíg az Indításra koppintasz.</string>
     <string name="tour_pick_title">Válassz konvertálást</string>
-    <string name="tour_pick_body">Amint fájlokat választasz, megjelenik a konvertálás menü. A hardveres presetek gyorsak és kímélik az akkumulátort. A szoftveres presetek lassabbak, de a legjobb minőséget adják. Az Egyénivel mindent magad állíthatsz be.</string>
+    <string name="tour_pick_body">Amint fájlokat választ, megjelenik a konvertálási menü. A hardveres előbeállítások gyorsak és kímélik az akkumulátort. A szoftveres előbeállítások lassabbak, de a legjobb minőséget adják. A Speciális módban mindent maga állíthat be.</string>
     <string name="tour_start_title">Indíts, amikor készen állsz</string>
     <string name="tour_start_body">Miután fájlokat és konvertálást választottál, megjelenik egy Indítás gomb a Fájlok hozzáadása alatt. Koppints rá a kezdéshez. Addig semmi nem fut.</string>
     <string name="tour_queue_title">A Sor fül</string>

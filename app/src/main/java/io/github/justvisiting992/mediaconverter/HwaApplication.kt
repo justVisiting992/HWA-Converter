@@ -5,6 +5,7 @@ import android.content.ContentValues
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import io.github.justvisiting992.mediaconverter.core.logging.AppLog
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -13,22 +14,30 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Debug-only crash capture. The hand-rolled debug builds kept dying
- * on launch with no stack trace in hand: the phone's logcat app
- * cannot read another app's logs, and adb is not always at hand.
- * In a debug build this installs a handler at the very start of the
- * process (Application.onCreate runs before any activity), so the
- * next launch crash writes its own stack trace to a file the user
- * can find and send, instead of vanishing. In a release build it
- * does nothing at all: no handler, no file, no behaviour change.
- * Deliberately dependency-free, so it cannot itself be the thing
- * that fails to load.
+ * App start: opens the app log and installs the crash handler.
+ *
+ * The log (AppLog) records what the app does, in its private files
+ * only. The crash handler runs in every build: a crash writes its
+ * report (stack trace plus the log's last lines) to the log folder,
+ * to Downloads/HWA Converter where the user can reach it, and to
+ * the external files backup, then hands over to the system handler
+ * so the crash itself behaves exactly as it would without us.
+ * Deliberately near dependency-free (AppLog is plain file IO), so
+ * it cannot itself be the thing that fails to load.
  */
 class HwaApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        if (!BuildConfig.DEBUG) return
+        AppLog.init(this)
+        AppLog.log(
+            "app",
+            "start ${BuildConfig.VERSION_NAME} " +
+                "(${BuildConfig.VERSION_CODE}) on " +
+                "${Build.MANUFACTURER} ${Build.MODEL}, " +
+                "Android ${Build.VERSION.RELEASE} " +
+                "(API ${Build.VERSION.SDK_INT})",
+        )
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             runCatching { writeCrashFile(thread, throwable) }
@@ -40,7 +49,7 @@ class HwaApplication : Application() {
         val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
         val sw = StringWriter()
         val pw = PrintWriter(sw)
-        pw.println("HWA Converter launch crash")
+        pw.println("HWA Converter crash")
         pw.println("Time: $stamp")
         pw.println("App: ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})")
         pw.println(
@@ -50,9 +59,19 @@ class HwaApplication : Application() {
         pw.println("Thread: ${thread.name}")
         pw.println()
         throwable.printStackTrace(pw)
+        pw.println()
+        pw.println("--- Last app log lines ---")
+        pw.println(AppLog.tail(100))
         pw.flush()
         val text = sw.toString()
         val name = "hwa-crash-$stamp.txt"
+        // The copy the Settings diagnostics list and share: the
+        // app's own log folder.
+        runCatching {
+            AppLog.crashDir()?.let { dir ->
+                File(dir, "crash-$stamp.txt").writeText(text)
+            }
+        }
         // The copy the user can reach: Downloads/HWA Converter,
         // the same folder the job debug logs go to.
         runCatching { writeToDownloads(name, text) }

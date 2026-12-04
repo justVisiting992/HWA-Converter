@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Spustit %1$d převodů</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Ruční nastavení</string>
+    <string name="manual_title">Pokročilá nastavení</string>
+    <string name="manual_close">Zavřít</string>
     <string name="manual_video">Video</string>
     <string name="manual_container">Kontejner</string>
     <string name="manual_bitrate_label">Datový tok videa (kb/s). Prázdné znamená automaticky</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Datový tok zvuku (kb/s)</string>
     <string name="manual_hw_decode">Hardwarové dekódování</string>
     <string name="manual_hw_decode_body">Dekódování na mediálním enginu, když má telefon dekodér pro kodek souboru.</string>
+    <string name="manual_frame_rate">Snímková frekvence</string>
+    <string name="manual_encoder_speed">Rychlost enkodéru</string>
+    <string name="manual_speed_fast">Rychlá</string>
+    <string name="manual_speed_balanced">Vyvážená</string>
+    <string name="manual_speed_slow">Pomalá</string>
+    <string name="manual_effects_video">Video efekty</string>
+    <string name="manual_rotate">Otočit</string>
+    <string name="manual_mirror">Zrcadlit</string>
+    <string name="manual_mirror_horizontal">Vodorovně</string>
+    <string name="manual_mirror_vertical">Svisle</string>
+    <string name="manual_fade_in">Postupné objevení</string>
+    <string name="manual_fade_out">Postupné zmizení</string>
+    <string name="manual_frame">Rám</string>
+    <string name="manual_frame_keep">Ponechat</string>
+    <string name="manual_motion_blur">Rozmazání pohybu</string>
+    <string name="manual_off">Vypnuto</string>
+    <string name="manual_light">Slabé</string>
+    <string name="manual_strong">Silné</string>
+    <string name="manual_effects_audio">Zvukové efekty</string>
+    <string name="manual_volume">Hlasitost</string>
+    <string name="manual_echo">Echo</string>
+    <string name="manual_denoise">Redukce šumu</string>
+    <string name="manual_reverse_sound">Obrácený zvuk</string>
+    <string name="manual_sample_rate">Vzorkovací frekvence</string>
+    <string name="manual_channels">Kanály</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automaticky</string>
+    <string name="refusal_manual_effects_copy">Kopírování přenese proud beze změny, takže na něj nelze použít efekty ani změny zvuku. Zvolte místo toho enkodér.</string>
+    <string name="note_custom_audio_auto">Pokročilé: pouze zvuk (%1$s, výchozí datový tok enkodéru).</string>
     <string name="mc_copy">Kopírovat (bez překódování)</string>
     <string name="mc_h264_hw">H.264 · hardware</string>
     <string name="mc_hevc_hw">H.265 · hardware</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Podrobnosti fotky (EXIF)</string>
     <string name="img_exif_remove">Odebrat</string>
     <string name="img_exif_keep">Ponechat</string>
-    <string name="preset_custom_label">Vlastní · ruční nastavení</string>
+    <string name="preset_custom_label">Pokročilé · všechna nastavení</string>
     <string name="preset_custom_desc">Váš vlastní formát: kontejner, kodeky, datový tok, rozlišení.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Zmenšená fotka (%1$s, podrobnosti odstraněny).</string>
     <string name="note_image_convert">Převedená fotka (%1$s).</string>
     <string name="note_hw_encode">Hardwarové kódování (%1$s) na %2$s při %3$s Mbps. Dekódování: %4$s.</string>
-    <string name="note_custom_audio">Vlastní: pouze zvuk (%1$s %2$dk).</string>
-    <string name="note_custom_full">Vlastní: %1$s · video %2$s · zvuk %3$s. Dekódování: %4$s.</string>
-    <string name="refusal_custom_path">Vlastní úlohy se sestavují z ručních možností, ne z cesty předvoleb.</string>
+    <string name="note_custom_audio">Pokročilé: pouze zvuk (%1$s %2$dk).</string>
+    <string name="note_custom_full">Pokročilé: %1$s · video %2$s · zvuk %3$s. Dekódování: %4$s.</string>
+    <string name="refusal_custom_path">Pokročilé úlohy se sestavují z pokročilých možností, ne z cesty předvoleb.</string>
     <string name="refusal_trim_times">Nejprve vyberte čas začátku a konce. Střih potřebuje oba.</string>
     <string name="refusal_speed_missing">Nejprve vyberte rychlost.</string>
     <string name="refusal_reverse_long">Obrácení funguje u videí do 10 minut. Toto je delší.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Délka tohoto videa není známa, takže nelze přizpůsobit velikost.</string>
     <string name="refusal_fit_unreachable">Toto video nelze udělat tak malé. Vyberte větší velikost.</string>
     <string name="refusal_no_hw_encoder">Tento telefon nemá hardwarový kodér %1$s, takže hardwarová předvolba nemůže běžet. Softwarová předvolba tento převod na procesoru zvládne.</string>
-    <string name="refusal_no_hw_encoder_manual">Tento telefon nemá hardwarový kodér %1$s, takže toto vlastní nastavení nemůže běžet.</string>
+    <string name="refusal_no_hw_encoder_manual">Tento telefon nemá hardwarový kodér %1$s, takže toto pokročilé nastavení nemůže běžet.</string>
     <string name="refusal_legacy_vp9_av1">Starší engine (FFmpeg 6.0) nemá hardwarový kodér VP9 ani AV1. Zvolte softwarovou možnost, nebo hardware H.264 / HEVC.</string>
     <string name="refusal_audio_only_codec">Výstup pouze se zvukem potřebuje zvukový kodek. Vyberte AAC, MP3 nebo Opus.</string>
     <string name="refusal_pick_audio">Vyberte zvukový kodek.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">Zvuk ve WebM musí být Opus, kopírovaný, nebo žádný. AAC a MP3 se do WebM nevejdou.</string>
     <string name="decode_hw">hardware (%1$s na %2$s)</string>
     <string name="decode_cpu_retry">Procesor (zkusilo se znovu po selhání hardwarového dekodéru)</string>
-    <string name="decode_cpu_choice">Procesor (vaše volba ve vlastním nastavení)</string>
+    <string name="decode_cpu_choice">Procesor (vaše volba v pokročilém nastavení)</string>
     <string name="decode_cpu_no_path">Procesor (žádná cesta hardwarového dekódování pro %1$s)</string>
     <string name="decode_this_input">tento vstup</string>
     <string name="decode_cpu_no_decoder">Procesor (tento telefon nemá hardwarový dekodér %1$s)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Protokol ladění. Klepnutím na protokol ho uložíte do Download/HWA Converter</string>
     <string name="job_debug_log_saved">Protokol ladění. Uloženo do Download/HWA Converter</string>
     <string name="job_share_log">Sdílet protokol</string>
+    <string name="settings_diagnostics">Diagnostika</string>
+    <string name="settings_app_log">Protokol aplikace</string>
+    <string name="settings_app_log_body">Průběžný záznam toho, co aplikace dělá, uložený pouze v tomto telefonu. Když se něco pokazí, sdílejte jej se zprávou.</string>
+    <string name="settings_crash_reports">Zprávy o pádech</string>
+    <string name="settings_crash_none">Žádné uložené. Když aplikace spadne, její zpráva se uloží sem a do Stažených.</string>
+    <string name="settings_share_crash_title">Sdílet zprávu o pádu</string>
     <string name="share_debug_log_title">Sdílet protokol ladění</string>
     <string name="share_file_title">Sdílet převedený soubor</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Systém</string>
     <string name="theme_light">Světlý</string>
     <string name="theme_dark">Tmavý</string>
+    <string name="settings_pure_black">Čistě černý tmavý režim</string>
+    <string name="settings_pure_black_hint">V tmavém režimu se pozadí změní na čistě černou, pro obrazovky AMOLED. Barvy a přechody zůstávají.</string>
     <string name="theme_following_dark">Řídí se telefonem. Právě je v tmavém režimu.</string>
     <string name="theme_following_light">Řídí se telefonem. Právě je ve světlém režimu.</string>
     <string name="settings_color_scheme">Barevné schéma</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Přidat soubory</string>
     <string name="tour_add_body">Klepněte na toto tlačítko a vyberte soubory. Ještě se nic nespustí. Čekají, dokud neklepnete na Start.</string>
     <string name="tour_pick_title">Vyberte převod</string>
-    <string name="tour_pick_body">Jakmile vyberete soubory, objeví se nabídka konverze. Hardwarové předvolby jsou rychlé a šetrné k baterii. Softwarové předvolby jsou pomalejší, ale dávají nejlepší kvalitu. Vlastní vám umožní nastavit vše sami.</string>
+    <string name="tour_pick_body">Jakmile vyberete soubory, objeví se nabídka konverze. Hardwarové předvolby jsou rychlé a šetrné k baterii. Softwarové předvolby jsou pomalejší, ale dávají nejlepší kvalitu. Pokročilé vám umožní nastavit vše sami.</string>
     <string name="tour_start_title">Spusťte, až budete připraveni</string>
     <string name="tour_start_body">Po výběru souborů a konverze se pod Přidat soubory objeví tlačítko Start. Klepnutím začnete. Do té doby nic neběží.</string>
     <string name="tour_queue_title">Karta Fronta</string>

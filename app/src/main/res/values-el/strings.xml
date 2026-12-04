@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Έναρξη %1$d μετατροπών</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Χειροκίνητες ρυθμίσεις</string>
+    <string name="manual_title">Σύνθετες ρυθμίσεις</string>
+    <string name="manual_close">Κλείσιμο</string>
     <string name="manual_video">Βίντεο</string>
     <string name="manual_container">Δοχείο</string>
     <string name="manual_bitrate_label">Ρυθμός bit βίντεο (kbps). Κενό σημαίνει αυτόματο</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Ρυθμός bit ήχου (kbps)</string>
     <string name="manual_hw_decode">Αποκωδικοποίηση υλικού</string>
     <string name="manual_hw_decode_body">Αποκωδικοποίηση στη μηχανή πολυμέσων όταν το τηλέφωνο διαθέτει αποκωδικοποιητή για τον κωδικοποιητή του αρχείου.</string>
+    <string name="manual_frame_rate">Ρυθμός καρέ</string>
+    <string name="manual_encoder_speed">Ταχύτητα κωδικοποιητή</string>
+    <string name="manual_speed_fast">Γρήγορη</string>
+    <string name="manual_speed_balanced">Ισορροπημένη</string>
+    <string name="manual_speed_slow">Αργή</string>
+    <string name="manual_effects_video">Εφέ βίντεο</string>
+    <string name="manual_rotate">Περιστροφή</string>
+    <string name="manual_mirror">Κατοπτρισμός</string>
+    <string name="manual_mirror_horizontal">Οριζόντια</string>
+    <string name="manual_mirror_vertical">Κάθετα</string>
+    <string name="manual_fade_in">Σταδιακή εμφάνιση</string>
+    <string name="manual_fade_out">Σταδιακή εξαφάνιση</string>
+    <string name="manual_frame">Πλαίσιο</string>
+    <string name="manual_frame_keep">Διατήρηση</string>
+    <string name="manual_motion_blur">Θόλωση κίνησης</string>
+    <string name="manual_off">Ανενεργό</string>
+    <string name="manual_light">Ελαφρύ</string>
+    <string name="manual_strong">Ισχυρό</string>
+    <string name="manual_effects_audio">Εφέ ήχου</string>
+    <string name="manual_volume">Ένταση</string>
+    <string name="manual_echo">Ηχώ</string>
+    <string name="manual_denoise">Μείωση θορύβου</string>
+    <string name="manual_reverse_sound">Αντίστροφος ήχος</string>
+    <string name="manual_sample_rate">Ρυθμός δειγματοληψίας</string>
+    <string name="manual_channels">Κανάλια</string>
+    <string name="manual_channels_stereo">Στέρεο</string>
+    <string name="manual_channels_mono">Μονοφωνικό</string>
+    <string name="manual_auto">Αυτόματο</string>
+    <string name="refusal_manual_effects_copy">Η αντιγραφή μεταφέρει τη ροή ανέπαφη, οπότε τα εφέ και οι αλλαγές ήχου δεν μπορούν να εφαρμοστούν σε αυτήν. Επιλέξτε έναν κωδικοποιητή.</string>
+    <string name="note_custom_audio_auto">Σύνθετες: μόνο ήχος (%1$s, ο προεπιλεγμένος ρυθμός bit του κωδικοποιητή).</string>
     <string name="mc_copy">Αντιγραφή (χωρίς επανακωδικοποίηση)</string>
     <string name="mc_h264_hw">H.264 · υλικό</string>
     <string name="mc_hevc_hw">H.265 · υλικό</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Λεπτομέρειες φωτογραφίας (EXIF)</string>
     <string name="img_exif_remove">Αφαίρεση</string>
     <string name="img_exif_keep">Διατήρηση</string>
-    <string name="preset_custom_label">Προσαρμοσμένο · χειροκίνητες ρυθμίσεις</string>
+    <string name="preset_custom_label">Σύνθετες · όλες οι ρυθμίσεις</string>
     <string name="preset_custom_desc">Η δική σας μορφή: δοχείο, κωδικοποιητές, ρυθμός bit, ανάλυση.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Σμικρυμένη φωτογραφία (%1$s, λεπτομέρειες αφαιρέθηκαν).</string>
     <string name="note_image_convert">Μετατράπηκε φωτογραφία (%1$s).</string>
     <string name="note_hw_encode">Κωδικοποίηση υλικού (%1$s) σε %2$s στα %3$s Mbps. Αποκωδικοποίηση: %4$s.</string>
-    <string name="note_custom_audio">Προσαρμοσμένο: μόνο ήχος (%1$s %2$dk).</string>
-    <string name="note_custom_full">Προσαρμοσμένο: %1$s · βίντεο %2$s · ήχος %3$s. Αποκωδικοποίηση: %4$s.</string>
-    <string name="refusal_custom_path">Οι προσαρμοσμένες εργασίες δημιουργούνται από τις χειροκίνητες επιλογές, όχι από τη διαδρομή προεπιλογών.</string>
+    <string name="note_custom_audio">Σύνθετες: μόνο ήχος (%1$s %2$dk).</string>
+    <string name="note_custom_full">Σύνθετες: %1$s · βίντεο %2$s · ήχος %3$s. Αποκωδικοποίηση: %4$s.</string>
+    <string name="refusal_custom_path">Οι σύνθετες εργασίες δημιουργούνται από τις σύνθετες επιλογές, όχι από τη διαδρομή προεπιλογών.</string>
     <string name="refusal_trim_times">Επιλέξτε πρώτα χρόνο έναρξης και λήξης. Η κοπή χρειάζεται και τους δύο.</string>
     <string name="refusal_speed_missing">Πρώτα επιλέξτε ταχύτητα.</string>
     <string name="refusal_reverse_long">Η αντιστροφή λειτουργεί σε βίντεο έως 10 λεπτά. Αυτό είναι μεγαλύτερο.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Η διάρκεια αυτού του βίντεο δεν είναι γνωστή, οπότε δεν μπορεί να προσαρμοστεί μέγεθος.</string>
     <string name="refusal_fit_unreachable">Αυτό το βίντεο δεν μπορεί να γίνει τόσο μικρό. Επιλέξτε μεγαλύτερο μέγεθος.</string>
     <string name="refusal_no_hw_encoder">Αυτό το τηλέφωνο δεν έχει κωδικοποιητή υλικού %1$s, οπότε η προεπιλογή υλικού δεν μπορεί να εκτελεστεί. Η προεπιλογή λογισμικού μπορεί ακόμα να κάνει αυτή τη μετατροπή στον επεξεργαστή.</string>
-    <string name="refusal_no_hw_encoder_manual">Αυτό το τηλέφωνο δεν έχει κωδικοποιητή υλικού %1$s, οπότε αυτή η προσαρμοσμένη ρύθμιση δεν μπορεί να εκτελεστεί.</string>
+    <string name="refusal_no_hw_encoder_manual">Αυτό το τηλέφωνο δεν έχει κωδικοποιητή υλικού %1$s, οπότε αυτή η σύνθετη ρύθμιση δεν μπορεί να εκτελεστεί.</string>
     <string name="refusal_legacy_vp9_av1">Η παλιά μηχανή (FFmpeg 6.0) δεν έχει κωδικοποιητή υλικού VP9 ή AV1. Επιλέξτε την επιλογή λογισμικού, ή υλικό H.264 / HEVC.</string>
     <string name="refusal_audio_only_codec">Η έξοδος μόνο ήχου χρειάζεται κωδικοποιητή ήχου. Επιλέξτε AAC, MP3 ή Opus.</string>
     <string name="refusal_pick_audio">Επιλέξτε κωδικοποιητή ήχου.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">Ο ήχος WebM πρέπει να είναι Opus, αντιγραμμένος ή κανένας. Τα AAC και MP3 δεν χωρούν στο WebM.</string>
     <string name="decode_hw">υλικό (%1$s σε %2$s)</string>
     <string name="decode_cpu_retry">Επεξεργαστής (επανάληψη μετά την αποτυχία του αποκωδικοποιητή υλικού)</string>
-    <string name="decode_cpu_choice">Επεξεργαστής (η επιλογή σας στις Προσαρμοσμένες ρυθμίσεις)</string>
+    <string name="decode_cpu_choice">Επεξεργαστής (η επιλογή σας στις Σύνθετες ρυθμίσεις)</string>
     <string name="decode_cpu_no_path">Επεξεργαστής (καμία διαδρομή αποκωδικοποίησης υλικού για %1$s)</string>
     <string name="decode_this_input">αυτή την είσοδο</string>
     <string name="decode_cpu_no_decoder">Επεξεργαστής (αυτό το τηλέφωνο δεν έχει αποκωδικοποιητή υλικού %1$s)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Αρχείο καταγραφής εντοπισμού σφαλμάτων. Πατήστε το αρχείο για να το αποθηκεύσετε στο Download/HWA Converter</string>
     <string name="job_debug_log_saved">Αρχείο καταγραφής εντοπισμού σφαλμάτων. Αποθηκεύτηκε στο Download/HWA Converter</string>
     <string name="job_share_log">Κοινοποίηση αρχείου καταγραφής</string>
+    <string name="settings_diagnostics">Διαγνωστικά</string>
+    <string name="settings_app_log">Αρχείο καταγραφής εφαρμογής</string>
+    <string name="settings_app_log_body">Μια τρέχουσα καταγραφή του τι κάνει η εφαρμογή, φυλαγμένη μόνο σε αυτό το τηλέφωνο. Αν κάτι πάει στραβά, μοιραστείτε το με την αναφορά.</string>
+    <string name="settings_crash_reports">Αναφορές σφαλμάτων</string>
+    <string name="settings_crash_none">Καμία αποθηκευμένη. Όταν η εφαρμογή καταρρέει, η αναφορά της αποθηκεύεται εδώ και στις Λήψεις.</string>
+    <string name="settings_share_crash_title">Κοινοποίηση αναφοράς σφάλματος</string>
     <string name="share_debug_log_title">Κοινοποίηση αρχείου καταγραφής σφαλμάτων</string>
     <string name="share_file_title">Κοινοποίηση μετατρεμμένου αρχείου</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Σύστημα</string>
     <string name="theme_light">Φωτεινό</string>
     <string name="theme_dark">Σκούρο</string>
+    <string name="settings_pure_black">Σκούρο θέμα με καθαρό μαύρο</string>
+    <string name="settings_pure_black_hint">Στο σκούρο θέμα, τα φόντα γίνονται καθαρό μαύρο, για οθόνες AMOLED. Τα χρώματα και οι διαβαθμίσεις μένουν.</string>
     <string name="theme_following_dark">Ακολουθεί το τηλέφωνό σας. Τώρα είναι σε σκούρα λειτουργία.</string>
     <string name="theme_following_light">Ακολουθεί το τηλέφωνό σας. Τώρα είναι σε φωτεινή λειτουργία.</string>
     <string name="settings_color_scheme">Συνδυασμός χρωμάτων</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Προσθήκη αρχείων</string>
     <string name="tour_add_body">Πατήστε αυτό το κουμπί και επιλέξτε τα αρχεία σας. Τίποτα δεν ξεκινά ακόμα. Περιμένουν μέχρι να πατήσετε Έναρξη.</string>
     <string name="tour_pick_title">Επιλέξτε μετατροπή</string>
-    <string name="tour_pick_body">Μόλις επιλέξετε αρχεία, εμφανίζεται το μενού μετατροπής. Οι προεπιλογές υλικού είναι γρήγορες και ήπιες για την μπαταρία. Οι προεπιλογές λογισμικού είναι πιο αργές αλλά δίνουν την καλύτερη ποιότητα. Το Προσαρμοσμένο σάς επιτρέπει να τα ορίσετε όλα μόνοι σας.</string>
+    <string name="tour_pick_body">Μόλις επιλέξετε αρχεία, εμφανίζεται το μενού μετατροπής. Οι προεπιλογές υλικού είναι γρήγορες και ήπιες για την μπαταρία. Οι προεπιλογές λογισμικού είναι πιο αργές αλλά δίνουν την καλύτερη ποιότητα. Οι Σύνθετες σάς επιτρέπουν να τα ορίσετε όλα μόνοι σας.</string>
     <string name="tour_start_title">Ξεκινήστε όταν είστε έτοιμοι</string>
     <string name="tour_start_body">Αφού επιλέξετε αρχεία και μια μετατροπή, εμφανίζεται ένα κουμπί Έναρξη κάτω από την Προσθήκη αρχείων. Πατήστε το για να ξεκινήσετε. Μέχρι τότε, τίποτα δεν εκτελείται.</string>
     <string name="tour_queue_title">Η καρτέλα Ουρά</string>

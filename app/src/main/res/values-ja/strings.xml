@@ -57,7 +57,8 @@
     <string name="start_conversions_n">%1$d 件の変換を開始</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">手動設定</string>
+    <string name="manual_title">詳細設定</string>
+    <string name="manual_close">閉じる</string>
     <string name="manual_video">動画</string>
     <string name="manual_container">コンテナ</string>
     <string name="manual_bitrate_label">動画ビットレート (kbps)。空欄で自動</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">音声ビットレート (kbps)</string>
     <string name="manual_hw_decode">ハードウェアデコード</string>
     <string name="manual_hw_decode_body">このスマートフォンにファイルのコーデック用デコーダーがある場合、メディアエンジンでデコードします。</string>
+    <string name="manual_frame_rate">フレームレート</string>
+    <string name="manual_encoder_speed">エンコーダ速度</string>
+    <string name="manual_speed_fast">高速</string>
+    <string name="manual_speed_balanced">バランス</string>
+    <string name="manual_speed_slow">低速</string>
+    <string name="manual_effects_video">動画エフェクト</string>
+    <string name="manual_rotate">回転</string>
+    <string name="manual_mirror">反転</string>
+    <string name="manual_mirror_horizontal">水平</string>
+    <string name="manual_mirror_vertical">垂直</string>
+    <string name="manual_fade_in">フェードイン</string>
+    <string name="manual_fade_out">フェードアウト</string>
+    <string name="manual_frame">フレーム</string>
+    <string name="manual_frame_keep">そのまま</string>
+    <string name="manual_motion_blur">モーションブラー</string>
+    <string name="manual_off">オフ</string>
+    <string name="manual_light">弱</string>
+    <string name="manual_strong">強</string>
+    <string name="manual_effects_audio">音声エフェクト</string>
+    <string name="manual_volume">音量</string>
+    <string name="manual_echo">エコー</string>
+    <string name="manual_denoise">ノイズ低減</string>
+    <string name="manual_reverse_sound">逆再生の音声</string>
+    <string name="manual_sample_rate">サンプルレート</string>
+    <string name="manual_channels">チャンネル</string>
+    <string name="manual_channels_stereo">ステレオ</string>
+    <string name="manual_channels_mono">モノラル</string>
+    <string name="manual_auto">自動</string>
+    <string name="refusal_manual_effects_copy">コピーはストリームをそのまま渡すため、エフェクトや音声の変更は適用できません。代わりにエンコーダを選んでください。</string>
+    <string name="note_custom_audio_auto">詳細設定: 音声のみ (%1$s、エンコーダの既定ビットレート)。</string>
     <string name="mc_copy">コピー（再エンコードなし）</string>
     <string name="mc_h264_hw">H.264 · ハードウェア</string>
     <string name="mc_hevc_hw">H.265 · ハードウェア</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">写真の詳細情報 (EXIF)</string>
     <string name="img_exif_remove">削除</string>
     <string name="img_exif_keep">保持</string>
-    <string name="preset_custom_label">カスタム · 手動設定</string>
+    <string name="preset_custom_label">詳細設定 · すべての設定</string>
     <string name="preset_custom_desc">独自の形式: コンテナ、コーデック、ビットレート、解像度。</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">縮小した写真（%1$s、詳細情報は削除）。</string>
     <string name="note_image_convert">変換した写真（%1$s）。</string>
     <string name="note_hw_encode">%2$s 上でのハードウェアエンコード (%1$s)、%3$s Mbps。デコード: %4$s。</string>
-    <string name="note_custom_audio">カスタム: 音声のみ (%1$s %2$dk)。</string>
-    <string name="note_custom_full">カスタム: %1$s · 動画 %2$s · 音声 %3$s。デコード: %4$s。</string>
-    <string name="refusal_custom_path">カスタムジョブはプリセットではなく手動オプションから構築されます。</string>
+    <string name="note_custom_audio">詳細設定: 音声のみ (%1$s %2$dk)。</string>
+    <string name="note_custom_full">詳細設定: %1$s · 動画 %2$s · 音声 %3$s。デコード: %4$s。</string>
+    <string name="refusal_custom_path">詳細設定のジョブは詳細オプションから作られ、プリセットの経路は使いません。</string>
     <string name="refusal_trim_times">先に開始時刻と終了時刻を選んでください。トリミングには両方が必要です。</string>
     <string name="refusal_speed_missing">まず速度を選んでください。</string>
     <string name="refusal_reverse_long">逆再生は10分までの動画で使えます。これはもっと長い動画です。</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">この動画の長さが分からないため、サイズを合わせられません。</string>
     <string name="refusal_fit_unreachable">この動画はそこまで小さくできません。もっと大きいサイズを選んでください。</string>
     <string name="refusal_no_hw_encoder">このスマートフォンにはハードウェア %1$s エンコーダーがないため、ハードウェアプリセットは実行できません。ソフトウェアプリセットなら CPU でこの変換を行えます。</string>
-    <string name="refusal_no_hw_encoder_manual">このスマートフォンにはハードウェア %1$s エンコーダーがないため、このカスタム設定は実行できません。</string>
+    <string name="refusal_no_hw_encoder_manual">このスマートフォンにはハードウェア %1$s エンコーダがないため、この詳細設定は実行できません。</string>
     <string name="refusal_legacy_vp9_av1">レガシーエンジン (FFmpeg 6.0) には VP9 および AV1 のハードウェアエンコーダーがありません。ソフトウェアオプション、または H.264 / HEVC ハードウェアを選んでください。</string>
     <string name="refusal_audio_only_codec">音声のみの出力には音声コーデックが必要です。AAC、MP3、Opus のいずれかを選んでください。</string>
     <string name="refusal_pick_audio">音声コーデックを選んでください。</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">WebM の音声は Opus、コピー、なしのいずれかです。AAC と MP3 は WebM に入りません。</string>
     <string name="decode_hw">ハードウェア（%2$s の %1$s）</string>
     <string name="decode_cpu_retry">CPU（ハードウェアデコーダーが失敗したため再試行）</string>
-    <string name="decode_cpu_choice">CPU（カスタム設定での選択）</string>
+    <string name="decode_cpu_choice">CPU (詳細設定でのあなたの選択)</string>
     <string name="decode_cpu_no_path">CPU（%1$s に対応するハードウェアデコーダーがありません）</string>
     <string name="decode_this_input">この入力</string>
     <string name="decode_cpu_no_decoder">CPU（このスマートフォンにはハードウェア %1$s デコーダーがありません）</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">デバッグログ。ログをタップすると Download/HWA Converter に保存されます</string>
     <string name="job_debug_log_saved">デバッグログ。Download/HWA Converter に保存済みです</string>
     <string name="job_share_log">ログを共有</string>
+    <string name="settings_diagnostics">診断</string>
+    <string name="settings_app_log">アプリログ</string>
+    <string name="settings_app_log_body">アプリの動作を記録し続けるログで、このスマートフォン内にだけ保存されます。問題が起きたら、報告と一緒に共有してください。</string>
+    <string name="settings_crash_reports">クラッシュレポート</string>
+    <string name="settings_crash_none">保存されたものはありません。アプリがクラッシュすると、そのレポートはこことダウンロードフォルダに保存されます。</string>
+    <string name="settings_share_crash_title">クラッシュレポートを共有</string>
     <string name="share_debug_log_title">デバッグログを共有</string>
     <string name="share_file_title">変換したファイルを共有</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">システム</string>
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>
+    <string name="settings_pure_black">ピュアブラックのダークモード</string>
+    <string name="settings_pure_black_hint">ダークモードでは背景がピュアブラックになり、AMOLED画面向けになります。色とグラデーションはそのままです。</string>
     <string name="theme_following_dark">スマートフォンの設定に従います。現在はダークモードです。</string>
     <string name="theme_following_light">スマートフォンの設定に従います。現在はライトモードです。</string>
     <string name="settings_color_scheme">カラースキーム</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">ファイルを追加</string>
     <string name="tour_add_body">このボタンをタップしてファイルを選んでください。まだ何も始まりません。開始をタップするまで待機します。</string>
     <string name="tour_pick_title">変換を選ぶ</string>
-    <string name="tour_pick_body">ファイルを選ぶと、変換メニューが表示されます。ハードウェアプリセットは高速でバッテリーにも優しいです。ソフトウェアプリセットは低速ですが最高の画質が得られます。カスタムではすべてを自分で設定できます。</string>
+    <string name="tour_pick_body">ファイルを選ぶと変換メニューが現れます。ハードウェアプリセットは高速でバッテリーにも優しいです。ソフトウェアプリセットは遅い代わりに最高の品質が得られます。詳細設定ではすべてを自分で決められます。</string>
     <string name="tour_start_title">準備ができたら開始</string>
     <string name="tour_start_body">ファイルと変換を選ぶと、ファイルを追加ボタンの下に開始ボタンが表示されます。タップすると始まります。それまでは何も実行されません。</string>
     <string name="tour_queue_title">キュータブ</string>

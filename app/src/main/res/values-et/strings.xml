@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Alusta %1$d teisendust</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Käsitsi seaded</string>
+    <string name="manual_title">Täpsemad seaded</string>
+    <string name="manual_close">Sulge</string>
     <string name="manual_video">Video</string>
     <string name="manual_container">Konteiner</string>
     <string name="manual_bitrate_label">Video bitikiirus (kbps). Tühi tähendab automaatset</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Heli bitikiirus (kbps)</string>
     <string name="manual_hw_decode">Riistvaraline dekodeerimine</string>
     <string name="manual_hw_decode_body">Dekodeeri meediamootoril, kui sellel telefonil on faili koodeki jaoks dekodeerija.</string>
+    <string name="manual_frame_rate">Kaadrisagedus</string>
+    <string name="manual_encoder_speed">Kodeerija kiirus</string>
+    <string name="manual_speed_fast">Kiire</string>
+    <string name="manual_speed_balanced">Tasakaalustatud</string>
+    <string name="manual_speed_slow">Aeglane</string>
+    <string name="manual_effects_video">Videoefektid</string>
+    <string name="manual_rotate">Pööra</string>
+    <string name="manual_mirror">Peegel</string>
+    <string name="manual_mirror_horizontal">Horisontaalne</string>
+    <string name="manual_mirror_vertical">Vertikaalne</string>
+    <string name="manual_fade_in">Sisse hajumine</string>
+    <string name="manual_fade_out">Välja hajumine</string>
+    <string name="manual_frame">Kaader</string>
+    <string name="manual_frame_keep">Säilita</string>
+    <string name="manual_motion_blur">Liikumise hägusus</string>
+    <string name="manual_off">Väljas</string>
+    <string name="manual_light">Nõrk</string>
+    <string name="manual_strong">Tugev</string>
+    <string name="manual_effects_audio">Heliefektid</string>
+    <string name="manual_volume">Helitugevus</string>
+    <string name="manual_echo">Kaja</string>
+    <string name="manual_denoise">Müra vähendamine</string>
+    <string name="manual_reverse_sound">Tagurdatud heli</string>
+    <string name="manual_sample_rate">Diskreetimissagedus</string>
+    <string name="manual_channels">Kanalid</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automaatne</string>
+    <string name="refusal_manual_effects_copy">Kopeerimine edastab voo puutumatult, seega ei saa sellele rakendada efekte ega heli muudatusi. Valige selle asemel kodeerija.</string>
+    <string name="note_custom_audio_auto">Täpsemad: ainult heli (%1$s, kodeerija vaikimisi bitikiirus).</string>
     <string name="mc_copy">Kopeeri (ilma ümberkodeerimiseta)</string>
     <string name="mc_h264_hw">H.264 · riistvara</string>
     <string name="mc_hevc_hw">H.265 · riistvara</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Foto üksikasjad (EXIF)</string>
     <string name="img_exif_remove">Eemalda</string>
     <string name="img_exif_keep">Säilita</string>
-    <string name="preset_custom_label">Kohandatud · käsitsi seaded</string>
+    <string name="preset_custom_label">Täpsemad · kõik seaded</string>
     <string name="preset_custom_desc">Sinu oma vorming: konteiner, koodekid, bitikiirus, eraldusvõime.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Vähendatud foto (%1$s, üksikasjad eemaldatud).</string>
     <string name="note_image_convert">Teisendatud foto (%1$s).</string>
     <string name="note_hw_encode">Riistvaraline kodeering (%1$s) seadmel %2$s kiirusel %3$s Mbps. Dekodeering: %4$s.</string>
-    <string name="note_custom_audio">Kohandatud: ainult heli (%1$s %2$dk).</string>
-    <string name="note_custom_full">Kohandatud: %1$s · video %2$s · heli %3$s. Dekodeering: %4$s.</string>
-    <string name="refusal_custom_path">Kohandatud tööd koostatakse käsitsi valikutest, mitte eelseadete kaudu.</string>
+    <string name="note_custom_audio">Täpsemad: ainult heli (%1$s %2$dk).</string>
+    <string name="note_custom_full">Täpsemad: %1$s · video %2$s · heli %3$s. Dekodeering: %4$s.</string>
+    <string name="refusal_custom_path">Täpsemad tööd koostatakse täpsematest valikutest, mitte eelseadete kaudu.</string>
     <string name="refusal_trim_times">Vali esmalt algus- ja lõpuaeg. Kärpimiseks on vaja mõlemat.</string>
     <string name="refusal_speed_missing">Valige esmalt kiirus.</string>
     <string name="refusal_reverse_long">Pööramine toimib kuni 10 minuti pikkustel videotel. See on pikem.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Selle video pikkus pole teada, nii et suurust ei saa sobitada.</string>
     <string name="refusal_fit_unreachable">Seda videot ei saa nii väikeseks teha. Valige suurem suurus.</string>
     <string name="refusal_no_hw_encoder">Sellel telefonil pole riistvaralist %1$s kodeerijat, seega riistvara eelseade ei saa töötada. Tarkvara eelseade saab selle teisenduse siiski protsessoril teha.</string>
-    <string name="refusal_no_hw_encoder_manual">Sellel telefonil pole riistvaralist %1$s kodeerijat, seega see kohandatud seade ei saa töötada.</string>
+    <string name="refusal_no_hw_encoder_manual">Sellel telefonil pole riistvaralist %1$s kodeerijat, seega see täpsem seade ei saa töötada.</string>
     <string name="refusal_legacy_vp9_av1">Pärandmootoril (FFmpeg 6.0) pole VP9 ega AV1 riistvaralist kodeerijat. Vali tarkvaraline valik või H.264 / HEVC riistvara.</string>
     <string name="refusal_audio_only_codec">Ainult heliga väljund vajab helikoodekit. Vali AAC, MP3 või Opus.</string>
     <string name="refusal_pick_audio">Vali helikoodek.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">WebM-i heli peab olema Opus, kopeeritud või puuduma. AAC ja MP3 ei sobi WebM-i.</string>
     <string name="decode_hw">riistvara (%1$s seadmel %2$s)</string>
     <string name="decode_cpu_retry">Protsessor (prooviti uuesti pärast riistvara dekodeerija nurjumist)</string>
-    <string name="decode_cpu_choice">Protsessor (sinu valik kohandatud seadetes)</string>
+    <string name="decode_cpu_choice">Protsessor (sinu valik täpsemates seadetes)</string>
     <string name="decode_cpu_no_path">Protsessor (riistvara dekodeerija teed pole: %1$s)</string>
     <string name="decode_this_input">see sisend</string>
     <string name="decode_cpu_no_decoder">Protsessor (sellel telefonil pole riistvaralist %1$s dekodeerijat)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Silumislogi. Puuduta logi, et salvestada see kausta Download/HWA Converter</string>
     <string name="job_debug_log_saved">Silumislogi. Salvestatud kausta Download/HWA Converter</string>
     <string name="job_share_log">Jaga logi</string>
+    <string name="settings_diagnostics">Diagnostika</string>
+    <string name="settings_app_log">Rakenduse logi</string>
+    <string name="settings_app_log_body">Jooksev ülevaade rakenduse tegevusest, hoitakse ainult selles telefonis. Kui midagi läheb valesti, jagage seda koos aruandega.</string>
+    <string name="settings_crash_reports">Krahhiaruanded</string>
+    <string name="settings_crash_none">Ühtegi pole salvestatud. Kui rakendus krahhib, salvestatakse selle aruanne siia ja kausta Allalaadimised.</string>
+    <string name="settings_share_crash_title">Jaga krahhiaruannet</string>
     <string name="share_debug_log_title">Jaga silumislogi</string>
     <string name="share_file_title">Jaga teisendatud faili</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Süsteem</string>
     <string name="theme_light">Hele</string>
     <string name="theme_dark">Tume</string>
+    <string name="settings_pure_black">Puhas must tume režiim</string>
+    <string name="settings_pure_black_hint">Tumedas režiimis muutuvad taustad puhtaks mustaks, AMOLED ekraanidele. Värvid ja gradiendid jäävad.</string>
     <string name="theme_following_dark">Järgib sinu telefoni. See on praegu tumedas režiimis.</string>
     <string name="theme_following_light">Järgib sinu telefoni. See on praegu heledas režiimis.</string>
     <string name="settings_color_scheme">Värviskeem</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Lisa failid</string>
     <string name="tour_add_body">Puuduta seda nuppu ja vali oma failid. Midagi ei käivitu veel. Need ootavad, kuni puudutad nuppu Start.</string>
     <string name="tour_pick_title">Vali teisendus</string>
-    <string name="tour_pick_body">Kui oled failid valinud, ilmub teisendusmenüü. Riistvara eelseaded on kiired ja säästavad akut. Tarkvara eelseaded on aeglasemad, kuid annavad parima kvaliteedi. Kohandatud valik laseb sul kõik ise seadistada.</string>
+    <string name="tour_pick_body">Kui oled failid valinud, ilmub teisendusmenüü. Riistvara eelseaded on kiired ja säästavad akut. Tarkvara eelseaded on aeglasemad, kuid annavad parima kvaliteedi. Täpsemad valikud lasevad sul kõik ise seadistada.</string>
     <string name="tour_start_title">Alusta, kui valmis oled</string>
     <string name="tour_start_body">Pärast failide ja teisenduse valimist ilmub nupu Lisa failid alla nupp Start. Alustamiseks puuduta seda. Seni ei tööta midagi.</string>
     <string name="tour_queue_title">Vahekaart Järjekord</string>

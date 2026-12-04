@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Aloita %1$d muunnosta</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Manuaaliset asetukset</string>
+    <string name="manual_title">Lisäasetukset</string>
+    <string name="manual_close">Sulje</string>
     <string name="manual_video">Video</string>
     <string name="manual_container">Säiliö</string>
     <string name="manual_bitrate_label">Videon bittinopeus (kbps). Tyhjä tarkoittaa automaattista</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Äänen bittinopeus (kbps)</string>
     <string name="manual_hw_decode">Laitteistopurku</string>
     <string name="manual_hw_decode_body">Pura mediamoottorilla, kun tässä puhelimessa on purkaja tiedoston koodekille.</string>
+    <string name="manual_frame_rate">Kuvataajuus</string>
+    <string name="manual_encoder_speed">Enkooderin nopeus</string>
+    <string name="manual_speed_fast">Nopea</string>
+    <string name="manual_speed_balanced">Tasapainoinen</string>
+    <string name="manual_speed_slow">Hidas</string>
+    <string name="manual_effects_video">Videotehosteet</string>
+    <string name="manual_rotate">Kierrä</string>
+    <string name="manual_mirror">Peilaa</string>
+    <string name="manual_mirror_horizontal">Vaakasuora</string>
+    <string name="manual_mirror_vertical">Pystysuora</string>
+    <string name="manual_fade_in">Häivytys sisään</string>
+    <string name="manual_fade_out">Häivytys ulos</string>
+    <string name="manual_frame">Kehys</string>
+    <string name="manual_frame_keep">Säilytä</string>
+    <string name="manual_motion_blur">Liike-epäterävyys</string>
+    <string name="manual_off">Pois</string>
+    <string name="manual_light">Kevyt</string>
+    <string name="manual_strong">Voimakas</string>
+    <string name="manual_effects_audio">Äänitehosteet</string>
+    <string name="manual_volume">Äänenvoimakkuus</string>
+    <string name="manual_echo">Kaiku</string>
+    <string name="manual_denoise">Kohinanvaimennus</string>
+    <string name="manual_reverse_sound">Käänteinen ääni</string>
+    <string name="manual_sample_rate">Näytteenottotaajuus</string>
+    <string name="manual_channels">Kanavat</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automaattinen</string>
+    <string name="refusal_manual_effects_copy">Kopiointi välittää virran koskemattomana, joten tehosteita ja äänen muutoksia ei voi käyttää siihen. Valitse sen sijaan enkooderi.</string>
+    <string name="note_custom_audio_auto">Lisäasetukset: vain ääni (%1$s, enkooderin oletusbittinopeus).</string>
     <string name="mc_copy">Kopioi (ei uudelleenkoodausta)</string>
     <string name="mc_h264_hw">H.264 · laitteisto</string>
     <string name="mc_hevc_hw">H.265 · laitteisto</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Valokuvan tiedot (EXIF)</string>
     <string name="img_exif_remove">Poista</string>
     <string name="img_exif_keep">Säilytä</string>
-    <string name="preset_custom_label">Mukautettu · manuaaliset asetukset</string>
+    <string name="preset_custom_label">Lisäasetukset · kaikki asetukset</string>
     <string name="preset_custom_desc">Oma muotosi: säiliö, koodekit, bittinopeus, tarkkuus.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Pienennetty valokuva (%1$s, tiedot poistettu).</string>
     <string name="note_image_convert">Muunnettu valokuva (%1$s).</string>
     <string name="note_hw_encode">Laitteistokoodaus (%1$s) kohteessa %2$s, %3$s Mbps. Purku: %4$s.</string>
-    <string name="note_custom_audio">Mukautettu: vain ääni (%1$s %2$dk).</string>
-    <string name="note_custom_full">Mukautettu: %1$s · video %2$s · ääni %3$s. Purku: %4$s.</string>
-    <string name="refusal_custom_path">Mukautetut työt rakennetaan manuaalisista vaihtoehdoista, ei esiasetuspolusta.</string>
+    <string name="note_custom_audio">Lisäasetukset: vain ääni (%1$s %2$dk).</string>
+    <string name="note_custom_full">Lisäasetukset: %1$s · video %2$s · ääni %3$s. Dekoodaus: %4$s.</string>
+    <string name="refusal_custom_path">Lisäasetusten työt rakennetaan lisäasetuksista, ei esiasetusten kautta.</string>
     <string name="refusal_trim_times">Valitse ensin alku- ja loppuaika. Leikkaus tarvitsee molemmat.</string>
     <string name="refusal_speed_missing">Valitse ensin nopeus.</string>
     <string name="refusal_reverse_long">Kääntö toimii enintään 10 minuutin videoilla. Tämä on pidempi.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Tämän videon pituus ei ole tiedossa, joten kokoa ei voi sovittaa.</string>
     <string name="refusal_fit_unreachable">Tätä videota ei voi tehdä näin pieneksi. Valitse suurempi koko.</string>
     <string name="refusal_no_hw_encoder">Tässä puhelimessa ei ole laitteistopohjaista %1$s-kooderia, joten laitteistoesiasetus ei voi toimia. Ohjelmistoesiasetus voi silti tehdä tämän muunnoksen suorittimella.</string>
-    <string name="refusal_no_hw_encoder_manual">Tässä puhelimessa ei ole laitteistopohjaista %1$s-kooderia, joten tämä mukautettu asetus ei voi toimia.</string>
+    <string name="refusal_no_hw_encoder_manual">Tässä puhelimessa ei ole laitteistopohjaista %1$s-enkooderia, joten tämä lisäasetus ei voi toimia.</string>
     <string name="refusal_legacy_vp9_av1">Vanhassa moottorissa (FFmpeg 6.0) ei ole VP9- tai AV1-laitteistokooderia. Valitse ohjelmistovaihtoehto tai H.264 / HEVC -laitteisto.</string>
     <string name="refusal_audio_only_codec">Vain ääntä sisältävä tuloste tarvitsee äänikoodekin. Valitse AAC, MP3 tai Opus.</string>
     <string name="refusal_pick_audio">Valitse äänikoodekki.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">WebM-äänen on oltava Opus, kopioitu tai ei mitään. AAC ja MP3 eivät sovi WebMiin.</string>
     <string name="decode_hw">laitteisto (%1$s kohteessa %2$s)</string>
     <string name="decode_cpu_retry">Suoritin (yritettiin uudelleen, kun laitteistopurkaja epäonnistui)</string>
-    <string name="decode_cpu_choice">Suoritin (valintasi Mukautetuissa asetuksissa)</string>
+    <string name="decode_cpu_choice">Suoritin (valintasi lisäasetuksissa)</string>
     <string name="decode_cpu_no_path">Suoritin (ei laitteistopurkupolkua kohteelle %1$s)</string>
     <string name="decode_this_input">tälle syötteelle</string>
     <string name="decode_cpu_no_decoder">Suoritin (tässä puhelimessa ei ole laitteistopohjaista %1$s-purkajaa)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Vianmääritysloki. Tallenna loki napauttamalla sitä kansioon Download/HWA Converter</string>
     <string name="job_debug_log_saved">Vianmääritysloki. Tallennettu kansioon Download/HWA Converter</string>
     <string name="job_share_log">Jaa loki</string>
+    <string name="settings_diagnostics">Diagnostiikka</string>
+    <string name="settings_app_log">Sovelluksen loki</string>
+    <string name="settings_app_log_body">Jatkuva tallenne siitä, mitä sovellus tekee, vain tässä puhelimessa. Jos jokin menee pieleen, jaa se raportin mukana.</string>
+    <string name="settings_crash_reports">Kaatumisraportit</string>
+    <string name="settings_crash_none">Ei tallennettuja. Kun sovellus kaatuu, sen raportti tallennetaan tänne ja Latauksiin.</string>
+    <string name="settings_share_crash_title">Jaa kaatumisraportti</string>
     <string name="share_debug_log_title">Jaa vianmääritysloki</string>
     <string name="share_file_title">Jaa muunnettu tiedosto</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Järjestelmä</string>
     <string name="theme_light">Vaalea</string>
     <string name="theme_dark">Tumma</string>
+    <string name="settings_pure_black">Puhdas musta tumma tila</string>
+    <string name="settings_pure_black_hint">Tummassa tilassa taustat muuttuvat puhtaan mustiksi AMOLED-näytöille. Värit ja liukuvärit pysyvät.</string>
     <string name="theme_following_dark">Seuraa puhelintasi. Se on nyt tummassa tilassa.</string>
     <string name="theme_following_light">Seuraa puhelintasi. Se on nyt vaaleassa tilassa.</string>
     <string name="settings_color_scheme">Värimalli</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Lisää tiedostoja</string>
     <string name="tour_add_body">Napauta tätä painiketta ja valitse tiedostosi. Mikään ei käynnisty vielä. Ne odottavat, kunnes napautat Aloita.</string>
     <string name="tour_pick_title">Valitse muunnos</string>
-    <string name="tour_pick_body">Kun olet valinnut tiedostoja, muunnosvalikko tulee näkyviin. Laitteistoesiasetukset ovat nopeita ja säästävät akkua. Ohjelmistoesiasetukset ovat hitaampia, mutta antavat parhaan laadun. Mukautetulla voit asettaa kaiken itse.</string>
+    <string name="tour_pick_body">Kun valitset tiedostoja, muunnosvalikko tulee näkyviin. Laitteistoesiasetukset ovat nopeita ja säästävät akkua. Ohjelmistoesiasetukset ovat hitaampia, mutta antavat parhaan laadun. Lisäasetuksilla voit säätää kaiken itse.</string>
     <string name="tour_start_title">Aloita, kun olet valmis</string>
     <string name="tour_start_body">Kun olet valinnut tiedostoja ja muunnoksen, Lisää tiedostoja -kohdan alle ilmestyy Aloita-painike. Aloita napauttamalla sitä. Siihen asti mikään ei käynnisty.</string>
     <string name="tour_queue_title">Jono-välilehti</string>

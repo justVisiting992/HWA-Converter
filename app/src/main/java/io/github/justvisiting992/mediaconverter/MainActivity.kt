@@ -150,6 +150,13 @@ class MainActivity : ComponentActivity() {
                 appearance = newTemplate to newMode
                 ThemePrefs.save(applicationContext, newTemplate, newMode)
             }
+            var pureBlack by remember {
+                mutableStateOf(ThemePrefs.loadPureBlack(applicationContext))
+            }
+            fun changePureBlack(enabled: Boolean) {
+                pureBlack = enabled
+                ThemePrefs.savePureBlack(applicationContext, enabled)
+            }
             var languageTag by remember {
                 mutableStateOf(AppLocale.selectedTag(applicationContext))
             }
@@ -178,6 +185,7 @@ class MainActivity : ComponentActivity() {
             MediaConverterTheme(
                 template = template,
                 mode = mode,
+                pureBlack = pureBlack,
                 fontFamily = fontFamily,
             ) {
               CompositionLocalProvider(
@@ -328,6 +336,8 @@ class MainActivity : ComponentActivity() {
                                 onLanguageChange = { changeLanguage(it) },
                                 expertMode = expertMode,
                                 onExpertModeChange = { changeExpertMode(it) },
+                                pureBlack = pureBlack,
+                                onPureBlackChange = { changePureBlack(it) },
                                 modifier = Modifier.fillMaxSize().statusBarsPadding(),
                             )
                             Tab.ABOUT -> AboutScreen(

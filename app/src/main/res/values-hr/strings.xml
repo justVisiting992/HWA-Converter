@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Pokreni %1$d pretvorbe</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Ručne postavke</string>
+    <string name="manual_title">Napredne postavke</string>
+    <string name="manual_close">Zatvori</string>
     <string name="manual_video">Video</string>
     <string name="manual_container">Spremnik</string>
     <string name="manual_bitrate_label">Bitrate videa (kbps). Prazno znači automatski</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Bitrate zvuka (kbps)</string>
     <string name="manual_hw_decode">Hardversko dekodiranje</string>
     <string name="manual_hw_decode_body">Dekodirajte na medijskom pogonu kada ovaj telefon ima dekoder za kodek datoteke.</string>
+    <string name="manual_frame_rate">Brzina kadrova</string>
+    <string name="manual_encoder_speed">Brzina enkodera</string>
+    <string name="manual_speed_fast">Brza</string>
+    <string name="manual_speed_balanced">Uravnotežena</string>
+    <string name="manual_speed_slow">Spora</string>
+    <string name="manual_effects_video">Video efekti</string>
+    <string name="manual_rotate">Zakreni</string>
+    <string name="manual_mirror">Zrcaljenje</string>
+    <string name="manual_mirror_horizontal">Vodoravno</string>
+    <string name="manual_mirror_vertical">Okomito</string>
+    <string name="manual_fade_in">Postupno pojavljivanje</string>
+    <string name="manual_fade_out">Postupno nestajanje</string>
+    <string name="manual_frame">Okvir</string>
+    <string name="manual_frame_keep">Zadrži</string>
+    <string name="manual_motion_blur">Zamućenje pokreta</string>
+    <string name="manual_off">Isključeno</string>
+    <string name="manual_light">Slabo</string>
+    <string name="manual_strong">Jako</string>
+    <string name="manual_effects_audio">Audio efekti</string>
+    <string name="manual_volume">Glasnoća</string>
+    <string name="manual_echo">Jeka</string>
+    <string name="manual_denoise">Smanjenje šuma</string>
+    <string name="manual_reverse_sound">Obrnuti zvuk</string>
+    <string name="manual_sample_rate">Frekvencija uzorkovanja</string>
+    <string name="manual_channels">Kanali</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automatski</string>
+    <string name="refusal_manual_effects_copy">Kopiranje prenosi stream netaknut, pa se na njega ne mogu primijeniti efekti i promjene zvuka. Umjesto toga odaberite enkoder.</string>
+    <string name="note_custom_audio_auto">Napredno: samo zvuk (%1$s, zadana brzina prijenosa enkodera).</string>
     <string name="mc_copy">Kopiraj (bez ponovnog kodiranja)</string>
     <string name="mc_h264_hw">H.264 · hardver</string>
     <string name="mc_hevc_hw">H.265 · hardver</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Detalji fotografije (EXIF)</string>
     <string name="img_exif_remove">Ukloni</string>
     <string name="img_exif_keep">Zadrži</string>
-    <string name="preset_custom_label">Prilagođeno · ručne postavke</string>
+    <string name="preset_custom_label">Napredno · sve postavke</string>
     <string name="preset_custom_desc">Vaš vlastiti format: spremnik, kodeci, bitrate, razlučivost.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Smanjena fotografija (%1$s, detalji uklonjeni).</string>
     <string name="note_image_convert">Pretvorena fotografija (%1$s).</string>
     <string name="note_hw_encode">Hardversko kodiranje (%1$s) na %2$s pri %3$s Mbps. Dekodiranje: %4$s.</string>
-    <string name="note_custom_audio">Prilagođeno: samo zvuk (%1$s %2$dk).</string>
-    <string name="note_custom_full">Prilagođeno: %1$s · video %2$s · zvuk %3$s. Dekodiranje: %4$s.</string>
-    <string name="refusal_custom_path">Prilagođeni poslovi grade se iz ručnih mogućnosti, ne iz puta unaprijed postavljenih postavki.</string>
+    <string name="note_custom_audio">Napredno: samo zvuk (%1$s %2$dk).</string>
+    <string name="note_custom_full">Napredno: %1$s · video %2$s · zvuk %3$s. Dekodiranje: %4$s.</string>
+    <string name="refusal_custom_path">Napredni poslovi grade se iz naprednih mogućnosti, a ne putem unaprijed postavljenih postavki.</string>
     <string name="refusal_trim_times">Najprije odaberite vrijeme početka i kraja. Skraćivanje treba oboje.</string>
     <string name="refusal_speed_missing">Najprije odaberite brzinu.</string>
     <string name="refusal_reverse_long">Obrtanje radi na videozapisima do 10 minuta. Ovaj je dulji.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Duljina ovog videa nije poznata, pa se veličina ne može prilagoditi.</string>
     <string name="refusal_fit_unreachable">Ovaj se video ne može napraviti tako malim. Odaberite veću veličinu.</string>
     <string name="refusal_no_hw_encoder">Ovaj telefon nema hardverski %1$s koder, pa se hardverska postavka ne može pokrenuti. Softverska postavka i dalje može obaviti ovu pretvorbu na CPU-u.</string>
-    <string name="refusal_no_hw_encoder_manual">Ovaj telefon nema hardverski %1$s koder, pa se ova prilagođena postavka ne može pokrenuti.</string>
+    <string name="refusal_no_hw_encoder_manual">Ovaj telefon nema hardverski enkoder %1$s, pa se ova napredna postavka ne može pokrenuti.</string>
     <string name="refusal_legacy_vp9_av1">Stariji pogon (FFmpeg 6.0) nema VP9 ni AV1 hardverski koder. Odaberite softversku mogućnost ili H.264 / HEVC hardver.</string>
     <string name="refusal_audio_only_codec">Izlaz samo sa zvukom treba zvučni kodek. Odaberite AAC, MP3 ili Opus.</string>
     <string name="refusal_pick_audio">Odaberite zvučni kodek.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">Zvuk u WebM-u mora biti Opus, kopiran ili nikakav. AAC i MP3 ne stanu u WebM.</string>
     <string name="decode_hw">hardver (%1$s na %2$s)</string>
     <string name="decode_cpu_retry">CPU (ponovljeno nakon što je hardverski dekoder zakazao)</string>
-    <string name="decode_cpu_choice">CPU (vaš izbor u Prilagođenim postavkama)</string>
+    <string name="decode_cpu_choice">Procesor (vaš izbor u naprednim postavkama)</string>
     <string name="decode_cpu_no_path">CPU (nema hardverskog puta dekodiranja za %1$s)</string>
     <string name="decode_this_input">ovaj ulaz</string>
     <string name="decode_cpu_no_decoder">CPU (ovaj telefon nema hardverski %1$s dekoder)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Zapisnik otklanjanja pogrešaka. Dodirnite zapisnik da biste ga spremili u Download/HWA Converter</string>
     <string name="job_debug_log_saved">Zapisnik otklanjanja pogrešaka. Spremljeno u Download/HWA Converter</string>
     <string name="job_share_log">Dijeli zapisnik</string>
+    <string name="settings_diagnostics">Dijagnostika</string>
+    <string name="settings_app_log">Dnevnik aplikacije</string>
+    <string name="settings_app_log_body">Stalni zapis onoga što aplikacija radi, čuvan samo na ovom telefonu. Ako nešto pođe po zlu, podijelite ga s izvješćem.</string>
+    <string name="settings_crash_reports">Izvješća o rušenju</string>
+    <string name="settings_crash_none">Nema spremljenih. Kada se aplikacija sruši, njezino se izvješće sprema ovdje i u Preuzimanja.</string>
+    <string name="settings_share_crash_title">Podijeli izvješće o rušenju</string>
     <string name="share_debug_log_title">Dijeli zapisnik otklanjanja pogrešaka</string>
     <string name="share_file_title">Dijeli pretvorenu datoteku</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Sustav</string>
     <string name="theme_light">Svijetla</string>
     <string name="theme_dark">Tamna</string>
+    <string name="settings_pure_black">Čisto crni tamni način</string>
+    <string name="settings_pure_black_hint">U tamnom načinu pozadine postaju čisto crne, za AMOLED zaslone. Boje i gradijenti ostaju.</string>
     <string name="theme_following_dark">Prati vaš telefon. Trenutno je u tamnom načinu.</string>
     <string name="theme_following_light">Prati vaš telefon. Trenutno je u svijetlom načinu.</string>
     <string name="settings_color_scheme">Shema boja</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Dodajte datoteke</string>
     <string name="tour_add_body">Dodirnite ovaj gumb i odaberite datoteke. Ništa se još ne pokreće. Čekaju dok ne dodirnete Pokreni.</string>
     <string name="tour_pick_title">Odaberite pretvorbu</string>
-    <string name="tour_pick_body">Kad odaberete datoteke, pojavljuje se izbornik konverzije. Hardverske postavke brze su i štede bateriju. Softverske postavke sporije su, ali daju najbolju kvalitetu. Prilagođeno vam omogućuje da sve postavite sami.</string>
+    <string name="tour_pick_body">Kad odaberete datoteke, pojavi se izbornik za pretvorbu. Hardverske unaprijed postavljene postavke brze su i štede bateriju. Softverske su sporije, ali daju najbolju kvalitetu. Napredno vam omogućuje da sve postavite sami.</string>
     <string name="tour_start_title">Pokrenite kad budete spremni</string>
     <string name="tour_start_body">Nakon što odaberete datoteke i konverziju, ispod Dodaj datoteke pojavljuje se gumb Pokreni. Dodirnite ga za početak. Do tada ništa ne radi.</string>
     <string name="tour_queue_title">Kartica Red čekanja</string>

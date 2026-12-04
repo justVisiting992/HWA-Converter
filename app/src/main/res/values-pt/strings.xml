@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Iniciar %1$d conversões</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Definições manuais</string>
+    <string name="manual_title">Definições avançadas</string>
+    <string name="manual_close">Fechar</string>
     <string name="manual_video">Vídeo</string>
     <string name="manual_container">Contentor</string>
     <string name="manual_bitrate_label">Taxa de bits de vídeo (kbps). Em branco significa automático</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Taxa de bits de áudio (kbps)</string>
     <string name="manual_hw_decode">Descodificação por hardware</string>
     <string name="manual_hw_decode_body">Descodifica no motor multimédia quando este telefone tem um descodificador para o codec do ficheiro.</string>
+    <string name="manual_frame_rate">Taxa de fotogramas</string>
+    <string name="manual_encoder_speed">Velocidade do codificador</string>
+    <string name="manual_speed_fast">Rápida</string>
+    <string name="manual_speed_balanced">Equilibrada</string>
+    <string name="manual_speed_slow">Lenta</string>
+    <string name="manual_effects_video">Efeitos de vídeo</string>
+    <string name="manual_rotate">Rodar</string>
+    <string name="manual_mirror">Espelho</string>
+    <string name="manual_mirror_horizontal">Horizontal</string>
+    <string name="manual_mirror_vertical">Vertical</string>
+    <string name="manual_fade_in">Aparecimento gradual</string>
+    <string name="manual_fade_out">Desaparecimento gradual</string>
+    <string name="manual_frame">Moldura</string>
+    <string name="manual_frame_keep">Manter</string>
+    <string name="manual_motion_blur">Desfoque de movimento</string>
+    <string name="manual_off">Desligado</string>
+    <string name="manual_light">Leve</string>
+    <string name="manual_strong">Forte</string>
+    <string name="manual_effects_audio">Efeitos de áudio</string>
+    <string name="manual_volume">Volume</string>
+    <string name="manual_echo">Eco</string>
+    <string name="manual_denoise">Redução de ruído</string>
+    <string name="manual_reverse_sound">Som invertido</string>
+    <string name="manual_sample_rate">Taxa de amostragem</string>
+    <string name="manual_channels">Canais</string>
+    <string name="manual_channels_stereo">Estéreo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automático</string>
+    <string name="refusal_manual_effects_copy">A cópia transfere o fluxo sem o alterar, pelo que os efeitos e as alterações de som não podem ser-lhe aplicados. Escolha um codificador.</string>
+    <string name="note_custom_audio_auto">Avançado: apenas áudio (%1$s, a taxa de bits predefinida do codificador).</string>
     <string name="mc_copy">Copiar (sem recodificação)</string>
     <string name="mc_h264_hw">H.264 · hardware</string>
     <string name="mc_hevc_hw">H.265 · hardware</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Detalhes da foto (EXIF)</string>
     <string name="img_exif_remove">Remover</string>
     <string name="img_exif_keep">Manter</string>
-    <string name="preset_custom_label">Personalizado · definições manuais</string>
+    <string name="preset_custom_label">Avançado · todas as definições</string>
     <string name="preset_custom_desc">O seu próprio formato: contentor, codecs, taxa de bits, resolução.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Foto reduzida (%1$s, detalhes removidos).</string>
     <string name="note_image_convert">Foto convertida (%1$s).</string>
     <string name="note_hw_encode">Codificação por hardware (%1$s) em %2$s a %3$s Mbps. Descodificação: %4$s.</string>
-    <string name="note_custom_audio">Personalizado: apenas áudio (%1$s %2$dk).</string>
-    <string name="note_custom_full">Personalizado: %1$s · vídeo %2$s · áudio %3$s. Descodificação: %4$s.</string>
-    <string name="refusal_custom_path">As tarefas personalizadas são criadas a partir das opções manuais, não do caminho das predefinições.</string>
+    <string name="note_custom_audio">Avançado: apenas áudio (%1$s %2$dk).</string>
+    <string name="note_custom_full">Avançado: %1$s · vídeo %2$s · áudio %3$s. Descodificação: %4$s.</string>
+    <string name="refusal_custom_path">As tarefas avançadas são criadas a partir das opções avançadas, não do caminho de predefinições.</string>
     <string name="refusal_trim_times">Escolha primeiro uma hora de início e de fim. Cortar precisa das duas.</string>
     <string name="refusal_speed_missing">Escolha primeiro uma velocidade.</string>
     <string name="refusal_reverse_long">O inverso funciona em vídeos de até 10 minutos. Este é mais longo.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">A duração deste vídeo não é conhecida, pelo que não é possível ajustar um tamanho.</string>
     <string name="refusal_fit_unreachable">Este vídeo não pode ficar tão pequeno. Escolha um tamanho maior.</string>
     <string name="refusal_no_hw_encoder">Este telefone não tem codificador por hardware %1$s, por isso a predefinição de hardware não pode correr. A predefinição de software ainda pode fazer esta conversão na CPU.</string>
-    <string name="refusal_no_hw_encoder_manual">Este telefone não tem codificador por hardware %1$s, por isso esta definição personalizada não pode correr.</string>
+    <string name="refusal_no_hw_encoder_manual">Este telemóvel não tem um codificador de hardware %1$s, pelo que esta definição avançada não pode ser executada.</string>
     <string name="refusal_legacy_vp9_av1">O motor legado (FFmpeg 6.0) não tem codificador por hardware VP9 nem AV1. Escolha a opção de software, ou hardware H.264 / HEVC.</string>
     <string name="refusal_audio_only_codec">A saída apenas de áudio precisa de um codec de áudio. Escolha AAC, MP3 ou Opus.</string>
     <string name="refusal_pick_audio">Escolha um codec de áudio.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">O áudio WebM tem de ser Opus, copiado ou nenhum. AAC e MP3 não cabem no WebM.</string>
     <string name="decode_hw">hardware (%1$s em %2$s)</string>
     <string name="decode_cpu_retry">CPU (tentado de novo depois de o descodificador por hardware falhar)</string>
-    <string name="decode_cpu_choice">CPU (a sua escolha nas definições personalizadas)</string>
+    <string name="decode_cpu_choice">CPU (a sua escolha nas definições avançadas)</string>
     <string name="decode_cpu_no_path">CPU (sem caminho de descodificador por hardware para %1$s)</string>
     <string name="decode_this_input">esta entrada</string>
     <string name="decode_cpu_no_decoder">CPU (este telefone não tem descodificador por hardware %1$s)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Registo de depuração. Toque no registo para o guardar em Download/HWA Converter</string>
     <string name="job_debug_log_saved">Registo de depuração. Guardado em Download/HWA Converter</string>
     <string name="job_share_log">Partilhar registo</string>
+    <string name="settings_diagnostics">Diagnóstico</string>
+    <string name="settings_app_log">Registo da aplicação</string>
+    <string name="settings_app_log_body">Um registo contínuo do que a aplicação faz, guardado apenas neste telemóvel. Se algo correr mal, partilhe-o com o relatório.</string>
+    <string name="settings_crash_reports">Relatórios de falhas</string>
+    <string name="settings_crash_none">Nenhum guardado. Quando a aplicação falha, o relatório é guardado aqui e em Transferências.</string>
+    <string name="settings_share_crash_title">Partilhar relatório de falha</string>
     <string name="share_debug_log_title">Partilhar registo de depuração</string>
     <string name="share_file_title">Partilhar ficheiro convertido</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
+    <string name="settings_pure_black">Modo escuro preto puro</string>
+    <string name="settings_pure_black_hint">No modo escuro, os fundos ficam preto puro, para ecrãs AMOLED. As cores e os gradientes mantêm-se.</string>
     <string name="theme_following_dark">A seguir o seu telefone. Está agora em modo escuro.</string>
     <string name="theme_following_light">A seguir o seu telefone. Está agora em modo claro.</string>
     <string name="settings_color_scheme">Esquema de cores</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Adicionar ficheiros</string>
     <string name="tour_add_body">Toque neste botão e escolha os seus ficheiros. Ainda não começa nada. Eles esperam até tocar em Iniciar.</string>
     <string name="tour_pick_title">Escolher uma conversão</string>
-    <string name="tour_pick_body">Quando escolhe ficheiros, aparece o menu de conversão. As predefinições de hardware são rápidas e suaves para a bateria. As predefinições de software são mais lentas, mas dão a melhor qualidade. Personalizado deixa-o definir tudo sozinho.</string>
+    <string name="tour_pick_body">Quando escolhe ficheiros, aparece o menu de conversão. As predefinições de hardware são rápidas e poupam a bateria. As de software são mais lentas, mas dão a melhor qualidade. Avançado deixa-o definir tudo sozinho.</string>
     <string name="tour_start_title">Comece quando estiver pronto</string>
     <string name="tour_start_body">Depois de escolher ficheiros e uma conversão, aparece um botão Iniciar por baixo de Adicionar ficheiros. Toque nele para começar. Até lá, nada corre.</string>
     <string name="tour_queue_title">O separador Fila</string>

@@ -1,6 +1,7 @@
 package io.github.justvisiting992.mediaconverter.core.engine
 
 import androidx.annotation.StringRes
+import java.util.Locale
 import kotlin.math.ceil
 import io.github.justvisiting992.mediaconverter.BuildConfig
 import io.github.justvisiting992.mediaconverter.R
@@ -1000,6 +1001,23 @@ object PresetCommands {
         NONE(R.string.ma_none, "", ""),
     }
 
+    /** Software encoder speed. Each codec maps it onto its own
+     *  knob; BALANCED is the value the manual path always used,
+     *  so an untouched panel builds the same command as before. */
+    enum class SwPreset { FAST, BALANCED, SLOW }
+
+    /** A quarter turn of the picture, clockwise. */
+    enum class Rotate { NONE, R90, R180, R270 }
+
+    /** Flip the picture over one axis. */
+    enum class Mirror { OFF, HORIZONTAL, VERTICAL }
+
+    /** Pad the picture out to a frame shape with black bars. */
+    enum class FramePad { KEEP, RATIO_16_9, RATIO_9_16, RATIO_1_1, RATIO_4_3 }
+
+    /** A three step strength, shared by the effects that have one. */
+    enum class Level { OFF, LIGHT, STRONG }
+
     /** Everything the manual panel lets the user choose. */
     data class ManualOptions(
         val container: ManualContainer = ManualContainer.MP4,
@@ -1009,12 +1027,185 @@ object PresetCommands {
         val videoBitrateKbps: Int? = null,
         /** Software quality (CRF); null = the codec's preset default. */
         val crf: Int? = null,
-        val audioBitrateKbps: Int = 128,
+        /** Audio bitrate; null = the encoder's own default. */
+        val audioBitrateKbps: Int? = 128,
         /** Cap the output height (downscale only); null = original size. */
         val maxHeight: Int? = null,
         /** True = decode on the media engine when a decoder exists. */
         val hardwareDecode: Boolean = true,
+        /** Cap the frame rate; never raises it above the source's. */
+        val frameRate: Int? = null,
+        val swPreset: SwPreset = SwPreset.BALANCED,
+        val rotate: Rotate = Rotate.NONE,
+        val mirror: Mirror = Mirror.OFF,
+        val framePad: FramePad = FramePad.KEEP,
+        val motionBlur: Level = Level.OFF,
+        /** Seconds of fade at the picture's start and end; 0 = none. */
+        val videoFadeInSec: Double = 0.0,
+        val videoFadeOutSec: Double = 0.0,
+        /** Output sample rate in Hz; null = the source's own. */
+        val sampleRate: Int? = null,
+        /** Output channel count (1 or 2); null = the source's own. */
+        val channels: Int? = null,
+        /** Sound level in percent; 100 = untouched. */
+        val volumePercent: Int = 100,
+        val echo: Level = Level.OFF,
+        val denoise: Level = Level.OFF,
+        /** Seconds of fade at the sound's start and end; 0 = none. */
+        val audioFadeInSec: Double = 0.0,
+        val audioFadeOutSec: Double = 0.0,
+        /** Play the sound backwards. */
+        val reverseAudio: Boolean = false,
     )
+
+    /** Any picture change that needs the stream re-encoded. */
+    private fun ManualOptions.hasVideoEffects(): Boolean =
+        rotate != Rotate.NONE || mirror != Mirror.OFF ||
+            framePad != FramePad.KEEP || motionBlur != Level.OFF ||
+            videoFadeInSec > 0.0 || videoFadeOutSec > 0.0 ||
+            frameRate != null
+
+    /** Any sound change that needs the stream re-encoded. */
+    private fun ManualOptions.hasAudioChanges(): Boolean =
+        sampleRate != null || channels != null ||
+            volumePercent != 100 || echo != Level.OFF ||
+            denoise != Level.OFF || audioFadeInSec > 0.0 ||
+            audioFadeOutSec > 0.0 || reverseAudio
+
+    /** A filter number the way ffmpeg wants it: no trailing zeros. */
+    private fun fmtNum(value: Double): String =
+        if (value == value.toLong().toDouble()) {
+            value.toLong().toString()
+        } else {
+            "%.3f".format(Locale.US, value).trimEnd('0').trimEnd('.')
+        }
+
+    /**
+     * A fade out filter ([name] is fade or afade), its start placed
+     * [seconds] before the end of the probed duration. Without a
+     * duration the fade out cannot be placed, and there is none.
+     */
+    private fun fadeOutFilter(
+        name: String,
+        seconds: Double,
+        durationSec: Double?,
+    ): String? {
+        if (seconds <= 0.0 || durationSec == null) return null
+        val start = maxOf(0.0, durationSec - seconds)
+        return "$name=t=out:st=${fmtNum(start)}:d=${fmtNum(seconds)}"
+    }
+
+    /**
+     * The sound filter chain for a manual job, in its one fixed
+     * order: reverse, denoise, echo, volume, then the fades, the
+     * fade out placed from the probed duration (without one it
+     * cannot be placed, and is left off). Empty when the sound
+     * is untouched.
+     */
+    private fun audioFilterChain(
+        options: ManualOptions,
+        input: InputInfo?,
+    ): List<String> {
+        val chain = mutableListOf<String>()
+        if (options.reverseAudio) chain += "areverse"
+        when (options.denoise) {
+            Level.LIGHT -> chain += "afftdn=nr=8"
+            Level.STRONG -> chain += "afftdn=nr=24"
+            Level.OFF -> Unit
+        }
+        when (options.echo) {
+            Level.LIGHT -> chain += "aecho=0.8:0.7:50:0.25"
+            Level.STRONG -> chain += "aecho=0.8:0.7:120:0.4"
+            Level.OFF -> Unit
+        }
+        if (options.volumePercent != 100) {
+            chain += "volume=${fmtNum(options.volumePercent / 100.0)}"
+        }
+        if (options.audioFadeInSec > 0.0) {
+            chain += "afade=t=in:st=0:d=${fmtNum(options.audioFadeInSec)}"
+        }
+        fadeOutFilter(
+            "afade", options.audioFadeOutSec,
+            input?.durationMs?.let { it / 1000.0 },
+        )?.let { chain += it }
+        return chain
+    }
+
+    /**
+     * The picture filter chain for a manual job, in its one fixed
+     * order: turn and flip, pad to the frame shape, motion blur,
+     * frame rate, the height cap, then the fades. One chain, so
+     * combinations always mean the same thing.
+     */
+    private fun videoFilterChain(
+        options: ManualOptions,
+        input: InputInfo?,
+    ): List<String> {
+        val chain = mutableListOf<String>()
+        when (options.rotate) {
+            Rotate.R90 -> chain += "transpose=1"
+            Rotate.R180 -> {
+                chain += "hflip"
+                chain += "vflip"
+            }
+            Rotate.R270 -> chain += "transpose=2"
+            Rotate.NONE -> Unit
+        }
+        when (options.mirror) {
+            Mirror.HORIZONTAL -> chain += "hflip"
+            Mirror.VERTICAL -> chain += "vflip"
+            Mirror.OFF -> Unit
+        }
+        when (options.framePad) {
+            FramePad.RATIO_16_9 -> chain +=
+                "pad=w=max(iw\\,ih*16/9):h=max(ih\\,iw*9/16)" +
+                    ":x=(ow-iw)/2:y=(oh-ih)/2:color=black"
+            FramePad.RATIO_9_16 -> chain +=
+                "pad=w=max(iw\\,ih*9/16):h=max(ih\\,iw*16/9)" +
+                    ":x=(ow-iw)/2:y=(oh-ih)/2:color=black"
+            FramePad.RATIO_1_1 -> chain +=
+                "pad=w=max(iw\\,ih):h=max(iw\\,ih)" +
+                    ":x=(ow-iw)/2:y=(oh-ih)/2:color=black"
+            FramePad.RATIO_4_3 -> chain +=
+                "pad=w=max(iw\\,ih*4/3):h=max(ih\\,iw*3/4)" +
+                    ":x=(ow-iw)/2:y=(oh-ih)/2:color=black"
+            FramePad.KEEP -> Unit
+        }
+        if (options.framePad != FramePad.KEEP) {
+            // Encoders want even sides; a pad can land on an odd one.
+            chain += "scale=trunc(iw/2)*2:trunc(ih/2)*2"
+        }
+        when (options.motionBlur) {
+            Level.LIGHT -> chain += "tmix=frames=3"
+            Level.STRONG -> chain += "tmix=frames=5"
+            Level.OFF -> Unit
+        }
+        val fps = options.frameRate
+        if (fps != null) {
+            val source = input?.frameRate
+            val effective = if (source != null && source > 0) {
+                minOf(fps.toDouble(), source)
+            } else {
+                fps.toDouble()
+            }
+            // A cap at or above the source's own rate changes
+            // nothing; leave the stream's timing alone then.
+            if (source == null || effective < source) {
+                chain += "fps=${fmtNum(effective)}"
+            }
+        }
+        if (options.maxHeight != null) {
+            chain += "scale=-2:min(ih\\,${options.maxHeight})"
+        }
+        if (options.videoFadeInSec > 0.0) {
+            chain += "fade=t=in:st=0:d=${fmtNum(options.videoFadeInSec)}"
+        }
+        fadeOutFilter(
+            "fade", options.videoFadeOutSec,
+            input?.durationMs?.let { it / 1000.0 },
+        )?.let { chain += it }
+        return chain
+    }
 
     /** The output file a manual job produces: extension, MIME, collection. */
     fun manualOutputSpec(options: ManualOptions): Triple<String, String, MediaKind> =
@@ -1469,22 +1660,60 @@ object PresetCommands {
                     Strings.get(R.string.refusal_audio_only_codec),
                 )
             }
+            val bitrateArgs = options.audioBitrateKbps?.let {
+                listOf("-b:a", "${it}k")
+            } ?: emptyList()
             val encoder = when (options.audio) {
-                ManualAudioCodec.AAC -> listOf("-c:a", "aac", "-b:a", "${options.audioBitrateKbps}k")
-                ManualAudioCodec.MP3 -> listOf("-c:a", "libmp3lame", "-b:a", "${options.audioBitrateKbps}k")
-                ManualAudioCodec.OPUS -> listOf("-c:a", "libopus", "-b:a", "${options.audioBitrateKbps}k")
+                ManualAudioCodec.AAC -> listOf("-c:a", "aac") + bitrateArgs
+                ManualAudioCodec.MP3 -> listOf("-c:a", "libmp3lame") + bitrateArgs
+                ManualAudioCodec.OPUS -> listOf("-c:a", "libopus") + bitrateArgs
                 else -> return PresetCommand.Unavailable(
                     Strings.get(R.string.refusal_pick_audio),
                 )
             }
+            val args = mutableListOf("-y", "-i", inputPath, "-vn")
+            val chain = audioFilterChain(options, input)
+            if (chain.isNotEmpty()) {
+                args += listOf("-af", chain.joinToString(","))
+            }
+            args += encoder
+            options.sampleRate?.let { args += listOf("-ar", it.toString()) }
+            options.channels?.let { args += listOf("-ac", it.toString()) }
+            args += outputPath
             return PresetCommand.Ready(
-                command = listOf("-y", "-i", inputPath, "-vn") + encoder + listOf(outputPath),
+                command = args,
                 engine = EngineKind.SOFTWARE,
-                note = Strings.get(
-                    R.string.note_custom_audio,
-                    Strings.get(options.audio.labelRes),
-                    options.audioBitrateKbps,
-                ),
+                note = if (options.audioBitrateKbps != null) {
+                    Strings.get(
+                        R.string.note_custom_audio,
+                        Strings.get(options.audio.labelRes),
+                        options.audioBitrateKbps,
+                    )
+                } else {
+                    Strings.get(
+                        R.string.note_custom_audio_auto,
+                        Strings.get(options.audio.labelRes),
+                    )
+                },
+            )
+        }
+        // A copied stream passes through untouched: effects and
+        // sound changes cannot be applied to it, and the panel
+        // hides them for Copy, so this only fires on a stale or
+        // mixed state. Refuse in words rather than silently
+        // dropping what the user asked for.
+        if (options.video == ManualVideoCodec.COPY &&
+            options.hasVideoEffects()
+        ) {
+            return PresetCommand.Unavailable(
+                Strings.get(R.string.refusal_manual_effects_copy),
+            )
+        }
+        if (options.audio == ManualAudioCodec.COPY &&
+            options.hasAudioChanges()
+        ) {
+            return PresetCommand.Unavailable(
+                Strings.get(R.string.refusal_manual_effects_copy),
             )
         }
         if (options.container == ManualContainer.WEBM &&
@@ -1560,46 +1789,86 @@ object PresetCommands {
                 engine = EngineKind.HARDWARE
             }
             ManualVideoCodec.H264_SW -> args += listOf(
-                "-c:v", "libx264", "-preset", "slow",
+                "-c:v", "libx264",
+                "-preset", when (options.swPreset) {
+                    SwPreset.FAST -> "fast"
+                    SwPreset.BALANCED -> "slow"
+                    SwPreset.SLOW -> "veryslow"
+                },
                 "-crf", (options.crf ?: 18).toString(), "-pix_fmt", "yuv420p",
             )
             ManualVideoCodec.HEVC_SW -> args += listOf(
-                "-c:v", "libx265", "-preset", "medium",
+                "-c:v", "libx265",
+                "-preset", when (options.swPreset) {
+                    SwPreset.FAST -> "fast"
+                    SwPreset.BALANCED -> "medium"
+                    SwPreset.SLOW -> "slow"
+                },
                 "-crf", (options.crf ?: 22).toString(),
                 "-pix_fmt", "yuv420p", "-tag:v", "hvc1",
             )
             ManualVideoCodec.VP9_SW -> args += listOf(
                 "-c:v", "libvpx-vp9", "-b:v", "0",
                 "-crf", (options.crf ?: 30).toString(),
-                "-deadline", "good", "-cpu-used", "2", "-row-mt", "1",
+                "-deadline", "good",
+                "-cpu-used", when (options.swPreset) {
+                    SwPreset.FAST -> "4"
+                    SwPreset.BALANCED -> "2"
+                    SwPreset.SLOW -> "0"
+                },
+                "-row-mt", "1",
                 "-pix_fmt", "yuv420p",
             )
             ManualVideoCodec.AV1_SW -> args += listOf(
                 "-c:v", "libaom-av1",
                 "-crf", (options.crf ?: 32).toString(), "-b:v", "0",
-                "-cpu-used", "5", "-row-mt", "1", "-pix_fmt", "yuv420p",
+                "-cpu-used", when (options.swPreset) {
+                    SwPreset.FAST -> "7"
+                    SwPreset.BALANCED -> "5"
+                    SwPreset.SLOW -> "3"
+                },
+                "-row-mt", "1", "-pix_fmt", "yuv420p",
             )
             ManualVideoCodec.NONE -> Unit // handled above
         }
 
-        // Downscale cap (re-encodes only; a copied stream keeps its size).
-        if (options.maxHeight != null && options.video != ManualVideoCodec.COPY) {
-            args += listOf("-vf", "scale=-2:min(ih\\,${options.maxHeight})")
+        // The picture chain: turn and flip, pad, blur, rate, the
+        // height cap, fades. A copied stream keeps its picture
+        // exactly, as it always has.
+        if (options.video != ManualVideoCodec.COPY) {
+            val chain = videoFilterChain(options, input)
+            if (chain.isNotEmpty()) {
+                args += listOf("-vf", chain.joinToString(","))
+            }
         }
 
         // Audio side.
+        val audioBitrateArgs = options.audioBitrateKbps?.let {
+            listOf("-b:a", "${it}k")
+        } ?: emptyList()
         when (options.audio) {
             ManualAudioCodec.COPY -> args += listOf("-c:a", "copy")
-            ManualAudioCodec.AAC -> args += listOf(
-                "-c:a", "aac", "-b:a", "${options.audioBitrateKbps}k",
-            )
-            ManualAudioCodec.MP3 -> args += listOf(
-                "-c:a", "libmp3lame", "-b:a", "${options.audioBitrateKbps}k",
-            )
-            ManualAudioCodec.OPUS -> args += listOf(
-                "-c:a", "libopus", "-b:a", "${options.audioBitrateKbps}k",
-            )
+            ManualAudioCodec.AAC -> args +=
+                listOf("-c:a", "aac") + audioBitrateArgs
+            ManualAudioCodec.MP3 -> args +=
+                listOf("-c:a", "libmp3lame") + audioBitrateArgs
+            ManualAudioCodec.OPUS -> args +=
+                listOf("-c:a", "libopus") + audioBitrateArgs
             ManualAudioCodec.NONE -> args += listOf("-an")
+        }
+        if (options.audio != ManualAudioCodec.COPY &&
+            options.audio != ManualAudioCodec.NONE
+        ) {
+            val chain = audioFilterChain(options, input)
+            if (chain.isNotEmpty()) {
+                args += listOf("-af", chain.joinToString(","))
+            }
+            options.sampleRate?.let {
+                args += listOf("-ar", it.toString())
+            }
+            options.channels?.let {
+                args += listOf("-ac", it.toString())
+            }
         }
 
         if (options.container == ManualContainer.MP4) {

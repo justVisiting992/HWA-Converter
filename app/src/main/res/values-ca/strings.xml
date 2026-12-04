@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Inicia %1$d conversions</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Configuració manual</string>
+    <string name="manual_title">Configuració avançada</string>
+    <string name="manual_close">Tanca</string>
     <string name="manual_video">Vídeo</string>
     <string name="manual_container">Contenidor</string>
     <string name="manual_bitrate_label">Taxa de bits de vídeo (kbps). En blanc vol dir automàtica</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Taxa de bits d\'àudio (kbps)</string>
     <string name="manual_hw_decode">Descodificació per maquinari</string>
     <string name="manual_hw_decode_body">Descodifica al motor de mitjans quan aquest telèfon té un descodificador per al còdec del fitxer.</string>
+    <string name="manual_frame_rate">Freqüència d\'imatges</string>
+    <string name="manual_encoder_speed">Velocitat del codificador</string>
+    <string name="manual_speed_fast">Ràpida</string>
+    <string name="manual_speed_balanced">Equilibrada</string>
+    <string name="manual_speed_slow">Lenta</string>
+    <string name="manual_effects_video">Efectes de vídeo</string>
+    <string name="manual_rotate">Gira</string>
+    <string name="manual_mirror">Mirall</string>
+    <string name="manual_mirror_horizontal">Horitzontal</string>
+    <string name="manual_mirror_vertical">Vertical</string>
+    <string name="manual_fade_in">Aparició gradual</string>
+    <string name="manual_fade_out">Desaparició gradual</string>
+    <string name="manual_frame">Marc</string>
+    <string name="manual_frame_keep">Manté</string>
+    <string name="manual_motion_blur">Desenfocament de moviment</string>
+    <string name="manual_off">Desactivat</string>
+    <string name="manual_light">Suau</string>
+    <string name="manual_strong">Fort</string>
+    <string name="manual_effects_audio">Efectes d\'àudio</string>
+    <string name="manual_volume">Volum</string>
+    <string name="manual_echo">Eco</string>
+    <string name="manual_denoise">Reducció de soroll</string>
+    <string name="manual_reverse_sound">So invertit</string>
+    <string name="manual_sample_rate">Freqüència de mostreig</string>
+    <string name="manual_channels">Canals</string>
+    <string name="manual_channels_stereo">Estèreo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automàtic</string>
+    <string name="refusal_manual_effects_copy">L\'opció de còpia transfereix el flux sense tocar-lo, de manera que els efectes i els canvis de so no s\'hi poden aplicar. Trieu un codificador.</string>
+    <string name="note_custom_audio_auto">Avançat: només àudio (%1$s, la taxa de bits per defecte del codificador).</string>
     <string name="mc_copy">Copia (sense recodificar)</string>
     <string name="mc_h264_hw">H.264 · maquinari</string>
     <string name="mc_hevc_hw">H.265 · maquinari</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Detalls de la foto (EXIF)</string>
     <string name="img_exif_remove">Suprimeix</string>
     <string name="img_exif_keep">Conserva</string>
-    <string name="preset_custom_label">Personalitzat · configuració manual</string>
+    <string name="preset_custom_label">Avançat · tots els ajustos</string>
     <string name="preset_custom_desc">El teu propi format: contenidor, còdecs, taxa de bits, resolució.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Foto reduïda (%1$s, detalls eliminats).</string>
     <string name="note_image_convert">Foto convertida (%1$s).</string>
     <string name="note_hw_encode">Codificació per maquinari (%1$s) a %2$s a %3$s Mbps. Descodificació: %4$s.</string>
-    <string name="note_custom_audio">Personalitzat: només àudio (%1$s %2$dk).</string>
-    <string name="note_custom_full">Personalitzat: %1$s · vídeo %2$s · àudio %3$s. Descodificació: %4$s.</string>
-    <string name="refusal_custom_path">Les tasques personalitzades es creen a partir de les opcions manuals, no del camí de preconfiguracions.</string>
+    <string name="note_custom_audio">Avançat: només àudio (%1$s %2$dk).</string>
+    <string name="note_custom_full">Avançat: %1$s · vídeo %2$s · àudio %3$s. Descodificació: %4$s.</string>
+    <string name="refusal_custom_path">Les tasques avançades es creen a partir de les opcions avançades, no del camí de preconfiguracions.</string>
     <string name="refusal_trim_times">Tria primer una hora d\'inici i una de final. El retall necessita totes dues.</string>
     <string name="refusal_speed_missing">Trieu primer una velocitat.</string>
     <string name="refusal_reverse_long">La inversió funciona en vídeos de fins a 10 minuts. Aquest és més llarg.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">La durada d\'aquest vídeo no es coneix, de manera que no es pot ajustar una mida.</string>
     <string name="refusal_fit_unreachable">Aquest vídeo no es pot fer tan petit. Trieu una mida més gran.</string>
     <string name="refusal_no_hw_encoder">Aquest telèfon no té cap codificador de maquinari %1$s, de manera que la preconfiguració de maquinari no es pot executar. La preconfiguració de programari encara pot fer aquesta conversió a la CPU.</string>
-    <string name="refusal_no_hw_encoder_manual">Aquest telèfon no té cap codificador de maquinari %1$s, de manera que aquesta configuració personalitzada no es pot executar.</string>
+    <string name="refusal_no_hw_encoder_manual">Aquest telèfon no té cap codificador de maquinari %1$s, de manera que aquest ajust avançat no es pot executar.</string>
     <string name="refusal_legacy_vp9_av1">El motor heretat (FFmpeg 6.0) no té cap codificador de maquinari VP9 ni AV1. Tria l\'opció de programari, o el maquinari H.264 / HEVC.</string>
     <string name="refusal_audio_only_codec">La sortida de només àudio necessita un còdec d\'àudio. Tria AAC, MP3 o Opus.</string>
     <string name="refusal_pick_audio">Tria un còdec d\'àudio.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">L\'àudio WebM ha de ser Opus, copiat o cap. L\'AAC i l\'MP3 no caben al WebM.</string>
     <string name="decode_hw">maquinari (%1$s a %2$s)</string>
     <string name="decode_cpu_retry">CPU (s\'ha tornat a provar després que el descodificador de maquinari fallés)</string>
-    <string name="decode_cpu_choice">CPU (la teva elecció a la configuració personalitzada)</string>
+    <string name="decode_cpu_choice">CPU (la teva elecció a la configuració avançada)</string>
     <string name="decode_cpu_no_path">CPU (cap camí de descodificador de maquinari per a %1$s)</string>
     <string name="decode_this_input">aquesta entrada</string>
     <string name="decode_cpu_no_decoder">CPU (aquest telèfon no té cap descodificador de maquinari %1$s)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Registre de depuració. Toca el registre per desar-lo a Download/HWA Converter</string>
     <string name="job_debug_log_saved">Registre de depuració. Desat a Download/HWA Converter</string>
     <string name="job_share_log">Comparteix el registre</string>
+    <string name="settings_diagnostics">Diagnòstic</string>
+    <string name="settings_app_log">Registre de l\'aplicació</string>
+    <string name="settings_app_log_body">Un registre continu del que fa l\'aplicació, guardat només en aquest telèfon. Si alguna cosa va malament, compartiu-lo amb l\'informe.</string>
+    <string name="settings_crash_reports">Informes d\'errors</string>
+    <string name="settings_crash_none">Cap de desat. Quan l\'aplicació falla, el seu informe es desa aquí i a Descàrregues.</string>
+    <string name="settings_share_crash_title">Comparteix l\'informe d\'error</string>
     <string name="share_debug_log_title">Comparteix el registre de depuració</string>
     <string name="share_file_title">Comparteix el fitxer convertit</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Clar</string>
     <string name="theme_dark">Fosc</string>
+    <string name="settings_pure_black">Mode fosc negre pur</string>
+    <string name="settings_pure_black_hint">En mode fosc, els fons es tornen negre pur, per a pantalles AMOLED. Els colors i els degradats es mantenen.</string>
     <string name="theme_following_dark">Segueix el teu telèfon. Ara és en mode fosc.</string>
     <string name="theme_following_light">Segueix el teu telèfon. Ara és en mode clar.</string>
     <string name="settings_color_scheme">Esquema de colors</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Afegeix fitxers</string>
     <string name="tour_add_body">Toca aquest botó i tria els teus fitxers. Encara no comença res. Esperen fins que toquis Inicia.</string>
     <string name="tour_pick_title">Tria una conversió</string>
-    <string name="tour_pick_body">Un cop triïs fitxers, apareix el menú de conversió. Les preconfiguracions de maquinari són ràpides i gasten poca bateria. Les de programari són més lentes però donen la millor qualitat. Personalitzat et deixa configurar-ho tot tu mateix.</string>
+    <string name="tour_pick_body">Un cop triïs fitxers, apareix el menú de conversió. Les preconfiguracions de maquinari són ràpides i gasten poca bateria. Les de programari són més lentes però donen la millor qualitat. Avançat et deixa configurar-ho tot tu mateix.</string>
     <string name="tour_start_title">Comença quan estiguis a punt</string>
     <string name="tour_start_body">Després de triar fitxers i una conversió, apareix un botó Inicia a sota d\'Afegeix fitxers. Toca\'l per començar. Fins aleshores, no s\'executa res.</string>
     <string name="tour_queue_title">La pestanya Cua</string>

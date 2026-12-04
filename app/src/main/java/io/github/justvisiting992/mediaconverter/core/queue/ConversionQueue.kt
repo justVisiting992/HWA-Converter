@@ -25,6 +25,7 @@ import io.github.justvisiting992.mediaconverter.core.engine.PresetCommand
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.engine.PresetCommands
 import io.github.justvisiting992.mediaconverter.core.locale.Strings
+import io.github.justvisiting992.mediaconverter.core.logging.AppLog
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -443,6 +444,11 @@ class ConversionQueue(private val appContext: Context) {
             context, outputName, outKind, outMime,
         )
         if (outputUri == null) {
+            AppLog.log(
+                "queue",
+                "job refused: ${preset.id} for $inputName " +
+                    "(output entry could not be created)",
+            )
             return ConversionJob(
                 id = id, inputUri = inputUri, inputName = inputName, preset = preset,
                 outputUri = null, outputName = outputName,
@@ -495,6 +501,11 @@ class ConversionQueue(private val appContext: Context) {
         ) {
             is PresetCommand.Unavailable -> {
                 MediaStoreOutput.discard(context, outputUri)
+                AppLog.log(
+                    "queue",
+                    "job refused: ${preset.id} for $inputName " +
+                        "(${built.reason})",
+                )
                 ConversionJob(
                     id = id, inputUri = inputUri, inputName = inputName, preset = preset,
                     outputUri = null, outputName = outputName,
@@ -568,6 +579,12 @@ class ConversionQueue(private val appContext: Context) {
                     // The job was cancelled; its status already
                     // says so. Keep the loop going.
                 } catch (e: Exception) {
+                    AppLog.error(
+                        "queue",
+                        "job ${next.id} (${next.preset.id}) " +
+                            "escaped its runner",
+                        e,
+                    )
                     if (_jobs.value.firstOrNull { it.id == next.id }
                             ?.status is JobStatus.Running
                     ) {
@@ -605,6 +622,10 @@ class ConversionQueue(private val appContext: Context) {
     private suspend fun runJob(job: ConversionJob) {
         val context = appContext
         setStatus(job.id, JobStatus.Running(null))
+        AppLog.log(
+            "queue",
+            "job ${job.id} started: ${job.preset.id} for ${job.inputName}",
+        )
         val collector = LogCollector()
         val startedAt = System.nanoTime()
         val inputInfo = job.inputInfo
@@ -732,6 +753,10 @@ class ConversionQueue(private val appContext: Context) {
                             finishedJob, inputInfo, collector,
                             "Failed: $reason", elapsedSec,
                         )
+                        AppLog.log(
+                            "queue",
+                            "job ${job.id} failed: ${job.preset.id}: $reason",
+                        )
                         setStatusWhileRunning(
                             job.id, JobStatus.Failed(reason),
                         )
@@ -782,18 +807,31 @@ class ConversionQueue(private val appContext: Context) {
                             finishedJob, inputInfo, collector,
                             "Done", elapsedSec,
                         )
+                        AppLog.log(
+                            "queue",
+                            "job ${job.id} done: ${job.preset.id} " +
+                                "in ${"%.1f".format(Locale.US, elapsedSec)}s",
+                        )
                         setStatusWhileRunning(job.id, JobStatus.Done)
                     }
                 }
                 EngineResult.Cancelled -> {
                     discardOutput(finishedJob)
                     finishWithLog(finishedJob, inputInfo, collector, "Cancelled", elapsedSec)
+                    AppLog.log(
+                        "queue",
+                        "job ${job.id} cancelled: ${job.preset.id}",
+                    )
                     setStatusWhileRunning(job.id, JobStatus.Cancelled)
                 }
                 is EngineResult.Failed -> {
                     discardOutput(finishedJob)
                     val reason = failureReason(result.logTail)
                     finishWithLog(finishedJob, inputInfo, collector, "Failed: $reason", elapsedSec)
+                    AppLog.log(
+                        "queue",
+                        "job ${job.id} failed: ${job.preset.id}: $reason",
+                    )
                     setStatusWhileRunning(job.id, JobStatus.Failed(reason))
                 }
             }
@@ -802,6 +840,10 @@ class ConversionQueue(private val appContext: Context) {
             val elapsedSec = (System.nanoTime() - startedAt) / 1e9
             val latest = _jobs.value.firstOrNull { it.id == job.id } ?: job
             finishWithLog(latest, inputInfo, collector, "Cancelled", elapsedSec)
+            AppLog.log(
+                "queue",
+                "job ${job.id} cancelled: ${job.preset.id}",
+            )
             setStatusWhileRunning(job.id, JobStatus.Cancelled)
         } finally {
             runningDeferreds.remove(job.id)
@@ -1158,12 +1200,22 @@ object DebugLogStore {
      * MediaStore Downloads collection, so no log file is written there.
      */
     fun write(context: Context, job: ConversionJob, text: String): Uri? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
-        val resolver = context.contentResolver
         val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
         val base = job.inputName.substringBeforeLast('.', job.inputName)
+        return writeNamed(context, "hwa-log_${base}_$stamp.txt", text)
+    }
+
+    /**
+     * Write [text] to Downloads/HWA Converter under an exact file
+     * name and return its URI, or null when the write is not
+     * possible. Below API 29 there is no MediaStore Downloads
+     * collection, so no file is written there.
+     */
+    fun writeNamed(context: Context, displayName: String, text: String): Uri? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
+        val resolver = context.contentResolver
         val values = ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, "hwa-log_${base}_$stamp.txt")
+            put(MediaStore.MediaColumns.DISPLAY_NAME, displayName)
             put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
             put(
                 MediaStore.MediaColumns.RELATIVE_PATH,

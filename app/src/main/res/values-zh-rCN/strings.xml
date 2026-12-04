@@ -57,7 +57,8 @@
     <string name="start_conversions_n">开始 %1$d 个转换</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">手动设置</string>
+    <string name="manual_title">高级设置</string>
+    <string name="manual_close">关闭</string>
     <string name="manual_video">视频</string>
     <string name="manual_container">容器</string>
     <string name="manual_bitrate_label">视频码率 (kbps)。留空表示自动</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">音频码率 (kbps)</string>
     <string name="manual_hw_decode">硬件解码</string>
     <string name="manual_hw_decode_body">当此手机有对应文件编解码器的解码器时，在媒体引擎上解码。</string>
+    <string name="manual_frame_rate">帧率</string>
+    <string name="manual_encoder_speed">编码器速度</string>
+    <string name="manual_speed_fast">快</string>
+    <string name="manual_speed_balanced">均衡</string>
+    <string name="manual_speed_slow">慢</string>
+    <string name="manual_effects_video">视频效果</string>
+    <string name="manual_rotate">旋转</string>
+    <string name="manual_mirror">镜像</string>
+    <string name="manual_mirror_horizontal">水平</string>
+    <string name="manual_mirror_vertical">垂直</string>
+    <string name="manual_fade_in">淡入</string>
+    <string name="manual_fade_out">淡出</string>
+    <string name="manual_frame">画面</string>
+    <string name="manual_frame_keep">保持</string>
+    <string name="manual_motion_blur">运动模糊</string>
+    <string name="manual_off">关</string>
+    <string name="manual_light">弱</string>
+    <string name="manual_strong">强</string>
+    <string name="manual_effects_audio">音频效果</string>
+    <string name="manual_volume">音量</string>
+    <string name="manual_echo">回声</string>
+    <string name="manual_denoise">降噪</string>
+    <string name="manual_reverse_sound">倒放声音</string>
+    <string name="manual_sample_rate">采样率</string>
+    <string name="manual_channels">声道</string>
+    <string name="manual_channels_stereo">立体声</string>
+    <string name="manual_channels_mono">单声道</string>
+    <string name="manual_auto">自动</string>
+    <string name="refusal_manual_effects_copy">复制会原样传递流,因此无法对其应用效果和声音更改。请改选一个编码器。</string>
+    <string name="note_custom_audio_auto">高级:仅音频 (%1$s,编码器默认比特率)。</string>
     <string name="mc_copy">复制（不重新编码）</string>
     <string name="mc_h264_hw">H.264 · 硬件</string>
     <string name="mc_hevc_hw">H.265 · 硬件</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">照片详细信息 (EXIF)</string>
     <string name="img_exif_remove">删除</string>
     <string name="img_exif_keep">保留</string>
-    <string name="preset_custom_label">自定义 · 手动设置</string>
+    <string name="preset_custom_label">高级 · 全部设置</string>
     <string name="preset_custom_desc">您自己的格式：容器、编解码器、码率、分辨率。</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">已缩小的照片（%1$s，详细信息已删除）。</string>
     <string name="note_image_convert">已转换的照片（%1$s）。</string>
     <string name="note_hw_encode">在 %2$s 上进行硬件编码（%1$s），%3$s Mbps。解码：%4$s。</string>
-    <string name="note_custom_audio">自定义：仅音频（%1$s %2$dk）。</string>
-    <string name="note_custom_full">自定义：%1$s · 视频 %2$s · 音频 %3$s。解码：%4$s。</string>
-    <string name="refusal_custom_path">自定义任务由手动选项构建，而不是通过预设路径。</string>
+    <string name="note_custom_audio">高级:仅音频 (%1$s %2$dk)。</string>
+    <string name="note_custom_full">高级:%1$s · 视频 %2$s · 音频 %3$s。解码:%4$s。</string>
+    <string name="refusal_custom_path">高级任务由高级选项构建,而不是走预设路径。</string>
     <string name="refusal_trim_times">请先选择开始和结束时间。裁剪两者都需要。</string>
     <string name="refusal_speed_missing">请先选择速度。</string>
     <string name="refusal_reverse_long">倒放适用于最长10分钟的视频。这个视频更长。</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">此视频的时长未知，因此无法适配大小。</string>
     <string name="refusal_fit_unreachable">此视频无法变得这么小。请选择更大的大小。</string>
     <string name="refusal_no_hw_encoder">此手机没有硬件 %1$s 编码器，因此硬件预设无法运行。软件预设仍可在 CPU 上完成此转换。</string>
-    <string name="refusal_no_hw_encoder_manual">此手机没有硬件 %1$s 编码器，因此此自定义设置无法运行。</string>
+    <string name="refusal_no_hw_encoder_manual">此手机没有硬件 %1$s 编码器,因此此高级设置无法运行。</string>
     <string name="refusal_legacy_vp9_av1">旧版引擎（FFmpeg 6.0）没有 VP9 和 AV1 硬件编码器。请选择软件选项，或 H.264 / HEVC 硬件。</string>
     <string name="refusal_audio_only_codec">仅音频输出需要音频编解码器。请选择 AAC、MP3 或 Opus。</string>
     <string name="refusal_pick_audio">请选择音频编解码器。</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">WebM 音频必须是 Opus、复制或无。AAC 和 MP3 不适合 WebM。</string>
     <string name="decode_hw">硬件（%2$s 上的 %1$s）</string>
     <string name="decode_cpu_retry">CPU（硬件解码器失败后重试）</string>
-    <string name="decode_cpu_choice">CPU（您在自定义设置中的选择）</string>
+    <string name="decode_cpu_choice">CPU (您在高级设置中的选择)</string>
     <string name="decode_cpu_no_path">CPU（没有 %1$s 的硬件解码路径）</string>
     <string name="decode_this_input">此输入</string>
     <string name="decode_cpu_no_decoder">CPU（此手机没有硬件 %1$s 解码器）</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">调试日志。点按日志将其保存到 Download/HWA Converter</string>
     <string name="job_debug_log_saved">调试日志。已保存到 Download/HWA Converter</string>
     <string name="job_share_log">分享日志</string>
+    <string name="settings_diagnostics">诊断</string>
+    <string name="settings_app_log">应用日志</string>
+    <string name="settings_app_log_body">持续记录应用的操作,只保存在这部手机上。如果出现问题,请随报告一同分享。</string>
+    <string name="settings_crash_reports">崩溃报告</string>
+    <string name="settings_crash_none">尚未保存。当应用崩溃时,其报告会保存在这里和下载文件夹中。</string>
+    <string name="settings_share_crash_title">分享崩溃报告</string>
     <string name="share_debug_log_title">分享调试日志</string>
     <string name="share_file_title">分享转换后的文件</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">系统</string>
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
+    <string name="settings_pure_black">纯黑深色模式</string>
+    <string name="settings_pure_black_hint">在深色模式下,背景变为纯黑色,适合 AMOLED 屏幕。颜色和渐变保持不变。</string>
     <string name="theme_following_dark">跟随您的手机。目前处于深色模式。</string>
     <string name="theme_following_light">跟随您的手机。目前处于浅色模式。</string>
     <string name="settings_color_scheme">配色方案</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">添加文件</string>
     <string name="tour_add_body">点按此按钮并选择您的文件。还不会开始。它们会等待您点按开始。</string>
     <string name="tour_pick_title">选择转换</string>
-    <string name="tour_pick_body">选择文件后，转换菜单会出现。硬件预设快速且省电。软件预设较慢，但质量最佳。自定义可让您自己设置一切。</string>
+    <string name="tour_pick_body">选好文件后,转换菜单就会出现。硬件预设速度快且省电。软件预设较慢,但质量最好。高级让您可以自己设定一切。</string>
     <string name="tour_start_title">准备好后开始</string>
     <string name="tour_start_body">选择文件和转换后，添加文件按钮下方会出现开始按钮。点按它即可开始。在此之前，不会运行任何任务。</string>
     <string name="tour_queue_title">队列选项卡</string>

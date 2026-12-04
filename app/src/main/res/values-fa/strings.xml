@@ -57,7 +57,8 @@
     <string name="start_conversions_n">شروع %1$d تبدیل</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">تنظیمات دستی</string>
+    <string name="manual_title">تنظیمات پیشرفته</string>
+    <string name="manual_close">بستن</string>
     <string name="manual_video">ویدیو</string>
     <string name="manual_container">کانتینر</string>
     <string name="manual_bitrate_label">نرخ بیت ویدیو (kbps). خالی یعنی خودکار</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">نرخ بیت صدا (kbps)</string>
     <string name="manual_hw_decode">رمزگشایی سخت‌افزاری</string>
     <string name="manual_hw_decode_body">وقتی این گوشی برای کدک فایل رمزگشا دارد، رمزگشایی روی موتور رسانه انجام می‌شود.</string>
+    <string name="manual_frame_rate">نرخ فریم</string>
+    <string name="manual_encoder_speed">سرعت رمزگذار</string>
+    <string name="manual_speed_fast">سریع</string>
+    <string name="manual_speed_balanced">متعادل</string>
+    <string name="manual_speed_slow">کند</string>
+    <string name="manual_effects_video">جلوه‌های ویدیو</string>
+    <string name="manual_rotate">چرخش</string>
+    <string name="manual_mirror">آینه‌ای</string>
+    <string name="manual_mirror_horizontal">افقی</string>
+    <string name="manual_mirror_vertical">عمودی</string>
+    <string name="manual_fade_in">محو شدن به داخل</string>
+    <string name="manual_fade_out">محو شدن به خارج</string>
+    <string name="manual_frame">قاب</string>
+    <string name="manual_frame_keep">حفظ شود</string>
+    <string name="manual_motion_blur">تاری حرکت</string>
+    <string name="manual_off">خاموش</string>
+    <string name="manual_light">کم</string>
+    <string name="manual_strong">زیاد</string>
+    <string name="manual_effects_audio">جلوه‌های صدا</string>
+    <string name="manual_volume">بلندی صدا</string>
+    <string name="manual_echo">پژواک</string>
+    <string name="manual_denoise">کاهش نویز</string>
+    <string name="manual_reverse_sound">صدای معکوس</string>
+    <string name="manual_sample_rate">نرخ نمونه‌برداری</string>
+    <string name="manual_channels">کانال‌ها</string>
+    <string name="manual_channels_stereo">استریو</string>
+    <string name="manual_channels_mono">مونو</string>
+    <string name="manual_auto">خودکار</string>
+    <string name="refusal_manual_effects_copy">کپی جریان را دست‌نخورده عبور می‌دهد، پس جلوه‌ها و تغییرات صدا روی آن اعمال نمی‌شوند. به‌جای آن یک رمزگذار انتخاب کنید.</string>
+    <string name="note_custom_audio_auto">پیشرفته: فقط صدا (%1$s، نرخ بیت پیش‌فرض رمزگذار).</string>
     <string name="mc_copy">کپی (بدون رمزگذاری دوباره)</string>
     <string name="mc_h264_hw">H.264 · سخت‌افزاری</string>
     <string name="mc_hevc_hw">H.265 · سخت‌افزاری</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">جزئیات عکس (EXIF)</string>
     <string name="img_exif_remove">حذف</string>
     <string name="img_exif_keep">نگه داشتن</string>
-    <string name="preset_custom_label">سفارشی · تنظیمات دستی</string>
+    <string name="preset_custom_label">پیشرفته · همه تنظیمات</string>
     <string name="preset_custom_desc">قالب خودتان: کانتینر، کدک‌ها، نرخ بیت، وضوح.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">عکس کوچک‌شده (%1$s، جزئیات حذف شد).</string>
     <string name="note_image_convert">عکس تبدیل‌شده (%1$s).</string>
     <string name="note_hw_encode">رمزگذاری سخت‌افزاری (%1$s) روی %2$s با %3$s Mbps. رمزگشایی: %4$s.</string>
-    <string name="note_custom_audio">سفارشی: فقط صدا (%1$s %2$dk).</string>
-    <string name="note_custom_full">سفارشی: %1$s · ویدیو %2$s · صدا %3$s. رمزگشایی: %4$s.</string>
-    <string name="refusal_custom_path">کارهای سفارشی از گزینه‌های دستی ساخته می‌شوند، نه از مسیر پیش‌تنظیم.</string>
+    <string name="note_custom_audio">پیشرفته: فقط صدا (%1$s %2$dk).</string>
+    <string name="note_custom_full">پیشرفته: %1$s · ویدیو %2$s · صدا %3$s. رمزگشایی: %4$s.</string>
+    <string name="refusal_custom_path">کارهای پیشرفته از گزینه‌های پیشرفته ساخته می‌شوند، نه از مسیر پیش‌تنظیم‌ها.</string>
     <string name="refusal_trim_times">اول زمان شروع و پایان را انتخاب کنید. برش به هر دو نیاز دارد.</string>
     <string name="refusal_speed_missing">اول یک سرعت برگزینید.</string>
     <string name="refusal_reverse_long">معکوس روی ویدیوهای تا ۱۰ دقیقه کار می‌کند. این یکی طولانی‌تر است.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">طول این ویدیو معلوم نیست، پس نمی‌شود اندازه‌ای برای آن تنظیم کرد.</string>
     <string name="refusal_fit_unreachable">این ویدیو را نمی‌شود این‌قدر کوچک کرد. اندازه بزرگ‌تری انتخاب کن.</string>
     <string name="refusal_no_hw_encoder">این گوشی رمزگذار سخت‌افزاری %1$s ندارد، پس پیش‌تنظیم سخت‌افزاری نمی‌تواند اجرا شود. پیش‌تنظیم نرم‌افزاری همچنان می‌تواند این تبدیل را روی پردازنده انجام دهد.</string>
-    <string name="refusal_no_hw_encoder_manual">این گوشی رمزگذار سخت‌افزاری %1$s ندارد، پس این تنظیم سفارشی نمی‌تواند اجرا شود.</string>
+    <string name="refusal_no_hw_encoder_manual">این گوشی رمزگذار سخت‌افزاری %1$s ندارد، پس این تنظیم پیشرفته نمی‌تواند اجرا شود.</string>
     <string name="refusal_legacy_vp9_av1">موتور قدیمی (FFmpeg 6.0) رمزگذار سخت‌افزاری VP9 و AV1 ندارد. گزینه نرم‌افزاری را انتخاب کنید، یا سخت‌افزاری H.264 / HEVC را.</string>
     <string name="refusal_audio_only_codec">خروجی فقط صدا به یک کدک صدا نیاز دارد. AAC، MP3 یا Opus را انتخاب کنید.</string>
     <string name="refusal_pick_audio">یک کدک صدا انتخاب کنید.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">صدای WebM باید Opus، کپی یا هیچ‌کدام باشد. AAC و MP3 در WebM جا نمی‌شوند.</string>
     <string name="decode_hw">سخت‌افزاری (%1$s روی %2$s)</string>
     <string name="decode_cpu_retry">پردازنده (پس از ناکامی رمزگشای سخت‌افزاری دوباره تلاش شد)</string>
-    <string name="decode_cpu_choice">پردازنده (انتخاب شما در تنظیمات سفارشی)</string>
+    <string name="decode_cpu_choice">پردازنده (انتخاب شما در تنظیمات پیشرفته)</string>
     <string name="decode_cpu_no_path">پردازنده (برای %1$s مسیر رمزگشایی سخت‌افزاری نیست)</string>
     <string name="decode_this_input">این ورودی</string>
     <string name="decode_cpu_no_decoder">پردازنده (این گوشی رمزگشای سخت‌افزاری %1$s ندارد)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">گزارش اشکال‌زدایی. روی گزارش بزنید تا در Download/HWA Converter ذخیره شود</string>
     <string name="job_debug_log_saved">گزارش اشکال‌زدایی. در Download/HWA Converter ذخیره شد</string>
     <string name="job_share_log">اشتراک‌گذاری گزارش</string>
+    <string name="settings_diagnostics">عیب‌یابی</string>
+    <string name="settings_app_log">گزارش برنامه</string>
+    <string name="settings_app_log_body">ثبت پیوستهٔ کارهای برنامه، که فقط روی همین گوشی نگه داشته می‌شود. اگر مشکلی پیش آمد، آن را همراه گزارش به اشتراک بگذارید.</string>
+    <string name="settings_crash_reports">گزارش‌های خرابی</string>
+    <string name="settings_crash_none">هیچ‌کدام ذخیره نشده است. وقتی برنامه خراب شود، گزارشش اینجا و در دانلودها ذخیره می‌شود.</string>
+    <string name="settings_share_crash_title">اشتراک‌گذاری گزارش خرابی</string>
     <string name="share_debug_log_title">اشتراک‌گذاری گزارش اشکال‌زدایی</string>
     <string name="share_file_title">اشتراک‌گذاری فایل تبدیل‌شده</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">سیستم</string>
     <string name="theme_light">روشن</string>
     <string name="theme_dark">تیره</string>
+    <string name="settings_pure_black">حالت تاریک مشکی خالص</string>
+    <string name="settings_pure_black_hint">در حالت تاریک، پس‌زمینه‌ها برای صفحه‌های AMOLED مشکی خالص می‌شوند. رنگ‌ها و گرادیان‌ها می‌مانند.</string>
     <string name="theme_following_dark">از گوشی شما پیروی می‌کند. هم‌اکنون در حالت تیره است.</string>
     <string name="theme_following_light">از گوشی شما پیروی می‌کند. هم‌اکنون در حالت روشن است.</string>
     <string name="settings_color_scheme">طرح رنگ</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">افزودن فایل‌ها</string>
     <string name="tour_add_body">این دکمه را بزنید و فایل‌هایتان را انتخاب کنید. هنوز چیزی شروع نمی‌شود. تا وقتی شروع را بزنید منتظر می‌مانند.</string>
     <string name="tour_pick_title">یک تبدیل انتخاب کنید</string>
-    <string name="tour_pick_body">وقتی فایل‌ها را انتخاب کردید، منوی تبدیل ظاهر می‌شود. پیش‌تنظیم‌های سخت‌افزاری سریع‌اند و با باتری مهربان. پیش‌تنظیم‌های نرم‌افزاری کندترند اما بهترین کیفیت را می‌دهند. سفارشی می‌گذارد همه‌چیز را خودتان تنظیم کنید.</string>
+    <string name="tour_pick_body">پس از انتخاب فایل‌ها، منوی تبدیل ظاهر می‌شود. پیش‌تنظیم‌های سخت‌افزاری سریع‌اند و باتری کمی مصرف می‌کنند. پیش‌تنظیم‌های نرم‌افزاری کندترند اما بهترین کیفیت را می‌دهند. پیشرفته می‌گذارد همه‌چیز را خودتان تنظیم کنید.</string>
     <string name="tour_start_title">وقتی آماده بودید شروع کنید</string>
     <string name="tour_start_body">پس از انتخاب فایل‌ها و یک تبدیل، دکمه شروع زیر دکمه افزودن فایل‌ها دیده می‌شود. برای آغاز آن را بزنید. تا آن موقع هیچ‌چیز اجرا نمی‌شود.</string>
     <string name="tour_queue_title">زبانه صف</string>

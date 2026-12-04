@@ -36,6 +36,8 @@ data class InputInfo(
     val pixFmt: String? = null,
     /** Frames in the picture stream, when the probe reports a count. */
     val frameCount: Long? = null,
+    /** Average frame rate of the picture stream, when reported. */
+    val frameRate: Double? = null,
 ) {
     /**
      * True when the file is a still image, not a video: an image
@@ -178,7 +180,20 @@ object ConversionEngine {
             frameCount = runCatching {
                 video?.getNumberProperty("nb_frames")
             }.getOrNull(),
+            frameRate = runCatching {
+                parseRational(video?.getStringProperty("avg_frame_rate"))
+            }.getOrNull(),
         )
+    }
+
+    /** An ffprobe rational ("30000/1001") as a plain number. */
+    private fun parseRational(raw: String?): Double? {
+        if (raw.isNullOrBlank()) return null
+        val parts = raw.split('/')
+        val num = parts.getOrNull(0)?.toDoubleOrNull() ?: return null
+        val den = parts.getOrNull(1)?.toDoubleOrNull() ?: 1.0
+        if (den <= 0) return null
+        return (num / den).takeIf { it > 0 }
     }
 
     /** The read path ffmpeg should use for a picked input file. */

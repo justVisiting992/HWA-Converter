@@ -57,7 +57,8 @@
     <string name="start_conversions_n">%1$d conversies starten</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Handmatige instellingen</string>
+    <string name="manual_title">Geavanceerde instellingen</string>
+    <string name="manual_close">Sluiten</string>
     <string name="manual_video">Video</string>
     <string name="manual_container">Container</string>
     <string name="manual_bitrate_label">Videobitrate (kbps). Leeg betekent automatisch</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Audiobitrate (kbps)</string>
     <string name="manual_hw_decode">Hardwaredecodering</string>
     <string name="manual_hw_decode_body">Decodeert op de media-engine als deze telefoon een decoder heeft voor de codec van het bestand.</string>
+    <string name="manual_frame_rate">Beeldsnelheid</string>
+    <string name="manual_encoder_speed">Encodersnelheid</string>
+    <string name="manual_speed_fast">Snel</string>
+    <string name="manual_speed_balanced">Gebalanceerd</string>
+    <string name="manual_speed_slow">Langzaam</string>
+    <string name="manual_effects_video">Video-effecten</string>
+    <string name="manual_rotate">Draaien</string>
+    <string name="manual_mirror">Spiegelen</string>
+    <string name="manual_mirror_horizontal">Horizontaal</string>
+    <string name="manual_mirror_vertical">Verticaal</string>
+    <string name="manual_fade_in">Infaden</string>
+    <string name="manual_fade_out">Uitfaden</string>
+    <string name="manual_frame">Kader</string>
+    <string name="manual_frame_keep">Behouden</string>
+    <string name="manual_motion_blur">Bewegingsonscherpte</string>
+    <string name="manual_off">Uit</string>
+    <string name="manual_light">Licht</string>
+    <string name="manual_strong">Sterk</string>
+    <string name="manual_effects_audio">Audio-effecten</string>
+    <string name="manual_volume">Volume</string>
+    <string name="manual_echo">Echo</string>
+    <string name="manual_denoise">Ruisreductie</string>
+    <string name="manual_reverse_sound">Omgekeerd geluid</string>
+    <string name="manual_sample_rate">Samplefrequentie</string>
+    <string name="manual_channels">Kanalen</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automatisch</string>
+    <string name="refusal_manual_effects_copy">Kopiëren geeft de stream onaangeroerd door, dus effecten en geluidswijzigingen kunnen er niet op worden toegepast. Kies in plaats daarvan een encoder.</string>
+    <string name="note_custom_audio_auto">Geavanceerd: alleen audio (%1$s, de standaardbitrate van de encoder).</string>
     <string name="mc_copy">Kopiëren (niet opnieuw coderen)</string>
     <string name="mc_h264_hw">H.264 · hardware</string>
     <string name="mc_hevc_hw">H.265 · hardware</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Fotogegevens (EXIF)</string>
     <string name="img_exif_remove">Verwijderen</string>
     <string name="img_exif_keep">Behouden</string>
-    <string name="preset_custom_label">Aangepast · handmatige instellingen</string>
+    <string name="preset_custom_label">Geavanceerd · alle instellingen</string>
     <string name="preset_custom_desc">Je eigen formaat: container, codecs, bitrate, resolutie.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Verkleinde foto (%1$s, details verwijderd).</string>
     <string name="note_image_convert">Geconverteerde foto (%1$s).</string>
     <string name="note_hw_encode">Hardwarecodering (%1$s) op %2$s met %3$s Mbps. Decodering: %4$s.</string>
-    <string name="note_custom_audio">Aangepast: alleen audio (%1$s %2$dk).</string>
-    <string name="note_custom_full">Aangepast: %1$s · video %2$s · audio %3$s. Decodering: %4$s.</string>
-    <string name="refusal_custom_path">Aangepaste taken worden gebouwd uit de handmatige opties, niet via het presetpad.</string>
+    <string name="note_custom_audio">Geavanceerd: alleen audio (%1$s %2$dk).</string>
+    <string name="note_custom_full">Geavanceerd: %1$s · video %2$s · audio %3$s. Decodering: %4$s.</string>
+    <string name="refusal_custom_path">Geavanceerde taken worden opgebouwd uit de geavanceerde opties, niet uit het presetpad.</string>
     <string name="refusal_trim_times">Kies eerst een begin- en eindtijd. Bijsnijden heeft beide nodig.</string>
     <string name="refusal_speed_missing">Kies eerst een snelheid.</string>
     <string name="refusal_reverse_long">Omkeren werkt bij video\'s tot 10 minuten. Deze is langer.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">De lengte van deze video is niet bekend, dus er kan geen grootte worden aangepast.</string>
     <string name="refusal_fit_unreachable">Deze video kan niet zo klein worden gemaakt. Kies een grotere grootte.</string>
     <string name="refusal_no_hw_encoder">Deze telefoon heeft geen hardware-%1$s-encoder, dus de hardwarepreset kan niet draaien. De softwarepreset kan deze conversie nog wel op de CPU doen.</string>
-    <string name="refusal_no_hw_encoder_manual">Deze telefoon heeft geen hardware-%1$s-encoder, dus deze aangepaste instelling kan niet draaien.</string>
+    <string name="refusal_no_hw_encoder_manual">Deze telefoon heeft geen hardware-%1$s-encoder, dus deze geavanceerde instelling kan niet draaien.</string>
     <string name="refusal_legacy_vp9_av1">De oude engine (FFmpeg 6.0) heeft geen VP9- of AV1-hardware-encoder. Kies de softwareoptie, of H.264 / HEVC-hardware.</string>
     <string name="refusal_audio_only_codec">Uitvoer met alleen audio heeft een audiocodec nodig. Kies AAC, MP3 of Opus.</string>
     <string name="refusal_pick_audio">Kies een audiocodec.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">WebM-audio moet Opus, gekopieerd of geen zijn. AAC en MP3 passen niet in WebM.</string>
     <string name="decode_hw">hardware (%1$s op %2$s)</string>
     <string name="decode_cpu_retry">CPU (opnieuw geprobeerd nadat de hardwaredecoder faalde)</string>
-    <string name="decode_cpu_choice">CPU (je keuze in Aangepaste instellingen)</string>
+    <string name="decode_cpu_choice">CPU (je keuze in de geavanceerde instellingen)</string>
     <string name="decode_cpu_no_path">CPU (geen hardwaredecoderpad voor %1$s)</string>
     <string name="decode_this_input">deze invoer</string>
     <string name="decode_cpu_no_decoder">CPU (deze telefoon heeft geen hardware-%1$s-decoder)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Debuglog. Tik op het log om het op te slaan in Download/HWA Converter</string>
     <string name="job_debug_log_saved">Debuglog. Opgeslagen in Download/HWA Converter</string>
     <string name="job_share_log">Log delen</string>
+    <string name="settings_diagnostics">Diagnostiek</string>
+    <string name="settings_app_log">App-logboek</string>
+    <string name="settings_app_log_body">Een doorlopend overzicht van wat de app doet, alleen op deze telefoon bewaard. Als er iets misgaat, deel het dan met het rapport.</string>
+    <string name="settings_crash_reports">Crashrapporten</string>
+    <string name="settings_crash_none">Geen opgeslagen. Als de app crasht, wordt het rapport hier en in Downloads opgeslagen.</string>
+    <string name="settings_share_crash_title">Crashrapport delen</string>
     <string name="share_debug_log_title">Debuglog delen</string>
     <string name="share_file_title">Geconverteerd bestand delen</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Systeem</string>
     <string name="theme_light">Licht</string>
     <string name="theme_dark">Donker</string>
+    <string name="settings_pure_black">Puur zwarte donkere modus</string>
+    <string name="settings_pure_black_hint">In de donkere modus worden achtergronden puur zwart, voor AMOLED-schermen. Kleuren en verlopen blijven.</string>
     <string name="theme_following_dark">Volgt je telefoon. Die staat nu in de donkere modus.</string>
     <string name="theme_following_light">Volgt je telefoon. Die staat nu in de lichte modus.</string>
     <string name="settings_color_scheme">Kleurenschema</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Bestanden toevoegen</string>
     <string name="tour_add_body">Tik op deze knop en kies je bestanden. Er start nog niets. Ze wachten tot je op Start tikt.</string>
     <string name="tour_pick_title">Kies een conversie</string>
-    <string name="tour_pick_body">Zodra je bestanden kiest, verschijnt het conversiemenu. Hardwarepresets zijn snel en zuinig met de batterij. Softwarepresets zijn langzamer maar geven de beste kwaliteit. Met Aangepast stel je alles zelf in.</string>
+    <string name="tour_pick_body">Zodra je bestanden kiest, verschijnt het conversiemenu. Hardwarepresets zijn snel en zuinig met de batterij. Softwarepresets zijn langzamer maar geven de beste kwaliteit. Met Geavanceerd stel je alles zelf in.</string>
     <string name="tour_start_title">Start wanneer je er klaar voor bent</string>
     <string name="tour_start_body">Nadat je bestanden en een conversie hebt gekozen, verschijnt er een Start-knop onder Bestanden toevoegen. Tik erop om te beginnen. Tot dan draait er niets.</string>
     <string name="tour_queue_title">Het tabblad Wachtrij</string>

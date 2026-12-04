@@ -1,6 +1,7 @@
 package io.github.justvisiting992.mediaconverter.ui.settings
 
 import android.content.Context
+import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -51,6 +52,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Contrast
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Language
@@ -62,7 +64,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,7 +78,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.locale.AppLocale
+import io.github.justvisiting992.mediaconverter.core.logging.AppLog
+import io.github.justvisiting992.mediaconverter.core.queue.DebugLogStore
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
+import io.github.justvisiting992.mediaconverter.ui.components.rememberActivityStarter
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import io.github.justvisiting992.mediaconverter.ui.theme.ThemeMode
 import io.github.justvisiting992.mediaconverter.ui.theme.ThemeTemplate
 import io.github.justvisiting992.mediaconverter.ui.theme.systemUsesDarkTheme
@@ -94,6 +107,8 @@ fun SettingsScreen(
     onLanguageChange: (String) -> Unit,
     expertMode: Boolean = false,
     onExpertModeChange: (Boolean) -> Unit = {},
+    pureBlack: Boolean = false,
+    onPureBlackChange: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -210,6 +225,38 @@ fun SettingsScreen(
             }
         }
         item {
+            // The pure black switch, in the Expert Mode card's
+            // shape: in dark mode every background surface becomes
+            // true black, for AMOLED screens. Colors, containers
+            // and gradients are untouched.
+            Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.settings_pure_black),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            stringResource(R.string.settings_pure_black_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = pureBlack,
+                        onCheckedChange = onPureBlackChange,
+                    )
+                }
+            }
+        }
+        item {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -303,6 +350,137 @@ fun SettingsScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp),
             )
+        }
+        item {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.padding(top = 8.dp),
+            ) {
+                IconBadge(
+                    Icons.Filled.BugReport,
+                    MaterialTheme.colorScheme.errorContainer,
+                    MaterialTheme.colorScheme.onErrorContainer,
+                    size = 32.dp,
+                )
+                Text(
+                    stringResource(R.string.settings_diagnostics),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+        }
+        item {
+            DiagnosticsCard()
+        }
+    }
+}
+
+/**
+ * The diagnostics card: the app log and the saved crash reports,
+ * each shareable. Both live on the phone only; sharing writes a
+ * copy to Downloads/HWA Converter (the DebugLogStore folder) and
+ * hands that file to the share sheet, the same path the job logs
+ * take. Nothing here sends anything anywhere on its own.
+ */
+@Composable
+private fun DiagnosticsCard() {
+    val context = LocalContext.current
+    val startActivity = rememberActivityStarter()
+    val scope = rememberCoroutineScope()
+    val crashFiles = remember { AppLog.crashFiles() }
+    val latestCrash = crashFiles.firstOrNull()
+    fun share(name: String, chooserTitle: String, text: () -> String) {
+        scope.launch {
+            val uri = withContext(Dispatchers.IO) {
+                DebugLogStore.writeNamed(context, name, text())
+            }
+            if (uri != null) {
+                val intent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                startActivity(Intent.createChooser(intent, chooserTitle))
+            }
+        }
+    }
+    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+        Column(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        stringResource(R.string.settings_app_log),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        stringResource(R.string.settings_app_log_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                TextButton(
+                    onClick = {
+                        val stamp = SimpleDateFormat(
+                            "yyyyMMdd-HHmmss", Locale.US,
+                        ).format(Date())
+                        share(
+                            "hwa-app-log-$stamp.txt",
+                            context.getString(R.string.share_debug_log_title),
+                        ) { AppLog.readText() }
+                    },
+                ) {
+                    Text(stringResource(R.string.job_share_log))
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        stringResource(R.string.settings_crash_reports),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        if (latestCrash == null) {
+                            stringResource(R.string.settings_crash_none)
+                        } else {
+                            SimpleDateFormat(
+                                "yyyy-MM-dd HH:mm", Locale.US,
+                            ).format(Date(latestCrash.lastModified()))
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (latestCrash != null) {
+                    TextButton(
+                        onClick = {
+                            share(
+                                "hwa-${latestCrash.name}",
+                                context.getString(
+                                    R.string.settings_share_crash_title,
+                                ),
+                            ) {
+                                runCatching { latestCrash.readText() }
+                                    .getOrDefault("")
+                            }
+                        },
+                    ) {
+                        Text(stringResource(R.string.job_share_log))
+                    }
+                }
+            }
         }
     }
 }

@@ -38,7 +38,7 @@ Tap a button to download the APK from the **latest release**:
 
 | OS | Download |
 |---|---|
-| Android | <a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.6.3/HWA-Converter-v1.6.3-universal.apk"><img alt="APK Universal" src="https://img.shields.io/badge/APK-Universal-1F7A3D?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.6.3/HWA-Converter-v1.6.3-arm64-v8a.apk"><img alt="APK ARMv8" src="https://img.shields.io/badge/APK-ARMv8-2EA043?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.6.3/HWA-Converter-v1.6.3-armeabi-v7a.apk"><img alt="APK ARMv7" src="https://img.shields.io/badge/APK-ARMv7-3FB950?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.6.3/HWA-Converter-v1.6.3-x86_64.apk"><img alt="APK x64" src="https://img.shields.io/badge/APK-x64-57AB5A?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a> |
+| Android | <a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.7.0/HWA-Converter-v1.7.0-universal.apk"><img alt="APK Universal" src="https://img.shields.io/badge/APK-Universal-1F7A3D?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.7.0/HWA-Converter-v1.7.0-arm64-v8a.apk"><img alt="APK ARMv8" src="https://img.shields.io/badge/APK-ARMv8-2EA043?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.7.0/HWA-Converter-v1.7.0-armeabi-v7a.apk"><img alt="APK ARMv7" src="https://img.shields.io/badge/APK-ARMv7-3FB950?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.7.0/HWA-Converter-v1.7.0-x86_64.apk"><img alt="APK x64" src="https://img.shields.io/badge/APK-x64-57AB5A?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a> |
 
 Which one?
 
@@ -118,7 +118,7 @@ adapts on its own.
 
 ## 🎛️ Presets
 
-Seventeen presets in five families, plus a full manual mode:
+Seventeen presets in five families, plus a full advanced mode:
 
 | Family | Presets |
 |---|---|
@@ -128,9 +128,11 @@ Seventeen presets in five families, plus a full manual mode:
 | 📦 **No re-encode** | Remux to MP4 · Remux to MKV · Trim. Stream copy, seconds fast, quality untouched |
 | 🎨 **Create** | Animated GIF |
 
-**Custom mode** puts it all in your hands: container (MP4/MKV/WebM), video
+**Advanced mode** puts it all in your hands: container (MP4/MKV/WebM), video
 codec (copy, hardware, software, or none), audio codec, bitrate or CRF,
-downscale to 1080p/720p/480p/360p, and a hardware-decode toggle.
+a frame rate cap, downscale from 2160p down, encoder speed, and a
+hardware-decode toggle. It also carries the effects: rotate, mirror, frame
+padding, motion blur, fades, volume, echo, noise reduction and reverse sound.
 Combinations that can't work are refused up front, with the reason written
 out, never a silent skip.
 

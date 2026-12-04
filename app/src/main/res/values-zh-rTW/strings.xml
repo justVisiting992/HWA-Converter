@@ -57,7 +57,8 @@
     <string name="start_conversions_n">開始 %1$d 個轉換</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">手動設定</string>
+    <string name="manual_title">進階設定</string>
+    <string name="manual_close">關閉</string>
     <string name="manual_video">影片</string>
     <string name="manual_container">容器</string>
     <string name="manual_bitrate_label">影片位元率 (kbps)。留空表示自動</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">音訊位元率 (kbps)</string>
     <string name="manual_hw_decode">硬體解碼</string>
     <string name="manual_hw_decode_body">當此手機有對應檔案編解碼器的解碼器時，在媒體引擎上解碼。</string>
+    <string name="manual_frame_rate">影格率</string>
+    <string name="manual_encoder_speed">編碼器速度</string>
+    <string name="manual_speed_fast">快</string>
+    <string name="manual_speed_balanced">均衡</string>
+    <string name="manual_speed_slow">慢</string>
+    <string name="manual_effects_video">影片效果</string>
+    <string name="manual_rotate">旋轉</string>
+    <string name="manual_mirror">鏡像</string>
+    <string name="manual_mirror_horizontal">水平</string>
+    <string name="manual_mirror_vertical">垂直</string>
+    <string name="manual_fade_in">淡入</string>
+    <string name="manual_fade_out">淡出</string>
+    <string name="manual_frame">畫面</string>
+    <string name="manual_frame_keep">保持</string>
+    <string name="manual_motion_blur">動態模糊</string>
+    <string name="manual_off">關</string>
+    <string name="manual_light">弱</string>
+    <string name="manual_strong">強</string>
+    <string name="manual_effects_audio">音訊效果</string>
+    <string name="manual_volume">音量</string>
+    <string name="manual_echo">回音</string>
+    <string name="manual_denoise">降噪</string>
+    <string name="manual_reverse_sound">倒放聲音</string>
+    <string name="manual_sample_rate">取樣率</string>
+    <string name="manual_channels">聲道</string>
+    <string name="manual_channels_stereo">立體聲</string>
+    <string name="manual_channels_mono">單聲道</string>
+    <string name="manual_auto">自動</string>
+    <string name="refusal_manual_effects_copy">複製會原樣傳遞串流,因此無法對其套用效果和聲音變更。請改選一個編碼器。</string>
+    <string name="note_custom_audio_auto">進階:僅音訊 (%1$s,編碼器預設位元率)。</string>
     <string name="mc_copy">複製（不重新編碼）</string>
     <string name="mc_h264_hw">H.264 · 硬體</string>
     <string name="mc_hevc_hw">H.265 · 硬體</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">照片詳細資訊 (EXIF)</string>
     <string name="img_exif_remove">刪除</string>
     <string name="img_exif_keep">保留</string>
-    <string name="preset_custom_label">自訂 · 手動設定</string>
+    <string name="preset_custom_label">進階 · 全部設定</string>
     <string name="preset_custom_desc">您自己的格式：容器、編解碼器、位元率、解析度。</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">已縮小的照片（%1$s，詳細資訊已刪除）。</string>
     <string name="note_image_convert">已轉換的照片（%1$s）。</string>
     <string name="note_hw_encode">在 %2$s 上進行硬體編碼（%1$s），%3$s Mbps。解碼：%4$s。</string>
-    <string name="note_custom_audio">自訂：僅音訊（%1$s %2$dk）。</string>
-    <string name="note_custom_full">自訂：%1$s · 影片 %2$s · 音訊 %3$s。解碼：%4$s。</string>
-    <string name="refusal_custom_path">自訂工作由手動選項建立，而不是透過預設路徑。</string>
+    <string name="note_custom_audio">進階:僅音訊 (%1$s %2$dk)。</string>
+    <string name="note_custom_full">進階:%1$s · 影片 %2$s · 音訊 %3$s。解碼:%4$s。</string>
+    <string name="refusal_custom_path">進階任務由進階選項建立,而不是走預設路徑。</string>
     <string name="refusal_trim_times">請先選擇開始和結束時間。裁剪兩者都需要。</string>
     <string name="refusal_speed_missing">請先選擇速度。</string>
     <string name="refusal_reverse_long">倒放適用於最長10分鐘的影片。這個影片更長。</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">此影片的長度未知，因此無法適配大小。</string>
     <string name="refusal_fit_unreachable">此影片無法變得這麼小。請選擇更大的大小。</string>
     <string name="refusal_no_hw_encoder">此手機沒有硬體 %1$s 編碼器，因此硬體預設無法執行。軟體預設仍可在 CPU 上完成此轉換。</string>
-    <string name="refusal_no_hw_encoder_manual">此手機沒有硬體 %1$s 編碼器，因此此自訂設定無法執行。</string>
+    <string name="refusal_no_hw_encoder_manual">此手機沒有硬體 %1$s 編碼器,因此此進階設定無法執行。</string>
     <string name="refusal_legacy_vp9_av1">舊版引擎（FFmpeg 6.0）沒有 VP9 和 AV1 硬體編碼器。請選擇軟體選項，或 H.264 / HEVC 硬體。</string>
     <string name="refusal_audio_only_codec">僅音訊輸出需要音訊編解碼器。請選擇 AAC、MP3 或 Opus。</string>
     <string name="refusal_pick_audio">請選擇音訊編解碼器。</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">WebM 音訊必須是 Opus、複製或無。AAC 和 MP3 不適合 WebM。</string>
     <string name="decode_hw">硬體（%2$s 上的 %1$s）</string>
     <string name="decode_cpu_retry">CPU（硬體解碼器失敗後重試）</string>
-    <string name="decode_cpu_choice">CPU（您在自訂設定中的選擇）</string>
+    <string name="decode_cpu_choice">CPU (您在進階設定中的選擇)</string>
     <string name="decode_cpu_no_path">CPU（沒有 %1$s 的硬體解碼路徑）</string>
     <string name="decode_this_input">此輸入</string>
     <string name="decode_cpu_no_decoder">CPU（此手機沒有硬體 %1$s 解碼器）</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">偵錯記錄。點按記錄將其儲存到 Download/HWA Converter</string>
     <string name="job_debug_log_saved">偵錯記錄。已儲存到 Download/HWA Converter</string>
     <string name="job_share_log">分享記錄</string>
+    <string name="settings_diagnostics">診斷</string>
+    <string name="settings_app_log">應用程式記錄</string>
+    <string name="settings_app_log_body">持續記錄應用程式的操作,只保存在這部手機上。如果出現問題,請隨報告一同分享。</string>
+    <string name="settings_crash_reports">當機報告</string>
+    <string name="settings_crash_none">尚未保存。當應用程式當機時,其報告會保存在這裡和下載資料夾中。</string>
+    <string name="settings_share_crash_title">分享當機報告</string>
     <string name="share_debug_log_title">分享偵錯記錄</string>
     <string name="share_file_title">分享轉換後的檔案</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">系統</string>
     <string name="theme_light">淺色</string>
     <string name="theme_dark">深色</string>
+    <string name="settings_pure_black">純黑深色模式</string>
+    <string name="settings_pure_black_hint">在深色模式下,背景變為純黑色,適合 AMOLED 螢幕。顏色和漸變保持不變。</string>
     <string name="theme_following_dark">跟隨您的手機。目前處於深色模式。</string>
     <string name="theme_following_light">跟隨您的手機。目前處於淺色模式。</string>
     <string name="settings_color_scheme">配色方案</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">加入檔案</string>
     <string name="tour_add_body">點按此按鈕並選擇您的檔案。還不會開始。它們會等待您點按開始。</string>
     <string name="tour_pick_title">選擇轉換</string>
-    <string name="tour_pick_body">選擇檔案後，轉換選單會出現。硬體預設快速且省電。軟體預設較慢，但品質最佳。自訂可讓您自己設定一切。</string>
+    <string name="tour_pick_body">選好檔案後,轉換選單就會出現。硬體預設速度快且省電。軟體預設較慢,但品質最好。進階讓您可以自己設定一切。</string>
     <string name="tour_start_title">準備好後開始</string>
     <string name="tour_start_body">選擇檔案和轉換後，加入檔案按鈕下方會出現開始按鈕。點按它即可開始。在此之前，不會執行任何工作。</string>
     <string name="tour_queue_title">佇列分頁</string>

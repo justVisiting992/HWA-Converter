@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Byrja %1$d umbreytingar</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Handvirkar stillingar</string>
+    <string name="manual_title">Ítarlegar stillingar</string>
+    <string name="manual_close">Loka</string>
     <string name="manual_video">Myndband</string>
     <string name="manual_container">Ílát</string>
     <string name="manual_bitrate_label">Bitahraði myndbands (kbps). Autt þýðir sjálfvirkt</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Bitahraði hljóðs (kbps)</string>
     <string name="manual_hw_decode">Vélbúnaðarafkóðun</string>
     <string name="manual_hw_decode_body">Afkóðar á miðlunarvélinni þegar síminn hefur afkóðara fyrir kóðara skráarinnar.</string>
+    <string name="manual_frame_rate">Rammahraði</string>
+    <string name="manual_encoder_speed">Hraði kóðara</string>
+    <string name="manual_speed_fast">Fljótur</string>
+    <string name="manual_speed_balanced">Jafnvægi</string>
+    <string name="manual_speed_slow">Hægur</string>
+    <string name="manual_effects_video">Myndbandstæknibrellur</string>
+    <string name="manual_rotate">Snúa</string>
+    <string name="manual_mirror">Spegla</string>
+    <string name="manual_mirror_horizontal">Lárétt</string>
+    <string name="manual_mirror_vertical">Lóðrétt</string>
+    <string name="manual_fade_in">Doðna inn</string>
+    <string name="manual_fade_out">Doðna út</string>
+    <string name="manual_frame">Rammi</string>
+    <string name="manual_frame_keep">Halda</string>
+    <string name="manual_motion_blur">Hreyfiþoka</string>
+    <string name="manual_off">Af</string>
+    <string name="manual_light">Létt</string>
+    <string name="manual_strong">Sterk</string>
+    <string name="manual_effects_audio">Hljóðtæknibrellur</string>
+    <string name="manual_volume">Hljóðstyrkur</string>
+    <string name="manual_echo">Bergmál</string>
+    <string name="manual_denoise">Hávaðaminnkun</string>
+    <string name="manual_reverse_sound">Öfugt hljóð</string>
+    <string name="manual_sample_rate">Sýnatíðni</string>
+    <string name="manual_channels">Rásir</string>
+    <string name="manual_channels_stereo">Steríó</string>
+    <string name="manual_channels_mono">Mónó</string>
+    <string name="manual_auto">Sjálfvirkt</string>
+    <string name="refusal_manual_effects_copy">Afritun sendir strauminn óbreyttan áfram, svo ekki er hægt að beita tæknibrellum og hljóðbreytingum á hann. Veldu kóðara í staðinn.</string>
+    <string name="note_custom_audio_auto">Ítarlegt: aðeins hljóð (%1$s, sjálfgefinn bitahraði kóðarans).</string>
     <string name="mc_copy">Afrita (engin endurkóðun)</string>
     <string name="mc_h264_hw">H.264 · vélbúnaður</string>
     <string name="mc_hevc_hw">H.265 · vélbúnaður</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Upplýsingar myndar (EXIF)</string>
     <string name="img_exif_remove">Fjarlægja</string>
     <string name="img_exif_keep">Halda</string>
-    <string name="preset_custom_label">Sérsniðið · handvirkar stillingar</string>
+    <string name="preset_custom_label">Ítarlegt · allar stillingar</string>
     <string name="preset_custom_desc">Þitt eigið snið: ílát, kóðarar, bitahraði, upplausn.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Minnkuð mynd (%1$s, upplýsingar fjarlægðar).</string>
     <string name="note_image_convert">Umbreytt mynd (%1$s).</string>
     <string name="note_hw_encode">Vélbúnaðarkóðun (%1$s) á %2$s við %3$s Mbps. Afkóðun: %4$s.</string>
-    <string name="note_custom_audio">Sérsniðið: aðeins hljóð (%1$s %2$dk).</string>
-    <string name="note_custom_full">Sérsniðið: %1$s · myndband %2$s · hljóð %3$s. Afkóðun: %4$s.</string>
-    <string name="refusal_custom_path">Sérsniðin verk eru byggð úr handvirku valkostunum, ekki úr forstillingaleiðinni.</string>
+    <string name="note_custom_audio">Ítarlegt: aðeins hljóð (%1$s %2$dk).</string>
+    <string name="note_custom_full">Ítarlegt: %1$s · myndband %2$s · hljóð %3$s. Afkóðun: %4$s.</string>
+    <string name="refusal_custom_path">Ítarleg verk eru byggð úr ítarlegu valkostunum, ekki úr forstillingaleiðinni.</string>
     <string name="refusal_trim_times">Veldu upphafs- og lokatíma fyrst. Klippingin þarf hvort tveggja.</string>
     <string name="refusal_speed_missing">Veldu hraða fyrst.</string>
     <string name="refusal_reverse_long">Öfugun virkar á myndböndum allt að 10 mínútum. Þetta er lengra.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Lengd þessa myndbands er óþekkt, svo ekki er hægt að aðlaga stærð.</string>
     <string name="refusal_fit_unreachable">Ekki er hægt að gera þetta myndband svona lítið. Veldu stærri stærð.</string>
     <string name="refusal_no_hw_encoder">Þessi sími hefur engan %1$s vélbúnaðarkóðara, svo vélbúnaðarforstillingin getur ekki keyrt. Hugbúnaðarforstillingin getur samt gert þessa umbreytingu á örgjörvanum.</string>
-    <string name="refusal_no_hw_encoder_manual">Þessi sími hefur engan %1$s vélbúnaðarkóðara, svo þessi sérsniðna stilling getur ekki keyrt.</string>
+    <string name="refusal_no_hw_encoder_manual">Þessi sími er ekki með vélbúnaðarkóðara fyrir %1$s, svo þessi ítarlega stilling getur ekki keyrt.</string>
     <string name="refusal_legacy_vp9_av1">Elda vélin (FFmpeg 6.0) hefur engan VP9 né AV1 vélbúnaðarkóðara. Veldu hugbúnaðarvalkostinn, eða H.264 / HEVC vélbúnað.</string>
     <string name="refusal_audio_only_codec">Úttak með aðeins hljóði þarf hljóðkóðara. Veldu AAC, MP3 eða Opus.</string>
     <string name="refusal_pick_audio">Veldu hljóðkóðara.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">WebM hljóð verður að vera Opus, afritað eða ekkert. AAC og MP3 passa ekki í WebM.</string>
     <string name="decode_hw">vélbúnaður (%1$s á %2$s)</string>
     <string name="decode_cpu_retry">Örgjörvi (reynt aftur eftir að vélbúnaðarafkóðarinn brást)</string>
-    <string name="decode_cpu_choice">Örgjörvi (þitt val í sérsniðnu stillingunum)</string>
+    <string name="decode_cpu_choice">Örgjörvi (valið þitt í Ítarlegum stillingum)</string>
     <string name="decode_cpu_no_path">Örgjörvi (engin vélbúnaðarafkóðaraleið fyrir %1$s)</string>
     <string name="decode_this_input">þetta inntak</string>
     <string name="decode_cpu_no_decoder">Örgjörvi (þessi sími hefur engan %1$s vélbúnaðarafkóðara)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Villuleitarskrá. Ýttu á skrána til að vista hana í Download/HWA Converter</string>
     <string name="job_debug_log_saved">Villuleitarskrá. Vistað í Download/HWA Converter</string>
     <string name="job_share_log">Deila skrá</string>
+    <string name="settings_diagnostics">Greining</string>
+    <string name="settings_app_log">Forritsannáll</string>
+    <string name="settings_app_log_body">Áframhaldandi skrá yfir það sem forritið gerir, geymd aðeins í þessum síma. Ef eitthvað fer úrskeiðis skaltu deila honum með skýrslunni.</string>
+    <string name="settings_crash_reports">Hrunskýrslur</string>
+    <string name="settings_crash_none">Engar vistaðar. Þegar forritið hrynur er skýrsla þess vistuð hér og í Niðurhölum.</string>
+    <string name="settings_share_crash_title">Deila hrunskýrslu</string>
     <string name="share_debug_log_title">Deila villuleitarskrá</string>
     <string name="share_file_title">Deila umbreyttri skrá</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Kerfi</string>
     <string name="theme_light">Ljóst</string>
     <string name="theme_dark">Dökkt</string>
+    <string name="settings_pure_black">Hreinn svartur dökkur hamur</string>
+    <string name="settings_pure_black_hint">Í dökkum ham verður bakgrunnur hreinn svartur, fyrir AMOLED skjái. Litir og litaskipti haldast.</string>
     <string name="theme_following_dark">Fylgir símanum þínum. Hann er í dökkum ham núna.</string>
     <string name="theme_following_light">Fylgir símanum þínum. Hann er í ljósum ham núna.</string>
     <string name="settings_color_scheme">Litastef</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Bæta við skrám</string>
     <string name="tour_add_body">Ýttu á þennan hnapp og veldu skrárnar þínar. Ekkert byrjar enn. Þær bíða þar til þú ýtir á Byrja.</string>
     <string name="tour_pick_title">Veldu umbreytingu</string>
-    <string name="tour_pick_body">Þegar þú hefur valið skrár birtist umbreytingarvalmyndin. Vélbúnaðarforstillingar eru fljótar og léttar á rafhlöðunni. Hugbúnaðarforstillingar eru hægari en gefa bestu gæðin. Sérsniðið veitir fulla stjórn á stillingum.</string>
+    <string name="tour_pick_body">Þegar þú hefur valið skrár birtist umbreytingavalmyndin. Vélbúnaðarforstillingar eru fljótlegar og léttar á rafhlöðunni. Hugbúnaðarforstillingar eru hægari en gefa bestu gæðin. Ítarlegt lætur þig stilla allt sjálfur.</string>
     <string name="tour_start_title">Byrjaðu þegar þú vilt</string>
     <string name="tour_start_body">Eftir að þú velur skrár og umbreytingu birtist Byrja hnappur fyrir neðan Bæta við skrám. Ýttu á hann til að byrja. Þangað til keyrir ekkert.</string>
     <string name="tour_queue_title">Biðröð flipinn</string>

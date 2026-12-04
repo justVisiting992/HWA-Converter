@@ -57,7 +57,8 @@
     <string name="start_conversions_n">%1$d Konvertierungen starten</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Manuelle Einstellungen</string>
+    <string name="manual_title">Erweiterte Einstellungen</string>
+    <string name="manual_close">Schließen</string>
     <string name="manual_video">Video</string>
     <string name="manual_container">Container</string>
     <string name="manual_bitrate_label">Video-Bitrate (kbps). Leer bedeutet automatisch</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Audio-Bitrate (kbps)</string>
     <string name="manual_hw_decode">Hardware-Decodierung</string>
     <string name="manual_hw_decode_body">Decodierung über die Media-Engine, wenn dieses Telefon einen Decoder für den Codec der Datei hat.</string>
+    <string name="manual_frame_rate">Bildrate</string>
+    <string name="manual_encoder_speed">Encoder-Geschwindigkeit</string>
+    <string name="manual_speed_fast">Schnell</string>
+    <string name="manual_speed_balanced">Ausgewogen</string>
+    <string name="manual_speed_slow">Langsam</string>
+    <string name="manual_effects_video">Videoeffekte</string>
+    <string name="manual_rotate">Drehen</string>
+    <string name="manual_mirror">Spiegeln</string>
+    <string name="manual_mirror_horizontal">Horizontal</string>
+    <string name="manual_mirror_vertical">Vertikal</string>
+    <string name="manual_fade_in">Einblenden</string>
+    <string name="manual_fade_out">Ausblenden</string>
+    <string name="manual_frame">Rahmen</string>
+    <string name="manual_frame_keep">Beibehalten</string>
+    <string name="manual_motion_blur">Bewegungsunschärfe</string>
+    <string name="manual_off">Aus</string>
+    <string name="manual_light">Leicht</string>
+    <string name="manual_strong">Stark</string>
+    <string name="manual_effects_audio">Audioeffekte</string>
+    <string name="manual_volume">Lautstärke</string>
+    <string name="manual_echo">Echo</string>
+    <string name="manual_denoise">Rauschunterdrückung</string>
+    <string name="manual_reverse_sound">Ton rückwärts</string>
+    <string name="manual_sample_rate">Abtastrate</string>
+    <string name="manual_channels">Kanäle</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automatisch</string>
+    <string name="refusal_manual_effects_copy">Kopieren reicht den Stream unverändert weiter, daher lassen sich Effekte und Tonänderungen darauf nicht anwenden. Wählen Sie stattdessen einen Encoder.</string>
+    <string name="note_custom_audio_auto">Erweitert: nur Audio (%1$s, Standard-Bitrate des Encoders).</string>
     <string name="mc_copy">Kopieren (ohne Neukodierung)</string>
     <string name="mc_h264_hw">H.264 · Hardware</string>
     <string name="mc_hevc_hw">H.265 · Hardware</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Fotodetails (EXIF)</string>
     <string name="img_exif_remove">Entfernen</string>
     <string name="img_exif_keep">Behalten</string>
-    <string name="preset_custom_label">Benutzerdefiniert · manuelle Einstellungen</string>
+    <string name="preset_custom_label">Erweitert · alle Einstellungen</string>
     <string name="preset_custom_desc">Dein eigenes Format: Container, Codecs, Bitrate, Auflösung.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Verkleinertes Foto (%1$s, Details entfernt).</string>
     <string name="note_image_convert">Umgewandeltes Foto (%1$s).</string>
     <string name="note_hw_encode">Hardware-Kodierung (%1$s) auf %2$s mit %3$s Mbps. Decodierung: %4$s.</string>
-    <string name="note_custom_audio">Benutzerdefiniert: nur Audio (%1$s %2$dk).</string>
-    <string name="note_custom_full">Benutzerdefiniert: %1$s · Video %2$s · Audio %3$s. Decodierung: %4$s.</string>
-    <string name="refusal_custom_path">Benutzerdefinierte Aufträge werden aus den manuellen Optionen erstellt, nicht über den Voreinstellungspfad.</string>
+    <string name="note_custom_audio">Erweitert: nur Audio (%1$s %2$dk).</string>
+    <string name="note_custom_full">Erweitert: %1$s · Video %2$s · Audio %3$s. Decodierung: %4$s.</string>
+    <string name="refusal_custom_path">Erweiterte Aufträge werden aus den erweiterten Optionen erstellt, nicht über den Voreinstellungspfad.</string>
     <string name="refusal_trim_times">Wähle zuerst eine Start- und Endzeit. Zuschneiden braucht beides.</string>
     <string name="refusal_speed_missing">Wählen Sie zuerst eine Geschwindigkeit.</string>
     <string name="refusal_reverse_long">Rückwärts geht für Videos bis 10 Minuten. Dieses ist länger.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Die Länge dieses Videos ist nicht bekannt, daher kann keine Größe angepasst werden.</string>
     <string name="refusal_fit_unreachable">Dieses Video kann nicht so klein gemacht werden. Wählen Sie eine größere Größe.</string>
     <string name="refusal_no_hw_encoder">Dieses Telefon hat keinen Hardware-%1$s-Encoder, daher kann die Hardware-Voreinstellung nicht laufen. Die Software-Voreinstellung kann diese Konvertierung auf der CPU ausführen.</string>
-    <string name="refusal_no_hw_encoder_manual">Dieses Telefon hat keinen Hardware-%1$s-Encoder, daher kann diese benutzerdefinierte Einstellung nicht laufen.</string>
+    <string name="refusal_no_hw_encoder_manual">Dieses Telefon hat keinen Hardware-%1$s-Encoder, daher kann diese erweiterte Einstellung nicht laufen.</string>
     <string name="refusal_legacy_vp9_av1">Die Legacy-Engine (FFmpeg 6.0) hat keinen VP9- oder AV1-Hardware-Encoder. Wähle die Software-Option oder H.264 / HEVC-Hardware.</string>
     <string name="refusal_audio_only_codec">Nur-Audio-Ausgabe braucht einen Audio-Codec. Wähle AAC, MP3 oder Opus.</string>
     <string name="refusal_pick_audio">Wähle einen Audio-Codec.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">WebM-Audio muss Opus sein, kopiert werden oder fehlen. AAC und MP3 passen nicht in WebM.</string>
     <string name="decode_hw">Hardware (%1$s auf %2$s)</string>
     <string name="decode_cpu_retry">CPU (erneut versucht, nachdem der Hardware-Decoder fehlgeschlagen ist)</string>
-    <string name="decode_cpu_choice">CPU (deine Wahl in den benutzerdefinierten Einstellungen)</string>
+    <string name="decode_cpu_choice">CPU (deine Wahl in den erweiterten Einstellungen)</string>
     <string name="decode_cpu_no_path">CPU (kein Hardware-Decoder-Pfad für %1$s)</string>
     <string name="decode_this_input">diese Eingabe</string>
     <string name="decode_cpu_no_decoder">CPU (dieses Telefon hat keinen Hardware-%1$s-Decoder)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Debug-Protokoll. Tippe auf das Protokoll, um es in Download/HWA Converter zu speichern</string>
     <string name="job_debug_log_saved">Debug-Protokoll. Gespeichert in Download/HWA Converter</string>
     <string name="job_share_log">Protokoll teilen</string>
+    <string name="settings_diagnostics">Diagnose</string>
+    <string name="settings_app_log">App-Protokoll</string>
+    <string name="settings_app_log_body">Ein laufendes Protokoll dessen, was die App tut, nur auf diesem Telefon gespeichert. Wenn etwas schiefgeht, teilen Sie es mit dem Bericht.</string>
+    <string name="settings_crash_reports">Absturzberichte</string>
+    <string name="settings_crash_none">Keine gespeichert. Wenn die App abstürzt, wird ihr Bericht hier und unter Downloads gespeichert.</string>
+    <string name="settings_share_crash_title">Absturzbericht teilen</string>
     <string name="share_debug_log_title">Debug-Protokoll teilen</string>
     <string name="share_file_title">Konvertierte Datei teilen</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
+    <string name="settings_pure_black">Rein schwarzer Dunkelmodus</string>
+    <string name="settings_pure_black_hint">Im Dunkelmodus werden Hintergründe rein schwarz, für AMOLED-Bildschirme. Farben und Verläufe bleiben.</string>
     <string name="theme_following_dark">Folgt deinem Telefon. Es ist gerade im Dunkelmodus.</string>
     <string name="theme_following_light">Folgt deinem Telefon. Es ist gerade im Hellmodus.</string>
     <string name="settings_color_scheme">Farbschema</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Dateien hinzufügen</string>
     <string name="tour_add_body">Tippe auf diese Schaltfläche und wähle deine Dateien. Noch startet nichts. Sie warten, bis du auf Start tippst.</string>
     <string name="tour_pick_title">Eine Konvertierung wählen</string>
-    <string name="tour_pick_body">Sobald du Dateien ausgewählt hast, erscheint das Umwandlungsmenü. Hardware-Voreinstellungen sind schnell und schonen den Akku. Software-Voreinstellungen sind langsamer, liefern aber die beste Qualität. Mit Benutzerdefiniert stellst du alles selbst ein.</string>
+    <string name="tour_pick_body">Sobald du Dateien ausgewählt hast, erscheint das Umwandlungsmenü. Hardware-Voreinstellungen sind schnell und schonen den Akku. Software-Voreinstellungen sind langsamer, liefern aber die beste Qualität. Mit Erweitert stellst du alles selbst ein.</string>
     <string name="tour_start_title">Starten, wenn du bereit bist</string>
     <string name="tour_start_body">Nachdem du Dateien und eine Umwandlung ausgewählt hast, erscheint unter „Dateien hinzufügen“ eine Start-Schaltfläche. Tippe darauf, um zu beginnen. Bis dahin läuft nichts.</string>
     <string name="tour_queue_title">Der Tab Warteschlange</string>

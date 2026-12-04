@@ -105,6 +105,7 @@ import io.github.justvisiting992.mediaconverter.core.engine.PresetCommands
 import io.github.justvisiting992.mediaconverter.core.queue.ConversionJob
 import io.github.justvisiting992.mediaconverter.core.queue.ConversionQueueViewModel
 import io.github.justvisiting992.mediaconverter.core.queue.JobStatus
+import io.github.justvisiting992.mediaconverter.ui.components.GradientChip
 import io.github.justvisiting992.mediaconverter.ui.components.HeroPanel
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
 import io.github.justvisiting992.mediaconverter.ui.components.InfoChip
@@ -309,9 +310,39 @@ fun ConvertScreen(
     var manualAudio by remember { mutableStateOf(PresetCommands.ManualAudioCodec.AAC) }
     var manualBitrate by remember { mutableStateOf("") }
     var manualCrf by remember { mutableStateOf("") }
-    var manualAudioBitrate by remember { mutableStateOf("128") }
+    var manualAudioBitrate by remember { mutableStateOf<Int?>(128) }
     var manualMaxHeight by remember { mutableStateOf<Int?>(null) }
     var manualHwDecode by remember { mutableStateOf(true) }
+    var manualFrameRate by remember { mutableStateOf<Int?>(null) }
+    var manualSwPreset by remember {
+        mutableStateOf(PresetCommands.SwPreset.BALANCED)
+    }
+    var manualRotate by remember {
+        mutableStateOf(PresetCommands.Rotate.NONE)
+    }
+    var manualMirror by remember {
+        mutableStateOf(PresetCommands.Mirror.OFF)
+    }
+    var manualFramePad by remember {
+        mutableStateOf(PresetCommands.FramePad.KEEP)
+    }
+    var manualMotionBlur by remember {
+        mutableStateOf(PresetCommands.Level.OFF)
+    }
+    var manualVideoFadeIn by remember { mutableStateOf(0.0) }
+    var manualVideoFadeOut by remember { mutableStateOf(0.0) }
+    var manualSampleRate by remember { mutableStateOf<Int?>(null) }
+    var manualChannels by remember { mutableStateOf<Int?>(null) }
+    var manualVolume by remember { mutableStateOf(100) }
+    var manualEcho by remember {
+        mutableStateOf(PresetCommands.Level.OFF)
+    }
+    var manualDenoise by remember {
+        mutableStateOf(PresetCommands.Level.OFF)
+    }
+    var manualAudioFadeIn by remember { mutableStateOf(0.0) }
+    var manualAudioFadeOut by remember { mutableStateOf(0.0) }
+    var manualReverseAudio by remember { mutableStateOf(false) }
 
     // The speed panel's factor: one for the whole batch, unlike
     // the trimmer's per-file ranges.
@@ -456,6 +487,12 @@ fun ConvertScreen(
                 }
             }
             if (expertMode) {
+            // With Advanced open, the category menus leave the
+            // list: their items fade out (the StaggeredContent
+            // item animation) and the panel below glides up to
+            // sit right under the batch. Closing Advanced brings
+            // them back and the panel glides down again.
+            if (batchPreset != ConversionPreset.CUSTOM) {
             itemsIndexed(
                 visibleCategories,
                 key = { _, c -> c.titleRes },
@@ -489,7 +526,19 @@ fun ConvertScreen(
                     }
                 }
             }
-            item {
+            }
+            item(key = "manual_panel") {
+                // The placement animation is what carries the
+                // panel up under the batch when the menus leave
+                // and back down when they return; the visibility
+                // animation only opens and closes the panel
+                // itself.
+                Box(
+                    Modifier.animateItem(
+                        fadeInSpec = null,
+                        fadeOutSpec = null,
+                    ),
+                ) {
                 AnimatedVisibility(
                     visible = batchPreset == ConversionPreset.CUSTOM,
                     enter = expandVertically() + fadeIn(),
@@ -497,6 +546,7 @@ fun ConvertScreen(
                 ) {
                     ManualPanel(
                         report = report,
+                        onClose = { queueViewModel.setBatchPreset(null) },
                         container = manualContainer,
                         onContainer = { manualContainer = it },
                         video = manualVideo,
@@ -513,7 +563,40 @@ fun ConvertScreen(
                         onMaxHeight = { manualMaxHeight = it },
                         hwDecode = manualHwDecode,
                         onHwDecode = { manualHwDecode = it },
+                        frameRate = manualFrameRate,
+                        onFrameRate = { manualFrameRate = it },
+                        swPreset = manualSwPreset,
+                        onSwPreset = { manualSwPreset = it },
+                        rotate = manualRotate,
+                        onRotate = { manualRotate = it },
+                        mirror = manualMirror,
+                        onMirror = { manualMirror = it },
+                        framePad = manualFramePad,
+                        onFramePad = { manualFramePad = it },
+                        motionBlur = manualMotionBlur,
+                        onMotionBlur = { manualMotionBlur = it },
+                        videoFadeIn = manualVideoFadeIn,
+                        onVideoFadeIn = { manualVideoFadeIn = it },
+                        videoFadeOut = manualVideoFadeOut,
+                        onVideoFadeOut = { manualVideoFadeOut = it },
+                        sampleRate = manualSampleRate,
+                        onSampleRate = { manualSampleRate = it },
+                        channels = manualChannels,
+                        onChannels = { manualChannels = it },
+                        volume = manualVolume,
+                        onVolume = { manualVolume = it },
+                        echo = manualEcho,
+                        onEcho = { manualEcho = it },
+                        denoise = manualDenoise,
+                        onDenoise = { manualDenoise = it },
+                        audioFadeIn = manualAudioFadeIn,
+                        onAudioFadeIn = { manualAudioFadeIn = it },
+                        audioFadeOut = manualAudioFadeOut,
+                        onAudioFadeOut = { manualAudioFadeOut = it },
+                        reverseAudio = manualReverseAudio,
+                        onReverseAudio = { manualReverseAudio = it },
                     )
+                }
                 }
             }
             } else {
@@ -699,9 +782,25 @@ fun ConvertScreen(
                                     audio = manualAudio,
                                     videoBitrateKbps = manualBitrate.toIntOrNull(),
                                     crf = manualCrf.toIntOrNull(),
-                                    audioBitrateKbps = manualAudioBitrate.toIntOrNull() ?: 128,
+                                    audioBitrateKbps = manualAudioBitrate,
                                     maxHeight = manualMaxHeight,
                                     hardwareDecode = manualHwDecode,
+                                    frameRate = manualFrameRate,
+                                    swPreset = manualSwPreset,
+                                    rotate = manualRotate,
+                                    mirror = manualMirror,
+                                    framePad = manualFramePad,
+                                    motionBlur = manualMotionBlur,
+                                    videoFadeInSec = manualVideoFadeIn,
+                                    videoFadeOutSec = manualVideoFadeOut,
+                                    sampleRate = manualSampleRate,
+                                    channels = manualChannels,
+                                    volumePercent = manualVolume,
+                                    echo = manualEcho,
+                                    denoise = manualDenoise,
+                                    audioFadeInSec = manualAudioFadeIn,
+                                    audioFadeOutSec = manualAudioFadeOut,
+                                    reverseAudio = manualReverseAudio,
                                 )
                             } else {
                                 null
@@ -1454,6 +1553,7 @@ private fun ImagePanel(
 @Composable
 private fun ManualPanel(
     report: DeviceCodecReport,
+    onClose: () -> Unit,
     container: PresetCommands.ManualContainer,
     onContainer: (PresetCommands.ManualContainer) -> Unit,
     video: PresetCommands.ManualVideoCodec,
@@ -1464,12 +1564,44 @@ private fun ManualPanel(
     onBitrate: (String) -> Unit,
     crf: String,
     onCrf: (String) -> Unit,
-    audioBitrate: String,
-    onAudioBitrate: (String) -> Unit,
+    audioBitrate: Int?,
+    onAudioBitrate: (Int?) -> Unit,
     maxHeight: Int?,
     onMaxHeight: (Int?) -> Unit,
     hwDecode: Boolean,
     onHwDecode: (Boolean) -> Unit,
+    frameRate: Int?,
+    onFrameRate: (Int?) -> Unit,
+    swPreset: PresetCommands.SwPreset,
+    onSwPreset: (PresetCommands.SwPreset) -> Unit,
+    rotate: PresetCommands.Rotate,
+    onRotate: (PresetCommands.Rotate) -> Unit,
+    mirror: PresetCommands.Mirror,
+    onMirror: (PresetCommands.Mirror) -> Unit,
+    framePad: PresetCommands.FramePad,
+    onFramePad: (PresetCommands.FramePad) -> Unit,
+    motionBlur: PresetCommands.Level,
+    onMotionBlur: (PresetCommands.Level) -> Unit,
+    videoFadeIn: Double,
+    onVideoFadeIn: (Double) -> Unit,
+    videoFadeOut: Double,
+    onVideoFadeOut: (Double) -> Unit,
+    sampleRate: Int?,
+    onSampleRate: (Int?) -> Unit,
+    channels: Int?,
+    onChannels: (Int?) -> Unit,
+    volume: Int,
+    onVolume: (Int) -> Unit,
+    echo: PresetCommands.Level,
+    onEcho: (PresetCommands.Level) -> Unit,
+    denoise: PresetCommands.Level,
+    onDenoise: (PresetCommands.Level) -> Unit,
+    audioFadeIn: Double,
+    onAudioFadeIn: (Double) -> Unit,
+    audioFadeOut: Double,
+    onAudioFadeOut: (Double) -> Unit,
+    reverseAudio: Boolean,
+    onReverseAudio: (Boolean) -> Unit,
 ) {
     val videoOptions = PresetCommands.ManualVideoCodec.entries.filter { codec ->
         when (codec) {
@@ -1489,11 +1621,28 @@ private fun ManualPanel(
             Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                stringResource(R.string.manual_title),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    stringResource(R.string.manual_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                // With Advanced open it is the only menu on the
+                // screen, so it carries its own way back: closing
+                // it clears the choice and the menus return.
+                IconButton(onClick = onClose) {
+                    Icon(
+                        Icons.Filled.Close,
+                        contentDescription = stringResource(
+                            R.string.manual_close,
+                        ),
+                    )
+                }
+            }
 
             PanelLabel(stringResource(R.string.manual_video))
             FlowRow(
@@ -1501,7 +1650,7 @@ private fun ManualPanel(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 videoOptions.forEach { codec ->
-                    FilterChip(
+                    GradientChip(
                         selected = video == codec,
                         onClick = { onVideo(codec) },
                         label = { Text(stringResource(codec.labelRes)) },
@@ -1521,7 +1670,7 @@ private fun ManualPanel(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                         PresetCommands.ManualContainer.entries.forEach { entry ->
-                            FilterChip(
+                            GradientChip(
                                 selected = container == entry,
                                 onClick = { onContainer(entry) },
                                 label = { Text(entry.label) },
@@ -1575,8 +1724,10 @@ private fun ManualPanel(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                        listOf<Int?>(null, 1080, 720, 480, 360).forEach { height ->
-                            FilterChip(
+                        listOf<Int?>(
+                            null, 2160, 1440, 1080, 720, 480, 360,
+                        ).forEach { height ->
+                            GradientChip(
                                 selected = maxHeight == height,
                                 onClick = { onMaxHeight(height) },
                                 label = {
@@ -1591,13 +1742,175 @@ private fun ManualPanel(
                 }
             }
 
+            AnimatedVisibility(
+                visible = video == PresetCommands.ManualVideoCodec.H264_SW ||
+                    video == PresetCommands.ManualVideoCodec.HEVC_SW ||
+                    video == PresetCommands.ManualVideoCodec.VP9_SW ||
+                    video == PresetCommands.ManualVideoCodec.AV1_SW,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut(),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    PanelLabel(stringResource(R.string.manual_encoder_speed))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        GradientChip(
+                            selected = swPreset == PresetCommands.SwPreset.FAST,
+                            onClick = { onSwPreset(PresetCommands.SwPreset.FAST) },
+                            label = { Text(stringResource(R.string.manual_speed_fast)) },
+                        )
+                        GradientChip(
+                            selected = swPreset == PresetCommands.SwPreset.BALANCED,
+                            onClick = { onSwPreset(PresetCommands.SwPreset.BALANCED) },
+                            label = { Text(stringResource(R.string.manual_speed_balanced)) },
+                        )
+                        GradientChip(
+                            selected = swPreset == PresetCommands.SwPreset.SLOW,
+                            onClick = { onSwPreset(PresetCommands.SwPreset.SLOW) },
+                            label = { Text(stringResource(R.string.manual_speed_slow)) },
+                        )
+                    }
+                }
+            }
+            AnimatedVisibility(
+                visible = video != PresetCommands.ManualVideoCodec.COPY &&
+                    video != PresetCommands.ManualVideoCodec.NONE,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut(),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        PanelLabel(stringResource(R.string.manual_frame_rate))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            GradientChip(
+                                selected = frameRate == null,
+                                onClick = { onFrameRate(null) },
+                                label = { Text(stringResource(R.string.manual_original)) },
+                            )
+                            listOf(60, 50, 30, 25, 24).forEach { rate ->
+                                GradientChip(
+                                    selected = frameRate == rate,
+                                    onClick = { onFrameRate(rate) },
+                                    label = { Text("$rate") },
+                                )
+                            }
+                        }
+                    }
+                    PanelLabel(stringResource(R.string.manual_effects_video))
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        PanelLabel(stringResource(R.string.manual_rotate))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            GradientChip(
+                                selected = rotate == PresetCommands.Rotate.NONE,
+                                onClick = { onRotate(PresetCommands.Rotate.NONE) },
+                                label = { Text(stringResource(R.string.manual_off)) },
+                            )
+                            GradientChip(
+                                selected = rotate == PresetCommands.Rotate.R90,
+                                onClick = { onRotate(PresetCommands.Rotate.R90) },
+                                label = { Text("90°") },
+                            )
+                            GradientChip(
+                                selected = rotate == PresetCommands.Rotate.R180,
+                                onClick = { onRotate(PresetCommands.Rotate.R180) },
+                                label = { Text("180°") },
+                            )
+                            GradientChip(
+                                selected = rotate == PresetCommands.Rotate.R270,
+                                onClick = { onRotate(PresetCommands.Rotate.R270) },
+                                label = { Text("270°") },
+                            )
+                        }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        PanelLabel(stringResource(R.string.manual_mirror))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            GradientChip(
+                                selected = mirror == PresetCommands.Mirror.OFF,
+                                onClick = { onMirror(PresetCommands.Mirror.OFF) },
+                                label = { Text(stringResource(R.string.manual_off)) },
+                            )
+                            GradientChip(
+                                selected = mirror == PresetCommands.Mirror.HORIZONTAL,
+                                onClick = { onMirror(PresetCommands.Mirror.HORIZONTAL) },
+                                label = { Text(stringResource(R.string.manual_mirror_horizontal)) },
+                            )
+                            GradientChip(
+                                selected = mirror == PresetCommands.Mirror.VERTICAL,
+                                onClick = { onMirror(PresetCommands.Mirror.VERTICAL) },
+                                label = { Text(stringResource(R.string.manual_mirror_vertical)) },
+                            )
+                        }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        PanelLabel(stringResource(R.string.manual_frame))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            GradientChip(
+                                selected = framePad == PresetCommands.FramePad.KEEP,
+                                onClick = { onFramePad(PresetCommands.FramePad.KEEP) },
+                                label = { Text(stringResource(R.string.manual_frame_keep)) },
+                            )
+                            GradientChip(
+                                selected = framePad == PresetCommands.FramePad.RATIO_16_9,
+                                onClick = { onFramePad(PresetCommands.FramePad.RATIO_16_9) },
+                                label = { Text("16:9") },
+                            )
+                            GradientChip(
+                                selected = framePad == PresetCommands.FramePad.RATIO_9_16,
+                                onClick = { onFramePad(PresetCommands.FramePad.RATIO_9_16) },
+                                label = { Text("9:16") },
+                            )
+                            GradientChip(
+                                selected = framePad == PresetCommands.FramePad.RATIO_1_1,
+                                onClick = { onFramePad(PresetCommands.FramePad.RATIO_1_1) },
+                                label = { Text("1:1") },
+                            )
+                            GradientChip(
+                                selected = framePad == PresetCommands.FramePad.RATIO_4_3,
+                                onClick = { onFramePad(PresetCommands.FramePad.RATIO_4_3) },
+                                label = { Text("4:3") },
+                            )
+                        }
+                    }
+                    LevelChips(
+                        label = stringResource(R.string.manual_motion_blur),
+                        level = motionBlur,
+                        onSelect = onMotionBlur,
+                    )
+                    FadeChips(
+                        label = stringResource(R.string.manual_fade_in),
+                        seconds = videoFadeIn,
+                        onSelect = onVideoFadeIn,
+                    )
+                    FadeChips(
+                        label = stringResource(R.string.manual_fade_out),
+                        seconds = videoFadeOut,
+                        onSelect = onVideoFadeOut,
+                    )
+                }
+            }
+
             PanelLabel(stringResource(R.string.manual_audio))
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 PresetCommands.ManualAudioCodec.entries.forEach { codec ->
-                    FilterChip(
+                    GradientChip(
                         selected = audio == codec,
                         onClick = { onAudio(codec) },
                         label = { Text(stringResource(codec.labelRes)) },
@@ -1611,14 +1924,124 @@ private fun ManualPanel(
                 enter = expandVertically() + fadeIn(),
                 exit = shrinkVertically() + fadeOut(),
             ) {
-                OutlinedTextField(
-                    value = audioBitrate,
-                    onValueChange = onAudioBitrate,
-                    label = { Text(stringResource(R.string.manual_audio_bitrate)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        PanelLabel(stringResource(R.string.manual_audio_bitrate))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            GradientChip(
+                                selected = audioBitrate == null,
+                                onClick = { onAudioBitrate(null) },
+                                label = { Text(stringResource(R.string.manual_auto)) },
+                            )
+                            listOf(320, 256, 192, 128, 96, 64).forEach { rate ->
+                                GradientChip(
+                                    selected = audioBitrate == rate,
+                                    onClick = { onAudioBitrate(rate) },
+                                    label = { Text("$rate") },
+                                )
+                            }
+                        }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        PanelLabel(stringResource(R.string.manual_sample_rate))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            GradientChip(
+                                selected = sampleRate == null,
+                                onClick = { onSampleRate(null) },
+                                label = { Text(stringResource(R.string.manual_original)) },
+                            )
+                            listOf(
+                                48000 to "48k", 44100 to "44.1k",
+                                32000 to "32k", 16000 to "16k",
+                            ).forEach { (rate, text) ->
+                                GradientChip(
+                                    selected = sampleRate == rate,
+                                    onClick = { onSampleRate(rate) },
+                                    label = { Text(text) },
+                                )
+                            }
+                        }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        PanelLabel(stringResource(R.string.manual_channels))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            GradientChip(
+                                selected = channels == null,
+                                onClick = { onChannels(null) },
+                                label = { Text(stringResource(R.string.manual_original)) },
+                            )
+                            GradientChip(
+                                selected = channels == 2,
+                                onClick = { onChannels(2) },
+                                label = { Text(stringResource(R.string.manual_channels_stereo)) },
+                            )
+                            GradientChip(
+                                selected = channels == 1,
+                                onClick = { onChannels(1) },
+                                label = { Text(stringResource(R.string.manual_channels_mono)) },
+                            )
+                        }
+                    }
+                    PanelLabel(stringResource(R.string.manual_effects_audio))
+                    FadeChips(
+                        label = stringResource(R.string.manual_fade_in),
+                        seconds = audioFadeIn,
+                        onSelect = onAudioFadeIn,
+                    )
+                    FadeChips(
+                        label = stringResource(R.string.manual_fade_out),
+                        seconds = audioFadeOut,
+                        onSelect = onAudioFadeOut,
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        PanelLabel(stringResource(R.string.manual_volume))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            listOf(25, 50, 75, 100, 125, 150, 200).forEach { pct ->
+                                GradientChip(
+                                    selected = volume == pct,
+                                    onClick = { onVolume(pct) },
+                                    label = { Text("$pct%") },
+                                )
+                            }
+                        }
+                    }
+                    LevelChips(
+                        label = stringResource(R.string.manual_echo),
+                        level = echo,
+                        onSelect = onEcho,
+                    )
+                    LevelChips(
+                        label = stringResource(R.string.manual_denoise),
+                        level = denoise,
+                        onSelect = onDenoise,
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            stringResource(R.string.manual_reverse_sound),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        Switch(
+                            checked = reverseAudio,
+                            onCheckedChange = onReverseAudio,
+                        )
+                    }
+                }
             }
 
             AnimatedVisibility(
@@ -1657,6 +2080,74 @@ private fun PanelLabel(text: String) {
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+}
+
+/** A fade length row: off, then the step lengths in seconds. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FadeChips(
+    label: String,
+    seconds: Double,
+    onSelect: (Double) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        PanelLabel(label)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            listOf(0.0, 0.5, 1.0, 2.0, 3.0, 5.0).forEach { value ->
+                GradientChip(
+                    selected = seconds == value,
+                    onClick = { onSelect(value) },
+                    label = {
+                        Text(
+                            if (value == 0.0) {
+                                stringResource(R.string.manual_off)
+                            } else if (value == value.toLong().toDouble()) {
+                                "${value.toLong()}s"
+                            } else {
+                                "${value}s"
+                            },
+                        )
+                    },
+                )
+            }
+        }
+    }
+}
+
+/** A three step strength row, for the effects that have one. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LevelChips(
+    label: String,
+    level: PresetCommands.Level,
+    onSelect: (PresetCommands.Level) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        PanelLabel(label)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            GradientChip(
+                selected = level == PresetCommands.Level.OFF,
+                onClick = { onSelect(PresetCommands.Level.OFF) },
+                label = { Text(stringResource(R.string.manual_off)) },
+            )
+            GradientChip(
+                selected = level == PresetCommands.Level.LIGHT,
+                onClick = { onSelect(PresetCommands.Level.LIGHT) },
+                label = { Text(stringResource(R.string.manual_light)) },
+            )
+            GradientChip(
+                selected = level == PresetCommands.Level.STRONG,
+                onClick = { onSelect(PresetCommands.Level.STRONG) },
+                label = { Text(stringResource(R.string.manual_strong)) },
+            )
+        }
+    }
 }
 
 /**

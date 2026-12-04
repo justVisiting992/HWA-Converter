@@ -43,7 +43,7 @@ HWA Converter از دستگاه می‌پرسد آن موتور چه کارها�
 
 | سیستم‌عامل | دانلود |
 |:---:|:---:|
-| اندروید | <div align="right"><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.6.3/HWA-Converter-v1.6.3-universal.apk"><img alt="APK Universal" src="https://img.shields.io/badge/APK-Universal-1F7A3D?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.6.3/HWA-Converter-v1.6.3-arm64-v8a.apk"><img alt="APK ARMv8" src="https://img.shields.io/badge/APK-ARMv8-2EA043?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.6.3/HWA-Converter-v1.6.3-armeabi-v7a.apk"><img alt="APK ARMv7" src="https://img.shields.io/badge/APK-ARMv7-3FB950?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.6.3/HWA-Converter-v1.6.3-x86_64.apk"><img alt="APK x64" src="https://img.shields.io/badge/APK-x64-57AB5A?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a></div> |
+| اندروید | <div align="right"><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.7.0/HWA-Converter-v1.7.0-universal.apk"><img alt="APK Universal" src="https://img.shields.io/badge/APK-Universal-1F7A3D?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.7.0/HWA-Converter-v1.7.0-arm64-v8a.apk"><img alt="APK ARMv8" src="https://img.shields.io/badge/APK-ARMv8-2EA043?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.7.0/HWA-Converter-v1.7.0-armeabi-v7a.apk"><img alt="APK ARMv7" src="https://img.shields.io/badge/APK-ARMv7-3FB950?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a><br><a href="https://github.com/justVisiting992/HWA-Converter/releases/download/v1.7.0/HWA-Converter-v1.7.0-x86_64.apk"><img alt="APK x64" src="https://img.shields.io/badge/APK-x64-57AB5A?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=404040"></a></div> |
 
 **کدام را بگیرم؟**
 
@@ -113,7 +113,7 @@ HWA Converter از دستگاه می‌پرسد آن موتور چه کارها�
 
 </div>
 
-هفده پریست در پنج خانواده، به‌علاوه‌ی یک حالت دستی کامل:
+هفده پریست در پنج خانواده، به‌علاوه‌ی یک حالت پیشرفته‌ی کامل:
 
 | خانواده | پریست‌ها |
 |---|---|
@@ -123,7 +123,7 @@ HWA Converter از دستگاه می‌پرسد آن موتور چه کارها�
 | 📦 **بدون انکود دوباره** | عوض کردن ظرف فایل به MP4 · عوض کردن ظرف فایل به MKV · برش. کپی مستقیم استریم، چند ثانیه‌ای، کیفیت دست‌نخورده |
 | 🎨 **ساختن** | GIF متحرک |
 
-**حالت دستی** همه چیز را دست شما می‌دهد: ظرف (MP4/MKV/WebM)، کدک ویدیو (کپی، سخت‌افزاری، نرم‌افزاری یا هیچ‌کدام)، کدک صدا، بیت‌ریت یا CRF، کوچک کردن وضوح تا 1080p/720p/480p/360p و یک کلید برای دیکود سخت‌افزاری. ترکیب‌هایی که کار نمی‌کنند از همان اول رد می‌شوند و دلیلش نوشته می‌شود، نه این که ساکت رد شوند.
+**حالت پیشرفته** همه چیز را دست شما می‌دهد: ظرف (MP4/MKV/WebM)، کدک ویدیو (کپی، سخت‌افزاری، نرم‌افزاری یا هیچ‌کدام)، کدک صدا، بیت‌ریت یا CRF، سقف نرخ فریم، کوچک کردن وضوح از 2160p به پایین، سرعت رمزگذار و یک کلید برای دیکود سخت‌افزاری. جلوه‌ها هم همین‌جا هستند: چرخش، آینه‌ای، قاب‌بندی، تاری حرکت، محو شدن، بلندی صدا، پژواک، کاهش نویز و صدای معکوس. ترکیب‌هایی که کار نمی‌کنند از همان اول رد می‌شوند و دلیلش نوشته می‌شود، نه این که ساکت رد شوند.
 
 انکود سخت‌افزاری برای سرعت، اشتراک‌گذاری و تبدیل‌های روزمره است. حالت نرم‌افزاری با بیشترین کیفیت برای آرشیو است، جایی که هر جزئیاتی مهم است. هر دو در این برنامه جای اصلی خودشان را دارند.
 

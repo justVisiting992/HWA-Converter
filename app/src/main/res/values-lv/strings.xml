@@ -57,7 +57,8 @@
     <string name="start_conversions_n">Sākt %1$d konvertējumus</string>
 
     <!-- Manual (custom) mode -->
-    <string name="manual_title">Manuālie iestatījumi</string>
+    <string name="manual_title">Papildu iestatījumi</string>
+    <string name="manual_close">Aizvērt</string>
     <string name="manual_video">Video</string>
     <string name="manual_container">Konteiners</string>
     <string name="manual_bitrate_label">Video bitu ātrums (kbps). Tukšs nozīmē automātiski</string>
@@ -68,6 +69,36 @@
     <string name="manual_audio_bitrate">Audio bitu ātrums (kbps)</string>
     <string name="manual_hw_decode">Aparatūras dekodēšana</string>
     <string name="manual_hw_decode_body">Dekodēt multivides dzinējā, kad tālrunim ir faila kodeka dekodētājs.</string>
+    <string name="manual_frame_rate">Kadru ātrums</string>
+    <string name="manual_encoder_speed">Kodētāja ātrums</string>
+    <string name="manual_speed_fast">Ātrs</string>
+    <string name="manual_speed_balanced">Līdzsvarots</string>
+    <string name="manual_speed_slow">Lēns</string>
+    <string name="manual_effects_video">Video efekti</string>
+    <string name="manual_rotate">Pagriezt</string>
+    <string name="manual_mirror">Spogulis</string>
+    <string name="manual_mirror_horizontal">Horizontāli</string>
+    <string name="manual_mirror_vertical">Vertikāli</string>
+    <string name="manual_fade_in">Pakāpeniska parādīšanās</string>
+    <string name="manual_fade_out">Pakāpeniska izzušana</string>
+    <string name="manual_frame">Kadrs</string>
+    <string name="manual_frame_keep">Saglabāt</string>
+    <string name="manual_motion_blur">Kustības izplūdums</string>
+    <string name="manual_off">Izslēgts</string>
+    <string name="manual_light">Vājš</string>
+    <string name="manual_strong">Spēcīgs</string>
+    <string name="manual_effects_audio">Audio efekti</string>
+    <string name="manual_volume">Skaļums</string>
+    <string name="manual_echo">Atbalss</string>
+    <string name="manual_denoise">Troksņa mazināšana</string>
+    <string name="manual_reverse_sound">Apgriezta skaņa</string>
+    <string name="manual_sample_rate">Paraugu frekvence</string>
+    <string name="manual_channels">Kanāli</string>
+    <string name="manual_channels_stereo">Stereo</string>
+    <string name="manual_channels_mono">Mono</string>
+    <string name="manual_auto">Automātiski</string>
+    <string name="refusal_manual_effects_copy">Kopēšana nodod straumi neaizskartu, tāpēc tai nevar piemērot efektus un skaņas izmaiņas. Tā vietā izvēlieties kodētāju.</string>
+    <string name="note_custom_audio_auto">Papildu: tikai audio (%1$s, kodētāja noklusējuma bitu ātrums).</string>
     <string name="mc_copy">Kopēt (bez pārkodēšanas)</string>
     <string name="mc_h264_hw">H.264 · aparatūra</string>
     <string name="mc_hevc_hw">H.265 · aparatūra</string>
@@ -141,7 +172,7 @@
     <string name="img_exif">Fotoattēla detaļas (EXIF)</string>
     <string name="img_exif_remove">Noņemt</string>
     <string name="img_exif_keep">Saglabāt</string>
-    <string name="preset_custom_label">Pielāgots · manuālie iestatījumi</string>
+    <string name="preset_custom_label">Papildu · visi iestatījumi</string>
     <string name="preset_custom_desc">Jūsu formāts: konteiners, kodeki, bitu ātrums, izšķirtspēja.</string>
 
     <!-- Job notes and refusals (PresetCommands) -->
@@ -163,9 +194,9 @@
     <string name="note_image_shrink">Samazināts fotoattēls (%1$s, detaļas noņemtas).</string>
     <string name="note_image_convert">Pārveidots fotoattēls (%1$s).</string>
     <string name="note_hw_encode">Aparatūras kodēšana (%1$s) uz %2$s ar %3$s Mbps. Dekodēšana: %4$s.</string>
-    <string name="note_custom_audio">Pielāgots: tikai audio (%1$s %2$dk).</string>
-    <string name="note_custom_full">Pielāgots: %1$s · video %2$s · audio %3$s. Dekodēšana: %4$s.</string>
-    <string name="refusal_custom_path">Pielāgotie darbi tiek veidoti no manuālajām opcijām, nevis no priekšiestatījumu ceļa.</string>
+    <string name="note_custom_audio">Papildu: tikai audio (%1$s %2$dk).</string>
+    <string name="note_custom_full">Papildu: %1$s · video %2$s · audio %3$s. Dekodēšana: %4$s.</string>
+    <string name="refusal_custom_path">Papildu darbi tiek veidoti no papildu opcijām, nevis no sākotnējo iestatījumu ceļa.</string>
     <string name="refusal_trim_times">Vispirms izvēlieties sākuma un beigu laiku. Apgriešanai vajadzīgi abi.</string>
     <string name="refusal_speed_missing">Vispirms izvēlieties ātrumu.</string>
     <string name="refusal_reverse_long">Reverss darbojas video līdz 10 minūtēm. Šis ir garāks.</string>
@@ -176,7 +207,7 @@
     <string name="refusal_fit_unknown">Šī video garums nav zināms, tāpēc izmēru nevar pielāgot.</string>
     <string name="refusal_fit_unreachable">Šo video nevar padarīt tik mazu. Izvēlieties lielāku izmēru.</string>
     <string name="refusal_no_hw_encoder">Šim tālrunim nav aparatūras %1$s kodētāja, tāpēc aparatūras priekšiestatījumu nevar palaist. Programmatūras priekšiestatījums tomēr var veikt šo konvertēšanu procesorā.</string>
-    <string name="refusal_no_hw_encoder_manual">Šim tālrunim nav aparatūras %1$s kodētāja, tāpēc šo pielāgoto iestatījumu nevar palaist.</string>
+    <string name="refusal_no_hw_encoder_manual">Šim tālrunim nav aparatūras %1$s kodētāja, tāpēc šo papildu iestatījumu nevar palaist.</string>
     <string name="refusal_legacy_vp9_av1">Mantotajam dzinējam (FFmpeg 6.0) nav aparatūras VP9 vai AV1 kodētāja. Izvēlieties programmatūras opciju vai aparatūras H.264 / HEVC.</string>
     <string name="refusal_audio_only_codec">Tikai audio izvadei nepieciešams audio kodeks. Izvēlieties AAC, MP3 vai Opus.</string>
     <string name="refusal_pick_audio">Izvēlieties audio kodeku.</string>
@@ -184,7 +215,7 @@
     <string name="refusal_webm_audio">WebM audio jābūt Opus, kopētam vai nekādām. AAC un MP3 neder WebM.</string>
     <string name="decode_hw">aparatūra (%1$s uz %2$s)</string>
     <string name="decode_cpu_retry">Procesors (mēģināts vēlreiz pēc aparatūras dekodētāja kļūmes)</string>
-    <string name="decode_cpu_choice">Procesors (jūsu izvēle pielāgotajos iestatījumos)</string>
+    <string name="decode_cpu_choice">Procesors (jūsu izvēle papildu iestatījumos)</string>
     <string name="decode_cpu_no_path">Procesors (nav aparatūras dekodētāja ceļa %1$s)</string>
     <string name="decode_this_input">šai ievadei</string>
     <string name="decode_cpu_no_decoder">Procesors (šim tālrunim nav aparatūras %1$s dekodētāja)</string>
@@ -219,6 +250,12 @@
     <string name="job_debug_log_save">Atkļūdošanas žurnāls. Pieskarieties žurnālam, lai saglabātu to mapē Download/HWA Converter</string>
     <string name="job_debug_log_saved">Atkļūdošanas žurnāls. Saglabāts mapē Download/HWA Converter</string>
     <string name="job_share_log">Kopīgot žurnālu</string>
+    <string name="settings_diagnostics">Diagnostika</string>
+    <string name="settings_app_log">Lietotnes žurnāls</string>
+    <string name="settings_app_log_body">Pastāvīgs ieraksts par lietotnes darbībām, glabāts tikai šajā tālrunī. Ja kaut kas noiet greizi, kopīgojiet to kopā ar ziņojumu.</string>
+    <string name="settings_crash_reports">Avārijas ziņojumi</string>
+    <string name="settings_crash_none">Neviens nav saglabāts. Kad lietotne avarē, tās ziņojums tiek saglabāts šeit un Lejupielādēs.</string>
+    <string name="settings_share_crash_title">Kopīgot avārijas ziņojumu</string>
     <string name="share_debug_log_title">Kopīgot atkļūdošanas žurnālu</string>
     <string name="share_file_title">Kopīgot konvertēto failu</string>
     <string name="job_command_prefix">ffmpeg </string>
@@ -253,6 +290,8 @@
     <string name="theme_system">Sistēmas</string>
     <string name="theme_light">Gaišā</string>
     <string name="theme_dark">Tumšā</string>
+    <string name="settings_pure_black">Tīri melns tumšais režīms</string>
+    <string name="settings_pure_black_hint">Tumšajā režīmā foni kļūst tīri melni, AMOLED ekrāniem. Krāsas un gradienti paliek.</string>
     <string name="theme_following_dark">Seko jūsu tālrunim. Pašlaik tas ir tumšajā režīmā.</string>
     <string name="theme_following_light">Seko jūsu tālrunim. Pašlaik tas ir gaišajā režīmā.</string>
     <string name="settings_color_scheme">Krāsu shēma</string>
@@ -286,7 +325,7 @@
     <string name="tour_add_title">Pievienot failus</string>
     <string name="tour_add_body">Pieskarieties šai pogai un izvēlieties failus. Vēl nekas nesākas. Tie gaida, kamēr pieskarsieties „Sākt“.</string>
     <string name="tour_pick_title">Izvēlieties konvertēšanu</string>
-    <string name="tour_pick_body">Kad esat izvēlējies failus, parādās konvertēšanas izvēlne. Aparatūras priekšiestatījumi ir ātri un taupa akumulatoru. Programmatūras priekšiestatījumi ir lēnāki, bet sniedz labāko kvalitāti. „Pielāgots“ ļauj visu iestatīt pašam.</string>
+    <string name="tour_pick_body">Kad izvēlaties failus, parādās konvertēšanas izvēlne. Aparatūras sākotnējie iestatījumi ir ātri un saudzē akumulatoru. Programmatūras iestatījumi ir lēnāki, bet dod labāko kvalitāti. Papildu režīmā visu varat iestatīt pats.</string>
     <string name="tour_start_title">Sāciet, kad esat gatavs</string>
     <string name="tour_start_body">Pēc failu un konvertēšanas izvēles zem „Pievienot failus“ parādās poga „Sākt“. Pieskarieties tai, lai sāktu. Līdz tam nekas nedarbojas.</string>
     <string name="tour_queue_title">Cilne „Rinda“</string>
