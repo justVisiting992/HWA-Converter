@@ -23,6 +23,7 @@ import io.github.justvisiting992.mediaconverter.core.engine.PresetCommand
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.engine.PresetCommands
 import io.github.justvisiting992.mediaconverter.core.locale.Strings
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -96,6 +97,16 @@ data class ConversionJob(
     val targetSizeMb: Int? = null,
     /** The image panel's options for an IMAGE_CONVERT job. */
     val image: PresetCommands.ImageOptions? = null,
+    /**
+     * Where an image job's ffmpeg run actually writes: a plain file
+     * in the cache, copied into the MediaStore entry on success.
+     * Image outputs never go through the SAF write path: the image
+     * muxer reopens its output as it writes, and a reopened SAF
+     * handle crashes inside the engine's native library (seen on
+     * device 2026-12-04, SIGSEGV in saf_open on the mux thread).
+     * Null for every non-image job.
+     */
+    val imageTempPath: String? = null,
     val status: JobStatus,
     /**
      * The finished job's debug log text, composed when the job ended
@@ -438,12 +449,26 @@ class ConversionQueue(private val appContext: Context) {
                 status = JobStatus.Failed(Strings.get(R.string.queue_output_create_failed)),
             )
         }
+        // Image jobs write to a cache file, not the SAF path (see
+        // ConversionJob.imageTempPath); the queue copies the
+        // finished picture into the entry above on success.
+        val imageTempPath = if (
+            preset == ConversionPreset.IMAGE_SHRINK ||
+            preset == ConversionPreset.IMAGE_CONVERT
+        ) {
+            val dir = File(context.cacheDir, "image_out").apply { mkdirs() }
+            File(dir, "job-$id.$outExt").absolutePath
+        } else {
+            null
+        }
+        val writePath = imageTempPath
+            ?: ConversionEngine.outputPath(context, outputUri)
         return when (
             val built = if (custom != null) {
                 PresetCommands.buildManual(
                     options = custom,
                     inputPath = ConversionEngine.inputPath(context, inputUri),
-                    outputPath = ConversionEngine.outputPath(context, outputUri),
+                    outputPath = writePath,
                     report = report,
                     input = inputInfo,
                 )
@@ -451,7 +476,7 @@ class ConversionQueue(private val appContext: Context) {
                 PresetCommands.build(
                     preset = preset,
                     inputPath = ConversionEngine.inputPath(context, inputUri),
-                    outputPath = ConversionEngine.outputPath(context, outputUri),
+                    outputPath = writePath,
                     report = report,
                     input = inputInfo,
                     trimStartSeconds = trimStartSeconds,
@@ -483,6 +508,7 @@ class ConversionQueue(private val appContext: Context) {
                 speedFactor = speedFactor,
                 targetSizeMb = targetSizeMb,
                 image = image,
+                imageTempPath = imageTempPath,
                 status = JobStatus.Queued,
             )
         }
@@ -679,7 +705,31 @@ class ConversionQueue(private val appContext: Context) {
                     val stillRunning = _jobs.value
                         .firstOrNull { it.id == job.id }
                         ?.status is JobStatus.Running
-                    if (stillRunning) {
+                    // An image job's picture sits in its cache file:
+                    // move it into the MediaStore entry before
+                    // anything publishes or measures it. A failed
+                    // move fails the job the way a failed conversion
+                    // does: the entry is discarded, no half picture.
+                    val copied = if (stillRunning &&
+                        finishedJob.imageTempPath != null
+                    ) {
+                        copyImageOutput(finishedJob)
+                    } else {
+                        true
+                    }
+                    if (!copied) {
+                        discardOutput(finishedJob)
+                        val reason = Strings.get(
+                            R.string.queue_output_create_failed,
+                        )
+                        finishWithLog(
+                            finishedJob, inputInfo, collector,
+                            "Failed: $reason", elapsedSec,
+                        )
+                        setStatusWhileRunning(
+                            job.id, JobStatus.Failed(reason),
+                        )
+                    } else if (stillRunning) {
                         finishedJob.outputUri?.let {
                             MediaStoreOutput.publish(context, it)
                         }
@@ -721,8 +771,13 @@ class ConversionQueue(private val appContext: Context) {
                     } else {
                         discardOutput(finishedJob)
                     }
-                    finishWithLog(finishedJob, inputInfo, collector, "Done", elapsedSec)
-                    setStatusWhileRunning(job.id, JobStatus.Done)
+                    if (copied) {
+                        finishWithLog(
+                            finishedJob, inputInfo, collector,
+                            "Done", elapsedSec,
+                        )
+                        setStatusWhileRunning(job.id, JobStatus.Done)
+                    }
                 }
                 EngineResult.Cancelled -> {
                     discardOutput(finishedJob)
@@ -930,9 +985,32 @@ class ConversionQueue(private val appContext: Context) {
     }
 
     private fun discardOutput(job: ConversionJob) {
+        job.imageTempPath?.let { path ->
+            scope.launch(Dispatchers.IO) { File(path).delete() }
+        }
         val uri = job.outputUri ?: return
         val context = appContext
         scope.launch(Dispatchers.IO) { MediaStoreOutput.discard(context, uri) }
+    }
+
+    /**
+     * Move a finished image job's picture from its cache file into
+     * its MediaStore entry. True when the entry now holds the whole
+     * picture; the cache file is removed once it does.
+     */
+    private fun copyImageOutput(job: ConversionJob): Boolean {
+        val temp = job.imageTempPath?.let { File(it) } ?: return false
+        val outUri = job.outputUri ?: return false
+        val ok = runCatching {
+            val stream = appContext.contentResolver
+                .openOutputStream(outUri, "w")
+                ?: error("no output stream")
+            stream.use { out ->
+                temp.inputStream().use { it.copyTo(out) }
+            }
+        }.isSuccess
+        if (ok) temp.delete()
+        return ok
     }
 
     /** The display name of a picked file, for the staging UI. */

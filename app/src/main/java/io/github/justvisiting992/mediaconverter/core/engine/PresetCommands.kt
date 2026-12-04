@@ -1092,6 +1092,9 @@ object PresetCommands {
                         ImageQuality.GOOD -> "5"
                         ImageQuality.SMALL -> "8"
                     },
+                    // One still picture, even from an animated
+                    // source: the first frame, not a sequence.
+                    "-frames:v", "1",
                 ),
                 formatLabel = "JPEG",
             )
@@ -1100,6 +1103,7 @@ object PresetCommands {
                 mimeType = "image/png",
                 encoderArgs = listOf(
                     "-c:v", "png", "-compression_level", "9",
+                    "-frames:v", "1",
                 ),
                 formatLabel = "PNG",
             )

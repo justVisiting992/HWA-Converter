@@ -241,6 +241,37 @@ fun ConvertScreen(
     }
     val batchPreset = presets.firstOrNull { it.id == batchPresetId }
     val staged = stagedFiles.isNotEmpty()
+    // What the staged batch holds, by the probe's word, and the
+    // menus follow it: a batch of only videos never offers the
+    // photo conversions, a batch of only photos never offers the
+    // video ones, and a mixed batch offers both, each kind then
+    // converted with its own kind's conversion. A file whose probe
+    // failed counts as a video, the long-standing assumption
+    // everywhere else.
+    val hasVideo = stagedFiles.any { it.info?.isImage != true }
+    val hasImage = stagedFiles.any { it.info?.isImage == true }
+    val visibleCategories = categories.filter { category ->
+        if (category.members.any {
+                it == ConversionPreset.IMAGE_CONVERT
+            }
+        ) {
+            hasImage
+        } else {
+            hasVideo
+        }
+    }
+    // A conversion whose side has left the batch is forgotten:
+    // remove the last photo and a chosen photo conversion cannot
+    // stay set behind a menu that no longer shows it, and the
+    // same the other way round.
+    LaunchedEffect(hasVideo, hasImage, batchPresetId) {
+        val preset = batchPreset ?: return@LaunchedEffect
+        val imageSide = preset == ConversionPreset.IMAGE_SHRINK ||
+            preset == ConversionPreset.IMAGE_CONVERT
+        if ((imageSide && !hasImage) || (!imageSide && !hasVideo)) {
+            queueViewModel.setBatchPreset(null)
+        }
+    }
     // The staged list's entrance cascade plays once per batch.
     // When it has had time to run its longest stagger (the delay
     // is capped at six steps of 60 ms, plus the 260 ms fade), the
@@ -265,8 +296,11 @@ fun ConvertScreen(
         mutableStateOf<Map<String, TrimRange>>(emptyMap())
     }
     var trimSelectedUri by remember { mutableStateOf<Uri?>(null) }
-    val trimFile = stagedFiles.firstOrNull { it.uri == trimSelectedUri }
-        ?: stagedFiles.firstOrNull()
+    // The trimmer works on videos only: in a mixed batch a photo
+    // is never the file in the trimmer.
+    val trimFile = stagedFiles.firstOrNull {
+        it.uri == trimSelectedUri && it.info?.isImage != true
+    } ?: stagedFiles.firstOrNull { it.info?.isImage != true }
 
     // Manual (Custom) panel state.
     var manualContainer by remember { mutableStateOf(PresetCommands.ManualContainer.MP4) }
@@ -422,7 +456,7 @@ fun ConvertScreen(
             }
             if (expertMode) {
             itemsIndexed(
-                categories,
+                visibleCategories,
                 key = { _, c -> c.titleRes },
             ) { index, category ->
                 // The first category card doubles as the tour's
@@ -447,7 +481,7 @@ fun ConvertScreen(
                     animatePlacement = true,
                     cascade = !cascadePlayed,
                 ) {
-                    if (category == categories.first()) {
+                    if (category == visibleCategories.firstOrNull()) {
                         Box(Modifier.tourTarget(TourKeys.PRESETS)) { card() }
                     } else {
                         card()
@@ -494,19 +528,13 @@ fun ConvertScreen(
                             EasyMenuCard(
                                 presets = presets,
                                 selectedId = batchPresetId,
-                                // The plain menu follows the batch:
-                                // Fit to size is offered when a
-                                // video or sound file is staged,
-                                // Shrink a photo when a photo is.
-                                // A file whose probe failed counts
-                                // as a video, the long-standing
-                                // assumption everywhere else.
-                                hasVideo = stagedFiles.any {
-                                    it.info?.isImage != true
-                                },
-                                hasImage = stagedFiles.any {
-                                    it.info?.isImage == true
-                                },
+                                // The plain menu follows the batch
+                                // (see hasVideo / hasImage above):
+                                // video choices for videos, the
+                                // photo choice for photos, both
+                                // for a mixed batch.
+                                hasVideo = hasVideo,
+                                hasImage = hasImage,
                                 onSelect = { preset ->
                                     queueViewModel.setBatchPreset(preset.id)
                                 },
@@ -527,7 +555,9 @@ fun ConvertScreen(
                         val range = trimRanges[file.uri.toString()]
                             ?: TrimRange(0.0, durSec)
                         TrimmerCard(
-                            files = stagedFiles,
+                            files = stagedFiles.filter {
+                                it.info?.isImage != true
+                            },
                             file = file,
                             range = range,
                             onSelectFile = { trimSelectedUri = it },
@@ -675,49 +705,119 @@ fun ConvertScreen(
                             } else {
                                 null
                             }
-                            queueViewModel.addJobs(
-                                context = context,
-                                uris = stagedFiles.map { it.uri },
-                                preset = preset,
-                                report = rep,
-                                trimStartSeconds = null,
-                                trimEndSeconds = null,
-                                manual = manual,
-                                // The factor goes only with the
-                                // speed preset, the way trim times
-                                // go only with trim.
-                                speedFactor = if (
-                                    preset == ConversionPreset.SPEED
-                                ) {
-                                    speedFactor
+                            // A mixed batch converts each file
+                            // with its own kind's conversion: the
+                            // chosen one where it fits, and the
+                            // other kind's plain default where it
+                            // does not, so no file is refused for
+                            // sharing a batch with the other kind.
+                            // A single-kind batch is exactly the
+                            // old path: one call, the chosen
+                            // conversion, every file.
+                            val imageSide = preset ==
+                                ConversionPreset.IMAGE_SHRINK ||
+                                preset == ConversionPreset.IMAGE_CONVERT
+                            val videoFiles = stagedFiles.filter {
+                                it.info?.isImage != true
+                            }
+                            val imageFiles = stagedFiles.filter {
+                                it.info?.isImage == true
+                            }
+                            val imageOptions =
+                                PresetCommands.ImageOptions(
+                                    format = imageFormat,
+                                    maxSide = imageMaxSide,
+                                    quality = imageQuality,
+                                    keepExif = imageKeepExif,
+                                )
+                            if (videoFiles.isNotEmpty()) {
+                                val videoPreset = if (!imageSide) {
+                                    preset
                                 } else {
-                                    null
-                                },
-                                // The same discipline for the two
-                                // new per-batch choices: the size
-                                // only with Fit to size, the image
-                                // options only with an image
-                                // conversion.
-                                targetSizeMb = if (
-                                    preset == ConversionPreset.FIT_SIZE
-                                ) {
-                                    targetSizeMb
-                                } else {
-                                    null
-                                },
-                                image = if (
-                                    preset == ConversionPreset.IMAGE_CONVERT
-                                ) {
-                                    PresetCommands.ImageOptions(
-                                        format = imageFormat,
-                                        maxSide = imageMaxSide,
-                                        quality = imageQuality,
-                                        keepExif = imageKeepExif,
+                                    presets.firstOrNull {
+                                        it == ConversionPreset.HEVC_HARDWARE
+                                    } ?: presets.firstOrNull {
+                                        it == ConversionPreset.H264_HARDWARE
+                                    } ?: presets.firstOrNull {
+                                        it == ConversionPreset.HEVC_SOFTWARE
+                                    }
+                                }
+                                if (videoPreset != null) {
+                                    queueViewModel.addJobs(
+                                        context = context,
+                                        uris = videoFiles.map { it.uri },
+                                        preset = videoPreset,
+                                        report = rep,
+                                        trimStartSeconds = null,
+                                        trimEndSeconds = null,
+                                        manual = if (
+                                            videoPreset ==
+                                                ConversionPreset.CUSTOM
+                                        ) {
+                                            manual
+                                        } else {
+                                            null
+                                        },
+                                        // The factor goes only with
+                                        // the speed preset, the way
+                                        // trim times go only with
+                                        // trim; the same discipline
+                                        // for the target size, which
+                                        // goes only with Fit to size.
+                                        speedFactor = if (
+                                            videoPreset ==
+                                                ConversionPreset.SPEED
+                                        ) {
+                                            speedFactor
+                                        } else {
+                                            null
+                                        },
+                                        targetSizeMb = if (
+                                            videoPreset ==
+                                                ConversionPreset.FIT_SIZE
+                                        ) {
+                                            targetSizeMb
+                                        } else {
+                                            null
+                                        },
+                                        image = null,
                                     )
-                                } else {
-                                    null
-                                },
-                            )
+                                }
+                            }
+                            if (imageFiles.isNotEmpty()) {
+                                val photoPreset = when {
+                                    preset ==
+                                        ConversionPreset.IMAGE_CONVERT ->
+                                        ConversionPreset.IMAGE_CONVERT
+                                    preset ==
+                                        ConversionPreset.IMAGE_SHRINK ->
+                                        ConversionPreset.IMAGE_SHRINK
+                                    expertMode ->
+                                        ConversionPreset.IMAGE_CONVERT
+                                    else -> ConversionPreset.IMAGE_SHRINK
+                                }
+                                queueViewModel.addJobs(
+                                    context = context,
+                                    uris = imageFiles.map { it.uri },
+                                    preset = photoPreset,
+                                    report = rep,
+                                    trimStartSeconds = null,
+                                    trimEndSeconds = null,
+                                    manual = null,
+                                    speedFactor = null,
+                                    targetSizeMb = null,
+                                    // The panel's options go only
+                                    // with an image conversion.
+                                    image = if (
+                                        photoPreset ==
+                                            ConversionPreset.IMAGE_CONVERT
+                                    ) {
+                                        imageOptions
+                                    } else {
+                                        null
+                                    },
+                                )
+                            }
                             queueViewModel.start(context)
                             // The batch is the queue's now: the tab
                             // goes back to waiting for the next pick.
@@ -805,27 +905,39 @@ private fun StagedFileCard(
     var thumb by remember(file.uri) { mutableStateOf(Thumbnails.cached(file.uri)) }
     LaunchedEffect(file.uri) { thumb = Thumbnails.load(context, file.uri) }
     val info = file.info
+    val resolution = info?.let {
+        if (it.width != null && it.height != null) {
+            "${it.width}×${it.height}"
+        } else {
+            null
+        }
+    }
     val codecLine = info?.let {
         val codec = (it.videoCodec ?: it.audioCodec)?.uppercase()
         val ext = file.name.substringAfterLast('.', "")
             .uppercase()
             .ifEmpty { null }
-        val resolution = if (it.width != null && it.height != null) {
-            "${it.width}×${it.height}"
-        } else {
-            null
-        }
         listOfNotNull(
             codec,
             ext?.takeUnless { e -> e.equals(codec, ignoreCase = true) },
             resolution,
         ).joinToString(" · ")
     } ?: ""
+    // A still picture has no duration to show: its line is the
+    // dimensions (in Easy Mode; Expert's codec line above already
+    // carries them) and the size.
     val metaLine = info?.let {
-        listOfNotNull(
-            it.durationMs?.let { d -> formatDurationMs(d) },
-            it.sizeBytes?.let { s -> formatSizeBytes(s) },
-        ).joinToString(" · ")
+        if (it.isImage) {
+            listOfNotNull(
+                if (expertMode) null else resolution,
+                it.sizeBytes?.let { s -> formatSizeBytes(s) },
+            )
+        } else {
+            listOfNotNull(
+                it.durationMs?.let { d -> formatDurationMs(d) },
+                it.sizeBytes?.let { s -> formatSizeBytes(s) },
+            )
+        }.joinToString(" · ")
     } ?: ""
     Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Row(
@@ -854,10 +966,10 @@ private fun StagedFileCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        if (info?.videoCodec != null) {
-                            Icons.Filled.Movie
-                        } else {
-                            Icons.Filled.MusicNote
+                        when {
+                            info?.isImage == true -> Icons.Filled.Image
+                            info?.videoCodec != null -> Icons.Filled.Movie
+                            else -> Icons.Filled.MusicNote
                         },
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1640,6 +1752,10 @@ private fun EasyMenuCard(
     val fast = presets.firstOrNull { it == ConversionPreset.HEVC_HARDWARE }
         ?: presets.firstOrNull { it == ConversionPreset.H264_HARDWARE }
     val options = buildList {
+        // The video choices exist only when the batch holds a
+        // video or a sound file; a batch of only photos is offered
+        // only the photo choice below.
+        if (hasVideo) {
         fast?.let {
             add(
                 EasyOption(
@@ -1680,13 +1796,14 @@ private fun EasyMenuCard(
                 ),
             )
         }
-        if (hasVideo && ConversionPreset.FIT_SIZE in presets) {
+        if (ConversionPreset.FIT_SIZE in presets) {
             add(
                 EasyOption(
                     ConversionPreset.FIT_SIZE, Icons.Filled.Compress,
                     R.string.easy_shrink_title, R.string.easy_shrink_body,
                 ),
             )
+        }
         }
         if (hasImage && ConversionPreset.IMAGE_SHRINK in presets) {
             add(

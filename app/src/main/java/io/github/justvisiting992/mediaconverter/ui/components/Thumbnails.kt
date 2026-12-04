@@ -2,6 +2,7 @@ package io.github.justvisiting992.mediaconverter.ui.components
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.util.LruCache
@@ -39,7 +40,8 @@ object Thumbnails {
                     retriever.release()
                 }
             }.getOrNull()
-        } ?: return null
+        } ?: withContext(Dispatchers.IO) { decodeStill(context, uri) }
+            ?: return null
         val scaled = if (frame.width > MAX_WIDTH) {
             val height = (frame.height * (MAX_WIDTH.toFloat() / frame.width)).toInt()
             Bitmap.createScaledBitmap(frame, MAX_WIDTH, height.coerceAtLeast(1), true)
@@ -49,6 +51,37 @@ object Thumbnails {
         cache.put(uri.toString(), scaled)
         return scaled
     }
+
+    /**
+     * A still picture's thumbnail, decoded from the file itself:
+     * the frame grabber only speaks video, so a photo staged or
+     * queued would otherwise sit behind a generic icon. Decoded
+     * at a sample size that lands near card size; the caller's
+     * downscale finishes the job.
+     */
+    private fun decodeStill(context: Context, uri: Uri): Bitmap? =
+        runCatching {
+            val bounds = BitmapFactory.Options().apply {
+                inJustDecodeBounds = true
+            }
+            context.contentResolver.openInputStream(uri)?.use {
+                BitmapFactory.decodeStream(it, null, bounds)
+            }
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
+                return@runCatching null
+            }
+            var sample = 1
+            val longest = maxOf(bounds.outWidth, bounds.outHeight)
+            while (longest / (sample * 2) >= MAX_WIDTH) {
+                sample *= 2
+            }
+            val options = BitmapFactory.Options().apply {
+                inSampleSize = sample
+            }
+            context.contentResolver.openInputStream(uri)?.use {
+                BitmapFactory.decodeStream(it, null, options)
+            }
+        }.getOrNull()
 
     private const val STRIP_WIDTH = 144
 
