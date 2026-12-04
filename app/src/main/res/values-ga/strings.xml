@@ -159,6 +159,7 @@
     <string name="preset_image_convert_label">Tiontaigh grianghraf</string>
     <string name="preset_image_convert_desc">Tiontaíonn sé grianghraf go formáid eile, le rialuithe méide, cáilíochta agus sonraí.</string>
     <string name="category_images">Íomhánna</string>
+    <string name="category_advanced">Ardsocruithe</string>
     <string name="fit_pick_size">Roghnaigh méid</string>
     <string name="img_format">Formáid</string>
     <string name="img_keep_original">Bunaidh</string>

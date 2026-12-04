@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">تبدیل عکس</string>
     <string name="preset_image_convert_desc">عکس را به قالب دیگری تبدیل می‌کند، با کنترل اندازه، کیفیت و جزئیات.</string>
     <string name="category_images">تصاویر</string>
+    <string name="category_advanced">پیشرفته</string>
     <string name="fit_pick_size">یک اندازه انتخاب کن</string>
     <string name="img_format">قالب</string>
     <string name="img_keep_original">اصلی</string>

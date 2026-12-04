@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Преобразувай снимката</string>
     <string name="preset_image_convert_desc">Преобразува снимка в друг формат, с контрол на размера, качеството и подробностите.</string>
     <string name="category_images">Изображения</string>
+    <string name="category_advanced">Разширени</string>
     <string name="fit_pick_size">Изберете размер</string>
     <string name="img_format">Формат</string>
     <string name="img_keep_original">Оригинал</string>

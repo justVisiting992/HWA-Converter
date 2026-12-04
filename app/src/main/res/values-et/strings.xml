@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Teisenda foto</string>
     <string name="preset_image_convert_desc">Teisendab foto teise vormingusse, suuruse, kvaliteedi ja üksikasjade juhtelementidega.</string>
     <string name="category_images">Pildid</string>
+    <string name="category_advanced">Täpsemad</string>
     <string name="fit_pick_size">Valige suurus</string>
     <string name="img_format">Vorming</string>
     <string name="img_keep_original">Algne</string>

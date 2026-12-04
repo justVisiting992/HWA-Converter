@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.queue.ConversionQueueViewModel
+import io.github.justvisiting992.mediaconverter.ui.components.HwaCard
 import io.github.justvisiting992.mediaconverter.ui.components.Thumbnails
 import io.github.justvisiting992.mediaconverter.ui.components.formatDurationMs
 import kotlinx.coroutines.delay
@@ -265,7 +266,7 @@ fun TrimmerCard(
         }
     }
 
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column(
             Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

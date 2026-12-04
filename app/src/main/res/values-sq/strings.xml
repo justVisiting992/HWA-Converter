@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Konverto foton</string>
     <string name="preset_image_convert_desc">Konverton një foto në një format tjetër, me kontrolle për madhësinë, cilësinë dhe detajet.</string>
     <string name="category_images">Imazhe</string>
+    <string name="category_advanced">Të përparuara</string>
     <string name="fit_pick_size">Zgjidh një madhësi</string>
     <string name="img_format">Formati</string>
     <string name="img_keep_original">Origjinali</string>

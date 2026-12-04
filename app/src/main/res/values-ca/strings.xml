@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Converteix la foto</string>
     <string name="preset_image_convert_desc">Converteix una foto a un altre format, amb controls de mida, qualitat i detalls.</string>
     <string name="category_images">Imatges</string>
+    <string name="category_advanced">Avançat</string>
     <string name="fit_pick_size">Trieu una mida</string>
     <string name="img_format">Format</string>
     <string name="img_keep_original">Original</string>

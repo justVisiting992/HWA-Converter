@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.Tab
+import io.github.justvisiting992.mediaconverter.ui.theme.pureBlackOutline
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 import kotlinx.coroutines.delay
@@ -445,6 +446,7 @@ internal fun FeatureTour(
                 .offset { IntOffset(0, cardY.roundToInt()) }
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
+                .pureBlackOutline(RoundedCornerShape(24.dp))
                 .graphicsLayer {
                     alpha = cardIn.value
                     translationY = (1f - cardIn.value) * cardRisePx

@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Pārveidot fotoattēlu</string>
     <string name="preset_image_convert_desc">Pārveido fotoattēlu citā formātā ar izmēra, kvalitātes un detaļu vadīklām.</string>
     <string name="category_images">Attēli</string>
+    <string name="category_advanced">Papildu</string>
     <string name="fit_pick_size">Izvēlieties izmēru</string>
     <string name="img_format">Formāts</string>
     <string name="img_keep_original">Oriģināls</string>

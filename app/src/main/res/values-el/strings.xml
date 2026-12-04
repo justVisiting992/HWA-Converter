@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Μετατροπή φωτογραφίας</string>
     <string name="preset_image_convert_desc">Μετατρέπει μια φωτογραφία σε άλλη μορφή, με στοιχεία ελέγχου μεγέθους, ποιότητας και λεπτομερειών.</string>
     <string name="category_images">Εικόνες</string>
+    <string name="category_advanced">Σύνθετες</string>
     <string name="fit_pick_size">Επιλέξτε μέγεθος</string>
     <string name="img_format">Μορφή</string>
     <string name="img_keep_original">Αρχική</string>

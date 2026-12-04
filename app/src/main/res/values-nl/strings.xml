@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Foto converteren</string>
     <string name="preset_image_convert_desc">Converteert een foto naar een ander formaat, met regelaars voor grootte, kwaliteit en details.</string>
     <string name="category_images">Afbeeldingen</string>
+    <string name="category_advanced">Geavanceerd</string>
     <string name="fit_pick_size">Kies een grootte</string>
     <string name="img_format">Formaat</string>
     <string name="img_keep_original">Origineel</string>

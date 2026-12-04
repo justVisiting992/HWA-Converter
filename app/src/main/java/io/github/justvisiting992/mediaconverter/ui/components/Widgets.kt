@@ -17,6 +17,9 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardColors
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,6 +35,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -43,6 +47,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.justvisiting992.mediaconverter.R
+import io.github.justvisiting992.mediaconverter.ui.theme.pureBlackOutline
 
 /**
  * Starts an intent from a composable, on the real hosting Activity.
@@ -168,6 +173,28 @@ fun HeroPanel(modifier: Modifier = Modifier, content: @Composable ColumnScope.()
                 ),
             )
             .padding(20.dp),
+        content = content,
+    )
+}
+
+/**
+ * The app's card. A plain Material card, plus one behaviour: while
+ * pure black is in effect it draws the theme gradient as a 1 dp
+ * outline, because there the card's black surface would otherwise
+ * vanish into the black background. Every card in the app goes
+ * through here so the outline is one decision, made once.
+ */
+@Composable
+fun HwaCard(
+    modifier: Modifier = Modifier,
+    shape: Shape = RoundedCornerShape(24.dp),
+    colors: CardColors = CardDefaults.cardColors(),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Card(
+        modifier = modifier.pureBlackOutline(shape),
+        shape = shape,
+        colors = colors,
         content = content,
     )
 }

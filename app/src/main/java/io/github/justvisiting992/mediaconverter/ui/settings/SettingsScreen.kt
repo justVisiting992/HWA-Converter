@@ -80,6 +80,7 @@ import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.locale.AppLocale
 import io.github.justvisiting992.mediaconverter.core.logging.AppLog
 import io.github.justvisiting992.mediaconverter.core.queue.DebugLogStore
+import io.github.justvisiting992.mediaconverter.ui.components.HwaCard
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
 import io.github.justvisiting992.mediaconverter.ui.components.rememberActivityStarter
 import java.text.SimpleDateFormat
@@ -123,7 +124,7 @@ fun SettingsScreen(
             // Mode, plain words and no technical detail; on is
             // Expert Mode, the full app. It sits at the top of
             // Look & Feel, above every appearance choice.
-            Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+            HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -229,7 +230,7 @@ fun SettingsScreen(
             // shape: in dark mode every background surface becomes
             // true black, for AMOLED screens. Colors, containers
             // and gradients are untouched.
-            Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+            HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -404,7 +405,7 @@ private fun DiagnosticsCard() {
             }
         }
     }
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -549,7 +550,7 @@ private fun TemplateCard(
         listOf(live.primary, live.secondary, live.tertiary)
     }
     val shape = RoundedCornerShape(20.dp)
-    Card(
+    HwaCard(
         shape = shape,
         modifier = Modifier
             .fillMaxWidth()
@@ -625,7 +626,7 @@ private fun LanguageCard(
         label = "languageChevron",
     )
     val selected = AppLocale.LANGUAGES.firstOrNull { it.tag == selectedTag }
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column {
             Row(
                 modifier = Modifier

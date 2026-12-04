@@ -35,6 +35,7 @@ import io.github.justvisiting992.mediaconverter.core.capability.DecoderCapabilit
 import io.github.justvisiting992.mediaconverter.core.capability.DeviceCodecReport
 import io.github.justvisiting992.mediaconverter.core.capability.EncoderCapability
 import io.github.justvisiting992.mediaconverter.ui.components.HeroPanel
+import io.github.justvisiting992.mediaconverter.ui.components.HwaCard
 import io.github.justvisiting992.mediaconverter.ui.components.OneLineShrinkText
 import io.github.justvisiting992.mediaconverter.ui.components.OnGradientTextShadow
 import io.github.justvisiting992.mediaconverter.ui.tour.TourKeys
@@ -200,7 +201,7 @@ private fun BentoTile(
     modifier: Modifier = Modifier,
 ) {
     val scheme = MaterialTheme.colorScheme
-    Card(modifier, shape = RoundedCornerShape(20.dp)) {
+    HwaCard(modifier, shape = RoundedCornerShape(20.dp)) {
         Column(
             Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -227,7 +228,7 @@ private fun BentoTile(
 
 @Composable
 private fun EncodeCard(report: DeviceCodecReport) {
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 stringResource(R.string.hw_encoding_title),
@@ -244,7 +245,7 @@ private fun EncodeCard(report: DeviceCodecReport) {
 
 @Composable
 private fun DecodeCard(report: DeviceCodecReport) {
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 stringResource(R.string.hw_decoding_title),
@@ -303,7 +304,7 @@ private fun SummaryRow(label: String, encoder: EncoderCapability?) {
 
 @Composable
 private fun DecoderCard(decoder: DecoderCapability) {
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp)) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
@@ -358,7 +359,7 @@ private fun DecoderCard(decoder: DecoderCapability) {
 
 @Composable
 private fun EncoderCard(encoder: EncoderCapability) {
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp)) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(
                 Modifier.fillMaxWidth(),

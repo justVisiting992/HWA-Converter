@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Fotó átalakítása</string>
     <string name="preset_image_convert_desc">Átalakít egy fotót más formátumba, méret-, minőség- és részletbeállításokkal.</string>
     <string name="category_images">Képek</string>
+    <string name="category_advanced">Speciális</string>
     <string name="fit_pick_size">Válasszon méretet</string>
     <string name="img_format">Formátum</string>
     <string name="img_keep_original">Eredeti</string>

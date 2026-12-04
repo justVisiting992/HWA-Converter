@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Konvertuoti nuotrauką</string>
     <string name="preset_image_convert_desc">Konvertuoja nuotrauką į kitą formatą su dydžio, kokybės ir duomenų valdikliais.</string>
     <string name="category_images">Vaizdai</string>
+    <string name="category_advanced">Išplėstiniai</string>
     <string name="fit_pick_size">Pasirinkite dydį</string>
     <string name="img_format">Formatas</string>
     <string name="img_keep_original">Originalus</string>

@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Convertir la photo</string>
     <string name="preset_image_convert_desc">Convertit une photo dans un autre format, avec réglages de taille, de qualité et de détails.</string>
     <string name="category_images">Images</string>
+    <string name="category_advanced">Avancé</string>
     <string name="fit_pick_size">Choisissez une taille</string>
     <string name="img_format">Format</string>
     <string name="img_keep_original">Original</string>

@@ -3,17 +3,24 @@ package io.github.justvisiting992.mediaconverter.ui.theme
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
+import androidx.compose.foundation.border
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /** Light/dark choice, independent of which color template is active. */
@@ -75,6 +82,35 @@ private fun ColorScheme.toPureBlack(): ColorScheme = copy(
     surfaceContainerHighest = Color.Black,
     surfaceVariant = Color.Black,
 )
+
+/**
+ * True while pure black is actually in effect: the switch is on
+ * and the dark scheme is showing. Cards and floating surfaces
+ * read it to draw their outline. On pure black a card's own
+ * surface is the same black as the background behind it, so
+ * without an edge the card's place is invisible; the outline is
+ * what keeps it findable.
+ */
+val LocalPureBlack = compositionLocalOf { false }
+
+/**
+ * A 1 dp outline in the theme's own gradient, the same gradient
+ * the chosen rows and chips wear, drawn only while pure black is
+ * in effect. Everywhere else this modifier is a no-op, so call
+ * sites never branch on the mode themselves.
+ */
+@Composable
+fun Modifier.pureBlackOutline(shape: Shape): Modifier {
+    if (!LocalPureBlack.current) return this
+    val scheme = MaterialTheme.colorScheme
+    return border(
+        width = 1.dp,
+        brush = Brush.linearGradient(
+            listOf(scheme.secondaryContainer, scheme.primaryContainer),
+        ),
+        shape = shape,
+    )
+}
 
 /**
  * Whether the PHONE is currently in dark mode, read from the
@@ -150,9 +186,13 @@ fun MediaConverterTheme(
     } else {
         baseScheme
     }
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = appTypography(fontFamily),
-        content = content,
-    )
+    CompositionLocalProvider(
+        LocalPureBlack provides (pureBlack && darkTheme),
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = appTypography(fontFamily),
+            content = content,
+        )
+    }
 }

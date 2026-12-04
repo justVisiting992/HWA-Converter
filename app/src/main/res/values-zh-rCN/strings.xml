@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">转换照片</string>
     <string name="preset_image_convert_desc">将照片转换为其他格式，可控制大小、质量和详细信息。</string>
     <string name="category_images">图像</string>
+    <string name="category_advanced">高级</string>
     <string name="fit_pick_size">选择大小</string>
     <string name="img_format">格式</string>
     <string name="img_keep_original">原始</string>

@@ -97,6 +97,8 @@ import io.github.justvisiting992.mediaconverter.core.queue.ConversionJob
 import io.github.justvisiting992.mediaconverter.core.queue.ConversionQueue
 import io.github.justvisiting992.mediaconverter.core.queue.ConversionQueueViewModel
 import io.github.justvisiting992.mediaconverter.core.queue.JobStatus
+import io.github.justvisiting992.mediaconverter.ui.components.HwaCard
+import io.github.justvisiting992.mediaconverter.ui.theme.pureBlackOutline
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
 import io.github.justvisiting992.mediaconverter.ui.components.OneLineShrinkText
 import io.github.justvisiting992.mediaconverter.ui.components.rememberActivityStarter
@@ -368,6 +370,9 @@ fun QueueScreen(
     val cancelLabel = stringResource(R.string.job_cancel)
     if (confirmDelete) {
         AlertDialog(
+            modifier = Modifier.pureBlackOutline(
+                RoundedCornerShape(28.dp),
+            ),
             onDismissRequest = { confirmDelete = false },
             title = { Text(deleteTitle) },
             text = {
@@ -463,7 +468,7 @@ private fun JobCard(
         LaunchedEffect(job.id) { thumb = Thumbnails.load(context, job.inputUri) }
     }
     val scheme = MaterialTheme.colorScheme
-    Card(
+    HwaCard(
         Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),

@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Convertește fotografia</string>
     <string name="preset_image_convert_desc">Convertește o fotografie în alt format, cu controale pentru dimensiune, calitate și detalii.</string>
     <string name="category_images">Imagini</string>
+    <string name="category_advanced">Avansat</string>
     <string name="fit_pick_size">Alegeți o dimensiune</string>
     <string name="img_format">Format</string>
     <string name="img_keep_original">Original</string>

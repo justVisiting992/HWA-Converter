@@ -25,3 +25,7 @@ fun Modifier.floatingSurface(shape: Shape): Modifier =
             color = MaterialTheme.colorScheme.surfaceContainer,
             shape = shape,
         )
+        // On pure black the bar's fill is the background's own
+        // black and its shadow is invisible; the outline is what
+        // keeps the bar's place. A no-op in every other mode.
+        .pureBlackOutline(shape)

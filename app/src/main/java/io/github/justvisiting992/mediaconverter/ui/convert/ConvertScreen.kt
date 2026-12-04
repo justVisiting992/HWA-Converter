@@ -57,6 +57,7 @@ import androidx.compose.material.icons.filled.PermMedia
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -106,6 +107,7 @@ import io.github.justvisiting992.mediaconverter.core.queue.ConversionJob
 import io.github.justvisiting992.mediaconverter.core.queue.ConversionQueueViewModel
 import io.github.justvisiting992.mediaconverter.core.queue.JobStatus
 import io.github.justvisiting992.mediaconverter.ui.components.GradientChip
+import io.github.justvisiting992.mediaconverter.ui.components.HwaCard
 import io.github.justvisiting992.mediaconverter.ui.components.HeroPanel
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
 import io.github.justvisiting992.mediaconverter.ui.components.InfoChip
@@ -142,24 +144,30 @@ private fun categoriesFor(available: List<ConversionPreset>): List<PresetCategor
             ConversionPreset.VP9_SOFTWARE, ConversionPreset.AV1_SOFTWARE,
         ),
         group(
+            R.string.category_no_reencode, Icons.Filled.ContentCopy,
+            ConversionPreset.REMUX_MP4, ConversionPreset.REMUX_MKV,
+            ConversionPreset.TRIM_COPY,
+        ),
+        group(
             R.string.category_audio, Icons.Filled.MusicNote,
             ConversionPreset.AUDIO_AAC, ConversionPreset.AUDIO_MP3,
             ConversionPreset.AUDIO_OPUS, ConversionPreset.AUDIO_FLAC,
             ConversionPreset.AUDIO_WAV,
         ),
         group(
-            R.string.category_no_reencode, Icons.Filled.ContentCopy,
-            ConversionPreset.REMUX_MP4, ConversionPreset.REMUX_MKV,
-            ConversionPreset.TRIM_COPY,
-        ),
-        group(
             R.string.category_create, Icons.Filled.AutoAwesome,
             ConversionPreset.GIF, ConversionPreset.SPEED,
-            ConversionPreset.REVERSE, ConversionPreset.CUSTOM,
+            ConversionPreset.REVERSE,
         ),
         group(
             R.string.category_images, Icons.Filled.Image,
             ConversionPreset.IMAGE_CONVERT,
+        ),
+        // Advanced stands alone, last: it is a panel of its own,
+        // not one more Create preset.
+        group(
+            R.string.category_advanced, Icons.Filled.Tune,
+            ConversionPreset.CUSTOM,
         ),
     ).filter { it.members.isNotEmpty() }
 }
@@ -1039,7 +1047,7 @@ private fun StagedFileCard(
             )
         }.joinToString(" · ")
     } ?: ""
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Row(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -1143,7 +1151,7 @@ private fun CategoryCard(
         R.string.category_create -> scheme.primaryContainer to scheme.onPrimaryContainer
         else -> scheme.surfaceContainerHigh to scheme.onSurfaceVariant
     }
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column {
             Row(
                 modifier = Modifier
@@ -1272,7 +1280,7 @@ private fun SpeedPanel(
     factor: Double,
     onSelect: (Double) -> Unit,
 ) {
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column(
             Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -1313,7 +1321,7 @@ private fun FitSizePanel(
     targetMb: Int,
     onSelect: (Int) -> Unit,
 ) {
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column(
             Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -1366,7 +1374,7 @@ private fun ImagePanel(
     keepExif: Boolean,
     onKeepExif: (Boolean) -> Unit,
 ) {
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column(
             Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -1616,7 +1624,7 @@ private fun ManualPanel(
             else -> true
         }
     }
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column(
             Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -2347,7 +2355,7 @@ private fun EasyMenuCard(
             )
         }
     }
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
+    HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column(Modifier.padding(vertical = 8.dp)) {
             options.forEach { option ->
                 EasyOptionRow(

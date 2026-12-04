@@ -39,6 +39,7 @@ import io.github.justvisiting992.mediaconverter.core.update.UpdateController
 import io.github.justvisiting992.mediaconverter.ui.components.OnGradientTextShadow
 import io.github.justvisiting992.mediaconverter.ui.components.rememberActivityStarter
 import io.github.justvisiting992.mediaconverter.ui.components.HeroPanel
+import io.github.justvisiting992.mediaconverter.ui.components.HwaCard
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
 import io.github.justvisiting992.mediaconverter.ui.components.InfoChip
 
@@ -107,7 +108,7 @@ fun AboutScreen(
             }
         }
         item {
-            Card(
+            HwaCard(
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainer,
@@ -122,7 +123,7 @@ fun AboutScreen(
             }
         }
         item {
-            Card(
+            HwaCard(
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainer,

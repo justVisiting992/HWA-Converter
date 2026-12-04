@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Muunna valokuva</string>
     <string name="preset_image_convert_desc">Muuntaa valokuvan toiseen muotoon, koon, laadun ja tietojen säätimillä.</string>
     <string name="category_images">Kuvat</string>
+    <string name="category_advanced">Lisäasetukset</string>
     <string name="fit_pick_size">Valitse koko</string>
     <string name="img_format">Muoto</string>
     <string name="img_keep_original">Alkuperäinen</string>

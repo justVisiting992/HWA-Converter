@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Previesť fotku</string>
     <string name="preset_image_convert_desc">Prevedie fotku do iného formátu s ovládaním veľkosti, kvality a podrobností.</string>
     <string name="category_images">Obrázky</string>
+    <string name="category_advanced">Pokročilé</string>
     <string name="fit_pick_size">Vyberte veľkosť</string>
     <string name="img_format">Formát</string>
     <string name="img_keep_original">Pôvodný</string>

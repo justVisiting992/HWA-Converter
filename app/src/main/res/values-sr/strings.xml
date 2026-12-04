@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Претвори фотографију</string>
     <string name="preset_image_convert_desc">Претвара фотографију у други формат, уз контроле величине, квалитета и детаља.</string>
     <string name="category_images">Слике</string>
+    <string name="category_advanced">Напредно</string>
     <string name="fit_pick_size">Изаберите величину</string>
     <string name="img_format">Формат</string>
     <string name="img_keep_original">Оригинал</string>

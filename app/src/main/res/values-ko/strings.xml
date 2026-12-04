@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">사진 변환</string>
     <string name="preset_image_convert_desc">크기, 품질, 세부 정보 제어를 이용해 사진을 다른 형식으로 변환합니다.</string>
     <string name="category_images">이미지</string>
+    <string name="category_advanced">고급</string>
     <string name="fit_pick_size">크기 선택</string>
     <string name="img_format">형식</string>
     <string name="img_keep_original">원본</string>

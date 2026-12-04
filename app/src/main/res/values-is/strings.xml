@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Umbreyta mynd</string>
     <string name="preset_image_convert_desc">Umbreytir mynd í annað snið, með stýringum fyrir stærð, gæði og upplýsingar.</string>
     <string name="category_images">Myndir</string>
+    <string name="category_advanced">Ítarlegt</string>
     <string name="fit_pick_size">Veldu stærð</string>
     <string name="img_format">Snið</string>
     <string name="img_keep_original">Upprunalegt</string>

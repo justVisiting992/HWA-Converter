@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Перетворити фото</string>
     <string name="preset_image_convert_desc">Перетворює фото в інший формат, з керуванням розміром, якістю та деталями.</string>
     <string name="category_images">Зображення</string>
+    <string name="category_advanced">Розширені</string>
     <string name="fit_pick_size">Виберіть розмір</string>
     <string name="img_format">Формат</string>
     <string name="img_keep_original">Оригінал</string>

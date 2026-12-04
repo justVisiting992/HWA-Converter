@@ -161,6 +161,7 @@
     <string name="preset_image_convert_label">Pretvori fotografijo</string>
     <string name="preset_image_convert_desc">Pretvori fotografijo v drugo obliko z nadzorom velikosti, kakovosti in podrobnosti.</string>
     <string name="category_images">Slike</string>
+    <string name="category_advanced">Napredno</string>
     <string name="fit_pick_size">Izberite velikost</string>
     <string name="img_format">Oblika</string>
     <string name="img_keep_original">Izvirna</string>
