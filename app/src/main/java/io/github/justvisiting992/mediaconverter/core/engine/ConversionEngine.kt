@@ -21,6 +21,26 @@ sealed interface EngineResult {
     data class Failed(val logTail: String) : EngineResult
 }
 
+/**
+ * A still picture stored as a grid of coded tiles, the HEIF and
+ * AVIF way: the picture itself is [canvasWidth] x [canvasHeight],
+ * assembled from [columns] x [rows] tiles. When [tilesAsFrames]
+ * is false each tile is its own stream and [streamIndices] names
+ * them in raster order; when it is true a single stream carries
+ * every tile as a frame and [streamIndices] holds just that one.
+ * Either way the plain stream probe only ever sees one tile, so
+ * without this declaration a conversion would convert one tile
+ * and call it the photo.
+ */
+data class TileGrid(
+    val canvasWidth: Long,
+    val canvasHeight: Long,
+    val columns: Int,
+    val rows: Int,
+    val streamIndices: List<Int>,
+    val tilesAsFrames: Boolean,
+)
+
 /** What ffprobe learned about one input file. Every field is nullable: an
  * unprobeable field stays unknown rather than becoming a made-up value. */
 data class InputInfo(
@@ -38,6 +58,9 @@ data class InputInfo(
     val frameCount: Long? = null,
     /** Average frame rate of the picture stream, when reported. */
     val frameRate: Double? = null,
+    /** The tile grid declaration, when the still is stored as one.
+     *  [width] and [height] then report the canvas, not a tile. */
+    val tileGrid: TileGrid? = null,
 ) {
     /**
      * True when the file is a still image, not a video: an image
@@ -56,7 +79,7 @@ data class InputInfo(
             if (audioCodec != null) return false
             val fmt = format?.lowercase().orEmpty()
             return codec in IMAGE_CODECS || "image2" in fmt ||
-                fmt == "gif" || "webp" in fmt ||
+                fmt == "gif" || "webp" in fmt || tileGrid != null ||
                 (frameCount == 1L &&
                     (durationMs == null || durationMs <= 1000))
         }
@@ -163,15 +186,28 @@ object ConversionEngine {
                 firstPicture
             }
         }
+        val durationMs = info.duration?.toDoubleOrNull()
+            ?.let { (it * 1000).toLong() }?.takeIf { it > 0 }
+        // A tiled still's streams all report the tile's size; the
+        // picture's real size lives only in the grid declaration,
+        // so it is probed separately and overrides the tile size
+        // everywhere the app reasons about the picture.
+        val tileGrid = probeTileGrid(
+            path = path,
+            videoCodec = video?.codec,
+            tileWidth = video?.width,
+            tileHeight = video?.height,
+            audioCodec = audio?.codec,
+            durationMs = durationMs,
+        )
         return InputInfo(
-            durationMs = info.duration?.toDoubleOrNull()
-                ?.let { (it * 1000).toLong() }?.takeIf { it > 0 },
+            durationMs = durationMs,
             format = info.format,
             sizeBytes = info.size?.toLongOrNull(),
             overallBitrateBps = info.bitrate?.toLongOrNull(),
             videoCodec = video?.codec,
-            width = video?.width,
-            height = video?.height,
+            width = tileGrid?.canvasWidth ?: video?.width,
+            height = tileGrid?.canvasHeight ?: video?.height,
             videoBitrateBps = video?.bitrate?.toLongOrNull(),
             audioCodec = audio?.codec,
             pixFmt = runCatching {
@@ -183,7 +219,123 @@ object ConversionEngine {
             frameRate = runCatching {
                 parseRational(video?.getStringProperty("avg_frame_rate"))
             }.getOrNull(),
+            tileGrid = tileGrid,
         )
+    }
+
+    /** Codecs a still can be tile-gridded on inside a movie
+     *  container. Anything else never needs the second probe. */
+    private val TILEABLE_CODECS = setOf("hevc", "av1", "vvc")
+
+    /**
+     * Read a tiled still's grid declaration, when it has one.
+     * The media information probe does not ask for stream groups,
+     * so this runs a second, narrower ffprobe that does, and
+     * parses the tile grid component out of its JSON. Every check
+     * is strict: the declared tile offsets must form the complete
+     * raster grid for the probed tile size, and the canvas must
+     * land inside the last tile's span. Anything short of that
+     * returns null and the file is treated as an ordinary still,
+     * exactly as before. The gates up front keep the extra probe
+     * off everything but plausible stills.
+     */
+    private fun probeTileGrid(
+        path: String,
+        videoCodec: String?,
+        tileWidth: Long?,
+        tileHeight: Long?,
+        audioCodec: String?,
+        durationMs: Long?,
+    ): TileGrid? {
+        val codec = videoCodec?.lowercase() ?: return null
+        if (codec !in TILEABLE_CODECS) return null
+        if (audioCodec != null) return null
+        if (durationMs != null && durationMs > 1000) return null
+        val tileW = tileWidth ?: return null
+        val tileH = tileHeight ?: return null
+        if (tileW <= 0 || tileH <= 0) return null
+        val output = runCatching {
+            FFprobeKit.executeWithArguments(
+                arrayOf(
+                    "-v", "error",
+                    "-show_stream_groups",
+                    "-of", "json",
+                    path,
+                ),
+            ).output
+        }.getOrNull() ?: return null
+        val start = output.indexOf('{')
+        val end = output.lastIndexOf('}')
+        if (start < 0 || end <= start) return null
+        val root = runCatching {
+            org.json.JSONObject(output.substring(start, end + 1))
+        }.getOrNull() ?: return null
+        val groups = root.optJSONArray("stream_groups") ?: return null
+        for (g in 0 until groups.length()) {
+            val components = groups.optJSONObject(g)
+                ?.optJSONArray("components") ?: continue
+            for (c in 0 until components.length()) {
+                val comp = components.optJSONObject(c) ?: continue
+                val grid = parseTileGridComponent(comp, tileW, tileH)
+                if (grid != null) return grid
+            }
+        }
+        return null
+    }
+
+    /** One stream group component as a [TileGrid], or null when
+     *  it is not a complete, consistent tile grid. */
+    private fun parseTileGridComponent(
+        comp: org.json.JSONObject,
+        tileW: Long,
+        tileH: Long,
+    ): TileGrid? {
+        val tiles = comp.optInt("nb_tiles", 0)
+        if (tiles <= 1) return null
+        val canvasW = comp.optLong("width", 0)
+        val canvasH = comp.optLong("height", 0)
+        if (canvasW <= 0 || canvasH <= 0) return null
+        val subs = comp.optJSONArray("subcomponents") ?: return null
+        if (subs.length() != tiles) return null
+        val placed = ArrayList<Triple<Int, Long, Long>>(tiles)
+        for (s in 0 until subs.length()) {
+            val sub = subs.optJSONObject(s) ?: return null
+            val index = sub.optInt("stream_index", -1)
+            val x = sub.optLong("tile_horizontal_offset", -1)
+            val y = sub.optLong("tile_vertical_offset", -1)
+            if (index < 0 || x < 0 || y < 0) return null
+            placed += Triple(index, x, y)
+        }
+        val cols = placed.map { it.second }.distinct().size
+        val rows = placed.map { it.third }.distinct().size
+        if (cols <= 0 || rows <= 0 || cols * rows != tiles) return null
+        // The canvas sits inside the last tile's span: larger
+        // than the grid minus one tile, no larger than the grid.
+        if (canvasW <= (cols - 1) * tileW || canvasW > cols * tileW) {
+            return null
+        }
+        if (canvasH <= (rows - 1) * tileH || canvasH > rows * tileH) {
+            return null
+        }
+        placed.sortWith(compareBy({ it.third }, { it.second }))
+        for ((i, p) in placed.withIndex()) {
+            if (p.second != (i % cols) * tileW ||
+                p.third != (i / cols) * tileH
+            ) {
+                return null
+            }
+        }
+        val indices = placed.map { it.first }
+        val distinct = indices.distinct()
+        return when {
+            distinct.size == tiles -> TileGrid(
+                canvasW, canvasH, cols, rows, indices, false,
+            )
+            distinct.size == 1 -> TileGrid(
+                canvasW, canvasH, cols, rows, distinct, true,
+            )
+            else -> null
+        }
     }
 
     /** An ffprobe rational ("30000/1001") as a plain number. */

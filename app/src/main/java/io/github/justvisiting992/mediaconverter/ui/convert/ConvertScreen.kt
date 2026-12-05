@@ -1150,20 +1150,26 @@ private fun CategoryCard(
     val directEntry = category.members.singleOrNull()
         ?.takeIf { it == ConversionPreset.CUSTOM }
     val scheme = MaterialTheme.colorScheme
-    // Every category gets a real container color, never a surface
-    // color: in Pure Black the surfaces are black, so a badge on a
-    // surface color would lose its background entirely (the
-    // Advanced card's icon did exactly that). The fallback is a
-    // container color too, so a future category cannot repeat it.
+    // Every category badge wears one of the theme's three vivid
+    // colors themselves, not the muted container tones: the
+    // containers read washed out side by side. Two rules hold the
+    // set together: never a surface color (in Pure Black the
+    // surfaces are black, so a badge on one loses its background
+    // entirely, which is what happened to the Advanced icon), and
+    // neighbours in the menu never share a family, so two cards in
+    // a row never wear a similar color. No re-encode is the one
+    // that had to move: it sits between Software (tertiary) and
+    // Audio (secondary), so primary is its only family that
+    // clashes with neither neighbour.
     val (badgeContainer, badgeContent) = when (category.titleRes) {
-        R.string.category_hardware -> scheme.primaryContainer to scheme.onPrimaryContainer
-        R.string.category_software -> scheme.tertiaryContainer to scheme.onTertiaryContainer
-        R.string.category_audio -> scheme.secondaryContainer to scheme.onSecondaryContainer
-        R.string.category_no_reencode -> scheme.tertiaryContainer to scheme.onTertiaryContainer
-        R.string.category_create -> scheme.primaryContainer to scheme.onPrimaryContainer
-        R.string.category_images -> scheme.tertiaryContainer to scheme.onTertiaryContainer
-        R.string.category_advanced -> scheme.secondaryContainer to scheme.onSecondaryContainer
-        else -> scheme.secondaryContainer to scheme.onSecondaryContainer
+        R.string.category_hardware -> scheme.primary to scheme.onPrimary
+        R.string.category_software -> scheme.tertiary to scheme.onTertiary
+        R.string.category_no_reencode -> scheme.primary to scheme.onPrimary
+        R.string.category_audio -> scheme.secondary to scheme.onSecondary
+        R.string.category_create -> scheme.primary to scheme.onPrimary
+        R.string.category_images -> scheme.tertiary to scheme.onTertiary
+        R.string.category_advanced -> scheme.secondary to scheme.onSecondary
+        else -> scheme.secondary to scheme.onSecondary
     }
     HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column {

@@ -1426,32 +1426,72 @@ object PresetCommands {
         options: ImageOptions?,
     ): PresetCommand {
         val spec = imageSpecFor(options, input)
-        val cap = options?.maxSide ?: SHRINK_MAX_SIDE
+        // The size cap: a shrink always caps, at SHRINK_MAX_SIDE.
+        // A conversion caps only where the panel set a cap; its
+        // Original choice is a null cap and means no scaling at
+        // all. (The shrink's fallback used to leak into
+        // conversions, so an Original conversion of a large photo
+        // silently came out at 2048 px.)
+        val cap: Int? = if (options == null) {
+            SHRINK_MAX_SIDE
+        } else {
+            options.maxSide
+        }
         val width = input?.width ?: 0
         val height = input?.height ?: 0
         // The cap is applied inside ffmpeg, against the frame it
-        // actually decodes: a tiled HEIF probes as one small tile,
-        // so the probed size cannot be trusted to decide whether
-        // scaling is needed. min() against the real frame size
-        // caps an oversized picture and leaves a smaller one
-        // untouched, and never upscales. An animated GIF is the
-        // exception: its probed size is its real size, and its
-        // frames keep the plain conditional scale.
-        val scaleArgs = if (spec.extension == "gif") {
-            if (maxOf(width, height) > cap) {
-                listOf(
-                    "-vf",
-                    "scale=$cap:$cap:force_original_aspect_ratio=decrease" +
-                        ":flags=lanczos",
-                )
+        // actually decodes: when a still's size is known only
+        // through its tiles, the probed size cannot be trusted to
+        // decide whether scaling is needed. min() against the real
+        // frame size caps an oversized picture and leaves a
+        // smaller one untouched, and never upscales. An animated
+        // GIF is the exception: its probed size is its real size,
+        // and its frames keep the plain conditional scale.
+        val scaleFilter = if (spec.extension == "gif") {
+            if (cap != null && maxOf(width, height) > cap) {
+                "scale=$cap:$cap:force_original_aspect_ratio=decrease" +
+                    ":flags=lanczos"
+            } else {
+                null
+            }
+        } else if (cap == null) {
+            null
+        } else {
+            "scale=min($cap\\,iw):min($cap\\,ih)" +
+                ":force_original_aspect_ratio=decrease:flags=lanczos"
+        }
+        // A tiled still has to be stitched back into its picture
+        // before anything else touches it: left alone, the decode
+        // hands over one tile and the conversion faithfully
+        // converts that tile. The stitch lays the tiles out on
+        // their grid and crops the padding off the canvas, then
+        // the usual scale runs on the whole picture. One stream
+        // carrying the tiles as frames goes through the tile
+        // filter; one stream per tile goes through xstack, fed
+        // with every tile stream in raster order.
+        val grid = input?.tileGrid
+        val videoArgs = when {
+            grid == null -> if (scaleFilter != null) {
+                listOf("-vf", scaleFilter)
             } else {
                 emptyList()
             }
-        } else {
-            listOf(
+            grid.tilesAsFrames -> listOf(
                 "-vf",
-                "scale=min($cap\\,iw):min($cap\\,ih)" +
-                    ":force_original_aspect_ratio=decrease:flags=lanczos",
+                "tile=${grid.columns}x${grid.rows}" +
+                    ":padding=0:margin=0," +
+                    "crop=${grid.canvasWidth}:${grid.canvasHeight}:0:0" +
+                    (scaleFilter?.let { ",$it" } ?: ""),
+            )
+            else -> listOf(
+                "-filter_complex",
+                grid.streamIndices.joinToString("") { "[0:$it]" } +
+                    "xstack=inputs=${grid.streamIndices.size}" +
+                    ":grid=${grid.columns}x${grid.rows}," +
+                    "crop=${grid.canvasWidth}:${grid.canvasHeight}:0:0" +
+                    (scaleFilter?.let { ",$it" } ?: "") +
+                    "[v]",
+                "-map", "[v]",
             )
         }
         val metadataArgs = if (options?.keepExif == true) {
@@ -1461,7 +1501,7 @@ object PresetCommands {
         }
         return PresetCommand.Ready(
             command = listOf("-y", "-i", inputPath) + metadataArgs +
-                scaleArgs + spec.encoderArgs + listOf(outputPath),
+                videoArgs + spec.encoderArgs + listOf(outputPath),
             engine = EngineKind.SOFTWARE,
             note = Strings.get(
                 if (options == null) {
