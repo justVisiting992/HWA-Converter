@@ -1142,6 +1142,13 @@ private fun CategoryCard(
         label = "chevron",
     )
     val chosen = category.members.firstOrNull { it == selected }
+    // The Advanced category holds a single entry that is itself
+    // the whole settings panel. Opening the card to reveal that
+    // one row, which then opens the panel, is a menu inside a
+    // menu; this card selects its entry directly instead, and
+    // never expands.
+    val directEntry = category.members.singleOrNull()
+        ?.takeIf { it == ConversionPreset.CUSTOM }
     val scheme = MaterialTheme.colorScheme
     // Every category gets a real container color, never a surface
     // color: in Pure Black the surfaces are black, so a badge on a
@@ -1163,7 +1170,13 @@ private fun CategoryCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = onToggle)
+                    .clickable {
+                        if (directEntry != null) {
+                            onSelect(directEntry)
+                        } else {
+                            onToggle()
+                        }
+                    }
                     .padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -1183,14 +1196,16 @@ private fun CategoryCard(
                         )
                     }
                 }
-                Icon(
-                    Icons.Filled.KeyboardArrowDown,
-                    contentDescription = null,
-                    modifier = Modifier.rotate(chevronRotation),
-                )
+                if (directEntry == null) {
+                    Icon(
+                        Icons.Filled.KeyboardArrowDown,
+                        contentDescription = null,
+                        modifier = Modifier.rotate(chevronRotation),
+                    )
+                }
             }
             AnimatedVisibility(
-                visible = expanded,
+                visible = expanded && directEntry == null,
                 enter = expandVertically() + fadeIn(),
                 exit = shrinkVertically() + fadeOut(),
             ) {
