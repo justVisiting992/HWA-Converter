@@ -1143,13 +1143,20 @@ private fun CategoryCard(
     )
     val chosen = category.members.firstOrNull { it == selected }
     val scheme = MaterialTheme.colorScheme
+    // Every category gets a real container color, never a surface
+    // color: in Pure Black the surfaces are black, so a badge on a
+    // surface color would lose its background entirely (the
+    // Advanced card's icon did exactly that). The fallback is a
+    // container color too, so a future category cannot repeat it.
     val (badgeContainer, badgeContent) = when (category.titleRes) {
         R.string.category_hardware -> scheme.primaryContainer to scheme.onPrimaryContainer
         R.string.category_software -> scheme.tertiaryContainer to scheme.onTertiaryContainer
         R.string.category_audio -> scheme.secondaryContainer to scheme.onSecondaryContainer
         R.string.category_no_reencode -> scheme.tertiaryContainer to scheme.onTertiaryContainer
         R.string.category_create -> scheme.primaryContainer to scheme.onPrimaryContainer
-        else -> scheme.surfaceContainerHigh to scheme.onSurfaceVariant
+        R.string.category_images -> scheme.tertiaryContainer to scheme.onTertiaryContainer
+        R.string.category_advanced -> scheme.secondaryContainer to scheme.onSecondaryContainer
+        else -> scheme.secondaryContainer to scheme.onSecondaryContainer
     }
     HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column {
