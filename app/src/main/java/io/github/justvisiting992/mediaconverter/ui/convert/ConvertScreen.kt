@@ -2290,6 +2290,17 @@ private fun ManualPanel(
  * landed on exactly zero, so the last animated frame and the
  * resting layout are the same frame. The box itself never
  * leaves, so the spacing around it never changes either.
+ *
+ * One progress value drives both the height and the fade: the
+ * height is the progress times the measured content height, the
+ * alpha is the progress itself, so the two can never fall out
+ * of step and run one after the other. The measured height is
+ * only a multiplier read during composition, never an input to
+ * the animation, so a re-measure (the text field's label
+ * settling, a font change) cannot restart or delay the motion.
+ * The progress starts at the resting value for the visibility
+ * it is first composed with, so a panel that opens with rows
+ * already visible does not sweep them open.
  */
 @Composable
 private fun AnimatedHeight(
@@ -2299,39 +2310,27 @@ private fun AnimatedHeight(
 ) {
     val density = LocalDensity.current
     var contentHeightPx by remember { mutableStateOf(0f) }
-    val heightPx = remember { Animatable(0f) }
-    var settled by remember { mutableStateOf(false) }
-    LaunchedEffect(visible, contentHeightPx) {
-        val target = if (visible) contentHeightPx else 0f
-        if (!settled) {
-            // First layout: take the resting size at once, so a
-            // panel that opens with rows already visible does not
-            // sweep them open. A hidden box settles immediately;
-            // a visible one settles when its content has been
-            // measured.
-            if (!visible || contentHeightPx > 0f) {
-                heightPx.snapTo(target)
-                settled = true
-            }
-        } else {
-            heightPx.animateTo(target, tween(250))
-        }
+    val progress = remember { Animatable(if (visible) 1f else 0f) }
+    LaunchedEffect(visible) {
+        progress.animateTo(
+            targetValue = if (visible) 1f else 0f,
+            animationSpec = tween(250),
+        )
     }
-    val alpha by animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(250),
-        label = "animatedHeightAlpha",
-    )
     Box(
         modifier = modifier
-            .height(with(density) { heightPx.value.toDp() })
+            .height(
+                with(density) {
+                    (contentHeightPx * progress.value).toDp()
+                },
+            )
             .clipToBounds(),
     ) {
-        if (visible || heightPx.value > 0f) {
+        if (visible || progress.value > 0f) {
             Box(
                 modifier = Modifier
                     .wrapContentHeight(unbounded = true)
-                    .graphicsLayer { this.alpha = alpha }
+                    .graphicsLayer { alpha = progress.value }
                     .onGloballyPositioned { coordinates ->
                         val measured = coordinates.size.height.toFloat()
                         if (measured != contentHeightPx) {
