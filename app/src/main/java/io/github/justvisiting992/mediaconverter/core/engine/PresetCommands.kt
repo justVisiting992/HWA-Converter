@@ -3,6 +3,7 @@ package io.github.justvisiting992.mediaconverter.core.engine
 import androidx.annotation.StringRes
 import java.util.Locale
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 import io.github.justvisiting992.mediaconverter.BuildConfig
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.capability.DeviceCodecReport
@@ -651,6 +652,30 @@ object PresetCommands {
         }
     }
 
+    /**
+     * The output frame rate and GOP size a MediaCodec encode is
+     * pinned to, from the rate the encode will actually run at.
+     * Without a pin, FFmpeg configures the encoder from the input
+     * stream's reported frame rate, and a stream can report its
+     * timebase instead of a rate: the phone's own screen recordings
+     * report 90000 for a 90 fps picture. The encoder builds its
+     * keyframe interval and rate control from that number (its log
+     * warns "set gop_size properly (>= fps)" as it defaults the
+     * interval), emits one keyframe for the whole file, and the
+     * prediction chain under it smears every moving area into
+     * blocks while still areas stay sharp. Pinning the real rate
+     * and a two-second GOP makes the encoder emit keyframes
+     * regularly again, the way healthy files carry them. A rate
+     * outside 1 to 240, or none probed, pins nothing and leaves
+     * the command exactly as it was.
+     */
+    private fun mediacodecRateArgs(effectiveFps: Double?): List<String> {
+        val fps = effectiveFps ?: return emptyList()
+        if (fps < 1.0 || fps > 240.0) return emptyList()
+        val gop = (fps * 2).roundToInt().coerceAtLeast(1)
+        return listOf("-r", fmtNum(fps), "-g", gop.toString())
+    }
+
     private fun hardwareVideo(
         mimeType: String,
         ffmpegEncoder: String,
@@ -683,7 +708,8 @@ object PresetCommands {
                 "-codec_name", encoder.componentName,
                 "-b:v", bitrate.toString(),
                 "-pix_fmt", "yuv420p",
-            ) + extraVideoArgs + audioArgs + containerArgs + listOf(outputPath),
+            ) + mediacodecRateArgs(input?.frameRate) +
+                extraVideoArgs + audioArgs + containerArgs + listOf(outputPath),
             engine = EngineKind.HARDWARE,
             note = noteOverride ?: Strings.get(
                 R.string.note_hw_encode,
@@ -1828,6 +1854,17 @@ object PresetCommands {
                     "-b:v", bitrate.toString(),
                     "-pix_fmt", "yuv420p",
                 )
+                // The rate this encode runs at: the user's frame
+                // rate cap when one is set (the fps filter above
+                // resolves it the same way), else the source rate.
+                val sourceFps = input?.frameRate
+                val effectiveFps = when {
+                    options.frameRate == null -> sourceFps
+                    sourceFps == null || sourceFps <= 0 ->
+                        options.frameRate.toDouble()
+                    else -> minOf(options.frameRate.toDouble(), sourceFps)
+                }
+                args += mediacodecRateArgs(effectiveFps)
                 if (options.video == ManualVideoCodec.HEVC_HW) {
                     args += listOf("-tag:v", "hvc1")
                 }

@@ -1738,8 +1738,8 @@ private fun ManualPanel(
                             onClick = { onVideo(codec) },
                             modifier = chipModifier,
                             label = {
-                                OneLineShrinkText(
-                                    text = stringResource(codec.labelRes),
+                                    OneLineShrinkText(
+                                        text = stringResource(codec.labelRes),
                                     style = MaterialTheme.typography.bodyLarge,
                                 )
                             },
@@ -1762,7 +1762,12 @@ private fun ManualPanel(
                                 selected = container == entry,
                                 onClick = { onContainer(entry) },
                                 modifier = chipModifier,
-                                label = { Text(entry.label) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = entry.label,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -1836,9 +1841,10 @@ private fun ManualPanel(
                                 onClick = { onMaxHeight(height) },
                                 modifier = chipModifier,
                                 label = {
-                                    Text(
-                                        height?.let { "${it}p" }
+                                    OneLineShrinkText(
+                                        text = height?.let { "${it}p" }
                                             ?: stringResource(R.string.manual_original),
+                                        style = MaterialTheme.typography.bodyLarge,
                                     )
                                 },
                             )
@@ -1861,7 +1867,12 @@ private fun ManualPanel(
                                 selected = swPreset == preset,
                                 onClick = { onSwPreset(preset) },
                                 modifier = chipModifier,
-                                label = { Text(swPresetText(preset)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = swPresetText(preset),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -1884,9 +1895,10 @@ private fun ManualPanel(
                                 onClick = { onFrameRate(rate) },
                                 modifier = chipModifier,
                                 label = {
-                                    Text(
-                                        rate?.let { "$it" }
+                                    OneLineShrinkText(
+                                        text = rate?.let { "$it" }
                                             ?: stringResource(R.string.manual_original),
+                                        style = MaterialTheme.typography.bodyLarge,
                                     )
                                 },
                             )
@@ -1917,7 +1929,12 @@ private fun ManualPanel(
                                 selected = rotate == entry,
                                 onClick = { onRotate(entry) },
                                 modifier = chipModifier,
-                                label = { Text(rotateText(entry)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = rotateText(entry),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -1936,7 +1953,12 @@ private fun ManualPanel(
                                 selected = mirror == entry,
                                 onClick = { onMirror(entry) },
                                 modifier = chipModifier,
-                                label = { Text(mirrorText(entry)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = mirrorText(entry),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -1955,7 +1977,12 @@ private fun ManualPanel(
                                 selected = framePad == entry,
                                 onClick = { onFramePad(entry) },
                                 modifier = chipModifier,
-                                label = { Text(framePadText(entry)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = framePadText(entry),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -1974,7 +2001,12 @@ private fun ManualPanel(
                                 selected = motionBlur == level,
                                 onClick = { onMotionBlur(level) },
                                 modifier = chipModifier,
-                                label = { Text(levelText(level)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = levelText(level),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -1993,7 +2025,12 @@ private fun ManualPanel(
                                 selected = videoFadeIn == value,
                                 onClick = { onVideoFadeIn(value) },
                                 modifier = chipModifier,
-                                label = { Text(fadeText(value)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = fadeText(value),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -2012,7 +2049,12 @@ private fun ManualPanel(
                                 selected = videoFadeOut == value,
                                 onClick = { onVideoFadeOut(value) },
                                 modifier = chipModifier,
-                                label = { Text(fadeText(value)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = fadeText(value),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -2069,9 +2111,10 @@ private fun ManualPanel(
                                 onClick = { onAudioBitrate(rate) },
                                 modifier = chipModifier,
                                 label = {
-                                    Text(
-                                        rate?.let { "$it" }
+                                    OneLineShrinkText(
+                                        text = rate?.let { "$it" }
                                             ?: stringResource(R.string.manual_auto),
+                                        style = MaterialTheme.typography.bodyLarge,
                                     )
                                 },
                             )
@@ -2098,11 +2141,10 @@ private fun ManualPanel(
                                 onClick = { onSampleRate(rate) },
                                 modifier = chipModifier,
                                 label = {
-                                    Text(
-                                        rate?.let { sampleRateLabels[it] }
-                                            ?: stringResource(
-                                                R.string.manual_original,
-                                            ),
+                                    OneLineShrinkText(
+                                        text = rate?.let { sampleRateLabels[it] }
+                                            ?: stringResource(R.string.manual_original),
+                                        style = MaterialTheme.typography.bodyLarge,
                                     )
                                 },
                             )
@@ -2125,7 +2167,12 @@ private fun ManualPanel(
                                 selected = channels == count,
                                 onClick = { onChannels(count) },
                                 modifier = chipModifier,
-                                label = { Text(channelsText(count)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = channelsText(count),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -2154,7 +2201,12 @@ private fun ManualPanel(
                                 selected = audioFadeIn == value,
                                 onClick = { onAudioFadeIn(value) },
                                 modifier = chipModifier,
-                                label = { Text(fadeText(value)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = fadeText(value),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -2173,7 +2225,12 @@ private fun ManualPanel(
                                 selected = audioFadeOut == value,
                                 onClick = { onAudioFadeOut(value) },
                                 modifier = chipModifier,
-                                label = { Text(fadeText(value)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = fadeText(value),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -2192,7 +2249,12 @@ private fun ManualPanel(
                                 selected = volume == pct,
                                 onClick = { onVolume(pct) },
                                 modifier = chipModifier,
-                                label = { Text("$pct%") },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = "$pct%",
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -2211,7 +2273,12 @@ private fun ManualPanel(
                                 selected = echo == level,
                                 onClick = { onEcho(level) },
                                 modifier = chipModifier,
-                                label = { Text(levelText(level)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = levelText(level),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
@@ -2230,7 +2297,12 @@ private fun ManualPanel(
                                 selected = denoise == level,
                                 onClick = { onDenoise(level) },
                                 modifier = chipModifier,
-                                label = { Text(levelText(level)) },
+                                label = {
+                                    OneLineShrinkText(
+                                        text = levelText(level),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                    )
+                                },
                             )
                         }
                     }
