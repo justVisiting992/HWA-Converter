@@ -1477,6 +1477,11 @@ object PresetCommands {
                 emptyList()
             }
             grid.tilesAsFrames -> listOf(
+                // The tiles must reach the tile filter exactly
+                // once each: the default frame sync would pad the
+                // stream out with duplicates before the grid is
+                // complete, so frames pass through untouched.
+                "-fps_mode", "passthrough",
                 "-vf",
                 "tile=${grid.columns}x${grid.rows}" +
                     ":padding=0:margin=0," +
