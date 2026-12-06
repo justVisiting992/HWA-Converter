@@ -13,12 +13,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandHorizontally
-import androidx.compose.animation.shrinkHorizontally
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +28,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -59,11 +58,16 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -549,10 +553,16 @@ private fun NavPillItem(
     tourKey: String? = null,
 ) {
     val shape = RoundedCornerShape(percent = 50)
-    // One motion language for the whole switch: a single 200 ms tween.
-    // The label used to expand on AnimatedVisibility's default spring,
-    // whose settle tail read as a stutter, while the colors snapped
-    // instantly beside it, now everything moves together, once.
+    // One motion language for the whole switch: a single 200 ms tween
+    // drives the colors and the label width together. The label width
+    // is animated by hand, not with AnimatedVisibility: an AV size
+    // animation does not land on the resting layout size, so the last
+    // piece of the distance lands in a single frame when the
+    // transition completes, and the neighbouring icons hop at the
+    // settle (measured on a 90 fps device recording). Here the label
+    // is measured once, a tween drives the width of a permanent
+    // clipped box to exactly that measure or to exactly zero, and
+    // nothing is added or removed when the animation ends.
     val background by animateColorAsState(
         if (selected) {
             MaterialTheme.colorScheme.primaryContainer
@@ -571,6 +581,27 @@ private fun NavPillItem(
         animationSpec = tween(200),
         label = "navItemContent",
     )
+    val labelText = stringResource(entry.titleRes)
+    val labelStyle = MaterialTheme.typography.labelLarge.copy(
+        fontWeight = FontWeight.SemiBold,
+    )
+    val textMeasurer = rememberTextMeasurer()
+    val labelWidth = with(LocalDensity.current) {
+        textMeasurer.measure(labelText, labelStyle).size.width.toDp()
+    }
+    // The 6 dp between icon and label lives inside the animated box
+    // as the label's start padding, so an unselected pill is exactly
+    // icon plus its own padding, with no phantom gap after the icon.
+    val labelBoxWidth by animateDpAsState(
+        targetValue = if (selected) labelWidth + 6.dp else 0.dp,
+        animationSpec = tween(200),
+        label = "navLabelWidth",
+    )
+    val labelAlpha by animateFloatAsState(
+        targetValue = if (selected) 1f else 0f,
+        animationSpec = tween(200),
+        label = "navLabelAlpha",
+    )
     Row(
         modifier = Modifier
             .then(if (tourKey != null) Modifier.tourTarget(tourKey) else Modifier)
@@ -580,30 +611,35 @@ private fun NavPillItem(
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(
             entry.icon,
             contentDescription = stringResource(entry.titleRes),
             tint = contentColor,
         )
-        AnimatedVisibility(
-            visible = selected,
-            enter = fadeIn(tween(200)) + expandHorizontally(tween(200)),
-            exit = fadeOut(tween(120)) + shrinkHorizontally(tween(200)),
+        Box(
+            modifier = Modifier
+                .width(labelBoxWidth)
+                .clipToBounds(),
         ) {
-            // One line, never wrapping: during the expand animation
-            // the label's width is clipped, and a wrapping label
-            // measured two lines tall mid-animation, the item (and
-            // the whole pill with it) jumped up, then dropped back
-            // when the animation finished and the text unwrapped.
+            // One line, never wrapping, measured without the box's
+            // width constraint: the box clips the label to the
+            // animated width while the text keeps its full measure,
+            // the same reveal the expand animation gave, with the
+            // resting width under the animation's own control. The
+            // icon already names the tab, so the label stays out of
+            // the semantics tree.
             Text(
-                stringResource(entry.titleRes),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
+                labelText,
+                style = labelStyle,
                 color = contentColor,
                 maxLines = 1,
                 softWrap = false,
+                modifier = Modifier
+                    .padding(start = 6.dp)
+                    .wrapContentWidth(unbounded = true)
+                    .graphicsLayer { alpha = labelAlpha }
+                    .clearAndSetSemantics {},
             )
         }
     }

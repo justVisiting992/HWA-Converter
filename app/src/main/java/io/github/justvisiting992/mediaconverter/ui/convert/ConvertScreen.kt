@@ -8,6 +8,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -33,6 +34,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -84,7 +87,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -1739,11 +1746,7 @@ private fun ManualPanel(
                         )
                     }
                 }
-                AnimatedVisibility(
-                    visible = video != PresetCommands.ManualVideoCodec.NONE,
-                    enter = expandVertically() + fadeIn(),
-                    exit = shrinkVertically() + fadeOut(),
-                ) {
+                AnimatedHeight(visible = video != PresetCommands.ManualVideoCodec.NONE) {
                     OptionRow(
                         title = stringResource(R.string.manual_container),
                         value = container.label,
@@ -1764,11 +1767,7 @@ private fun ManualPanel(
                         }
                     }
                 }
-                AnimatedVisibility(
-                    visible = isHw || isSw,
-                    enter = expandVertically() + fadeIn(),
-                    exit = shrinkVertically() + fadeOut(),
-                ) {
+                AnimatedHeight(visible = isHw || isSw) {
                     OptionRow(
                         title = stringResource(R.string.manual_quality),
                         value = if (isHw) {
@@ -1817,11 +1816,7 @@ private fun ManualPanel(
                         }
                     }
                 }
-                AnimatedVisibility(
-                    visible = reencodes,
-                    enter = expandVertically() + fadeIn(),
-                    exit = shrinkVertically() + fadeOut(),
-                ) {
+                AnimatedHeight(visible = reencodes) {
                     OptionRow(
                         title = stringResource(R.string.manual_max_height),
                         value = maxHeight?.let { "${it}p" }
@@ -1850,11 +1845,7 @@ private fun ManualPanel(
                         }
                     }
                 }
-                AnimatedVisibility(
-                    visible = isSw,
-                    enter = expandVertically() + fadeIn(),
-                    exit = shrinkVertically() + fadeOut(),
-                ) {
+                AnimatedHeight(visible = isSw) {
                     OptionRow(
                         title = stringResource(R.string.manual_encoder_speed),
                         value = swPresetText(swPreset),
@@ -1875,11 +1866,7 @@ private fun ManualPanel(
                         }
                     }
                 }
-                AnimatedVisibility(
-                    visible = reencodes,
-                    enter = expandVertically() + fadeIn(),
-                    exit = shrinkVertically() + fadeOut(),
-                ) {
+                AnimatedHeight(visible = reencodes) {
                     OptionRow(
                         title = stringResource(R.string.manual_frame_rate),
                         value = frameRate?.let { "$it" }
@@ -1908,11 +1895,7 @@ private fun ManualPanel(
                 }
             }
 
-            AnimatedVisibility(
-                visible = reencodes,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
-            ) {
+            AnimatedHeight(visible = reencodes) {
                 ManualSection(
                     icon = Icons.Filled.AutoAwesome,
                     badgeContainer = scheme.tertiary,
@@ -2066,11 +2049,7 @@ private fun ManualPanel(
                         )
                     }
                 }
-                AnimatedVisibility(
-                    visible = audioEncodes,
-                    enter = expandVertically() + fadeIn(),
-                    exit = shrinkVertically() + fadeOut(),
-                ) {
+                AnimatedHeight(visible = audioEncodes) {
                     OptionRow(
                         title = stringResource(R.string.manual_audio_bitrate),
                         value = audioBitrate?.let { "$it" }
@@ -2099,11 +2078,7 @@ private fun ManualPanel(
                         }
                     }
                 }
-                AnimatedVisibility(
-                    visible = audioEncodes,
-                    enter = expandVertically() + fadeIn(),
-                    exit = shrinkVertically() + fadeOut(),
-                ) {
+                AnimatedHeight(visible = audioEncodes) {
                     OptionRow(
                         title = stringResource(R.string.manual_sample_rate),
                         value = sampleRate?.let { sampleRateLabels[it] }
@@ -2134,11 +2109,7 @@ private fun ManualPanel(
                         }
                     }
                 }
-                AnimatedVisibility(
-                    visible = audioEncodes,
-                    enter = expandVertically() + fadeIn(),
-                    exit = shrinkVertically() + fadeOut(),
-                ) {
+                AnimatedHeight(visible = audioEncodes) {
                     OptionRow(
                         title = stringResource(R.string.manual_channels),
                         value = channelsText(channels),
@@ -2161,11 +2132,7 @@ private fun ManualPanel(
                 }
             }
 
-            AnimatedVisibility(
-                visible = audioEncodes,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
-            ) {
+            AnimatedHeight(visible = audioEncodes) {
                 ManualSection(
                     icon = Icons.Filled.Tune,
                     badgeContainer = scheme.primary,
@@ -2284,11 +2251,7 @@ private fun ManualPanel(
                 }
             }
 
-            AnimatedVisibility(
-                visible = reencodes,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
-            ) {
+            AnimatedHeight(visible = reencodes) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -2307,6 +2270,76 @@ private fun ManualPanel(
                     }
                     Switch(checked = hwDecode, onCheckedChange = onHwDecode)
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Expand and collapse driven by hand instead of
+ * AnimatedVisibility. An AV size animation does not land on the
+ * resting layout size: the transition completes first and the
+ * last piece of the distance is applied in a single frame when
+ * the content leaves, which at high refresh rates reads as a
+ * stutter on everything positioned after the animated box
+ * (measured on a 90 fps device recording: a 12.5 px one-frame
+ * jump at the end of a sub-menu close, after the motion had
+ * already crept to a stop). Here a tween drives the height of a
+ * permanent box, the content is measured at its full height
+ * inside it, and the content leaves only once the height has
+ * landed on exactly zero, so the last animated frame and the
+ * resting layout are the same frame. The box itself never
+ * leaves, so the spacing around it never changes either.
+ */
+@Composable
+private fun AnimatedHeight(
+    visible: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val density = LocalDensity.current
+    var contentHeightPx by remember { mutableStateOf(0f) }
+    val heightPx = remember { Animatable(0f) }
+    var settled by remember { mutableStateOf(false) }
+    LaunchedEffect(visible, contentHeightPx) {
+        val target = if (visible) contentHeightPx else 0f
+        if (!settled) {
+            // First layout: take the resting size at once, so a
+            // panel that opens with rows already visible does not
+            // sweep them open. A hidden box settles immediately;
+            // a visible one settles when its content has been
+            // measured.
+            if (!visible || contentHeightPx > 0f) {
+                heightPx.snapTo(target)
+                settled = true
+            }
+        } else {
+            heightPx.animateTo(target, tween(250))
+        }
+    }
+    val alpha by animateFloatAsState(
+        targetValue = if (visible) 1f else 0f,
+        animationSpec = tween(250),
+        label = "animatedHeightAlpha",
+    )
+    Box(
+        modifier = modifier
+            .height(with(density) { heightPx.value.toDp() })
+            .clipToBounds(),
+    ) {
+        if (visible || heightPx.value > 0f) {
+            Box(
+                modifier = Modifier
+                    .wrapContentHeight(unbounded = true)
+                    .graphicsLayer { this.alpha = alpha }
+                    .onGloballyPositioned { coordinates ->
+                        val measured = coordinates.size.height.toFloat()
+                        if (measured != contentHeightPx) {
+                            contentHeightPx = measured
+                        }
+                    },
+            ) {
+                content()
             }
         }
     }
@@ -2398,11 +2431,7 @@ private fun OptionRow(
                 modifier = Modifier.rotate(chevronRotation),
             )
         }
-        AnimatedVisibility(
-            visible = open,
-            enter = expandVertically() + fadeIn(),
-            exit = shrinkVertically() + fadeOut(),
-        ) {
+        AnimatedHeight(visible = open) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     body,
