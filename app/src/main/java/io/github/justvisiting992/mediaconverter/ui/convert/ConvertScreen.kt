@@ -2441,7 +2441,11 @@ private fun ManualSection(
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        // The option rows carry their touch height as padding
+        // inside the row, so the section keeps only a small gap
+        // between rows: the row pitch matches the compact layout
+        // the card had before the rows grew touch targets.
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -2477,7 +2481,7 @@ private fun OptionRow(
         targetValue = if (open) 180f else 0f,
         label = "optionChevron",
     )
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -2533,7 +2537,10 @@ private fun <T> ChipGrid(
     // the group always reads at a single size.
     val groupSize = remember { mutableStateOf(Float.MAX_VALUE) }
     CompositionLocalProvider(LocalOneLineGroupSize provides groupSize) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The chips grew taller touch targets as padding; the
+        // grid gap shrinks by the same amount, so the row pitch
+        // is the one the grid had before.
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             items.chunked(columns).forEach { rowItems ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     rowItems.forEach { item ->
