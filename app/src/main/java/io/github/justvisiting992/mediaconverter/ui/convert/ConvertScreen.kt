@@ -77,6 +77,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -124,6 +125,7 @@ import io.github.justvisiting992.mediaconverter.ui.components.HeroPanel
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
 import io.github.justvisiting992.mediaconverter.ui.components.InfoChip
 import io.github.justvisiting992.mediaconverter.ui.components.OnGradientTextShadow
+import io.github.justvisiting992.mediaconverter.ui.components.LocalOneLineGroupSize
 import io.github.justvisiting992.mediaconverter.ui.components.OneLineShrinkText
 import io.github.justvisiting992.mediaconverter.ui.components.Thumbnails
 import io.github.justvisiting992.mediaconverter.ui.components.estimateOutputBytes
@@ -2481,7 +2483,7 @@ private fun OptionRow(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
                 .clickable(onClick = onToggle)
-                .padding(vertical = 4.dp),
+                .padding(vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -2526,14 +2528,20 @@ private fun <T> ChipGrid(
     columns: Int,
     chip: @Composable (item: T, modifier: Modifier) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items.chunked(columns).forEach { rowItems ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                rowItems.forEach { item ->
-                    chip(item, Modifier.weight(1f))
-                }
-                repeat(columns - rowItems.size) {
-                    Spacer(Modifier.weight(1f))
+    // One shared label size for the whole grid, so a label that
+    // has to shrink takes every label in the group with it and
+    // the group always reads at a single size.
+    val groupSize = remember { mutableStateOf(Float.MAX_VALUE) }
+    CompositionLocalProvider(LocalOneLineGroupSize provides groupSize) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items.chunked(columns).forEach { rowItems ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    rowItems.forEach { item ->
+                        chip(item, Modifier.weight(1f))
+                    }
+                    repeat(columns - rowItems.size) {
+                        Spacer(Modifier.weight(1f))
+                    }
                 }
             }
         }

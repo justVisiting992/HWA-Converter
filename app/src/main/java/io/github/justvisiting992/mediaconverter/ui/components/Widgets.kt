@@ -24,6 +24,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -238,7 +240,7 @@ fun GradientChip(
                 role = Role.RadioButton,
                 onClick = onClick,
             )
-            .padding(horizontal = 12.dp, vertical = 7.dp),
+            .padding(horizontal = 12.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
     ) {
@@ -303,6 +305,19 @@ fun formatEtaLeft(
 }
 
 /**
+ * A font size shared by a group of [OneLineShrinkText]s, provided
+ * by the chip grid: when one label in the group has to shrink to
+ * fit its cell, the whole group adopts the smaller size, so the
+ * labels in a group always render at one size instead of the
+ * long word ("Original") shrinking alone next to full-size
+ * numbers. The shared value only ever moves down, in the same
+ * steps the single-text shrink uses, and never below its floor,
+ * so the group settles instead of oscillating.
+ */
+val LocalOneLineGroupSize =
+    compositionLocalOf<MutableState<Float>?> { null }
+
+/**
  * A text that never wraps: it starts at its style's size and
  * shrinks until it fits its bounds on one line, so the element
  * holding it stays exactly one line tall in every language and
@@ -319,12 +334,18 @@ fun OneLineShrinkText(
     fontWeight: FontWeight? = null,
     fontFamily: FontFamily? = null,
 ) {
+    val groupSize = LocalOneLineGroupSize.current
     var sizeSp by remember(text, style.fontSize) {
         mutableStateOf(style.fontSize.value)
     }
+    val effectiveSp = if (groupSize != null) {
+        minOf(sizeSp, groupSize.value)
+    } else {
+        sizeSp
+    }
     Text(
         text = text,
-        style = style.copy(fontSize = sizeSp.sp),
+        style = style.copy(fontSize = effectiveSp.sp),
         modifier = modifier,
         color = color,
         fontWeight = fontWeight,
@@ -332,8 +353,15 @@ fun OneLineShrinkText(
         maxLines = 1,
         softWrap = false,
         onTextLayout = { result ->
-            if (result.hasVisualOverflow && sizeSp > 10f) {
-                sizeSp = (sizeSp * 0.9f).coerceAtLeast(10f)
+            if (result.hasVisualOverflow && effectiveSp > 10f) {
+                val next = (effectiveSp * 0.9f).coerceAtLeast(10f)
+                if (groupSize != null) {
+                    if (next < groupSize.value) {
+                        groupSize.value = next
+                    }
+                } else {
+                    sizeSp = next
+                }
             }
         },
     )
