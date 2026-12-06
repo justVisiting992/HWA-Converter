@@ -17,6 +17,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.justvisiting992.mediaconverter.core.capability.DeviceCodecReport
 import io.github.justvisiting992.mediaconverter.core.engine.ConversionEngine
 import io.github.justvisiting992.mediaconverter.core.engine.ConversionPreset
+import io.github.justvisiting992.mediaconverter.core.engine.EngineKind
 import io.github.justvisiting992.mediaconverter.core.engine.EngineResult
 import io.github.justvisiting992.mediaconverter.core.engine.InputInfo
 import io.github.justvisiting992.mediaconverter.core.engine.LogCollector
@@ -89,6 +90,8 @@ data class ConversionJob(
     val inputInfo: InputInfo? = null,
     /** True when the command decodes on the media engine (retry ladder). */
     val usedHardwareDecode: Boolean = false,
+    /** Which engine the command encodes on (retry ladder). */
+    val engine: EngineKind = EngineKind.SOFTWARE,
     /** The manual options for a CUSTOM job; null for preset jobs. */
     val manual: PresetCommands.ManualOptions? = null,
     /**
@@ -521,6 +524,7 @@ class ConversionQueue(private val appContext: Context) {
                 command = built.command, note = built.note,
                 inputInfo = inputInfo,
                 usedHardwareDecode = built.usedHardwareDecode,
+                engine = built.engine,
                 manual = custom,
                 speedFactor = speedFactor,
                 targetSizeMb = targetSizeMb,
@@ -628,6 +632,11 @@ class ConversionQueue(private val appContext: Context) {
         )
         val collector = LogCollector()
         val startedAt = System.nanoTime()
+        // The start of the current attempt: the retry ladders
+        // judge "failed fast" per attempt, not per job, so a job
+        // that already retried once gets the same honest window
+        // on its next attempt.
+        var attemptStartedAt = startedAt
         val inputInfo = job.inputInfo
         try {
             val totalMs = totalDurationFor(job, inputInfo?.durationMs)
@@ -678,7 +687,7 @@ class ConversionQueue(private val appContext: Context) {
             // the job so the card and the log show what actually ran,
             // and the ffmpeg -y flag overwrites the partial output.
             if (result is EngineResult.Failed && current.usedHardwareDecode &&
-                (System.nanoTime() - startedAt) / 1e9 < 20.0
+                (System.nanoTime() - attemptStartedAt) / 1e9 < 20.0
             ) {
                 val report = codecReport
                 val outUri = current.outputUri
@@ -715,10 +724,95 @@ class ConversionQueue(private val appContext: Context) {
                         command = rebuilt.command,
                         note = rebuilt.note,
                         usedHardwareDecode = false,
+                        engine = rebuilt.engine,
                     )
                     _jobs.update { jobs ->
                         jobs.map { if (it.id == job.id) current else it }
                     }
+                    attemptStartedAt = System.nanoTime()
+                    result = execute(current.command)
+                }
+            }
+            // Encode retry ladder, the mirror of the decode one: a
+            // hardware encoder that rejects a file (a size or rate
+            // past what it can configure) fails at startup, within
+            // seconds; a failure minutes in is something else and
+            // is reported, not retried. The retry rebuilds the same
+            // job on the CPU encoder, and the card and the log show
+            // what actually ran.
+            if (result is EngineResult.Failed &&
+                current.engine == EngineKind.HARDWARE &&
+                (System.nanoTime() - attemptStartedAt) / 1e9 < 20.0
+            ) {
+                val report = codecReport
+                val outUri = current.outputUri
+                val rebuilt = if (report != null && outUri != null) {
+                    if (current.manual != null) {
+                        val manual = current.manual
+                        val cpuVideo = when (manual.video) {
+                            PresetCommands.ManualVideoCodec.H264_HW ->
+                                PresetCommands.ManualVideoCodec.H264_SW
+                            PresetCommands.ManualVideoCodec.HEVC_HW ->
+                                PresetCommands.ManualVideoCodec.HEVC_SW
+                            PresetCommands.ManualVideoCodec.VP9_HW ->
+                                PresetCommands.ManualVideoCodec.VP9_SW
+                            PresetCommands.ManualVideoCodec.AV1_HW ->
+                                PresetCommands.ManualVideoCodec.AV1_SW
+                            else -> manual.video
+                        }
+                        if (cpuVideo != manual.video) {
+                            PresetCommands.buildManual(
+                                options = manual.copy(
+                                    video = cpuVideo,
+                                    hardwareDecode =
+                                        current.usedHardwareDecode,
+                                ),
+                                inputPath = ConversionEngine.inputPath(
+                                    context, current.inputUri,
+                                ),
+                                outputPath = ConversionEngine.outputPath(
+                                    context, outUri,
+                                ),
+                                report = report,
+                                input = current.inputInfo,
+                            )
+                        } else {
+                            null
+                        }
+                    } else {
+                        PresetCommands.build(
+                            preset = current.preset,
+                            inputPath = ConversionEngine.inputPath(
+                                context, current.inputUri,
+                            ),
+                            outputPath = ConversionEngine.outputPath(
+                                context, outUri,
+                            ),
+                            report = report,
+                            input = current.inputInfo,
+                            softwareDecode = !current.usedHardwareDecode,
+                            softwareEncode = true,
+                            speedFactor = current.speedFactor,
+                            targetSizeMb = current.targetSizeMb,
+                            imageOptions = current.image,
+                        )
+                    }
+                } else {
+                    null
+                }
+                if (rebuilt is PresetCommand.Ready) {
+                    collector.append(
+                        "--- hardware encode failed fast; retrying with CPU encode ---",
+                    )
+                    current = current.copy(
+                        command = rebuilt.command,
+                        note = rebuilt.note,
+                        engine = rebuilt.engine,
+                    )
+                    _jobs.update { jobs ->
+                        jobs.map { if (it.id == job.id) current else it }
+                    }
+                    attemptStartedAt = System.nanoTime()
                     result = execute(current.command)
                 }
             }
@@ -744,6 +838,15 @@ class ConversionQueue(private val appContext: Context) {
                     } else {
                         true
                     }
+                    // Read the finished file back before it is
+                    // published: a conversion that wrote a broken
+                    // file fails here, in plain words, instead of
+                    // reporting Done over a corrupt output.
+                    val validationError = if (copied && stillRunning) {
+                        validateOutput(finishedJob, inputInfo)
+                    } else {
+                        null
+                    }
                     if (!copied) {
                         discardOutput(finishedJob)
                         val reason = Strings.get(
@@ -759,6 +862,20 @@ class ConversionQueue(private val appContext: Context) {
                         )
                         setStatusWhileRunning(
                             job.id, JobStatus.Failed(reason),
+                        )
+                    } else if (validationError != null) {
+                        discardOutput(finishedJob)
+                        finishWithLog(
+                            finishedJob, inputInfo, collector,
+                            "Failed: $validationError", elapsedSec,
+                        )
+                        AppLog.log(
+                            "queue",
+                            "job ${job.id} failed validation: " +
+                                "${job.preset.id}: $validationError",
+                        )
+                        setStatusWhileRunning(
+                            job.id, JobStatus.Failed(validationError),
                         )
                     } else if (stillRunning) {
                         finishedJob.outputUri?.let {
@@ -802,7 +919,7 @@ class ConversionQueue(private val appContext: Context) {
                     } else {
                         discardOutput(finishedJob)
                     }
-                    if (copied) {
+                    if (copied && validationError == null) {
                         finishWithLog(
                             finishedJob, inputInfo, collector,
                             "Done", elapsedSec,
@@ -998,7 +1115,91 @@ class ConversionQueue(private val appContext: Context) {
             val to = args.getOrNull(args.indexOf("-to") + 1)?.toDoubleOrNull()
             if (ss != null && to != null && to > ss) return ((to - ss) * 1000).toLong()
         }
+        // A speed change stretches or squeezes the runtime by
+        // its factor: the output length is the input length over
+        // the factor, and progress is measured against the output.
+        if (job.preset == ConversionPreset.SPEED) {
+            val factor = job.speedFactor
+            if (factor != null && factor > 0 && inputDurationMs != null) {
+                return (inputDurationMs / factor).toLong()
+            }
+        }
         return inputDurationMs
+    }
+
+    /**
+     * Read the finished file back and check it is what the job
+     * promised: the expected streams are present, the length is
+     * the length the job should have produced, and a long video
+     * carries more than one keyframe in its opening seconds.
+     * Returns a plain-words reason when the file fails a check,
+     * null when it passes (or when there is nothing to check
+     * against). ffmpeg exiting cleanly is not proof the file is
+     * whole: the 2026-12-06 hardware encodes reported success
+     * while writing one keyframe per file, and only reading the
+     * output back catches that class.
+     */
+    private fun validateOutput(
+        job: ConversionJob,
+        inputInfo: InputInfo?,
+    ): String? {
+        val outUri = job.outputUri ?: return null
+        val info = inputInfo ?: return null
+        if (job.imageTempPath != null) return null
+        val context = appContext
+        val out = ConversionEngine.probeInput(context, outUri)
+            ?: return Strings.get(R.string.validation_unreadable)
+        val manual = job.manual
+        val expectVideo = when {
+            manual != null ->
+                manual.video != PresetCommands.ManualVideoCodec.NONE
+            else -> job.preset.kind == MediaKind.VIDEO
+        }
+        if (expectVideo && info.videoCodec != null &&
+            out.videoCodec == null
+        ) {
+            return Strings.get(R.string.validation_no_video)
+        }
+        val expectAudio = when {
+            manual != null ->
+                manual.audio != PresetCommands.ManualAudioCodec.NONE
+            job.preset == ConversionPreset.GIF -> false
+            else -> true
+        }
+        if (expectAudio && info.audioCodec != null &&
+            out.audioCodec == null
+        ) {
+            return Strings.get(R.string.validation_no_audio)
+        }
+        val expectedMs = totalDurationFor(job, info.durationMs)
+        val outMs = out.durationMs
+        // Trim is exempt from the length check: a stream-copy cut
+        // lands on keyframes by design, so its length is honestly
+        // approximate, and failing it would punish the design.
+        if ((expectVideo || expectAudio) &&
+            job.preset != ConversionPreset.TRIM_COPY &&
+            expectedMs != null && outMs != null
+        ) {
+            val diff = kotlin.math.abs(outMs - expectedMs)
+            if (diff > 2_000 && diff > expectedMs / 4) {
+                return Strings.get(R.string.validation_duration)
+            }
+        }
+        // Copy jobs are exempt from the keyframe check: a remux
+        // faithfully inherits the source's keyframes, sparse or
+        // not. The check exists to catch encoders, not copies.
+        if (expectVideo && job.engine != EngineKind.COPY &&
+            (outMs ?: 0) > 8_000
+        ) {
+            val keys = ConversionEngine.countKeyframesInWindow(
+                ConversionEngine.inputPath(context, outUri),
+                windowSeconds = 12,
+            )
+            if (keys != null && keys < 2) {
+                return Strings.get(R.string.validation_keyframes)
+            }
+        }
+        return null
     }
 
     private fun failureReason(logTail: String): String {

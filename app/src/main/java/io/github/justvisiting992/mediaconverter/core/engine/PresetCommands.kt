@@ -7,6 +7,7 @@ import kotlin.math.roundToInt
 import io.github.justvisiting992.mediaconverter.BuildConfig
 import io.github.justvisiting992.mediaconverter.R
 import io.github.justvisiting992.mediaconverter.core.capability.DeviceCodecReport
+import io.github.justvisiting992.mediaconverter.core.capability.EncoderCapability
 import io.github.justvisiting992.mediaconverter.core.locale.Strings
 
 /**
@@ -324,6 +325,7 @@ object PresetCommands {
         speedFactor: Double? = null,
         targetSizeMb: Int? = null,
         imageOptions: ImageOptions? = null,
+        softwareEncode: Boolean = false,
     ): PresetCommand {
         // A photo is not a video and a video is not a photo. The
         // image presets are the only ones that run on a photo
@@ -349,7 +351,17 @@ object PresetCommands {
             )
         }
         return when (preset) {
-        ConversionPreset.H264_HARDWARE -> hardwareVideo(
+        ConversionPreset.H264_HARDWARE -> if (softwareEncode) {
+            build(
+                preset = ConversionPreset.H264_SOFTWARE,
+                inputPath = inputPath,
+                outputPath = outputPath,
+                report = report,
+                input = input,
+                softwareDecode = softwareDecode,
+            )
+        } else {
+            hardwareVideo(
             mimeType = DeviceCodecReport.MIME_AVC,
             ffmpegEncoder = "h264_mediacodec",
             codecLabel = "H.264",
@@ -360,8 +372,18 @@ object PresetCommands {
             softwareDecode = softwareDecode,
             videoBitrateBps = videoBitrateBps,
             extraVideoArgs = emptyList(),
-        )
-        ConversionPreset.HEVC_HARDWARE -> hardwareVideo(
+        ) }
+        ConversionPreset.HEVC_HARDWARE -> if (softwareEncode) {
+            build(
+                preset = ConversionPreset.HEVC_SOFTWARE,
+                inputPath = inputPath,
+                outputPath = outputPath,
+                report = report,
+                input = input,
+                softwareDecode = softwareDecode,
+            )
+        } else {
+            hardwareVideo(
             mimeType = DeviceCodecReport.MIME_HEVC,
             ffmpegEncoder = "hevc_mediacodec",
             codecLabel = "HEVC",
@@ -373,8 +395,18 @@ object PresetCommands {
             videoBitrateBps = videoBitrateBps,
             // hvc1 tag: the MP4 brand Apple players expect for HEVC.
             extraVideoArgs = listOf("-tag:v", "hvc1"),
-        )
-        ConversionPreset.VP9_HARDWARE -> hardwareVideo(
+        ) }
+        ConversionPreset.VP9_HARDWARE -> if (softwareEncode) {
+            build(
+                preset = ConversionPreset.VP9_SOFTWARE,
+                inputPath = inputPath,
+                outputPath = outputPath,
+                report = report,
+                input = input,
+                softwareDecode = softwareDecode,
+            )
+        } else {
+            hardwareVideo(
             mimeType = DeviceCodecReport.MIME_VP9,
             ffmpegEncoder = "vp9_mediacodec",
             codecLabel = "VP9",
@@ -387,8 +419,18 @@ object PresetCommands {
             extraVideoArgs = emptyList(),
             audioArgs = listOf("-c:a", "libopus", "-b:a", "128k"),
             containerArgs = emptyList(),
-        )
-        ConversionPreset.AV1_HARDWARE -> hardwareVideo(
+        ) }
+        ConversionPreset.AV1_HARDWARE -> if (softwareEncode) {
+            build(
+                preset = ConversionPreset.AV1_SOFTWARE,
+                inputPath = inputPath,
+                outputPath = outputPath,
+                report = report,
+                input = input,
+                softwareDecode = softwareDecode,
+            )
+        } else {
+            hardwareVideo(
             mimeType = DeviceCodecReport.MIME_AV1,
             ffmpegEncoder = "av1_mediacodec",
             codecLabel = "AV1",
@@ -399,7 +441,7 @@ object PresetCommands {
             softwareDecode = softwareDecode,
             videoBitrateBps = videoBitrateBps,
             extraVideoArgs = emptyList(),
-        )
+        ) }
         ConversionPreset.H264_SOFTWARE -> {
             val decode = decodeChoice(report, input, softwareDecode)
             PresetCommand.Ready(
@@ -409,6 +451,7 @@ object PresetCommands {
                     "-c:v", "libx264", "-preset", "slow", "-crf", "18",
                     "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "128k",
+                    "-sn",
                     "-movflags", "+faststart",
                     outputPath,
                 ),
@@ -426,6 +469,7 @@ object PresetCommands {
                     "-c:v", "libx265", "-preset", "medium", "-crf", "22",
                     "-pix_fmt", "yuv420p", "-tag:v", "hvc1",
                     "-c:a", "aac", "-b:a", "128k",
+                    "-sn",
                     "-movflags", "+faststart",
                     outputPath,
                 ),
@@ -445,6 +489,7 @@ object PresetCommands {
                     "-deadline", "good", "-cpu-used", "2", "-row-mt", "1",
                     "-pix_fmt", "yuv420p",
                     "-c:a", "libopus", "-b:a", "128k",
+                    "-sn",
                     outputPath,
                 ),
                 engine = EngineKind.SOFTWARE,
@@ -465,6 +510,7 @@ object PresetCommands {
                     "-cpu-used", "5", "-row-mt", "1",
                     "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "128k",
+                    "-sn",
                     "-movflags", "+faststart",
                     outputPath,
                 ),
@@ -524,6 +570,11 @@ object PresetCommands {
         ConversionPreset.REMUX_MP4 -> PresetCommand.Ready(
             command = listOf(
                 "-y", "-i", inputPath,
+                // Picture and sound only: subtitle, data and
+                // attachment streams an MP4 cannot hold would fail
+                // the whole copy, and a remux promises the film,
+                // not its side streams.
+                "-map", "0:v?", "-map", "0:a?",
                 "-c", "copy",
                 "-movflags", "+faststart",
                 outputPath,
@@ -547,6 +598,7 @@ object PresetCommands {
                     "-i", inputPath,
                     "-threads", "0",
                     "-an",
+                    "-sn",
                     "-vf", "fps=12,scale=480:-2:flags=lanczos",
                     "-loop", "0",
                     outputPath,
@@ -576,6 +628,7 @@ object PresetCommands {
                     report = report,
                     input = input,
                     softwareDecode = softwareDecode,
+                    softwareEncode = softwareEncode,
                     filterArgs = listOf(
                         "-vf", "setpts=PTS/${factorText(factor)}",
                         "-af", atempoChain(factor),
@@ -596,12 +649,21 @@ object PresetCommands {
                     PresetCommand.Unavailable(
                         Strings.get(R.string.refusal_reverse_long),
                     )
+                // An unknown length cannot be segmented, and the
+                // unsegmented filter holds every frame in memory:
+                // refuse rather than risk the phone's RAM on a file
+                // whose length nobody knows.
+                durationMs == null ->
+                    PresetCommand.Unavailable(
+                        Strings.get(R.string.refusal_reverse_unknown),
+                    )
                 else -> editVideo(
                     inputPath = inputPath,
                     outputPath = outputPath,
                     report = report,
                     input = input,
                     softwareDecode = softwareDecode,
+                    softwareEncode = softwareEncode,
                     filterArgs = reverseFilterArgs(input),
                 )
             }
@@ -635,6 +697,7 @@ object PresetCommands {
             report = report,
             input = input,
             softwareDecode = softwareDecode,
+            softwareEncode = softwareEncode,
             targetSizeMb = targetSizeMb,
         )
         ConversionPreset.IMAGE_SHRINK -> imageCommand(
@@ -676,6 +739,31 @@ object PresetCommands {
         return listOf("-r", fmtNum(fps), "-g", gop.toString())
     }
 
+    /**
+     * True when [encoder] can take [input]'s picture size: the
+     * probe records each encoder's maximum width and height, and
+     * an input past either one fails inside MediaCodec with a raw
+     * configure error, so the size is checked here, before any
+     * command is built. An unknown size on either side passes:
+     * refusing on a guess would break files that convert fine.
+     */
+    private fun encoderFits(
+        encoder: EncoderCapability,
+        input: InputInfo?,
+    ): Boolean {
+        val width = input?.width
+        val height = input?.height
+        val maxWidth = encoder.maxWidth
+        val maxHeight = encoder.maxHeight
+        if (width != null && maxWidth != null && width > maxWidth) {
+            return false
+        }
+        if (height != null && maxHeight != null && height > maxHeight) {
+            return false
+        }
+        return true
+    }
+
     private fun hardwareVideo(
         mimeType: String,
         ffmpegEncoder: String,
@@ -695,6 +783,16 @@ object PresetCommands {
             ?: return PresetCommand.Unavailable(
                 Strings.get(R.string.refusal_no_hw_encoder, codecLabel),
             )
+        if (!encoderFits(encoder, input)) {
+            return PresetCommand.Unavailable(
+                Strings.get(
+                    R.string.refusal_hw_too_big,
+                    codecLabel,
+                    encoder.maxWidth ?: 0,
+                    encoder.maxHeight ?: 0,
+                ),
+            )
+        }
         val decode = decodeChoice(report, input, softwareDecode)
         val bitrate = videoBitrateBps
             ?: hardwareBitrate(mimeType, input, encoder.maxBitrate)
@@ -709,7 +807,8 @@ object PresetCommands {
                 "-b:v", bitrate.toString(),
                 "-pix_fmt", "yuv420p",
             ) + mediacodecRateArgs(input?.frameRate) +
-                extraVideoArgs + audioArgs + containerArgs + listOf(outputPath),
+                extraVideoArgs + audioArgs + listOf("-sn") +
+                containerArgs + listOf(outputPath),
             engine = EngineKind.HARDWARE,
             note = noteOverride ?: Strings.get(
                 R.string.note_hw_encode,
@@ -741,9 +840,13 @@ object PresetCommands {
         report: DeviceCodecReport,
         input: InputInfo?,
         softwareDecode: Boolean,
+        softwareEncode: Boolean = false,
         filterArgs: List<String>,
     ): PresetCommand {
-        if (report.hasHardwareEncoder(DeviceCodecReport.MIME_HEVC)) {
+        if (!softwareEncode &&
+            report.bestHardwareEncoder(DeviceCodecReport.MIME_HEVC)
+                ?.let { encoderFits(it, input) } == true
+        ) {
             return hardwareVideo(
                 mimeType = DeviceCodecReport.MIME_HEVC,
                 ffmpegEncoder = "hevc_mediacodec",
@@ -757,7 +860,10 @@ object PresetCommands {
                 extraVideoArgs = filterArgs + listOf("-tag:v", "hvc1"),
             )
         }
-        if (report.hasHardwareEncoder(DeviceCodecReport.MIME_AVC)) {
+        if (!softwareEncode &&
+            report.bestHardwareEncoder(DeviceCodecReport.MIME_AVC)
+                ?.let { encoderFits(it, input) } == true
+        ) {
             return hardwareVideo(
                 mimeType = DeviceCodecReport.MIME_AVC,
                 ffmpegEncoder = "h264_mediacodec",
@@ -780,6 +886,7 @@ object PresetCommands {
                 "-c:v", "libx265", "-preset", "medium", "-crf", "22",
                 "-pix_fmt", "yuv420p", "-tag:v", "hvc1",
                 "-c:a", "aac", "-b:a", "128k",
+                "-sn",
                 "-movflags", "+faststart",
                 outputPath,
             ),
@@ -968,12 +1075,36 @@ object PresetCommands {
         val hevc = mimeType == DeviceCodecReport.MIME_HEVC ||
             mimeType == DeviceCodecReport.MIME_VP9 ||
             mimeType == DeviceCodecReport.MIME_AV1
-        var target = when {
-            height >= 2160 -> if (hevc) 16_000_000L else 20_000_000L
-            height >= 1080 -> if (hevc) 4_500_000L else 8_000_000L
-            height >= 720 -> if (hevc) 2_500_000L else 4_000_000L
-            height >= 480 -> if (hevc) 1_200_000L else 2_000_000L
-            else -> if (hevc) 800_000L else 1_200_000L
+        // The tier reads the pixel count when both dimensions are
+        // known: a 720x1280 portrait clip carries the same pixels
+        // as its 1280x720 landscape twin, and a height-only ladder
+        // put it a full tier higher for no reason. Height decides
+        // alone only when the width is unknown.
+        val area = if (input?.width != null && input.height != null) {
+            input.width * input.height
+        } else {
+            null
+        }
+        var target = if (area != null) {
+            when {
+                area >= 3840L * 2160L ->
+                    if (hevc) 16_000_000L else 20_000_000L
+                area >= 1920L * 1080L ->
+                    if (hevc) 4_500_000L else 8_000_000L
+                area >= 1280L * 720L ->
+                    if (hevc) 2_500_000L else 4_000_000L
+                area >= 854L * 480L ->
+                    if (hevc) 1_200_000L else 2_000_000L
+                else -> if (hevc) 800_000L else 1_200_000L
+            }
+        } else {
+            when {
+                height >= 2160 -> if (hevc) 16_000_000L else 20_000_000L
+                height >= 1080 -> if (hevc) 4_500_000L else 8_000_000L
+                height >= 720 -> if (hevc) 2_500_000L else 4_000_000L
+                height >= 480 -> if (hevc) 1_200_000L else 2_000_000L
+                else -> if (hevc) 800_000L else 1_200_000L
+            }
         }
         val source = input?.videoBitrateBps ?: input?.overallBitrateBps
         if (source != null && source > 0) {
@@ -1566,6 +1697,7 @@ object PresetCommands {
         report: DeviceCodecReport,
         input: InputInfo?,
         softwareDecode: Boolean,
+        softwareEncode: Boolean = false,
         targetSizeMb: Int?,
     ): PresetCommand {
         val targetMb = targetSizeMb ?: return PresetCommand.Unavailable(
@@ -1591,6 +1723,7 @@ object PresetCommands {
             return PresetCommand.Ready(
                 command = listOf(
                     "-y", "-i", inputPath,
+                    "-map", "0:v?", "-map", "0:a?",
                     "-c", "copy", "-movflags", "+faststart",
                     outputPath,
                 ),
@@ -1650,7 +1783,10 @@ object PresetCommands {
         } else {
             listOf("-an")
         }
-        if (report.hasHardwareEncoder(DeviceCodecReport.MIME_HEVC)) {
+        if (!softwareEncode &&
+            report.bestHardwareEncoder(DeviceCodecReport.MIME_HEVC)
+                ?.let { encoderFits(it, input) } == true
+        ) {
             return hardwareVideo(
                 mimeType = DeviceCodecReport.MIME_HEVC,
                 ffmpegEncoder = "hevc_mediacodec",
@@ -1668,7 +1804,10 @@ object PresetCommands {
                 ),
             )
         }
-        if (report.hasHardwareEncoder(DeviceCodecReport.MIME_AVC)) {
+        if (!softwareEncode &&
+            report.bestHardwareEncoder(DeviceCodecReport.MIME_AVC)
+                ?.let { encoderFits(it, input) } == true
+        ) {
             return hardwareVideo(
                 mimeType = DeviceCodecReport.MIME_AVC,
                 ffmpegEncoder = "h264_mediacodec",
@@ -1699,6 +1838,7 @@ object PresetCommands {
                 "-bufsize", "${videoKbpsInt * 2}k",
                 "-pix_fmt", "yuv420p", "-tag:v", "hvc1",
             ) + audioArgs + listOf(
+                "-sn",
                 "-movflags", "+faststart",
                 outputPath,
             ),
@@ -1846,6 +1986,16 @@ object PresetCommands {
                     ?: return PresetCommand.Unavailable(
                         Strings.get(R.string.refusal_no_hw_encoder_manual, shortName),
                     )
+                if (!encoderFits(encoder, input)) {
+                    return PresetCommand.Unavailable(
+                        Strings.get(
+                            R.string.refusal_hw_too_big,
+                            shortName,
+                            encoder.maxWidth ?: 0,
+                            encoder.maxHeight ?: 0,
+                        ),
+                    )
+                }
                 val bitrate = options.videoBitrateKbps?.let { it * 1000L }
                     ?: hardwareBitrate(mime, input, encoder.maxBitrate)
                 args += listOf(
@@ -1953,6 +2103,13 @@ object PresetCommands {
             }
         }
 
+        // A re-encoded picture drops subtitle streams, the same
+        // rule as the presets: an image subtitle would fail the
+        // MP4 write, and a text one was never asked for. A copied
+        // picture keeps its file whole, subtitles included.
+        if (options.video != ManualVideoCodec.COPY) {
+            args += listOf("-sn")
+        }
         if (options.container == ManualContainer.MP4) {
             args += listOf("-movflags", "+faststart")
         }

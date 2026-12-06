@@ -231,6 +231,13 @@
     <string name="refusal_fit_unreachable">این ویدیو را نمی‌شود این‌قدر کوچک کرد. اندازه بزرگ‌تری انتخاب کن.</string>
     <string name="refusal_no_hw_encoder">این گوشی رمزگذار سخت‌افزاری %1$s ندارد، پس پیش‌تنظیم سخت‌افزاری نمی‌تواند اجرا شود. پیش‌تنظیم نرم‌افزاری همچنان می‌تواند این تبدیل را روی پردازنده انجام دهد.</string>
     <string name="refusal_no_hw_encoder_manual">این گوشی رمزگذار سخت‌افزاری %1$s ندارد، پس این تنظیم پیشرفته نمی‌تواند اجرا شود.</string>
+    <string name="refusal_hw_too_big">رمزگذار سخت‌افزاری %1$s این گوشی حداکثر تا %2$d×%3$d را پشتیبانی می‌کند و این فایل از آن بزرگ‌تر است.</string>
+    <string name="refusal_reverse_unknown">معکوس کردن به طول فایل نیاز دارد و طول این فایل خوانده نشد.</string>
+    <string name="validation_unreadable">فایل ساخته‌شده خوانده نشد، پس نگه داشته نشد.</string>
+    <string name="validation_no_video">فایل ساخته‌شده جریان تصویر ندارد، پس نگه داشته نشد.</string>
+    <string name="validation_no_audio">فایل ساخته‌شده جریان صدا ندارد، پس نگه داشته نشد.</string>
+    <string name="validation_duration">طول فایل ساخته‌شده درست نیست، پس نگه داشته نشد.</string>
+    <string name="validation_keyframes">فایل ساخته‌شده تقریباً هیچ فریم کلیدی ندارد، پس نگه داشته نشد.</string>
     <string name="refusal_legacy_vp9_av1">موتور قدیمی (FFmpeg 6.0) رمزگذار سخت‌افزاری VP9 و AV1 ندارد. گزینه نرم‌افزاری را انتخاب کنید، یا سخت‌افزاری H.264 / HEVC را.</string>
     <string name="refusal_audio_only_codec">خروجی فقط صدا به یک کدک صدا نیاز دارد. AAC، MP3 یا Opus را انتخاب کنید.</string>
     <string name="refusal_pick_audio">یک کدک صدا انتخاب کنید.</string>

@@ -238,6 +238,13 @@
     <string name="refusal_fit_unreachable">This video cannot be made that small. Pick a larger size.</string>
     <string name="refusal_no_hw_encoder">This phone has no hardware %1$s encoder, so the hardware preset cannot run. The software preset can still do this conversion on the CPU.</string>
     <string name="refusal_no_hw_encoder_manual">This phone has no hardware %1$s encoder, so this advanced setting cannot run.</string>
+    <string name="refusal_hw_too_big">The %1$s hardware encoder on this phone tops out at %2$d×%3$d, and this file is bigger than that.</string>
+    <string name="refusal_reverse_unknown">Reverse needs the length of the file, and the length of this file could not be read.</string>
+    <string name="validation_unreadable">The finished file could not be read back, so it was not kept.</string>
+    <string name="validation_no_video">The finished file has no picture stream, so it was not kept.</string>
+    <string name="validation_no_audio">The finished file has no sound stream, so it was not kept.</string>
+    <string name="validation_duration">The finished file has the wrong length, so it was not kept.</string>
+    <string name="validation_keyframes">The finished file has almost no keyframes, so it was not kept.</string>
     <string name="refusal_legacy_vp9_av1">The legacy engine (FFmpeg 6.0) has no VP9 or AV1 hardware encoder. Pick the software option, or H.264 / HEVC hardware.</string>
     <string name="refusal_audio_only_codec">Audio-only output needs an audio codec. Pick AAC, MP3 or Opus.</string>
     <string name="refusal_pick_audio">Pick an audio codec.</string>

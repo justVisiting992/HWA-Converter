@@ -406,5 +406,35 @@ object ConversionEngine {
         }
     }
 
+    /**
+     * Count the keyframes in the first [windowSeconds] of the
+     * video at [path], or null when the count cannot be read.
+     * The queue uses it to check a finished conversion: a long
+     * video with fewer than two keyframes in its first seconds
+     * is a broken prediction chain, whatever ffmpeg's return
+     * code said. The window keeps the probe cheap on long files:
+     * only the opening packets are read. Blocking; call off the
+     * main thread.
+     */
+    fun countKeyframesInWindow(path: String, windowSeconds: Int): Int? {
+        val session = runCatching {
+            FFprobeKit.executeWithArguments(
+                arrayOf(
+                    "-v", "error",
+                    "-select_streams", "v:0",
+                    "-read_intervals", "%+$windowSeconds",
+                    "-show_entries", "packet=flags",
+                    "-of", "csv=p=0",
+                    path,
+                ),
+            )
+        }.getOrNull() ?: return null
+        if (!ReturnCode.isSuccess(session.returnCode)) return null
+        val output = session.output ?: return null
+        return output.lineSequence().count { line ->
+            line.trim().startsWith("K")
+        }
+    }
+
     private const val LOG_TAIL_CHARS = 1500
 }
