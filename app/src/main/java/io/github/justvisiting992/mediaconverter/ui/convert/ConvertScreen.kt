@@ -28,7 +28,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -84,7 +86,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
@@ -94,6 +98,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
+import io.github.justvisiting992.mediaconverter.ui.theme.pureBlackOutline
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.justvisiting992.mediaconverter.BuildConfig
@@ -112,6 +117,7 @@ import io.github.justvisiting992.mediaconverter.ui.components.HeroPanel
 import io.github.justvisiting992.mediaconverter.ui.components.IconBadge
 import io.github.justvisiting992.mediaconverter.ui.components.InfoChip
 import io.github.justvisiting992.mediaconverter.ui.components.OnGradientTextShadow
+import io.github.justvisiting992.mediaconverter.ui.components.OneLineShrinkText
 import io.github.justvisiting992.mediaconverter.ui.components.Thumbnails
 import io.github.justvisiting992.mediaconverter.ui.components.estimateOutputBytes
 import io.github.justvisiting992.mediaconverter.ui.components.formatDurationMs
@@ -1142,13 +1148,16 @@ private fun CategoryCard(
         label = "chevron",
     )
     val chosen = category.members.firstOrNull { it == selected }
-    // The Advanced category holds a single entry that is itself
-    // the whole settings panel. Opening the card to reveal that
-    // one row, which then opens the panel, is a menu inside a
-    // menu; this card selects its entry directly instead, and
-    // never expands.
+    // Two categories hold a single entry that is itself a whole
+    // panel: Advanced (the settings panel) and Images (Convert
+    // photo). Opening the card to reveal that one row, which then
+    // opens the panel, is a menu inside a menu; these cards select
+    // their entry directly instead, and never expand.
     val directEntry = category.members.singleOrNull()
-        ?.takeIf { it == ConversionPreset.CUSTOM }
+        ?.takeIf {
+            it == ConversionPreset.CUSTOM ||
+                it == ConversionPreset.IMAGE_CONVERT
+        }
     val scheme = MaterialTheme.colorScheme
     // Every category badge wears one of the theme's three vivid
     // colors themselves, not the muted container tones: the
@@ -1585,7 +1594,6 @@ private fun ImagePanel(
 }
 
 /** The Custom panel: every manual choice, grouped and labelled. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ManualPanel(
     report: DeviceCodecReport,
@@ -1652,10 +1660,34 @@ private fun ManualPanel(
             else -> true
         }
     }
+    // One option row open at a time across the whole panel. The
+    // panel is a list of closed rows now, and opening one closes
+    // the previous, so it never grows back into a wall of chips.
+    // This state has exactly one writer: the row headers, through
+    // toggleRow.
+    var openRow by remember { mutableStateOf<String?>(null) }
+    val toggleRow: (String) -> Unit = { key ->
+        openRow = if (openRow == key) null else key
+    }
+    val scheme = MaterialTheme.colorScheme
+    val isHw = video == PresetCommands.ManualVideoCodec.H264_HW ||
+        video == PresetCommands.ManualVideoCodec.HEVC_HW
+    val isSw = video == PresetCommands.ManualVideoCodec.H264_SW ||
+        video == PresetCommands.ManualVideoCodec.HEVC_SW ||
+        video == PresetCommands.ManualVideoCodec.VP9_SW ||
+        video == PresetCommands.ManualVideoCodec.AV1_SW
+    val reencodes = video != PresetCommands.ManualVideoCodec.COPY &&
+        video != PresetCommands.ManualVideoCodec.NONE
+    val audioEncodes = audio == PresetCommands.ManualAudioCodec.AAC ||
+        audio == PresetCommands.ManualAudioCodec.MP3 ||
+        audio == PresetCommands.ManualAudioCodec.OPUS
+    val sampleRateLabels = mapOf(
+        48000 to "48k", 44100 to "44.1k", 32000 to "32k", 16000 to "16k",
+    )
     HwaCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
         Column(
             Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1680,92 +1712,134 @@ private fun ManualPanel(
                 }
             }
 
-            PanelLabel(stringResource(R.string.manual_video))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ManualSection(
+                icon = Icons.Filled.Movie,
+                badgeContainer = scheme.primary,
+                badgeContent = scheme.onPrimary,
+                title = stringResource(R.string.manual_video),
             ) {
-                videoOptions.forEach { codec ->
-                    GradientChip(
-                        selected = video == codec,
-                        onClick = { onVideo(codec) },
-                        label = { Text(stringResource(codec.labelRes)) },
-                    )
+                OptionRow(
+                    title = stringResource(R.string.manual_video_codec),
+                    value = stringResource(video.labelRes),
+                    body = stringResource(R.string.manual_video_codec_body),
+                    open = openRow == "video_codec",
+                    onToggle = { toggleRow("video_codec") },
+                ) {
+                    ChipGrid(items = videoOptions, columns = 2) { codec, chipModifier ->
+                        GradientChip(
+                            selected = video == codec,
+                            onClick = { onVideo(codec) },
+                            modifier = chipModifier,
+                            label = {
+                                OneLineShrinkText(
+                                    text = stringResource(codec.labelRes),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                )
+                            },
+                        )
+                    }
                 }
-            }
-
-            AnimatedVisibility(
-                visible = video != PresetCommands.ManualVideoCodec.NONE,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    PanelLabel(stringResource(R.string.manual_container))
-                    FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                        PresetCommands.ManualContainer.entries.forEach { entry ->
+                AnimatedVisibility(
+                    visible = video != PresetCommands.ManualVideoCodec.NONE,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    OptionRow(
+                        title = stringResource(R.string.manual_container),
+                        value = container.label,
+                        body = stringResource(R.string.manual_container_body),
+                        open = openRow == "container",
+                        onToggle = { toggleRow("container") },
+                    ) {
+                        ChipGrid(
+                            items = PresetCommands.ManualContainer.entries,
+                            columns = 3,
+                        ) { entry, chipModifier ->
                             GradientChip(
                                 selected = container == entry,
                                 onClick = { onContainer(entry) },
+                                modifier = chipModifier,
                                 label = { Text(entry.label) },
                             )
                         }
                     }
                 }
-            }
-
-            AnimatedVisibility(
-                visible = video == PresetCommands.ManualVideoCodec.H264_HW ||
-                    video == PresetCommands.ManualVideoCodec.HEVC_HW,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
-            ) {
-                OutlinedTextField(
-                    value = bitrate,
-                    onValueChange = onBitrate,
-                    label = { Text(stringResource(R.string.manual_bitrate_label)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-            AnimatedVisibility(
-                visible = video == PresetCommands.ManualVideoCodec.H264_SW ||
-                    video == PresetCommands.ManualVideoCodec.HEVC_SW ||
-                    video == PresetCommands.ManualVideoCodec.VP9_SW ||
-                    video == PresetCommands.ManualVideoCodec.AV1_SW,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
-            ) {
-                OutlinedTextField(
-                    value = crf,
-                    onValueChange = onCrf,
-                    label = { Text(stringResource(R.string.manual_crf_label)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-            AnimatedVisibility(
-                visible = video != PresetCommands.ManualVideoCodec.COPY &&
-                    video != PresetCommands.ManualVideoCodec.NONE,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    PanelLabel(stringResource(R.string.manual_max_height))
-                    FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                        listOf<Int?>(
-                            null, 2160, 1440, 1080, 720, 480, 360,
-                        ).forEach { height ->
+                AnimatedVisibility(
+                    visible = isHw || isSw,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    OptionRow(
+                        title = stringResource(R.string.manual_quality),
+                        value = if (isHw) {
+                            if (bitrate.isBlank()) {
+                                stringResource(R.string.manual_auto)
+                            } else {
+                                "$bitrate kbps"
+                            }
+                        } else {
+                            if (crf.isBlank()) {
+                                stringResource(R.string.manual_auto)
+                            } else {
+                                "CRF $crf"
+                            }
+                        },
+                        body = stringResource(R.string.manual_quality_body),
+                        open = openRow == "quality",
+                        onToggle = { toggleRow("quality") },
+                    ) {
+                        if (isHw) {
+                            OutlinedTextField(
+                                value = bitrate,
+                                onValueChange = onBitrate,
+                                label = {
+                                    Text(stringResource(R.string.manual_bitrate_label))
+                                },
+                                keyboardOptions = KeyboardOptions(
+                                    keyboardType = KeyboardType.Number,
+                                ),
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        } else {
+                            OutlinedTextField(
+                                value = crf,
+                                onValueChange = onCrf,
+                                label = {
+                                    Text(stringResource(R.string.manual_crf_label))
+                                },
+                                keyboardOptions = KeyboardOptions(
+                                    keyboardType = KeyboardType.Number,
+                                ),
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                }
+                AnimatedVisibility(
+                    visible = reencodes,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    OptionRow(
+                        title = stringResource(R.string.manual_max_height),
+                        value = maxHeight?.let { "${it}p" }
+                            ?: stringResource(R.string.manual_original),
+                        body = stringResource(R.string.manual_max_height_body),
+                        open = openRow == "max_height",
+                        onToggle = { toggleRow("max_height") },
+                    ) {
+                        ChipGrid(
+                            items = listOf<Int?>(
+                                null, 2160, 1440, 1080, 720, 480, 360,
+                            ),
+                            columns = 3,
+                        ) { height, chipModifier ->
                             GradientChip(
                                 selected = maxHeight == height,
                                 onClick = { onMaxHeight(height) },
+                                modifier = chipModifier,
                                 label = {
                                     Text(
                                         height?.let { "${it}p" }
@@ -1776,293 +1850,423 @@ private fun ManualPanel(
                         }
                     }
                 }
-            }
-
-            AnimatedVisibility(
-                visible = video == PresetCommands.ManualVideoCodec.H264_SW ||
-                    video == PresetCommands.ManualVideoCodec.HEVC_SW ||
-                    video == PresetCommands.ManualVideoCodec.VP9_SW ||
-                    video == PresetCommands.ManualVideoCodec.AV1_SW,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    PanelLabel(stringResource(R.string.manual_encoder_speed))
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                AnimatedVisibility(
+                    visible = isSw,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    OptionRow(
+                        title = stringResource(R.string.manual_encoder_speed),
+                        value = swPresetText(swPreset),
+                        body = stringResource(R.string.manual_encoder_speed_body),
+                        open = openRow == "encoder_speed",
+                        onToggle = { toggleRow("encoder_speed") },
                     ) {
-                        GradientChip(
-                            selected = swPreset == PresetCommands.SwPreset.FAST,
-                            onClick = { onSwPreset(PresetCommands.SwPreset.FAST) },
-                            label = { Text(stringResource(R.string.manual_speed_fast)) },
-                        )
-                        GradientChip(
-                            selected = swPreset == PresetCommands.SwPreset.BALANCED,
-                            onClick = { onSwPreset(PresetCommands.SwPreset.BALANCED) },
-                            label = { Text(stringResource(R.string.manual_speed_balanced)) },
-                        )
-                        GradientChip(
-                            selected = swPreset == PresetCommands.SwPreset.SLOW,
-                            onClick = { onSwPreset(PresetCommands.SwPreset.SLOW) },
-                            label = { Text(stringResource(R.string.manual_speed_slow)) },
-                        )
+                        ChipGrid(
+                            items = PresetCommands.SwPreset.entries,
+                            columns = 3,
+                        ) { preset, chipModifier ->
+                            GradientChip(
+                                selected = swPreset == preset,
+                                onClick = { onSwPreset(preset) },
+                                modifier = chipModifier,
+                                label = { Text(swPresetText(preset)) },
+                            )
+                        }
                     }
                 }
-            }
-            AnimatedVisibility(
-                visible = video != PresetCommands.ManualVideoCodec.COPY &&
-                    video != PresetCommands.ManualVideoCodec.NONE,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PanelLabel(stringResource(R.string.manual_frame_rate))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
+                AnimatedVisibility(
+                    visible = reencodes,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    OptionRow(
+                        title = stringResource(R.string.manual_frame_rate),
+                        value = frameRate?.let { "$it" }
+                            ?: stringResource(R.string.manual_original),
+                        body = stringResource(R.string.manual_frame_rate_body),
+                        open = openRow == "frame_rate",
+                        onToggle = { toggleRow("frame_rate") },
+                    ) {
+                        ChipGrid(
+                            items = listOf<Int?>(null, 60, 50, 30, 25, 24),
+                            columns = 3,
+                        ) { rate, chipModifier ->
                             GradientChip(
-                                selected = frameRate == null,
-                                onClick = { onFrameRate(null) },
-                                label = { Text(stringResource(R.string.manual_original)) },
-                            )
-                            listOf(60, 50, 30, 25, 24).forEach { rate ->
-                                GradientChip(
-                                    selected = frameRate == rate,
-                                    onClick = { onFrameRate(rate) },
-                                    label = { Text("$rate") },
-                                )
-                            }
-                        }
-                    }
-                    PanelLabel(stringResource(R.string.manual_effects_video))
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PanelLabel(stringResource(R.string.manual_rotate))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            GradientChip(
-                                selected = rotate == PresetCommands.Rotate.NONE,
-                                onClick = { onRotate(PresetCommands.Rotate.NONE) },
-                                label = { Text(stringResource(R.string.manual_off)) },
-                            )
-                            GradientChip(
-                                selected = rotate == PresetCommands.Rotate.R90,
-                                onClick = { onRotate(PresetCommands.Rotate.R90) },
-                                label = { Text("90°") },
-                            )
-                            GradientChip(
-                                selected = rotate == PresetCommands.Rotate.R180,
-                                onClick = { onRotate(PresetCommands.Rotate.R180) },
-                                label = { Text("180°") },
-                            )
-                            GradientChip(
-                                selected = rotate == PresetCommands.Rotate.R270,
-                                onClick = { onRotate(PresetCommands.Rotate.R270) },
-                                label = { Text("270°") },
+                                selected = frameRate == rate,
+                                onClick = { onFrameRate(rate) },
+                                modifier = chipModifier,
+                                label = {
+                                    Text(
+                                        rate?.let { "$it" }
+                                            ?: stringResource(R.string.manual_original),
+                                    )
+                                },
                             )
                         }
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PanelLabel(stringResource(R.string.manual_mirror))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            GradientChip(
-                                selected = mirror == PresetCommands.Mirror.OFF,
-                                onClick = { onMirror(PresetCommands.Mirror.OFF) },
-                                label = { Text(stringResource(R.string.manual_off)) },
-                            )
-                            GradientChip(
-                                selected = mirror == PresetCommands.Mirror.HORIZONTAL,
-                                onClick = { onMirror(PresetCommands.Mirror.HORIZONTAL) },
-                                label = { Text(stringResource(R.string.manual_mirror_horizontal)) },
-                            )
-                            GradientChip(
-                                selected = mirror == PresetCommands.Mirror.VERTICAL,
-                                onClick = { onMirror(PresetCommands.Mirror.VERTICAL) },
-                                label = { Text(stringResource(R.string.manual_mirror_vertical)) },
-                            )
-                        }
-                    }
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PanelLabel(stringResource(R.string.manual_frame))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            GradientChip(
-                                selected = framePad == PresetCommands.FramePad.KEEP,
-                                onClick = { onFramePad(PresetCommands.FramePad.KEEP) },
-                                label = { Text(stringResource(R.string.manual_frame_keep)) },
-                            )
-                            GradientChip(
-                                selected = framePad == PresetCommands.FramePad.RATIO_16_9,
-                                onClick = { onFramePad(PresetCommands.FramePad.RATIO_16_9) },
-                                label = { Text("16:9") },
-                            )
-                            GradientChip(
-                                selected = framePad == PresetCommands.FramePad.RATIO_9_16,
-                                onClick = { onFramePad(PresetCommands.FramePad.RATIO_9_16) },
-                                label = { Text("9:16") },
-                            )
-                            GradientChip(
-                                selected = framePad == PresetCommands.FramePad.RATIO_1_1,
-                                onClick = { onFramePad(PresetCommands.FramePad.RATIO_1_1) },
-                                label = { Text("1:1") },
-                            )
-                            GradientChip(
-                                selected = framePad == PresetCommands.FramePad.RATIO_4_3,
-                                onClick = { onFramePad(PresetCommands.FramePad.RATIO_4_3) },
-                                label = { Text("4:3") },
-                            )
-                        }
-                    }
-                    LevelChips(
-                        label = stringResource(R.string.manual_motion_blur),
-                        level = motionBlur,
-                        onSelect = onMotionBlur,
-                    )
-                    FadeChips(
-                        label = stringResource(R.string.manual_fade_in),
-                        seconds = videoFadeIn,
-                        onSelect = onVideoFadeIn,
-                    )
-                    FadeChips(
-                        label = stringResource(R.string.manual_fade_out),
-                        seconds = videoFadeOut,
-                        onSelect = onVideoFadeOut,
-                    )
                 }
             }
 
-            PanelLabel(stringResource(R.string.manual_audio))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                PresetCommands.ManualAudioCodec.entries.forEach { codec ->
-                    GradientChip(
-                        selected = audio == codec,
-                        onClick = { onAudio(codec) },
-                        label = { Text(stringResource(codec.labelRes)) },
-                    )
-                }
-            }
             AnimatedVisibility(
-                visible = audio == PresetCommands.ManualAudioCodec.AAC ||
-                    audio == PresetCommands.ManualAudioCodec.MP3 ||
-                    audio == PresetCommands.ManualAudioCodec.OPUS,
+                visible = reencodes,
                 enter = expandVertically() + fadeIn(),
                 exit = shrinkVertically() + fadeOut(),
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PanelLabel(stringResource(R.string.manual_audio_bitrate))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
+                ManualSection(
+                    icon = Icons.Filled.AutoAwesome,
+                    badgeContainer = scheme.tertiary,
+                    badgeContent = scheme.onTertiary,
+                    title = stringResource(R.string.manual_effects_video),
+                ) {
+                    OptionRow(
+                        title = stringResource(R.string.manual_rotate),
+                        value = rotateText(rotate),
+                        body = stringResource(R.string.manual_rotate_body),
+                        open = openRow == "rotate",
+                        onToggle = { toggleRow("rotate") },
+                    ) {
+                        ChipGrid(
+                            items = PresetCommands.Rotate.entries,
+                            columns = 2,
+                        ) { entry, chipModifier ->
                             GradientChip(
-                                selected = audioBitrate == null,
-                                onClick = { onAudioBitrate(null) },
-                                label = { Text(stringResource(R.string.manual_auto)) },
+                                selected = rotate == entry,
+                                onClick = { onRotate(entry) },
+                                modifier = chipModifier,
+                                label = { Text(rotateText(entry)) },
                             )
-                            listOf(320, 256, 192, 128, 96, 64).forEach { rate ->
-                                GradientChip(
-                                    selected = audioBitrate == rate,
-                                    onClick = { onAudioBitrate(rate) },
-                                    label = { Text("$rate") },
+                        }
+                    }
+                    OptionRow(
+                        title = stringResource(R.string.manual_mirror),
+                        value = mirrorText(mirror),
+                        body = stringResource(R.string.manual_mirror_body),
+                        open = openRow == "mirror",
+                        onToggle = { toggleRow("mirror") },
+                    ) {
+                        ChipGrid(
+                            items = PresetCommands.Mirror.entries,
+                            columns = 2,
+                        ) { entry, chipModifier ->
+                            GradientChip(
+                                selected = mirror == entry,
+                                onClick = { onMirror(entry) },
+                                modifier = chipModifier,
+                                label = { Text(mirrorText(entry)) },
+                            )
+                        }
+                    }
+                    OptionRow(
+                        title = stringResource(R.string.manual_frame),
+                        value = framePadText(framePad),
+                        body = stringResource(R.string.manual_frame_body),
+                        open = openRow == "frame",
+                        onToggle = { toggleRow("frame") },
+                    ) {
+                        ChipGrid(
+                            items = PresetCommands.FramePad.entries,
+                            columns = 3,
+                        ) { entry, chipModifier ->
+                            GradientChip(
+                                selected = framePad == entry,
+                                onClick = { onFramePad(entry) },
+                                modifier = chipModifier,
+                                label = { Text(framePadText(entry)) },
+                            )
+                        }
+                    }
+                    OptionRow(
+                        title = stringResource(R.string.manual_motion_blur),
+                        value = levelText(motionBlur),
+                        body = stringResource(R.string.manual_motion_blur_body),
+                        open = openRow == "motion_blur",
+                        onToggle = { toggleRow("motion_blur") },
+                    ) {
+                        ChipGrid(
+                            items = PresetCommands.Level.entries,
+                            columns = 3,
+                        ) { level, chipModifier ->
+                            GradientChip(
+                                selected = motionBlur == level,
+                                onClick = { onMotionBlur(level) },
+                                modifier = chipModifier,
+                                label = { Text(levelText(level)) },
+                            )
+                        }
+                    }
+                    OptionRow(
+                        title = stringResource(R.string.manual_fade_in),
+                        value = fadeText(videoFadeIn),
+                        body = stringResource(R.string.manual_fade_in_body),
+                        open = openRow == "video_fade_in",
+                        onToggle = { toggleRow("video_fade_in") },
+                    ) {
+                        ChipGrid(
+                            items = listOf(0.0, 0.5, 1.0, 2.0, 3.0, 5.0),
+                            columns = 3,
+                        ) { value, chipModifier ->
+                            GradientChip(
+                                selected = videoFadeIn == value,
+                                onClick = { onVideoFadeIn(value) },
+                                modifier = chipModifier,
+                                label = { Text(fadeText(value)) },
+                            )
+                        }
+                    }
+                    OptionRow(
+                        title = stringResource(R.string.manual_fade_out),
+                        value = fadeText(videoFadeOut),
+                        body = stringResource(R.string.manual_fade_out_body),
+                        open = openRow == "video_fade_out",
+                        onToggle = { toggleRow("video_fade_out") },
+                    ) {
+                        ChipGrid(
+                            items = listOf(0.0, 0.5, 1.0, 2.0, 3.0, 5.0),
+                            columns = 3,
+                        ) { value, chipModifier ->
+                            GradientChip(
+                                selected = videoFadeOut == value,
+                                onClick = { onVideoFadeOut(value) },
+                                modifier = chipModifier,
+                                label = { Text(fadeText(value)) },
+                            )
+                        }
+                    }
+                }
+            }
+
+            ManualSection(
+                icon = Icons.Filled.MusicNote,
+                badgeContainer = scheme.secondary,
+                badgeContent = scheme.onSecondary,
+                title = stringResource(R.string.manual_audio),
+            ) {
+                OptionRow(
+                    title = stringResource(R.string.manual_audio_codec),
+                    value = stringResource(audio.labelRes),
+                    body = stringResource(R.string.manual_audio_codec_body),
+                    open = openRow == "audio_codec",
+                    onToggle = { toggleRow("audio_codec") },
+                ) {
+                    ChipGrid(
+                        items = PresetCommands.ManualAudioCodec.entries,
+                        columns = 2,
+                    ) { codec, chipModifier ->
+                        GradientChip(
+                            selected = audio == codec,
+                            onClick = { onAudio(codec) },
+                            modifier = chipModifier,
+                            label = {
+                                OneLineShrinkText(
+                                    text = stringResource(codec.labelRes),
+                                    style = MaterialTheme.typography.bodyLarge,
                                 )
-                            }
-                        }
+                            },
+                        )
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PanelLabel(stringResource(R.string.manual_sample_rate))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
+                }
+                AnimatedVisibility(
+                    visible = audioEncodes,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    OptionRow(
+                        title = stringResource(R.string.manual_audio_bitrate),
+                        value = audioBitrate?.let { "$it" }
+                            ?: stringResource(R.string.manual_auto),
+                        body = stringResource(R.string.manual_audio_bitrate_body),
+                        open = openRow == "audio_bitrate",
+                        onToggle = { toggleRow("audio_bitrate") },
+                    ) {
+                        ChipGrid(
+                            items = listOf<Int?>(
+                                null, 320, 256, 192, 128, 96, 64,
+                            ),
+                            columns = 3,
+                        ) { rate, chipModifier ->
                             GradientChip(
-                                selected = sampleRate == null,
-                                onClick = { onSampleRate(null) },
-                                label = { Text(stringResource(R.string.manual_original)) },
-                            )
-                            listOf(
-                                48000 to "48k", 44100 to "44.1k",
-                                32000 to "32k", 16000 to "16k",
-                            ).forEach { (rate, text) ->
-                                GradientChip(
-                                    selected = sampleRate == rate,
-                                    onClick = { onSampleRate(rate) },
-                                    label = { Text(text) },
-                                )
-                            }
-                        }
-                    }
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PanelLabel(stringResource(R.string.manual_channels))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            GradientChip(
-                                selected = channels == null,
-                                onClick = { onChannels(null) },
-                                label = { Text(stringResource(R.string.manual_original)) },
-                            )
-                            GradientChip(
-                                selected = channels == 2,
-                                onClick = { onChannels(2) },
-                                label = { Text(stringResource(R.string.manual_channels_stereo)) },
-                            )
-                            GradientChip(
-                                selected = channels == 1,
-                                onClick = { onChannels(1) },
-                                label = { Text(stringResource(R.string.manual_channels_mono)) },
+                                selected = audioBitrate == rate,
+                                onClick = { onAudioBitrate(rate) },
+                                modifier = chipModifier,
+                                label = {
+                                    Text(
+                                        rate?.let { "$it" }
+                                            ?: stringResource(R.string.manual_auto),
+                                    )
+                                },
                             )
                         }
                     }
-                    PanelLabel(stringResource(R.string.manual_effects_audio))
-                    FadeChips(
-                        label = stringResource(R.string.manual_fade_in),
-                        seconds = audioFadeIn,
-                        onSelect = onAudioFadeIn,
-                    )
-                    FadeChips(
-                        label = stringResource(R.string.manual_fade_out),
-                        seconds = audioFadeOut,
-                        onSelect = onAudioFadeOut,
-                    )
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PanelLabel(stringResource(R.string.manual_volume))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            listOf(25, 50, 75, 100, 125, 150, 200).forEach { pct ->
-                                GradientChip(
-                                    selected = volume == pct,
-                                    onClick = { onVolume(pct) },
-                                    label = { Text("$pct%") },
-                                )
-                            }
+                }
+                AnimatedVisibility(
+                    visible = audioEncodes,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    OptionRow(
+                        title = stringResource(R.string.manual_sample_rate),
+                        value = sampleRate?.let { sampleRateLabels[it] }
+                            ?: stringResource(R.string.manual_original),
+                        body = stringResource(R.string.manual_sample_rate_body),
+                        open = openRow == "sample_rate",
+                        onToggle = { toggleRow("sample_rate") },
+                    ) {
+                        ChipGrid(
+                            items = listOf<Int?>(
+                                null, 48000, 44100, 32000, 16000,
+                            ),
+                            columns = 3,
+                        ) { rate, chipModifier ->
+                            GradientChip(
+                                selected = sampleRate == rate,
+                                onClick = { onSampleRate(rate) },
+                                modifier = chipModifier,
+                                label = {
+                                    Text(
+                                        rate?.let { sampleRateLabels[it] }
+                                            ?: stringResource(
+                                                R.string.manual_original,
+                                            ),
+                                    )
+                                },
+                            )
                         }
                     }
-                    LevelChips(
-                        label = stringResource(R.string.manual_echo),
-                        level = echo,
-                        onSelect = onEcho,
-                    )
-                    LevelChips(
-                        label = stringResource(R.string.manual_denoise),
-                        level = denoise,
-                        onSelect = onDenoise,
-                    )
+                }
+                AnimatedVisibility(
+                    visible = audioEncodes,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    OptionRow(
+                        title = stringResource(R.string.manual_channels),
+                        value = channelsText(channels),
+                        body = stringResource(R.string.manual_channels_body),
+                        open = openRow == "channels",
+                        onToggle = { toggleRow("channels") },
+                    ) {
+                        ChipGrid(
+                            items = listOf<Int?>(null, 2, 1),
+                            columns = 3,
+                        ) { count, chipModifier ->
+                            GradientChip(
+                                selected = channels == count,
+                                onClick = { onChannels(count) },
+                                modifier = chipModifier,
+                                label = { Text(channelsText(count)) },
+                            )
+                        }
+                    }
+                }
+            }
+
+            AnimatedVisibility(
+                visible = audioEncodes,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut(),
+            ) {
+                ManualSection(
+                    icon = Icons.Filled.Tune,
+                    badgeContainer = scheme.primary,
+                    badgeContent = scheme.onPrimary,
+                    title = stringResource(R.string.manual_effects_audio),
+                ) {
+                    OptionRow(
+                        title = stringResource(R.string.manual_fade_in),
+                        value = fadeText(audioFadeIn),
+                        body = stringResource(R.string.manual_fade_in_body),
+                        open = openRow == "audio_fade_in",
+                        onToggle = { toggleRow("audio_fade_in") },
+                    ) {
+                        ChipGrid(
+                            items = listOf(0.0, 0.5, 1.0, 2.0, 3.0, 5.0),
+                            columns = 3,
+                        ) { value, chipModifier ->
+                            GradientChip(
+                                selected = audioFadeIn == value,
+                                onClick = { onAudioFadeIn(value) },
+                                modifier = chipModifier,
+                                label = { Text(fadeText(value)) },
+                            )
+                        }
+                    }
+                    OptionRow(
+                        title = stringResource(R.string.manual_fade_out),
+                        value = fadeText(audioFadeOut),
+                        body = stringResource(R.string.manual_fade_out_body),
+                        open = openRow == "audio_fade_out",
+                        onToggle = { toggleRow("audio_fade_out") },
+                    ) {
+                        ChipGrid(
+                            items = listOf(0.0, 0.5, 1.0, 2.0, 3.0, 5.0),
+                            columns = 3,
+                        ) { value, chipModifier ->
+                            GradientChip(
+                                selected = audioFadeOut == value,
+                                onClick = { onAudioFadeOut(value) },
+                                modifier = chipModifier,
+                                label = { Text(fadeText(value)) },
+                            )
+                        }
+                    }
+                    OptionRow(
+                        title = stringResource(R.string.manual_volume),
+                        value = "$volume%",
+                        body = stringResource(R.string.manual_volume_body),
+                        open = openRow == "volume",
+                        onToggle = { toggleRow("volume") },
+                    ) {
+                        ChipGrid(
+                            items = listOf(25, 50, 75, 100, 125, 150, 200),
+                            columns = 3,
+                        ) { pct, chipModifier ->
+                            GradientChip(
+                                selected = volume == pct,
+                                onClick = { onVolume(pct) },
+                                modifier = chipModifier,
+                                label = { Text("$pct%") },
+                            )
+                        }
+                    }
+                    OptionRow(
+                        title = stringResource(R.string.manual_echo),
+                        value = levelText(echo),
+                        body = stringResource(R.string.manual_echo_body),
+                        open = openRow == "echo",
+                        onToggle = { toggleRow("echo") },
+                    ) {
+                        ChipGrid(
+                            items = PresetCommands.Level.entries,
+                            columns = 3,
+                        ) { level, chipModifier ->
+                            GradientChip(
+                                selected = echo == level,
+                                onClick = { onEcho(level) },
+                                modifier = chipModifier,
+                                label = { Text(levelText(level)) },
+                            )
+                        }
+                    }
+                    OptionRow(
+                        title = stringResource(R.string.manual_denoise),
+                        value = levelText(denoise),
+                        body = stringResource(R.string.manual_denoise_body),
+                        open = openRow == "denoise",
+                        onToggle = { toggleRow("denoise") },
+                    ) {
+                        ChipGrid(
+                            items = PresetCommands.Level.entries,
+                            columns = 3,
+                        ) { level, chipModifier ->
+                            GradientChip(
+                                selected = denoise == level,
+                                onClick = { onDenoise(level) },
+                                modifier = chipModifier,
+                                label = { Text(levelText(level)) },
+                            )
+                        }
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -2081,8 +2285,7 @@ private fun ManualPanel(
             }
 
             AnimatedVisibility(
-                visible = video != PresetCommands.ManualVideoCodec.COPY &&
-                    video != PresetCommands.ManualVideoCodec.NONE,
+                visible = reencodes,
                 enter = expandVertically() + fadeIn(),
                 exit = shrinkVertically() + fadeOut(),
             ) {
@@ -2109,81 +2312,199 @@ private fun ManualPanel(
     }
 }
 
+/**
+ * One of the Advanced panel's four sections as its own sub-card:
+ * a stepped container tone and a small accent badge on the title,
+ * so the sections read apart at a glance. Neighbouring sections
+ * never share an accent family, the same rule as the category
+ * badges on the menu above.
+ */
 @Composable
-private fun PanelLabel(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+private fun ManualSection(
+    icon: ImageVector,
+    badgeContainer: Color,
+    badgeContent: Color,
+    title: String,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .pureBlackOutline(shape)
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            IconBadge(icon, badgeContainer, badgeContent, size = 32.dp)
+            Text(
+                title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+        content()
+    }
 }
 
-/** A fade length row: off, then the step lengths in seconds. */
-@OptIn(ExperimentalLayoutApi::class)
+/**
+ * One Advanced option as a closed row: its name, its current
+ * choice, and a chevron. Tapping opens the explanation and the
+ * choices right here inside the panel; the panel keeps only one
+ * row open at a time.
+ */
 @Composable
-private fun FadeChips(
-    label: String,
-    seconds: Double,
-    onSelect: (Double) -> Unit,
+private fun OptionRow(
+    title: String,
+    value: String,
+    body: String,
+    open: Boolean,
+    onToggle: () -> Unit,
+    content: @Composable () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        PanelLabel(label)
-        FlowRow(
+    val chevronRotation by animateFloatAsState(
+        targetValue = if (open) 180f else 0f,
+        label = "optionChevron",
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .clickable(onClick = onToggle)
+                .padding(vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            listOf(0.0, 0.5, 1.0, 2.0, 3.0, 5.0).forEach { value ->
-                GradientChip(
-                    selected = seconds == value,
-                    onClick = { onSelect(value) },
-                    label = {
-                        Text(
-                            if (value == 0.0) {
-                                stringResource(R.string.manual_off)
-                            } else if (value == value.toLong().toDouble()) {
-                                "${value.toLong()}s"
-                            } else {
-                                "${value}s"
-                            },
-                        )
-                    },
+            Text(
+                title,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            OneLineShrinkText(
+                text = value,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Icon(
+                Icons.Filled.KeyboardArrowDown,
+                contentDescription = null,
+                modifier = Modifier.rotate(chevronRotation),
+            )
+        }
+        AnimatedVisibility(
+            visible = open,
+            enter = expandVertically() + fadeIn(),
+            exit = shrinkVertically() + fadeOut(),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    body,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                content()
             }
         }
     }
 }
 
-/** A three step strength row, for the effects that have one. */
-@OptIn(ExperimentalLayoutApi::class)
+/**
+ * Chips on a fixed grid: equal width cells and the same count on
+ * every row, so a group reads as a table instead of a pour of
+ * pills in whatever widths their labels happen to have.
+ */
 @Composable
-private fun LevelChips(
-    label: String,
-    level: PresetCommands.Level,
-    onSelect: (PresetCommands.Level) -> Unit,
+private fun <T> ChipGrid(
+    items: List<T>,
+    columns: Int,
+    chip: @Composable (item: T, modifier: Modifier) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        PanelLabel(label)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            GradientChip(
-                selected = level == PresetCommands.Level.OFF,
-                onClick = { onSelect(PresetCommands.Level.OFF) },
-                label = { Text(stringResource(R.string.manual_off)) },
-            )
-            GradientChip(
-                selected = level == PresetCommands.Level.LIGHT,
-                onClick = { onSelect(PresetCommands.Level.LIGHT) },
-                label = { Text(stringResource(R.string.manual_light)) },
-            )
-            GradientChip(
-                selected = level == PresetCommands.Level.STRONG,
-                onClick = { onSelect(PresetCommands.Level.STRONG) },
-                label = { Text(stringResource(R.string.manual_strong)) },
-            )
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        items.chunked(columns).forEach { rowItems ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                rowItems.forEach { item ->
+                    chip(item, Modifier.weight(1f))
+                }
+                repeat(columns - rowItems.size) {
+                    Spacer(Modifier.weight(1f))
+                }
+            }
         }
     }
+}
+
+@Composable
+private fun swPresetText(preset: PresetCommands.SwPreset): String =
+    stringResource(
+        when (preset) {
+            PresetCommands.SwPreset.FAST -> R.string.manual_speed_fast
+            PresetCommands.SwPreset.BALANCED -> R.string.manual_speed_balanced
+            PresetCommands.SwPreset.SLOW -> R.string.manual_speed_slow
+        },
+    )
+
+@Composable
+private fun rotateText(rotate: PresetCommands.Rotate): String =
+    when (rotate) {
+        PresetCommands.Rotate.NONE -> stringResource(R.string.manual_off)
+        PresetCommands.Rotate.R90 -> "90°"
+        PresetCommands.Rotate.R180 -> "180°"
+        PresetCommands.Rotate.R270 -> "270°"
+    }
+
+@Composable
+private fun mirrorText(mirror: PresetCommands.Mirror): String =
+    stringResource(
+        when (mirror) {
+            PresetCommands.Mirror.OFF -> R.string.manual_off
+            PresetCommands.Mirror.HORIZONTAL ->
+                R.string.manual_mirror_horizontal
+            PresetCommands.Mirror.VERTICAL -> R.string.manual_mirror_vertical
+        },
+    )
+
+@Composable
+private fun framePadText(framePad: PresetCommands.FramePad): String =
+    when (framePad) {
+        PresetCommands.FramePad.KEEP ->
+            stringResource(R.string.manual_frame_keep)
+        PresetCommands.FramePad.RATIO_16_9 -> "16:9"
+        PresetCommands.FramePad.RATIO_9_16 -> "9:16"
+        PresetCommands.FramePad.RATIO_1_1 -> "1:1"
+        PresetCommands.FramePad.RATIO_4_3 -> "4:3"
+    }
+
+@Composable
+private fun channelsText(channels: Int?): String =
+    when (channels) {
+        null -> stringResource(R.string.manual_original)
+        2 -> stringResource(R.string.manual_channels_stereo)
+        else -> stringResource(R.string.manual_channels_mono)
+    }
+
+@Composable
+private fun levelText(level: PresetCommands.Level): String =
+    stringResource(
+        when (level) {
+            PresetCommands.Level.OFF -> R.string.manual_off
+            PresetCommands.Level.LIGHT -> R.string.manual_light
+            PresetCommands.Level.STRONG -> R.string.manual_strong
+        },
+    )
+
+/** A fade length as the chips show it: off, then seconds. */
+@Composable
+private fun fadeText(value: Double): String = when {
+    value == 0.0 -> stringResource(R.string.manual_off)
+    value == value.toLong().toDouble() -> "${value.toLong()}s"
+    else -> "${value}s"
 }
 
 /**

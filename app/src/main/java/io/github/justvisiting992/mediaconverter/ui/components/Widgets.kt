@@ -211,12 +211,13 @@ fun HwaCard(
 fun GradientChip(
     selected: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     label: @Composable () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(percent = 50)
     Row(
-        modifier = Modifier
+        modifier = modifier
             .clip(shape)
             .then(
                 if (selected) {
