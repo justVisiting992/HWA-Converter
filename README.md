@@ -38,6 +38,8 @@ then builds its presets from the answer.
 
 **Android 7.0 (API 24)+** · [All releases](https://github.com/justVisiting992/HWA-Converter/releases)
 
+Signing certificate SHA-256: `78f5474b0de10aced761d03c56994c2f4410d022cc979910b63d578f4f62a265`
+
 </div>
 
 > ARMv8 covers recent MediaTek, Qualcomm, Exynos and Tensor phones. ARMv7 is
@@ -141,7 +143,7 @@ split APKs to tagged releases.
 
 ## 📜 License and credits
 
-GPL-3.0, see [LICENSE](https://github.com/justVisiting992/HWA-Converter/blob/main/LICENSE).
+GPL-3.0, see [LICENSE](https://github.com/justVisiting992/HWA-Converter/blob/main/LICENSE). Third-party license texts and notices are in [licenses/](https://github.com/justVisiting992/HWA-Converter/tree/main/licenses).
 The GPL comes with the full-GPL FFmpeg build and is embraced, not tolerated:
 an app built on free software stays free. Launcher icon artwork by the
 maintainer. FFmpeg is a trademark of Fabrice Bellard; this project is not

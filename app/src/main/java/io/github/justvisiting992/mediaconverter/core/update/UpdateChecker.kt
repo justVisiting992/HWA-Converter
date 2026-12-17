@@ -81,22 +81,29 @@ object UpdateChecker {
                     ?: return@withContext UpdateCheckResult.Failed(
                         Strings.get(R.string.update_no_files),
                     )
-                val abi = Build.SUPPORTED_ABIS.firstOrNull().orEmpty()
-                var byAbi: JSONObject? = null
-                var universal: JSONObject? = null
-                var firstApk: JSONObject? = null
+                val byName = mutableMapOf<String, JSONObject>()
                 for (i in 0 until assets.length()) {
                     val asset = assets.getJSONObject(i)
                     val name = asset.optString("name")
-                    if (!name.endsWith(".apk")) continue
-                    if (firstApk == null) firstApk = asset
-                    if (abi.isNotEmpty() && name.contains(abi)) byAbi = asset
-                    if (name.contains("universal")) universal = asset
+                    if (name.endsWith(".apk")) byName[name] = asset
                 }
-                val chosen = byAbi ?: universal ?: firstApk
-                    ?: return@withContext UpdateCheckResult.Failed(
+                if (byName.isEmpty()) {
+                    return@withContext UpdateCheckResult.Failed(
                         Strings.get(R.string.update_no_apk),
                     )
+                }
+                // No first-APK fallback: an APK built for another
+                // architecture cannot install on this phone, so when
+                // no asset matches a supported ABI and there is no
+                // universal build, the honest answer is that this
+                // release has no build for this device.
+                val chosenName = UpdateLogic.chooseApkName(
+                    byName.keys.toList(),
+                    Build.SUPPORTED_ABIS.toList(),
+                ) ?: return@withContext UpdateCheckResult.Failed(
+                    Strings.get(R.string.update_no_apk_for_device),
+                )
+                val chosen = byName.getValue(chosenName)
                 UpdateCheckResult.Available(
                     UpdateInfo(
                         version = remote,
@@ -183,18 +190,8 @@ object UpdateChecker {
         }
 
     /** "0.2.10" is newer than "0.2.9": compare number by number. */
-    fun isNewer(remote: String, current: String): Boolean {
-        fun parts(v: String) = v.split(".")
-            .map { part -> part.filter { it.isDigit() }.toIntOrNull() ?: 0 }
-        val r = parts(remote)
-        val c = parts(current)
-        for (i in 0 until maxOf(r.size, c.size)) {
-            val rv = r.getOrElse(i) { 0 }
-            val cv = c.getOrElse(i) { 0 }
-            if (rv != cv) return rv > cv
-        }
-        return false
-    }
+    fun isNewer(remote: String, current: String): Boolean =
+        UpdateLogic.isNewer(remote, current)
 }
 
 /** The checker's small memory: the switch, the version the user

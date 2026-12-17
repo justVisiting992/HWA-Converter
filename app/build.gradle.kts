@@ -12,6 +12,27 @@ plugins {
 // tells the preset layer which hardware wrappers the engine has.
 val legacyBuild = providers.gradleProperty("legacyBuild").isPresent
 
+// Pinned build values (FFmpegKit versions, hashes, asset names) live
+// in ci/build-config.env, the one file CI reads too, so an engine
+// bump changes that file only. This module only needs the AAR file
+// names from it.
+val buildConfigValues: Map<String, String> = run {
+    val configFile = rootProject.file("ci/build-config.env")
+    check(configFile.isFile) {
+        "ci/build-config.env is missing. It holds the pinned FFmpegKit AAR names."
+    }
+    configFile.readLines()
+        .map { it.trim() }
+        .filter { it.isNotEmpty() && !it.startsWith("#") && "=" in it }
+        .associate { line ->
+            line.substringBefore("=").trim() to line.substringAfter("=").trim()
+        }
+}
+
+fun pinnedValue(key: String): String =
+    buildConfigValues[key]
+        ?: error("ci/build-config.env has no $key entry.")
+
 android {
     namespace = "io.github.justvisiting992.mediaconverter"
     compileSdk = 35
@@ -45,7 +66,7 @@ android {
     // Release signing. The keystore is never in git: on a tagged build
     // the workflow decodes it from the KEYSTORE_BASE64 secret into
     // app/release.keystore and passes the passwords as environment
-    // variables. Without that file — every local build — the release
+    // variables. Without that file, which is every local build, the release
     // build type stays unsigned instead of failing, and debug builds
     // are never affected.
     signingConfigs {
@@ -103,7 +124,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
-    // FFmpegKit is vendored as an AAR in app/libs — see VENDORED.md. It
+    // FFmpegKit is vendored as an AAR in app/libs, see VENDORED.md. It
     // is deliberately NOT a Maven dependency: when the original
     // FFmpegKit's binaries vanished from Maven Central in 2025, every
     // app that depended on them stopped building. Exactly one AAR is
@@ -111,10 +132,13 @@ dependencies {
     // legacy (armeabi-v7a) edition.
     implementation(
         files(
-            if (legacyBuild) "libs/ffmpeg-kit-full-gpl-6.0.aar"
-            else "libs/ffmpeg-kit-full-gpl-8.1.9.aar"
+            "libs/" + pinnedValue(
+                if (legacyBuild) "LEGACY_FFMPEGKIT_AAR" else "FFMPEGKIT_AAR"
+            )
         )
     )
     // FFmpegKit's only transitive dependency.
     implementation("com.arthenica:smart-exception-java:0.2.1")
+
+    testImplementation("junit:junit:4.13.2")
 }

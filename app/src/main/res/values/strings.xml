@@ -391,6 +391,7 @@
     <string name="update_status_uptodate">You are up to date.</string>
     <string name="update_no_files">That release has no files attached.</string>
     <string name="update_no_apk">That release has no APK attached.</string>
+    <string name="update_no_apk_for_device">That release has no build for this phone\'s processor.</string>
     <string name="update_unreachable">Could not reach GitHub. Check your connection and try again.</string>
     <string name="update_check_failed">Something went wrong while checking. Try again later.</string>
     <string name="update_download_failed">The download failed. Check your connection and try again.</string>
