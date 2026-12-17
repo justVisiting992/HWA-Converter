@@ -6,186 +6,317 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version, for example v1.7.6.2. Leave empty for a debug build."
+        required: false
+        type: string
 
+# Least privilege by default: every job reads the repo, and only
+# the publish job below may write, so a debug or pull request build
+# never holds a write token.
 permissions:
-  contents: write
+  contents: read
+
+# One release run per version at a time. Debug and pull request
+# runs get a unique group per run, so they never queue behind
+# each other; release runs for the same version serialize instead
+# of racing to create the release.
+concurrency:
+  group: ${{ (inputs.version != '' || startsWith(github.ref, 'refs/tags/v')) && format('release-{0}', inputs.version || github.ref_name) || format('ci-{0}', github.run_id) }}
+  cancel-in-progress: false
 
 jobs:
-  build:
+  # Decide debug or release, and prove a release is consistent
+  # (notes file present, version matches the code and both README
+  # download links, no foreign-authored release in the way) before
+  # anything is built. The rules live in ci/resolve-release.sh,
+  # copied from WayOut's release road: the release is created by
+  # this workflow with the built-in GITHUB_TOKEN, so its author is
+  # github-actions[bot], never created by hand in the web UI.
+  prepare:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      release: ${{ steps.resolve.outputs.release }}
+      version: ${{ steps.resolve.outputs.version }}
+      version_name: ${{ steps.resolve.outputs.version_name }}
+      version_code: ${{ steps.resolve.outputs.version_code }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - name: Load build config
+        run: bash ci/load-config.sh
+
+      - name: Resolve release mode
+        id: resolve
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash ci/resolve-release.sh
+
+  build:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+      VERSION_NAME: ${{ needs.prepare.outputs.version_name }}
+      VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      # Changeable values (FFmpegKit pins, asset names, toolchain
+      # versions, the signing certificate pin) live in
+      # ci/build-config.env, so they change by normal commit.
+      - name: Load build config
+        run: bash ci/load-config.sh
+
+      - name: Set up JDK
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: ${{ env.JAVA_VERSION }}
 
-      # No SDK setup steps: GitHub's ubuntu-24.04 runner image already ships
-      # platform android-35 and build-tools 35.0.0 under ANDROID_HOME
-      # (verified against the runner-images readme). Both the setup-android
-      # action and a manual sdkmanager call failed on current images, and
-      # neither is needed.
+      # No SDK setup steps: GitHub's ubuntu runner image already
+      # ships platform android-35 and build-tools 35.0.0 under
+      # ANDROID_HOME (verified against the runner-images readme).
+      # Both the setup-android action and a manual sdkmanager call
+      # failed on current images, and neither is needed.
 
-      - name: Set up Gradle 8.9
-        uses: gradle/actions/setup-gradle@v4
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
         with:
-          gradle-version: '8.9'
+          gradle-version: ${{ env.GRADLE_VERSION }}
 
-      # The FFmpegKit AAR is not stored in git (37 MB binary). It is fetched
-      # from Maven Central and verified against the pinned hash — the same
-      # hash recorded in app/libs/VENDORED.md. A changed binary fails here.
+      # The FFmpegKit AAR is not stored in git (37 MB binary). It is
+      # fetched from Maven Central and verified against the pinned
+      # hash in ci/build-config.env, the same hash recorded in
+      # app/libs/VENDORED.md. A changed binary fails here.
       - name: Fetch FFmpegKit AAR (hash-pinned)
         run: |
-          curl -fSL --retry 3 --retry-delay 5 --retry-all-errors -o app/libs/ffmpeg-kit-full-gpl-8.1.9.aar \
-            "https://repo1.maven.org/maven2/dev/ffmpegkit-maintained/ffmpeg-kit-full-gpl/8.1.9/ffmpeg-kit-full-gpl-8.1.9.aar"
-          echo "72094919ac812598ec3f77ba2631e5b2dbd50b1daa98dfa64e9fc565f2b52ede  app/libs/ffmpeg-kit-full-gpl-8.1.9.aar" | sha256sum -c -
+          set -euo pipefail
+          curl -fSL --retry 3 --retry-delay 5 --retry-all-errors -o "app/libs/${FFMPEGKIT_AAR}" "${FFMPEGKIT_URL}"
+          echo "${FFMPEGKIT_SHA256}  app/libs/${FFMPEGKIT_AAR}" | sha256sum -c -
 
-      # Tagged builds are the public releases, so they must be signed
-      # with the real keystore: it is decoded from the KEYSTORE_BASE64
-      # secret (the file itself is never in git). A tag build without
-      # the secret fails here on purpose — a release must never go out
-      # debug-signed or unsigned by accident.
+      # Release builds are the public releases, so they must be
+      # signed with the real keystore: it is decoded from the
+      # KEYSTORE_BASE64 secret (the file itself is never in git).
+      # A release build without the secret fails here on purpose:
+      # a release must never go out debug-signed or unsigned by
+      # accident. ci/verify-dist.sh then proves the built APKs
+      # carry the pinned signing certificate.
       - name: Decode release keystore
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: needs.prepare.outputs.release == 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
+          set -euo pipefail
           if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::KEYSTORE_BASE64 secret is not set. Add the release-signing secrets before tagging a release."
+            echo "::error::KEYSTORE_BASE64 secret is not set. Add the release-signing secrets before running a release."
             exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > app/release.keystore
 
-      # ABI splits (build.gradle.kts) produce three APKs per build type:
-      # app-arm64-v8a, app-x86_64, app-universal.
+      - name: Run unit tests
+        run: gradle testDebugUnitTest --stacktrace
+
+      # ABI splits (app/build.gradle.kts) produce three APKs per
+      # build type: app-arm64-v8a, app-x86_64, app-universal.
       - name: Build debug APKs
-        if: "!startsWith(github.ref, 'refs/tags/v')"
+        if: needs.prepare.outputs.release != 'true'
         run: gradle assembleDebug --stacktrace
 
       - name: Upload debug APKs
-        if: "!startsWith(github.ref, 'refs/tags/v')"
-        uses: actions/upload-artifact@v4
+        if: needs.prepare.outputs.release != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: mediaconverter-debug-apks
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
       - name: Build signed release APKs
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: needs.prepare.outputs.release == 'true'
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle assembleRelease --stacktrace
 
-      - name: Upload release APKs
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: actions/upload-artifact@v4
-        with:
-          name: mediaconverter-release-apks
-          path: app/build/outputs/apk/release/*.apk
-          if-no-files-found: error
-
-      # Tagging a version (e.g. v1.0.0) publishes a GitHub Release with
-      # the three signed APKs as downloadable assets, renamed first so
-      # a downloaded file says what it is: HWA-Converter-v1.0.0-arm64-v8a.apk.
-      # If the release was already created by hand in the web UI (which
-      # is how the tag gets made), the create fails and the APKs are
-      # uploaded into it instead.
-      - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Rename so a downloaded file says what it is, for example
+      # HWA-Converter-v1.7.6.2-arm64-v8a.apk, then verify badging
+      # version, ABI set and signing certificate for every asset.
+      - name: Stage and verify release APKs
+        if: needs.prepare.outputs.release == 'true'
         run: |
+          set -euo pipefail
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-arm64-v8a-release.apk "dist/HWA-Converter-${GITHUB_REF_NAME}-arm64-v8a.apk"
-          cp app/build/outputs/apk/release/app-x86_64-release.apk "dist/HWA-Converter-${GITHUB_REF_NAME}-x86_64.apk"
-          cp app/build/outputs/apk/release/app-universal-release.apk "dist/HWA-Converter-${GITHUB_REF_NAME}-universal.apk"
-          APKS="dist/HWA-Converter-${GITHUB_REF_NAME}-arm64-v8a.apk dist/HWA-Converter-${GITHUB_REF_NAME}-x86_64.apk dist/HWA-Converter-${GITHUB_REF_NAME}-universal.apk"
-          gh release create "${GITHUB_REF_NAME}" \
-            --title "HWA Converter ${GITHUB_REF_NAME}" \
-            --generate-notes \
-            $APKS \
-          || gh release upload "${GITHUB_REF_NAME}" $APKS --clobber
+          IFS=',' read -ra ABIS <<< "$RELEASE_ABIS_MAIN"
+          for abi in "${ABIS[@]}"; do
+            cp "app/build/outputs/apk/release/app-${abi}-release.apk" \
+              "dist/${ASSET_PREFIX}-${RELEASE_VERSION}-${abi}.apk"
+          done
+          bash ci/verify-dist.sh dist "$RELEASE_ABIS_MAIN"
+
+      - name: Upload release APKs
+        if: needs.prepare.outputs.release == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mediaconverter-release-apks-main
+          path: dist/*.apk
+          if-no-files-found: error
 
   # The legacy edition: the same app linked against the retired
   # FFmpegKit 6.0, the last engine that ever shipped an armeabi-v7a
-  # build. -PlegacyBuild (see app/build.gradle.kts) switches the AAR,
-  # the ABI split and BuildConfig.LEGACY_ENGINE. Produces exactly one
-  # APK: app-armeabi-v7a, for old 32-bit phones. Branch builds are
-  # debug; tag builds are signed release, like the main job.
+  # build. -PlegacyBuild (see app/build.gradle.kts) switches the
+  # AAR, the ABI split and BuildConfig.LEGACY_ENGINE. Produces
+  # exactly one APK: app-armeabi-v7a, for old 32-bit phones. Branch
+  # builds are debug; release builds are signed, like the main job.
+  # This job never publishes: it hands its APK to the publish job.
   build-legacy:
+    needs: prepare
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+      VERSION_NAME: ${{ needs.prepare.outputs.version_name }}
+      VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - name: Load build config
+        run: bash ci/load-config.sh
+
+      - name: Set up JDK
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: ${{ env.JAVA_VERSION }}
 
-      - name: Set up Gradle 8.9
-        uses: gradle/actions/setup-gradle@v4
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
         with:
-          gradle-version: '8.9'
+          gradle-version: ${{ env.GRADLE_VERSION }}
 
-      # The 6.0 AAR is fetched from Maven Central's Google mirror (the
-      # com.arthenica artifacts no longer resolve on repo1) and verified
-      # against the pinned hash recorded in app/libs/VENDORED.md.
-      - name: Fetch legacy FFmpegKit 6.0 AAR (hash-pinned)
+      # The 6.0 AAR is fetched from Maven Central's Google mirror
+      # (the com.arthenica artifacts no longer resolve on repo1)
+      # and verified against the pinned hash in ci/build-config.env.
+      - name: Fetch legacy FFmpegKit AAR (hash-pinned)
         run: |
-          curl -fSL --retry 3 --retry-delay 5 --retry-all-errors -o app/libs/ffmpeg-kit-full-gpl-6.0.aar \
-            "https://maven-central.storage-download.googleapis.com/maven2/com/arthenica/ffmpeg-kit-full-gpl/6.0/ffmpeg-kit-full-gpl-6.0.aar"
-          echo "754159ad0d31f658217c25392fbb55d4a0a66de04cf4a50877c308dfac636375  app/libs/ffmpeg-kit-full-gpl-6.0.aar" | sha256sum -c -
+          set -euo pipefail
+          curl -fSL --retry 3 --retry-delay 5 --retry-all-errors -o "app/libs/${LEGACY_FFMPEGKIT_AAR}" "${LEGACY_FFMPEGKIT_URL}"
+          echo "${LEGACY_FFMPEGKIT_SHA256}  app/libs/${LEGACY_FFMPEGKIT_AAR}" | sha256sum -c -
 
       - name: Decode release keystore
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: needs.prepare.outputs.release == 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
+          set -euo pipefail
           if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::KEYSTORE_BASE64 secret is not set. Add the release-signing secrets before tagging a release."
+            echo "::error::KEYSTORE_BASE64 secret is not set. Add the release-signing secrets before running a release."
             exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > app/release.keystore
 
+      - name: Run unit tests (legacy edition)
+        run: gradle testDebugUnitTest -PlegacyBuild --stacktrace
+
       - name: Build legacy ARMv7 APK (debug)
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        if: needs.prepare.outputs.release != 'true'
         run: gradle assembleDebug -PlegacyBuild --stacktrace
 
       - name: Build legacy ARMv7 APK (signed release)
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: needs.prepare.outputs.release == 'true'
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle assembleRelease -PlegacyBuild --stacktrace
 
-      - name: Upload legacy APK
-        uses: actions/upload-artifact@v4
+      - name: Upload legacy debug APK
+        if: needs.prepare.outputs.release != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: mediaconverter-legacy-apk
-          path: app/build/outputs/apk/*/app-armeabi-v7a-*.apk
+          name: mediaconverter-legacy-debug-apk
+          path: app/build/outputs/apk/debug/app-armeabi-v7a-debug.apk
           if-no-files-found: error
 
-      # Same create-or-upload pattern as the main job: whichever job
-      # runs second finds the release already there and just uploads.
-      # Same friendly name: HWA-Converter-v1.0.0-armeabi-v7a.apk.
-      - name: Publish legacy APK to the release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Stage and verify legacy release APK
+        if: needs.prepare.outputs.release == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          IFS=',' read -ra ABIS <<< "$RELEASE_ABIS_LEGACY"
+          for abi in "${ABIS[@]}"; do
+            cp "app/build/outputs/apk/release/app-${abi}-release.apk" \
+              "dist/${ASSET_PREFIX}-${RELEASE_VERSION}-${abi}.apk"
+          done
+          bash ci/verify-dist.sh dist "$RELEASE_ABIS_LEGACY"
+
+      - name: Upload legacy release APK
+        if: needs.prepare.outputs.release == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mediaconverter-release-apks-legacy
+          path: dist/*.apk
+          if-no-files-found: error
+
+  # The single publish step, and the only job with a write token.
+  # It collects the verified APKs from both build jobs, verifies
+  # them again as one set, and creates the release itself with the
+  # built-in GITHUB_TOKEN, so the author is github-actions[bot].
+  # Notes come from docs/releases/<version>.md, committed with the
+  # version bump. Never create the release by hand in the web UI
+  # first: a hand-created release keeps the user as author forever,
+  # and ci/publish-release.sh refuses to upload into one. Delete
+  # such a release (keep the tag) and re-run this workflow.
+  publish:
+    needs: [prepare, build, build-legacy]
+    if: needs.prepare.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-publish-${{ needs.prepare.outputs.version }}
+      cancel-in-progress: false
+    env:
+      RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+      VERSION_NAME: ${{ needs.prepare.outputs.version_name }}
+      VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Load build config
+        run: bash ci/load-config.sh
+
+      # apksigner needs a JDK; the runner image ships one, but pin
+      # the same setup as the build jobs so verification does not
+      # depend on the image default.
+      - name: Set up JDK
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Download release APKs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: mediaconverter-release-apks-*
+          path: dist
+          merge-multiple: true
+
+      - name: Verify the full asset set
+        run: bash ci/verify-dist.sh dist "${RELEASE_ABIS_MAIN},${RELEASE_ABIS_LEGACY}"
+
+      - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          mkdir -p dist
-          cp app/build/outputs/apk/release/app-armeabi-v7a-release.apk "dist/HWA-Converter-${GITHUB_REF_NAME}-armeabi-v7a.apk"
-          APK="dist/HWA-Converter-${GITHUB_REF_NAME}-armeabi-v7a.apk"
-          gh release create "${GITHUB_REF_NAME}" \
-            --title "HWA Converter ${GITHUB_REF_NAME}" \
-            --generate-notes \
-            $APK \
-          || gh release upload "${GITHUB_REF_NAME}" $APK --clobber
+        run: bash ci/publish-release.sh dist
